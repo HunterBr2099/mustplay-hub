@@ -24,6 +24,7 @@ interface SyncModalProps {
 type SyncTab = 'connections' | 'ygp' | 'recomp' | 'backup';
 
 const YGP_BRIDGED_PLATFORMS = [
+  'PlayStation (PSN)',
   'Nintendo Switch',
   'GOG',
   'Epic Games',
@@ -69,7 +70,6 @@ export function SyncModal({
   const [steamProfile, setSteamProfile] = useState(userState.profiles.steam ?? '');
   const [steamMinHours, setSteamMinHours] = useState('2');
   const [raUser, setRaUser] = useState(userState.profiles.retroachievements ?? '');
-  const [psnUser, setPsnUser] = useState(userState.profiles.psn ?? '');
   const [xboxUser, setXboxUser] = useState(userState.profiles.xbox ?? '');
   const [pastedText, setPastedText] = useState('');
   const [loadingKey, setLoadingKey] = useState<string | null>(null);
@@ -489,45 +489,6 @@ export function SyncModal({
               </div>
             </div>
 
-            {/* PlayStation (PSN) */}
-            <div className="connection-row">
-              <div style={{ flex: 1 }}>
-                <div className="connection-title">
-                  PlayStation (PSN)
-                  {apiStatus?.psn ? (
-                    <span className="badge badge-meta">API pronta</span>
-                  ) : (
-                    <span className="badge badge-source">Já incluído via YGP</span>
-                  )}
-                </div>
-                <div className="connection-sub">
-                  Informe sua PSN Online ID (perfil público). Sem token PSN_NPSSO, seus jogos de PlayStation já entram automaticamente pelo YGP.
-                </div>
-                <div style={{ display: 'flex', gap: '6px', marginTop: '8px', flexWrap: 'wrap' }}>
-                  <input
-                    type="text"
-                    className="input"
-                    style={{ flex: 1, minWidth: '180px' }}
-                    placeholder="Ex.: HunterBr2099"
-                    value={psnUser}
-                    onChange={(e) => setPsnUser(e.target.value)}
-                  />
-                  <button
-                    type="button"
-                    className="btn btn-sm btn-primary"
-                    disabled={loadingKey === 'psn' || !psnUser.trim()}
-                    onClick={() => {
-                      onSaveProfile('psn', psnUser.trim());
-                      void runServerSync('psn', `/api/sync/psn?user=${encodeURIComponent(psnUser.trim())}`, 'psn');
-                    }}
-                  >
-                    <RefreshCw size={14} />
-                    {loadingKey === 'psn' ? 'Lendo...' : 'Sincronizar'}
-                  </button>
-                </div>
-              </div>
-            </div>
-
             {/* Xbox */}
             <div className="connection-row">
               <div style={{ flex: 1 }}>
@@ -540,7 +501,9 @@ export function SyncModal({
                   )}
                 </div>
                 <div className="connection-sub">
-                  Informe sua Gamertag do Xbox (perfil público). Sem chave OpenXBL, seus jogos de Xbox já entram automaticamente pelo YGP.
+                  {apiStatus?.xbox
+                    ? 'Informe sua Gamertag do Xbox (perfil público) para puxar jogos com progresso em conquistas.'
+                    : 'Informe sua Gamertag do Xbox (perfil público). Sem chave OpenXBL, seus jogos de Xbox já entram automaticamente pelo YGP.'}
                 </div>
                 <div style={{ display: 'flex', gap: '6px', marginTop: '8px', flexWrap: 'wrap' }}>
                   <input
