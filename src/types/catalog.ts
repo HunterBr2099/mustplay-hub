@@ -1,0 +1,159 @@
+export type RankingMode = 'combined' | 'critics' | 'users';
+
+export type GameStatus = 'unplayed' | 'completed' | 'playing' | 'hidden';
+
+export type SyncSource =
+  | 'manual'
+  | 'ygp'
+  | 'recompachievements'
+  | 'steam'
+  | 'retroachievements'
+  | 'psn'
+  | 'xbox'
+  | 'text';
+
+export interface ExternalLink {
+  label: string;
+  url: string;
+}
+
+export interface CommunityProject {
+  name: string;
+  url: string;
+  description: string;
+}
+
+export interface HltbData {
+  main: string;
+  mainHours: number | null;
+  mainSides: string;
+  mainSidesHours: number | null;
+  completionist: string;
+  completionistHours: number | null;
+  allPlayStyles: string;
+  allPlayStylesHours: number | null;
+  url: string | null;
+  note: string | null;
+}
+
+export interface TrailerData {
+  mode: 'iframe' | 'video' | 'file' | 'link' | string;
+  src: string;
+  title: string;
+  summary: string;
+  sourceUrl: string;
+}
+
+export interface GameEdition {
+  type: string;
+  title: string;
+  year: number | null;
+  coverUrl: string | null;
+  coverAlt: string;
+  synopsis: string;
+  synopsisEn?: string;
+  howToPlay: string;
+  sourceUrl: string | null;
+  communityProjects: CommunityProject[];
+  hltb: HltbData;
+  trailer: TrailerData | null;
+}
+
+export interface GameScores {
+  metascore: number | null;
+  criticPlatform: string | null;
+  criticCount: number | null;
+  userScore: number | null;
+  userPlatform: string | null;
+  userCount: number | null;
+  combinedScore: number | null;
+  criticRankOrigin: number | null;
+  userRankOrigin: number | null;
+  originLabel: string;
+  criticUrl: string | null;
+  userUrl: string | null;
+}
+
+export interface CatalogGame {
+  id: string;
+  legacyOrder: number | null;
+  title: string;
+  aliases?: string[];
+  year: number | null;
+  genre: string;
+  statusNote: string;
+  officialPlatforms: string;
+  officialLinks: ExternalLink[];
+  coverUrl: string | null;
+  scores: GameScores;
+  mainHours: number | null;
+  hasRecomp: boolean;
+  recompCount: number;
+  editions: GameEdition[];
+  source: 'curated-legacy' | 'metacritic-sync' | string;
+}
+
+export interface CatalogMeta {
+  version: string;
+  updatedAt: string;
+  totalGames: number;
+  withRecomp: number;
+  withHltb: number;
+  metacriticSyncedAt?: string;
+  sourceNote: string;
+}
+
+export interface CatalogData {
+  meta: CatalogMeta;
+  games: CatalogGame[];
+}
+
+export interface UserGameEntry {
+  status: GameStatus;
+  source: SyncSource;
+  updatedAt: string;
+  matchedTitle?: string;
+}
+
+export interface UserState {
+  entries: Record<string, UserGameEntry>;
+  profiles: {
+    ygp?: string;
+    recompachievements?: string;
+    steam?: string;
+    retroachievements?: string;
+    psn?: string;
+    xbox?: string;
+  };
+  lastSyncAt?: Record<string, string>;
+}
+
+export interface FilterState {
+  rankingMode: RankingMode;
+  topLimit: 'all' | 100;
+  search: string;
+  genre: string;
+  platform: string;
+  maxHours: number | null;
+  onlyRecomp: boolean;
+  onlyOfficialMustPlay: boolean;
+  hideCompleted: boolean;
+  hideHidden: boolean;
+  statusFilter: 'all' | GameStatus;
+}
+
+export interface SyncMatchCandidate {
+  externalTitle: string;
+  gameId: string;
+  gameTitle: string;
+  confidence: number;
+  reason: 'exact' | 'normalized' | 'token';
+}
+
+export interface SyncMatchReport {
+  source: SyncSource;
+  totalImported: number;
+  autoMatched: SyncMatchCandidate[];
+  needsReview: SyncMatchCandidate[];
+  unmatched: string[];
+}

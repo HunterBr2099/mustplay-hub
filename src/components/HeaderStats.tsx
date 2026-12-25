@@ -1,0 +1,116 @@
+import { Copy, Dices, Globe, MessageSquarePlus, Moon, RefreshCw, Sun, Trophy } from 'lucide-react';
+import { getTranslations, type Language } from '../lib/i18n';
+
+interface HeaderStatsProps {
+  totalCatalog: number;
+  visibleCount: number;
+  completedCount: number;
+  playingCount: number;
+  remainingHours: number;
+  updatedAt: string;
+  theme: 'dark' | 'light';
+  lang: Language;
+  onToggleTheme: () => void;
+  onToggleLang: () => void;
+  onOpenSync: () => void;
+  onOpenFeedback: () => void;
+  onPickRandom: () => void;
+  onCopyMarkdown: () => void;
+}
+
+export function HeaderStats({
+  totalCatalog,
+  visibleCount,
+  completedCount,
+  playingCount,
+  remainingHours,
+  updatedAt,
+  theme,
+  lang,
+  onToggleTheme,
+  onToggleLang,
+  onOpenSync,
+  onOpenFeedback,
+  onPickRandom,
+  onCopyMarkdown,
+}: HeaderStatsProps) {
+  const t = getTranslations(lang);
+  const pct = totalCatalog > 0 ? Math.round((completedCount / totalCatalog) * 100) : 0;
+  const locale = lang === 'en' ? 'en-US' : 'pt-BR';
+  const formattedDate = updatedAt ? new Date(updatedAt).toLocaleDateString(locale) : 'recent';
+
+  return (
+    <header className="hero">
+      <div className="hero-top">
+        <div>
+          <h1 className="hero-title">
+            <Trophy size={26} />
+            Must-Play Hub
+            <span className="beta-pill">{t.betaPill}</span>
+          </h1>
+          <p className="hero-sub">{t.heroSub(formattedDate)}</p>
+        </div>
+
+        <div className="hero-actions">
+          <button type="button" className="btn btn-primary" onClick={onOpenSync}>
+            <RefreshCw size={16} />
+            {t.syncBacklog}
+          </button>
+          <button type="button" className="btn" onClick={onPickRandom}>
+            <Dices size={16} />
+            {t.randomPick}
+          </button>
+          <button type="button" className="btn" onClick={onCopyMarkdown} title="Copiar lista filtrada em Markdown para Discord">
+            <Copy size={16} />
+            {t.markdown}
+          </button>
+          <button type="button" className="btn" onClick={onOpenFeedback}>
+            <MessageSquarePlus size={16} />
+            {t.feedback}
+          </button>
+          <button
+            type="button"
+            className="btn"
+            onClick={onToggleLang}
+            title={lang === 'pt-BR' ? 'Switch to English' : 'Mudar para Português (BR)'}
+          >
+            <Globe size={15} />
+            {lang === 'pt-BR' ? 'PT-BR' : 'EN'}
+          </button>
+          <button type="button" className="btn" onClick={onToggleTheme} aria-label="Alternar tema">
+            {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
+          </button>
+        </div>
+      </div>
+
+      <div className="stats-grid">
+        <div className="stat-card">
+          <div className="stat-label">{t.showingNow}</div>
+          <div className="stat-value">
+            {visibleCount} <span style={{ fontSize: '0.85rem', color: 'var(--muted)' }}>/ {totalCatalog}</span>
+          </div>
+        </div>
+        <div className="stat-card">
+          <div className="stat-label">{t.completedGames}</div>
+          <div className="stat-value" style={{ color: 'var(--green)' }}>
+            {completedCount} ({pct}%)
+          </div>
+        </div>
+        <div className="stat-card">
+          <div className="stat-label">{t.playingNow}</div>
+          <div className="stat-value" style={{ color: 'var(--blue)' }}>
+            {playingCount}
+          </div>
+        </div>
+        <div className="stat-card">
+          <div className="stat-label">{t.remainingHours}</div>
+          <div className="stat-value">{Math.round(remainingHours).toLocaleString(locale)} h</div>
+        </div>
+      </div>
+
+      <div className="progress-bar-wrap" aria-label={`${pct}%`}>
+        <div className="progress-bar-fill" style={{ width: `${pct}%` }} />
+      </div>
+    </header>
+  );
+}

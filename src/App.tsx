@@ -1,0 +1,394 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { FeedbackModal } from './components/FeedbackModal';
+import { FilterBar } from './components/FilterBar';
+import { GameCard } from './components/GameCard';
+import { HeaderStats } from './components/HeaderStats';
+import { MatchReviewDrawer } from './components/MatchReviewDrawer';
+import { RandomRouletteModal } from './components/RandomRouletteModal';
+import { SyncModal } from './components/SyncModal';
+import { readSyncPayloadFromHash } from './lib/bookmarklet';
+import { getTranslations, type Language } from './lib/i18n';
+import { matchExternalTitles } from './lib/matching';
+import { extractTopGenres, filterRankedGames, mergeGameVersions, sortGamesByMode } from './lib/ranking';
+import { loadUserState, saveUserState, setGameStatusInState } from './lib/storage';
+import type {
+  CatalogData,
+  FilterState,
+  GameStatus,
+  SyncMatchCandidate,
+  SyncMatchReport,
+  SyncSource,
+  UserState,
+} from './types/catalog';
+
+const DEFAULT_FILTERS: FilterState = {
+  rankingMode: 'combined',
+  topLimit: 100,
+  search: '',
+  genre: 'all',
+  platform: 'all',
+  maxHours: null,
+  onlyRecomp: false,
+  onlyOfficialMustPlay: false,
+  hideCompleted: true,
+  hideHidden: true,
+  statusFilter: 'all',
+};
+
+const PAGE_SIZE = 30;
+
+const FILTERS_STORAGE_KEY = 'mustplay_hub_filters_v2';
+
+function loadSavedFilters(): FilterState {
+  try {
+    const raw = localStorage.getItem(FILTERS_STORAGE_KEY);
+    if (!raw) return DEFAULT_FILTERS;
+    return { ...DEFAULT_FILTERS, ...(JSON.parse(raw) as Partial<FilterState>) };
+  } catch {
+    return DEFAULT_FILTERS;
+  }
+}
+
+export function App() {
+  const [catalog, setCatalog] = useState<CatalogData | null>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [userState, setUserState] = useState<UserState>(() => loadUserState());
+  const [filters, setFilters] = useState<FilterState>(() => loadSavedFilters());
+  const [visibleLimit, setVisibleLimit] = useState(PAGE_SIZE);
+  const loadMoreRef = useRef<HTMLDivElement | null>(null);
+  const [syncOpen, setSyncOpen] = useState(false);
+  const [rouletteOpen, setRouletteOpen] = useState(false);
+  const [feedbackOpen, setFeedbackOpen] = useState(false);
+  const [syncReport, setSyncReport] = useState<SyncMatchReport | null>(null);
+  const [toast, setToast] = useState<string | null>(null);
+  const [theme, setTheme] = useState<'dark' | 'light'>(() => {
+    return (localStorage.getItem('mustplay_theme') as 'dark' | 'light') || 'dark';
+  });
+  const [lang, setLang] = useState<Language>(() => {
+    return (localStorage.getItem('mustplay_lang') as Language) || 'pt-BR';
+  });
+  const t = getTranslations(lang);
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('mustplay_theme', theme);
+  }, [theme]);
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    localStorage.setItem('mustplay_lang', lang);
+  }, [lang]);
+
+  useEffect(() => {
+    saveUserState(userState);
+  }, [userState]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(FILTERS_STORAGE_KEY, JSON.stringify(filters));
+    } catch {
+      // Ignore storage errors
+    }
+  }, [filters]);
+
+  useEffect(() => {
+    let active = true;
+    fetch(`/data/catalog.json?v=${Date.now()}`, { cache: 'no-store' })
+      .then((r) => {
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        return r.json() as Promise<CatalogData>;
+      })
+      .then((data) => {
+        if (active) setCatalog(data);
+      })
+      .catch(() => {
+        if (active) setLoadError('Não foi possível carregar o catálogo de jogos.');
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  function showToast(msg: string) {
+    setToast(msg);
+    window.setTimeout(() => {
+      setToast((cur) => (cur === msg ? null : cur));
+    }, 4000);
+  }
+
+  function handleImportTitles(titles: string[], source: SyncSource) {
+    if (!catalog) return;
+    const report = matchExternalTitles(titles, catalog.games, source);
+    setUserState((prev) => {
+      let next = prev;
+      for (const m of report.autoMatched) {
+        // Preserva marcações manuais existentes; atualiza não jogados
+        const existing = next.entries[m.gameId];
+        if (!existing || existing.source !== 'manual') {
+          next = setGameStatusInState(next, m.gameId, 'completed', source, m.externalTitle);
+        }
+      }
+      return {
+        ...next,
+        lastSyncAt: { ...(next.lastSyncAt ?? {}), [source]: new Date().toISOString() },
+      };
+    });
+    setSyncReport(report);
+    setSyncOpen(false);
+  }
+
+  // Lê payload enviado pelo Bookmarklet (#sync=...)
+  useEffect(() => {
+    if (!catalog) return;
+    const payload = readSyncPayloadFromHash(window.location.hash);
+    if (!payload) return;
+    handleImportTitles(payload.titles, payload.source);
+    window.history.replaceState(null, '', window.location.pathname + window.location.search);
+  }, [catalog]);
+
+  const genres = useMemo(() => (catalog ? extractTopGenres(catalog.games) : []), [catalog]);
+
+  const rankedAll = useMemo(() => {
+    if (!catalog) return [];
+    const baseGames = mergeGameVersions(catalog.games, filters.rankingMode);
+    return sortGamesByMode(baseGames, filters.rankingMode);
+  }, [catalog, filters.rankingMode]);
+
+  const filteredGames = useMemo(() => {
+    return filterRankedGames(rankedAll, filters, userState);
+  }, [rankedAll, filters, userState]);
+
+  // Reset pagination when filters change
+  useEffect(() => {
+    setVisibleLimit(PAGE_SIZE);
+  }, [filters]);
+
+  // Rolagem infinita automática (sem botão "Carregar mais")
+  useEffect(() => {
+    const el = loadMoreRef.current;
+    if (!el || visibleLimit >= filteredGames.length) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setVisibleLimit((v) => Math.min(filteredGames.length, v + PAGE_SIZE));
+        }
+      },
+      { rootMargin: '600px' },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [visibleLimit, filteredGames.length]);
+
+  const stats = useMemo(() => {
+    if (!catalog) return { completed: 0, playing: 0, remainingHours: 0 };
+    let completed = 0;
+    let playing = 0;
+    for (const g of catalog.games) {
+      const st = userState.entries[g.id]?.status;
+      if (st === 'completed') completed++;
+      if (st === 'playing') playing++;
+    }
+    const remainingHours = filteredGames.reduce((acc, item) => {
+      const st = userState.entries[item.game.id]?.status;
+      if (st === 'completed') return acc;
+      return acc + (item.game.mainHours ?? 0);
+    }, 0);
+    return { completed, playing, remainingHours };
+  }, [catalog, userState, filteredGames]);
+
+  function handleSetStatus(gameId: string, status: GameStatus) {
+    setUserState((prev) => setGameStatusInState(prev, gameId, status, 'manual'));
+  }
+
+  function handleApproveReview(cand: SyncMatchCandidate) {
+    if (!syncReport) return;
+    setUserState((prev) => setGameStatusInState(prev, cand.gameId, 'completed', syncReport.source, cand.externalTitle));
+    setSyncReport((prev) =>
+      prev ? { ...prev, needsReview: prev.needsReview.filter((item) => item.gameId !== cand.gameId) } : null,
+    );
+  }
+
+  function handleDismissReview(gameId: string) {
+    setSyncReport((prev) =>
+      prev ? { ...prev, needsReview: prev.needsReview.filter((item) => item.gameId !== gameId) } : null,
+    );
+  }
+
+  const rouletteGamesPool = useMemo(() => {
+    return filteredGames.map((item) => item.game);
+  }, [filteredGames]);
+
+  function handlePickRandom() {
+    setRouletteOpen(true);
+  }
+
+  function handleGoToGame(gameId: string) {
+    const idx = filteredGames.findIndex((r) => r.game.id === gameId);
+    if (idx >= 0 && idx >= visibleLimit) {
+      setVisibleLimit(idx + 5);
+    }
+    window.setTimeout(() => {
+      const el = document.getElementById(`game-${gameId}`);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }, 80);
+  }
+
+  function handleSaveProfile(platform: keyof UserState['profiles'], value: string) {
+    setUserState((prev) => ({
+      ...prev,
+      profiles: { ...prev.profiles, [platform]: value },
+    }));
+  }
+
+  function handleCopyMarkdown() {
+    const modeLabel =
+      filters.rankingMode === 'critics'
+        ? 'Só Críticos (Metascore)'
+        : filters.rankingMode === 'users'
+          ? 'Só Usuários (User Score)'
+          : 'Média Críticos + Usuários';
+    const topLines = filteredGames.slice(0, 100).map(({ game, rank }) => {
+      const meta = game.scores.metascore !== null ? `Metascore ${game.scores.metascore}` : 's/ Metascore';
+      const usr = game.scores.userScore !== null ? `Usuários ${game.scores.userScore.toFixed(1)}` : 's/ User Score';
+      return `${rank}. **${game.title}**${game.year ? ` (${game.year})` : ''} - ${meta} | ${usr}`;
+    });
+    const text = `### Must-Play Hub (${modeLabel}) - ${filteredGames.length} jogos\n\n${topLines.join('\n')}`;
+    navigator.clipboard.writeText(text).then(
+      () => showToast(`Top ${Math.min(100, filteredGames.length)} copiado em Markdown para o Discord!`),
+      () => showToast('Não foi possível copiar para a área de transferência.'),
+    );
+  }
+
+  if (loadError) {
+    return (
+      <main className="app-shell">
+        <div className="alert-box alert-error">{loadError}</div>
+      </main>
+    );
+  }
+
+  if (!catalog) {
+    return (
+      <main className="app-shell">
+        <p style={{ color: 'var(--muted)' }}>Carregando catálogo Must-Play...</p>
+      </main>
+    );
+  }
+
+  const visibleSlice = filteredGames.slice(0, visibleLimit);
+
+  return (
+    <main className="app-shell">
+      <HeaderStats
+        totalCatalog={catalog.games.length}
+        visibleCount={filteredGames.length}
+        completedCount={stats.completed}
+        playingCount={stats.playing}
+        remainingHours={stats.remainingHours}
+        updatedAt={catalog.meta.updatedAt}
+        theme={theme}
+        lang={lang}
+        onToggleTheme={() => setTheme((cur) => (cur === 'dark' ? 'light' : 'dark'))}
+        onToggleLang={() => setLang((cur) => (cur === 'pt-BR' ? 'en' : 'pt-BR'))}
+        onOpenSync={() => setSyncOpen(true)}
+        onOpenFeedback={() => setFeedbackOpen(true)}
+        onPickRandom={handlePickRandom}
+        onCopyMarkdown={handleCopyMarkdown}
+      />
+
+      <FilterBar
+        filters={filters}
+        genres={genres}
+        lang={lang}
+        onChange={setFilters}
+        onReset={() => setFilters(DEFAULT_FILTERS)}
+      />
+
+      {visibleSlice.length === 0 ? (
+        <div className="filter-panel" style={{ textAlign: 'center', padding: '32px' }}>
+          <p style={{ margin: 0, color: 'var(--muted)' }}>
+            {t.noGamesFound}
+          </p>
+        </div>
+      ) : (
+        <section className="game-list" aria-label="Lista de jogos">
+          {visibleSlice.map(({ game, rank }) => (
+            <GameCard
+              key={game.id}
+              game={game}
+              rank={rank}
+              rankingMode={filters.rankingMode}
+              lang={lang}
+              entry={userState.entries[game.id]}
+              onSetStatus={handleSetStatus}
+            />
+          ))}
+        </section>
+      )}
+
+      {visibleLimit < filteredGames.length && (
+        <div ref={loadMoreRef} className="load-more-wrap" style={{ color: 'var(--muted)', fontSize: '0.86rem' }}>
+          {t.loadingMore}
+        </div>
+      )}
+
+      {visibleLimit >= filteredGames.length && filters.topLimit === 100 && rankedAll.length > 100 && (
+        <div className="load-more-wrap">
+          <button
+            type="button"
+            className="btn btn-primary"
+            onClick={() => setFilters((prev) => ({ ...prev, topLimit: 'all' }))}
+          >
+            {t.expandBeyondTop100(rankedAll.length - 100)}
+          </button>
+        </div>
+      )}
+
+      <SyncModal
+        open={syncOpen}
+        userState={userState}
+        onClose={() => setSyncOpen(false)}
+        onImportTitles={handleImportTitles}
+        onSaveProfile={handleSaveProfile}
+        onReplaceUserState={(next) => {
+          setUserState(next);
+          showToast('Progresso restaurado com sucesso!');
+        }}
+      />
+
+      <RandomRouletteModal
+        open={rouletteOpen}
+        gamesPool={rouletteGamesPool}
+        initialMode={filters.rankingMode}
+        userState={userState}
+        onClose={() => setRouletteOpen(false)}
+        onGoToGame={handleGoToGame}
+        onSetStatus={(gameId, status) => {
+          handleSetStatus(gameId, status);
+          const label =
+            status === 'completed'
+              ? 'Zerado'
+              : status === 'playing'
+                ? 'Jogando agora'
+                : status === 'hidden'
+                  ? 'Oculto'
+                  : 'Não jogado';
+          showToast(`Status atualizado para "${label}"!`);
+        }}
+      />
+
+      <FeedbackModal open={feedbackOpen} onClose={() => setFeedbackOpen(false)} />
+
+      <MatchReviewDrawer
+        report={syncReport}
+        onApprove={handleApproveReview}
+        onDismiss={handleDismissReview}
+        onClose={() => setSyncReport(null)}
+      />
+
+      {toast && <div className="toast" role="status">{toast}</div>}
+    </main>
+  );
+}

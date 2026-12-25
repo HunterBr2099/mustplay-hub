@@ -1,0 +1,120 @@
+import type { IncomingMessage, ServerResponse } from 'node:http';
+
+interface OpenXblTitle {
+  name?: string;
+  achievement?: {
+    progressPercentage?: number;
+    currentAchievements?: number;
+  };
+}
+
+interface OpenXblProfileResponse {
+  content?: {
+    profileUsers?: Array<{ id?: string }>;
+  };
+  profileUsers?: Array<{ id?: string }>;
+}
+
+interface OpenXblTitlesResponse {
+  content?: {
+    titles?: OpenXblTitle[];
+  };
+  titles?: OpenXblTitle[];
+}
+
+function sendJson(res: ServerResponse, status: number, body: unknown): void {
+  res.statusCode = status;
+  res.setHeader('Content-Type', 'application/json; charset=utf-8');
+  res.setHeader('Cache-Control', 's-maxage=300, stale-while-revalidate=600');
+  res.end(JSON.stringify(body));
+}
+
+async function resolveXuid(gamertag: string, apiKey: string): Promise<string | null> {
+  const headers = {
+    'X-Authorization': apiKey,
+    Accept: 'application/json',
+    'Accept-Language': 'en-US',
+    'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
+  };
+
+  // Gamertags modernas com "#" (ex.: HunterBr#1991) costumam ser indexadas sem "#" na Xbox Live API
+  const candidates = Array.from(
+    new Set([gamertag.replace(/#/g, ''), gamertag].map((s) => s.trim()).filter(Boolean)),
+  );
+
+  for (const candidate of candidates) {
+    const resp = await fetch(
+      `https://xbl.io/api/v2/friends/search?gt=${encodeURIComponent(candidate)}`,
+      { headers },
+    );
+    if (!resp.ok) continue;
+    const data = (await resp.json()) as OpenXblProfileResponse;
+    const users = data.content?.profileUsers ?? data.profileUsers ?? [];
+    const xuid = users[0]?.id;
+    if (xuid) return xuid;
+  }
+
+  return null;
+}
+
+/**
+ * Integração direta de Xbox via OpenXBL (requer OPENXBL_API_KEY gratuita no servidor).
+ */
+export default async function handler(req: IncomingMessage, res: ServerResponse): Promise<void> {
+  const url = new URL(req.url || '/', 'http://localhost');
+  const gamertag = (url.searchParams.get('user') || '').trim();
+  const apiKey = process.env.OPENXBL_API_KEY;
+
+  if (!gamertag || gamertag.length < 2 || gamertag.length > 32) {
+    sendJson(res, 400, { error: 'Informe uma Gamertag do Xbox válida.' });
+    return;
+  }
+
+  if (!apiKey) {
+    sendJson(res, 503, {
+      error:
+        'OPENXBL_API_KEY não configurada no servidor. Configure a chave gratuita da OpenXBL no deploy ou sincronize via Your Gamer Profile (YGP).',
+    });
+    return;
+  }
+
+  try {
+    const xuid = await resolveXuid(gamertag, apiKey);
+    if (!xuid) {
+      sendJson(res, 404, { error: 'Gamertag não encontrada ou perfil privado no Xbox.' });
+      return;
+    }
+
+    const titlesResp = await fetch(
+      `https://xbl.io/api/v2/achievements/player/${encodeURIComponent(xuid)}`,
+      {
+        headers: {
+          'X-Authorization': apiKey,
+          Accept: 'application/json',
+          'Accept-Language': 'en-US',
+          'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
+        },
+      },
+    );
+    if (!titlesResp.ok) {
+      sendJson(res, titlesResp.status, { error: 'Não foi possível ler o histórico de jogos do Xbox.' });
+      return;
+    }
+
+    const titlesData = (await titlesResp.json()) as OpenXblTitlesResponse;
+    const allTitles = titlesData.content?.titles ?? titlesData.titles ?? [];
+    const titles = allTitles
+      .filter((t) => t.name && ((t.achievement?.progressPercentage ?? 0) >= 35 || (t.achievement?.currentAchievements ?? 0) >= 10))
+      .map((t) => t.name as string);
+
+    sendJson(res, 200, {
+      source: 'xbox',
+      user: gamertag,
+      xuid,
+      total: titles.length,
+      titles: Array.from(new Set(titles)),
+    });
+  } catch {
+    sendJson(res, 502, { error: 'Erro ao consultar a API do Xbox (OpenXBL).' });
+  }
+}

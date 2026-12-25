@@ -1,0 +1,733 @@
+import { useEffect, useState } from 'react';
+import {
+  CheckCircle2,
+  Download,
+  ExternalLink,
+  Link2,
+  Puzzle,
+  RefreshCw,
+  Upload,
+  X,
+} from 'lucide-react';
+import { exportUserStateJson, parseImportedBackup } from '../lib/storage';
+import type { SyncSource, UserState } from '../types/catalog';
+
+interface SyncModalProps {
+  open: boolean;
+  userState: UserState;
+  onClose: () => void;
+  onImportTitles: (titles: string[], source: SyncSource) => void;
+  onSaveProfile: (platform: keyof UserState['profiles'], value: string) => void;
+  onReplaceUserState: (next: UserState) => void;
+}
+
+type SyncTab = 'connections' | 'ygp' | 'recomp' | 'backup';
+
+const YGP_BRIDGED_PLATFORMS = [
+  'Nintendo Switch',
+  'GOG',
+  'Epic Games',
+  'Battle.net',
+  'Ubisoft',
+  'EA',
+  'Google Play Games',
+  'Game Center',
+  'RPCS3 (via YGP Launcher)',
+];
+
+interface SyncApiResponse {
+  ok?: boolean;
+  titles?: string[];
+  total?: number;
+  error?: string;
+  profile?: {
+    username: string;
+    name: string;
+    image?: string | null;
+  };
+}
+
+interface SyncStatusResponse {
+  steam: boolean;
+  retroachievements: boolean;
+  xbox: boolean;
+  psn: boolean;
+  recompachievements: boolean;
+}
+
+export function SyncModal({
+  open,
+  userState,
+  onClose,
+  onImportTitles,
+  onSaveProfile,
+  onReplaceUserState,
+}: SyncModalProps) {
+  const [tab, setTab] = useState<SyncTab>('connections');
+  const [ygpLink, setYgpLink] = useState(userState.profiles.ygp ?? '');
+  const [recompUser, setRecompUser] = useState(userState.profiles.recompachievements ?? '');
+  const [steamProfile, setSteamProfile] = useState(userState.profiles.steam ?? '');
+  const [steamMinHours, setSteamMinHours] = useState('2');
+  const [raUser, setRaUser] = useState(userState.profiles.retroachievements ?? '');
+  const [psnUser, setPsnUser] = useState(userState.profiles.psn ?? '');
+  const [xboxUser, setXboxUser] = useState(userState.profiles.xbox ?? '');
+  const [pastedText, setPastedText] = useState('');
+  const [loadingKey, setLoadingKey] = useState<string | null>(null);
+  const [extReady, setExtReady] = useState(false);
+  const [apiStatus, setApiStatus] = useState<SyncStatusResponse | null>(null);
+  const [feedback, setFeedback] = useState<{ kind: 'info' | 'error' | 'success'; text: string } | null>(null);
+
+  useEffect(() => {
+    function onMessage(event: MessageEvent) {
+      if (event.source !== window || !event.data || typeof event.data !== 'object') return;
+      if (event.data.type === 'MUSTPLAY_EXT_READY') {
+        setExtReady(true);
+      }
+    }
+    window.addEventListener('message', onMessage);
+    window.postMessage({ type: 'MUSTPLAY_EXT_PING' }, '*');
+    if (open) {
+      fetch('/api/sync/status', { cache: 'no-store' })
+        .then((r) => (r.ok ? (r.json() as Promise<SyncStatusResponse>) : null))
+        .then((data) => {
+          if (data) setApiStatus(data);
+        })
+        .catch(() => {
+          // Ignora falha silenciosa de status
+        });
+    }
+    return () => window.removeEventListener('message', onMessage);
+  }, [open]);
+
+  if (!open) return null;
+
+  async function runServerSync(key: string, endpoint: string, source: SyncSource) {
+    setLoadingKey(key);
+    setFeedback(null);
+    try {
+      const resp = await fetch(endpoint);
+      const data = (await resp.json()) as SyncApiResponse;
+      if (!resp.ok) {
+        setFeedback({ kind: 'error', text: data.error || 'Falha ao consultar a integração.' });
+        return;
+      }
+      const titles = data.titles ?? [];
+      if (titles.length === 0) {
+        setFeedback({ kind: 'info', text: 'Nenhum jogo concluído encontrado nesse perfil.' });
+        return;
+      }
+      onImportTitles(titles, source);
+      const who = data.profile?.name ? ` de ${data.profile.name}` : '';
+      setFeedback({
+        kind: 'success',
+        text: `${titles.length} jogos zerados lidos automaticamente${who}!`,
+      });
+    } catch {
+      setFeedback({
+        kind: 'error',
+        text: 'Erro de conexão com o servidor de sincronização. Tente novamente em instantes.',
+      });
+    } finally {
+      setLoadingKey(null);
+    }
+  }
+
+  function syncYgpViaExtension(profileUrl: string): Promise<SyncApiResponse> {
+    return new Promise((resolve) => {
+      const timeout = window.setTimeout(() => {
+        window.removeEventListener('message', handler);
+        resolve({ ok: false, error: 'Tempo esgotado ao aguardar resposta da extensão.' });
+      }, 20_000);
+
+      function handler(event: MessageEvent) {
+        if (event.source !== window || event.data?.type !== 'MUSTPLAY_YGP_SYNC_RESPONSE') return;
+        window.clearTimeout(timeout);
+        window.removeEventListener('message', handler);
+        resolve(event.data as SyncApiResponse);
+      }
+
+      window.addEventListener('message', handler);
+      window.postMessage({ type: 'MUSTPLAY_YGP_SYNC_REQUEST', profileUrl }, '*');
+    });
+  }
+
+  async function handleSyncYgp() {
+    const clean = ygpLink.trim();
+    if (!clean) return;
+    onSaveProfile('ygp', clean);
+
+    if (extReady) {
+      setLoadingKey('ygp');
+      setFeedback(null);
+      const data = await syncYgpViaExtension(clean);
+      setLoadingKey(null);
+
+      if (!data.ok) {
+        setFeedback({ kind: 'error', text: data.error || 'Não foi possível ler o perfil do YGP pela extensão.' });
+        return;
+      }
+      const titles = data.titles ?? [];
+      if (titles.length === 0) {
+        setFeedback({ kind: 'info', text: 'Nenhum jogo encontrado na aba Finished desse perfil.' });
+        return;
+      }
+      onImportTitles(titles, 'ygp');
+      const who = data.profile?.name ? ` de ${data.profile.name}` : '';
+      setFeedback({
+        kind: 'success',
+        text: `${titles.length} jogos zerados sincronizados automaticamente via extensão${who}!`,
+      });
+      return;
+    }
+
+    // Sem extensão instalada: tenta servidor (que explicará se Cloudflare bloquear)
+    await runServerSync('ygp', `/api/sync/ygp?profile=${encodeURIComponent(clean)}`, 'ygp');
+  }
+
+  function handlePasteImport(source: SyncSource) {
+    const lines = pastedText
+      .split(/\r?\n|,|;/)
+      .map((l) => l.trim())
+      .filter((l) => l.length >= 2);
+    if (lines.length === 0) {
+      setFeedback({ kind: 'error', text: 'Cole pelo menos um nome de jogo (um por linha).' });
+      return;
+    }
+    onImportTitles(lines, source);
+    setPastedText('');
+    setFeedback({ kind: 'success', text: `${lines.length} linhas processadas e cruzadas com o catálogo.` });
+  }
+
+  function handleDownloadBackup() {
+    const blob = new Blob([exportUserStateJson(userState)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `mustplay-hub-progresso-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function handleUploadBackup(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const parsed = parseImportedBackup(String(reader.result || ''));
+      if (!parsed) {
+        setFeedback({ kind: 'error', text: 'Arquivo de backup inválido.' });
+        return;
+      }
+      onReplaceUserState(parsed);
+      setFeedback({ kind: 'success', text: 'Backup restaurado com sucesso!' });
+    };
+    reader.readAsText(file);
+  }
+
+  return (
+    <div className="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="sync-modal-title">
+      <div className="modal-card">
+        <div className="modal-header">
+          <h3 id="sync-modal-title" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <Link2 size={18} />
+            Conexões e Sincronização de Backlog
+          </h3>
+          <button type="button" className="btn btn-sm" onClick={onClose} aria-label="Fechar">
+            <X size={16} />
+          </button>
+        </div>
+
+        <div className="sync-tabs" role="tablist">
+          <button
+            type="button"
+            className={`sync-tab ${tab === 'connections' ? 'active' : ''}`}
+            onClick={() => {
+              setTab('connections');
+              setFeedback(null);
+            }}
+          >
+            Plataformas de Jogos
+          </button>
+          <button
+            type="button"
+            className={`sync-tab ${tab === 'ygp' ? 'active' : ''}`}
+            onClick={() => {
+              setTab('ygp');
+              setFeedback(null);
+            }}
+          >
+            Your Gamer Profile (YGP)
+          </button>
+          <button
+            type="button"
+            className={`sync-tab ${tab === 'recomp' ? 'active' : ''}`}
+            onClick={() => {
+              setTab('recomp');
+              setFeedback(null);
+            }}
+          >
+            RecompLauncher
+          </button>
+          <button
+            type="button"
+            className={`sync-tab ${tab === 'backup' ? 'active' : ''}`}
+            onClick={() => {
+              setTab('backup');
+              setFeedback(null);
+            }}
+          >
+            Colar Lista / Backup
+          </button>
+        </div>
+
+        {tab === 'connections' && (
+          <div className="connections-list">
+            <p style={{ margin: '0 0 8px', color: 'var(--muted)', fontSize: '0.88rem' }}>
+              Seus perfis e jogos marcados ficam <strong>salvos automaticamente neste navegador</strong> para você não precisar preencher toda hora.
+            </p>
+
+            {/* YGP */}
+            <div className="connection-row connection-row-featured" style={{ flexDirection: 'column', alignItems: 'stretch' }}>
+              <div className="connection-title">
+                Your Gamer Profile (YGP)
+                {extReady ? (
+                  <span className="badge badge-meta">Extensão ativa · 100% automático</span>
+                ) : (
+                  <span className="badge badge-combined">Recomendado · Todas as plataformas</span>
+                )}
+              </div>
+              <div className="connection-sub">
+                Lê toda a aba <strong>Finished</strong> do seu perfil público (PlayStation, Xbox, Steam, Switch, GOG, Epic, Battle.net, Ubisoft, EA e RPCS3).
+              </div>
+              <div style={{ display: 'flex', gap: '8px', marginTop: '8px', flexWrap: 'wrap' }}>
+                <input
+                  type="url"
+                  className="input"
+                  style={{ flex: 1, minWidth: '220px' }}
+                  placeholder="https://yourgamerprofile.com/Hunter"
+                  value={ygpLink}
+                  onChange={(e) => setYgpLink(e.target.value)}
+                />
+                <button
+                  type="button"
+                  className="btn btn-primary btn-sm"
+                  disabled={loadingKey === 'ygp' || !ygpLink.trim()}
+                  onClick={() => void handleSyncYgp()}
+                >
+                  <RefreshCw size={14} className={loadingKey === 'ygp' ? 'dice-spin' : ''} />
+                  {loadingKey === 'ygp' ? 'Sincronizando...' : 'Sincronizar agora'}
+                </button>
+              </div>
+              {!extReady && (
+                <div style={{ fontSize: '0.78rem', color: 'var(--muted)', marginTop: '6px' }}>
+                  <Puzzle size={13} style={{ verticalAlign: 'middle', marginRight: '4px' }} />
+                  Para leitura automática sem bloqueio do Cloudflare no YGP, ative a extensão na aba{' '}
+                  <button
+                    type="button"
+                    style={{ background: 'none', border: 0, color: 'var(--accent)', cursor: 'pointer', padding: 0, fontWeight: 600 }}
+                    onClick={() => setTab('ygp')}
+                  >
+                    Your Gamer Profile (YGP)
+                  </button>
+                  .
+                </div>
+              )}
+            </div>
+
+            {/* Steam */}
+            <div className="connection-row">
+              <div style={{ flex: 1 }}>
+                <div className="connection-title">
+                  Steam
+                  {apiStatus?.steam ? (
+                    <span className="badge badge-meta">API pronta</span>
+                  ) : (
+                    <span className="badge badge-combined">Requer STEAM_API_KEY (grátis)</span>
+                  )}
+                </div>
+                <div className="connection-sub">
+                  API oficial (perfil público). Informe o link do perfil e o mínimo de horas jogadas para contar como zerado.
+                  {!apiStatus?.steam && (
+                    <>
+                      {' '}
+                      <a href="https://steamcommunity.com/dev/apikey" target="_blank" rel="noreferrer">
+                        Gerar chave grátis <ExternalLink size={11} style={{ verticalAlign: 'middle' }} />
+                      </a>
+                    </>
+                  )}
+                </div>
+                <div style={{ display: 'flex', gap: '8px', marginTop: '8px', flexWrap: 'wrap', alignItems: 'center' }}>
+                  <input
+                    type="url"
+                    className="input"
+                    style={{ flex: 2, minWidth: '180px' }}
+                    placeholder="https://steamcommunity.com/id/seu_perfil"
+                    value={steamProfile}
+                    onChange={(e) => setSteamProfile(e.target.value)}
+                  />
+                  <label style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '0.82rem', color: 'var(--muted)' }}>
+                    Mín. horas:
+                    <input
+                      type="number"
+                      className="input"
+                      style={{ width: '72px' }}
+                      min={0}
+                      step={1}
+                      value={steamMinHours}
+                      onChange={(e) => setSteamMinHours(e.target.value)}
+                      title="Mínimo de horas jogadas na Steam para considerar o jogo"
+                    />
+                  </label>
+                  <button
+                    type="button"
+                    className="btn btn-sm btn-primary"
+                    disabled={loadingKey === 'steam' || !steamProfile.trim()}
+                    onClick={() => {
+                      const mins = Math.max(0, Math.round(Number(steamMinHours || '0') * 60));
+                      onSaveProfile('steam', steamProfile.trim());
+                      void runServerSync(
+                        'steam',
+                        `/api/sync/steam?profile=${encodeURIComponent(steamProfile.trim())}&minMinutes=${mins}`,
+                        'steam',
+                      );
+                    }}
+                  >
+                    <RefreshCw size={14} />
+                    {loadingKey === 'steam' ? 'Lendo...' : 'Sincronizar'}
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {/* RetroAchievements */}
+            <div className="connection-row">
+              <div style={{ flex: 1 }}>
+                <div className="connection-title">
+                  RetroAchievements
+                  {apiStatus?.retroachievements ? (
+                    <span className="badge badge-meta">API pronta</span>
+                  ) : (
+                    <span className="badge badge-combined">Requer RA_API_KEY (grátis)</span>
+                  )}
+                </div>
+                <div className="connection-sub">
+                  API oficial. Cole o link do seu perfil para puxar jogos clássicos com selo Beaten ou Mastered.
+                  {!apiStatus?.retroachievements && (
+                    <>
+                      {' '}
+                      <a href="https://retroachievements.org/controlpanel.php" target="_blank" rel="noreferrer">
+                        Pegar chave grátis <ExternalLink size={11} style={{ verticalAlign: 'middle' }} />
+                      </a>
+                    </>
+                  )}
+                </div>
+                <div style={{ display: 'flex', gap: '6px', marginTop: '8px', flexWrap: 'wrap' }}>
+                  <input
+                    type="url"
+                    className="input"
+                    style={{ flex: 1, minWidth: '180px' }}
+                    placeholder="https://retroachievements.org/user/Hunter2099"
+                    value={raUser}
+                    onChange={(e) => setRaUser(e.target.value)}
+                  />
+                  <button
+                    type="button"
+                    className="btn btn-sm btn-primary"
+                    disabled={loadingKey === 'ra' || !raUser.trim()}
+                    onClick={() => {
+                      onSaveProfile('retroachievements', raUser.trim());
+                      void runServerSync(
+                        'ra',
+                        `/api/sync/retroachievements?user=${encodeURIComponent(raUser.trim())}`,
+                        'retroachievements',
+                      );
+                    }}
+                  >
+                    <RefreshCw size={14} />
+                    {loadingKey === 'ra' ? 'Lendo...' : 'Sincronizar'}
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {/* RecompLauncher / RecompAchievements */}
+            <div className="connection-row">
+              <div style={{ flex: 1 }}>
+                <div className="connection-title">
+                  RecompLauncher / RecompAchievements
+                  <span className="badge badge-meta">Automático · Sem chave</span>
+                </div>
+                <div className="connection-sub">
+                  Cole o link do seu perfil em <strong>recompachievements.org</strong> (ou seu usuário) para puxar jogos Beaten e Mastered.
+                </div>
+                <div style={{ display: 'flex', gap: '6px', marginTop: '8px', flexWrap: 'wrap' }}>
+                  <input
+                    type="text"
+                    className="input"
+                    style={{ flex: 1, minWidth: '180px' }}
+                    placeholder="https://recompachievements.org/account/seu_usuario"
+                    value={recompUser}
+                    onChange={(e) => setRecompUser(e.target.value)}
+                  />
+                  <button
+                    type="button"
+                    className="btn btn-sm btn-primary"
+                    disabled={loadingKey === 'recomp' || !recompUser.trim()}
+                    onClick={() => {
+                      onSaveProfile('recompachievements', recompUser.trim());
+                      void runServerSync(
+                        'recomp',
+                        `/api/sync/recompachievements?user=${encodeURIComponent(recompUser.trim())}`,
+                        'recompachievements',
+                      );
+                    }}
+                  >
+                    <RefreshCw size={14} />
+                    {loadingKey === 'recomp' ? 'Lendo...' : 'Sincronizar'}
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {/* PlayStation (PSN) */}
+            <div className="connection-row">
+              <div style={{ flex: 1 }}>
+                <div className="connection-title">
+                  PlayStation (PSN)
+                  {apiStatus?.psn ? (
+                    <span className="badge badge-meta">API pronta</span>
+                  ) : (
+                    <span className="badge badge-source">Já incluído via YGP</span>
+                  )}
+                </div>
+                <div className="connection-sub">
+                  Informe sua PSN Online ID (perfil público). Sem token PSN_NPSSO, seus jogos de PlayStation já entram automaticamente pelo YGP.
+                </div>
+                <div style={{ display: 'flex', gap: '6px', marginTop: '8px', flexWrap: 'wrap' }}>
+                  <input
+                    type="text"
+                    className="input"
+                    style={{ flex: 1, minWidth: '180px' }}
+                    placeholder="Ex.: HunterBr2099"
+                    value={psnUser}
+                    onChange={(e) => setPsnUser(e.target.value)}
+                  />
+                  <button
+                    type="button"
+                    className="btn btn-sm btn-primary"
+                    disabled={loadingKey === 'psn' || !psnUser.trim()}
+                    onClick={() => {
+                      onSaveProfile('psn', psnUser.trim());
+                      void runServerSync('psn', `/api/sync/psn?user=${encodeURIComponent(psnUser.trim())}`, 'psn');
+                    }}
+                  >
+                    <RefreshCw size={14} />
+                    {loadingKey === 'psn' ? 'Lendo...' : 'Sincronizar'}
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {/* Xbox */}
+            <div className="connection-row">
+              <div style={{ flex: 1 }}>
+                <div className="connection-title">
+                  Xbox
+                  {apiStatus?.xbox ? (
+                    <span className="badge badge-meta">API pronta</span>
+                  ) : (
+                    <span className="badge badge-source">Já incluído via YGP (ou chave OpenXBL)</span>
+                  )}
+                </div>
+                <div className="connection-sub">
+                  Informe sua Gamertag do Xbox (perfil público). Sem chave OpenXBL, seus jogos de Xbox já entram automaticamente pelo YGP.
+                </div>
+                <div style={{ display: 'flex', gap: '6px', marginTop: '8px', flexWrap: 'wrap' }}>
+                  <input
+                    type="text"
+                    className="input"
+                    style={{ flex: 1, minWidth: '180px' }}
+                    placeholder="Ex.: HunterBr#1991"
+                    value={xboxUser}
+                    onChange={(e) => setXboxUser(e.target.value)}
+                  />
+                  <button
+                    type="button"
+                    className="btn btn-sm btn-primary"
+                    disabled={loadingKey === 'xbox' || !xboxUser.trim()}
+                    onClick={() => {
+                      onSaveProfile('xbox', xboxUser.trim());
+                      void runServerSync('xbox', `/api/sync/xbox?user=${encodeURIComponent(xboxUser.trim())}`, 'xbox');
+                    }}
+                  >
+                    <RefreshCw size={14} />
+                    {loadingKey === 'xbox' ? 'Lendo...' : 'Sincronizar'}
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {/* Demais plataformas via YGP */}
+            <div className="connection-row" style={{ flexDirection: 'column', alignItems: 'flex-start', gap: '8px' }}>
+              <div className="connection-title">Outras lojas (sincronizadas automaticamente via YGP)</div>
+              <div className="platform-pill-grid">
+                {YGP_BRIDGED_PLATFORMS.map((plat) => (
+                  <span key={plat} className="badge badge-source">
+                    {plat}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {tab === 'ygp' && (
+          <div>
+            <p style={{ marginTop: 0, color: 'var(--muted)' }}>
+              Cole o <strong>link do seu perfil público no Your Gamer Profile</strong> e clique em sincronizar.
+            </p>
+
+            <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginBottom: '12px' }}>
+              <input
+                type="url"
+                className="input"
+                style={{ flex: 1, minWidth: '240px' }}
+                placeholder="https://yourgamerprofile.com/Hunter"
+                value={ygpLink}
+                onChange={(e) => setYgpLink(e.target.value)}
+              />
+              <button
+                type="button"
+                className="btn btn-primary"
+                disabled={loadingKey === 'ygp' || !ygpLink.trim()}
+                onClick={() => void handleSyncYgp()}
+              >
+                <RefreshCw size={15} className={loadingKey === 'ygp' ? 'dice-spin' : ''} />
+                {loadingKey === 'ygp' ? 'Lendo perfil...' : 'Sincronizar automaticamente'}
+              </button>
+            </div>
+
+            {extReady ? (
+              <div className="alert-box alert-success">
+                <strong>Extensão Must-Play Hub Sync detectada!</strong> Basta clicar em <em>Sincronizar automaticamente</em> acima para ler todos os seus jogos zerados do YGP sem sair desta tela.
+              </div>
+            ) : (
+              <div className="bookmarklet-box">
+                <div style={{ fontWeight: 700, marginBottom: '8px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', flexWrap: 'wrap' }}>
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                    <Puzzle size={16} />
+                    Ativar a extensão Must-Play Hub Sync (1 única vez, ~15 segundos):
+                  </span>
+                  <a
+                    href="/mustplay-hub-extension.zip"
+                    download="mustplay-hub-extension.zip"
+                    className="btn btn-sm btn-primary"
+                    style={{ textDecoration: 'none' }}
+                  >
+                    <Download size={14} />
+                    Baixar extensão (.zip)
+                  </a>
+                </div>
+                <ol style={{ margin: 0, paddingLeft: '1.25rem', fontSize: '0.86rem', color: 'var(--muted)' }}>
+                  <li>
+                    Baixe o arquivo <code>mustplay-hub-extension.zip</code> acima e extraia em uma pasta.
+                  </li>
+                  <li>
+                    Abra <code>chrome://extensions</code> (ou <code>brave://extensions</code> / <code>edge://extensions</code>), ative o <strong>Modo do desenvolvedor</strong>, clique em <strong>Carregar sem compactação</strong> e selecione a pasta extraída.
+                  </li>
+                  <li>
+                    Recarregue esta página: o aviso ficará verde e o botão <strong>Sincronizar automaticamente</strong> vai ler todo o seu{' '}
+                    <a href="https://yourgamerprofile.com/" target="_blank" rel="noreferrer">
+                      Your Gamer Profile <ExternalLink size={12} style={{ verticalAlign: 'middle' }} />
+                    </a>{' '}
+                    em 1 clique!
+                  </li>
+                </ol>
+              </div>
+            )}
+          </div>
+        )}
+
+        {tab === 'recomp' && (
+          <div>
+            <p style={{ marginTop: 0, color: 'var(--muted)' }}>
+              Integra seus jogos com selo <strong>Beaten</strong> ou <strong>Mastered</strong> do{' '}
+              <strong>RecompLauncher / RecompAchievements</strong>.
+            </p>
+            <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+              <input
+                type="text"
+                className="input"
+                style={{ flex: 1, minWidth: '220px' }}
+                placeholder="Usuário no RecompAchievements"
+                value={recompUser}
+                onChange={(e) => {
+                  setRecompUser(e.target.value);
+                  onSaveProfile('recompachievements', e.target.value.trim());
+                }}
+              />
+              <button
+                type="button"
+                className="btn btn-primary"
+                disabled={loadingKey === 'recomp' || !recompUser.trim()}
+                onClick={() =>
+                  void runServerSync(
+                    'recomp',
+                    `/api/sync/recompachievements?user=${encodeURIComponent(recompUser.trim())}`,
+                    'recompachievements',
+                  )
+                }
+              >
+                <RefreshCw size={15} />
+                {loadingKey === 'recomp' ? 'Buscando...' : 'Sincronizar Perfil'}
+              </button>
+            </div>
+          </div>
+        )}
+
+        {tab === 'backup' && (
+          <div>
+            <p style={{ marginTop: 0, color: 'var(--muted)' }}>
+              Cole uma lista de jogos que você já zerou (um por linha ou separados por vírgula) para cruzar automaticamente com o catálogo:
+            </p>
+            <textarea
+              className="textarea"
+              rows={5}
+              placeholder={'Ex.:\nThe Legend of Zelda: Ocarina of Time\nElden Ring\nChrono Trigger'}
+              value={pastedText}
+              onChange={(e) => setPastedText(e.target.value)}
+            />
+            <div
+              style={{
+                display: 'flex',
+                justifyContent: 'space-between',
+                flexWrap: 'wrap',
+                gap: '8px',
+                marginTop: '10px',
+              }}
+            >
+              <button type="button" className="btn btn-primary" onClick={() => handlePasteImport('text')}>
+                <CheckCircle2 size={15} />
+                Marcar lista como zerada
+              </button>
+
+              <div style={{ display: 'flex', gap: '8px' }}>
+                <button type="button" className="btn" onClick={handleDownloadBackup}>
+                  <Download size={15} />
+                  Baixar Backup JSON
+                </button>
+                <label className="btn" style={{ cursor: 'pointer' }}>
+                  <Upload size={15} />
+                  Restaurar JSON
+                  <input type="file" accept="application/json" hidden onChange={handleUploadBackup} />
+                </label>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {feedback && <div className={`alert-box alert-${feedback.kind}`}>{feedback.text}</div>}
+      </div>
+    </div>
+  );
+}

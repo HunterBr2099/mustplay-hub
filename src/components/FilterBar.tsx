@@ -1,0 +1,181 @@
+import { RotateCcw } from 'lucide-react';
+import { getTranslations, type Language } from '../lib/i18n';
+import type { FilterState, RankingMode } from '../types/catalog';
+
+interface FilterBarProps {
+  filters: FilterState;
+  genres: string[];
+  lang: Language;
+  onChange: (next: FilterState) => void;
+  onReset: () => void;
+}
+
+const PLATFORM_OPTIONS = [
+  'PC',
+  'Switch',
+  'Switch 2',
+  'PS5',
+  'PS4',
+  'PS3',
+  'PS2',
+  'PS1',
+  'Xbox',
+  'Nintendo 64',
+  'GameCube',
+  'Wii',
+  'SNES',
+  'Dreamcast',
+  'DS',
+  '3DS',
+];
+
+export function FilterBar({ filters, genres, lang, onChange, onReset }: FilterBarProps) {
+  const t = getTranslations(lang);
+  const update = <K extends keyof FilterState>(key: K, value: FilterState[K]) => {
+    onChange({ ...filters, [key]: value });
+  };
+
+  const rankingOptions: Array<{ mode: RankingMode; label: string; desc: string }> = [
+    { mode: 'combined', label: t.rankCombined, desc: t.rankCombinedDesc },
+    { mode: 'critics', label: t.rankCritics, desc: t.rankCriticsDesc },
+    { mode: 'users', label: t.rankUsers, desc: t.rankUsersDesc },
+  ];
+
+  return (
+    <section className="filter-panel" aria-label="Filtros e modo de ranking">
+      <div className="ranking-tabs" role="tablist">
+        {rankingOptions.map((opt) => (
+          <button
+            key={opt.mode}
+            type="button"
+            role="tab"
+            aria-selected={filters.rankingMode === opt.mode}
+            className={`rank-tab ${filters.rankingMode === opt.mode ? 'active' : ''}`}
+            onClick={() => update('rankingMode', opt.mode)}
+          >
+            <span>{opt.label}</span>
+            <small>{opt.desc}</small>
+          </button>
+        ))}
+      </div>
+
+      <div className="filter-row">
+        <input
+          type="search"
+          className="input"
+          placeholder={t.searchPlaceholder}
+          value={filters.search}
+          onChange={(e) => update('search', e.target.value)}
+        />
+
+        <select
+          className="select"
+          value={filters.genre}
+          onChange={(e) => update('genre', e.target.value)}
+          aria-label={t.allGenres}
+        >
+          <option value="all">{t.allGenres}</option>
+          {genres.map((g) => (
+            <option key={g} value={g}>
+              {g}
+            </option>
+          ))}
+        </select>
+
+        <select
+          className="select"
+          value={filters.platform}
+          onChange={(e) => update('platform', e.target.value)}
+          aria-label={t.allPlatforms}
+        >
+          <option value="all">{t.allPlatforms}</option>
+          {PLATFORM_OPTIONS.map((p) => (
+            <option key={p} value={p}>
+              {p}
+            </option>
+          ))}
+        </select>
+
+        <select
+          className="select"
+          value={filters.maxHours === null ? 'all' : String(filters.maxHours)}
+          onChange={(e) => update('maxHours', e.target.value === 'all' ? null : Number(e.target.value))}
+          aria-label={t.anyDuration}
+        >
+          <option value="all">{t.anyDuration}</option>
+          <option value="10">{t.upTo10h}</option>
+          <option value="20">{t.upTo20h}</option>
+          <option value="40">{t.upTo40h}</option>
+          <option value="70">{t.upTo70h}</option>
+        </select>
+
+        <select
+          className="select"
+          value={filters.statusFilter}
+          onChange={(e) => update('statusFilter', e.target.value as FilterState['statusFilter'])}
+          aria-label={t.anyStatus}
+        >
+          <option value="all">{t.anyStatus}</option>
+          <option value="unplayed">{t.unplayed}</option>
+          <option value="playing">{t.playing}</option>
+          <option value="completed">{t.completed}</option>
+          <option value="hidden">{t.hidden}</option>
+        </select>
+      </div>
+
+      <div className="toggles-row">
+        <div className="toggle-group">
+          <label className="toggle-chip">
+            <input
+              type="checkbox"
+              checked={filters.hideCompleted}
+              onChange={(e) => update('hideCompleted', e.target.checked)}
+            />
+            {t.hideCompleted}
+          </label>
+
+          <label className="toggle-chip">
+            <input
+              type="checkbox"
+              checked={filters.hideHidden}
+              onChange={(e) => update('hideHidden', e.target.checked)}
+            />
+            {t.hideHidden}
+          </label>
+
+          <label className="toggle-chip">
+            <input
+              type="checkbox"
+              checked={filters.onlyRecomp}
+              onChange={(e) => update('onlyRecomp', e.target.checked)}
+            />
+            {t.onlyRecomp}
+          </label>
+
+          <label className="toggle-chip">
+            <input
+              type="checkbox"
+              checked={filters.topLimit === 'all'}
+              onChange={(e) => update('topLimit', e.target.checked ? 'all' : 100)}
+            />
+            {t.showBeyondTop100}
+          </label>
+
+          <label className="toggle-chip">
+            <input
+              type="checkbox"
+              checked={filters.onlyOfficialMustPlay}
+              onChange={(e) => update('onlyOfficialMustPlay', e.target.checked)}
+            />
+            {t.officialMustPlay}
+          </label>
+        </div>
+
+        <button type="button" className="btn btn-sm" onClick={onReset}>
+          <RotateCcw size={14} />
+          {t.clearFilters}
+        </button>
+      </div>
+    </section>
+  );
+}

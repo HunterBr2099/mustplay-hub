@@ -1,0 +1,426 @@
+import { useState } from 'react';
+import { Check, ExternalLink, EyeOff, Gamepad2, ShoppingCart, Sparkles } from 'lucide-react';
+import { getTranslations, type Language } from '../lib/i18n';
+import { buildEditionLinks } from '../lib/whereToPlay';
+import type { CatalogGame, GameEdition, GameStatus, RankingMode, UserGameEntry } from '../types/catalog';
+
+interface GameCardProps {
+  game: CatalogGame;
+  rank: number;
+  rankingMode: RankingMode;
+  lang: Language;
+  entry?: UserGameEntry;
+  onSetStatus: (gameId: string, status: GameStatus) => void;
+}
+
+const SOURCE_LABELS: Record<string, string> = {
+  manual: 'Manual',
+  ygp: 'YGP',
+  recompachievements: 'RecompLauncher',
+  steam: 'Steam',
+  retroachievements: 'RetroAchievements',
+  psn: 'PlayStation',
+  xbox: 'Xbox',
+  text: 'Importado',
+};
+
+function EditionBlock({ game, edition, lang }: { game: CatalogGame; edition: GameEdition; lang: Language }) {
+  const t = getTranslations(lang);
+  const [trailerOpen, setTrailerOpen] = useState(false);
+  const edLinks = buildEditionLinks(game, edition);
+  const recompLinks = edLinks.filter((l) => l.kind === 'recomp');
+  const emuLinks = edLinks.filter((l) => l.kind === 'emulator');
+  const storeLinks = edLinks.filter((l) => l.kind === 'store');
+  const synopsisText = lang === 'en' && edition.synopsisEn ? edition.synopsisEn : edition.synopsis;
+
+  return (
+    <section className="edition-box">
+      {edition.coverUrl ? (
+        <img
+          className="edition-cover"
+          loading="lazy"
+          src={edition.coverUrl}
+          alt={edition.coverAlt || `Capa de ${edition.title}`}
+          width={185}
+          height={278}
+        />
+      ) : (
+        <div className="cover-placeholder">Sem capa disponível</div>
+      )}
+
+      <div className="edition-body">
+        <h3>
+          {edition.type} · {edition.title}
+        </h3>
+
+        <dl className="game-origin-dl">
+          {synopsisText && (
+            <>
+              <dt>{t.synopsis}</dt>
+              <dd>{synopsisText}</dd>
+            </>
+          )}
+          {edition.howToPlay && (
+            <>
+              <dt>{t.howToPlay}</dt>
+              <dd>{edition.howToPlay}</dd>
+            </>
+          )}
+          {edition.sourceUrl && (
+            <>
+              <dt>{t.source}</dt>
+              <dd>
+                <a href={edition.sourceUrl} target="_blank" rel="noreferrer">
+                  {t.consultPage}
+                </a>
+              </dd>
+            </>
+          )}
+          {edition.communityProjects.length > 0 && (
+            <>
+              <dt>{t.communityProjects}</dt>
+              <dd>
+                <ul className="community-projects">
+                  {edition.communityProjects.map((proj) => (
+                    <li key={`${proj.name}-${proj.url}`}>
+                      {proj.url ? (
+                        <a href={proj.url} target="_blank" rel="noreferrer">
+                          {proj.name} (GitHub)
+                        </a>
+                      ) : (
+                        <strong>{proj.name}</strong>
+                      )}{' '}
+                      ·{' '}
+                      <a href="https://recomplauncher.com/?lang=pt-BR" target="_blank" rel="noreferrer">
+                        RecompLauncher
+                      </a>{' '}
+                      · {proj.description}
+                    </li>
+                  ))}
+                </ul>
+              </dd>
+            </>
+          )}
+        </dl>
+
+        {edLinks.length > 0 && (
+          <div className="quick-links-bar" style={{ marginTop: '12px' }}>
+            {recompLinks.length > 0 && (
+              <div className="quick-links-group">
+                <span className="quick-links-label">{t.recompLabel}</span>
+                <div className="quick-links-list">
+                  {recompLinks.map((lk) => (
+                    <a key={lk.url} href={lk.url} target="_blank" rel="noreferrer" className="quick-link-pill kind-recomp">
+                      {lk.label} <ExternalLink size={11} />
+                    </a>
+                  ))}
+                </div>
+              </div>
+            )}
+            {emuLinks.length > 0 && (
+              <div className="quick-links-group">
+                <span className="quick-links-label">{t.emulatorLabel}</span>
+                <div className="quick-links-list">
+                  {emuLinks.map((lk) => (
+                    <a key={lk.url} href={lk.url} target="_blank" rel="noreferrer" className="quick-link-pill kind-emulator">
+                      {lk.label} <ExternalLink size={11} />
+                    </a>
+                  ))}
+                </div>
+              </div>
+            )}
+            {storeLinks.length > 0 && (
+              <div className="quick-links-group">
+                <span className="quick-links-label">
+                  <ShoppingCart size={12} /> {t.whereToBuy}
+                </span>
+                <div className="quick-links-list">
+                  {storeLinks.map((lk) => (
+                    <a key={lk.url} href={lk.url} target="_blank" rel="noreferrer" className="quick-link-pill kind-store">
+                      {lk.label} <ExternalLink size={11} />
+                    </a>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+
+        <div className="playtime-box">
+          <h4>HowLongToBeat</h4>
+          <div className="playtime-grid">
+            <div className="playtime-cell">
+              <span>Main Story</span>
+              <strong>{edition.hltb.main}</strong>
+            </div>
+            <div className="playtime-cell">
+              <span>Main + Sides</span>
+              <strong>{edition.hltb.mainSides}</strong>
+            </div>
+            <div className="playtime-cell">
+              <span>Completionist</span>
+              <strong>{edition.hltb.completionist}</strong>
+            </div>
+            <div className="playtime-cell">
+              <span>All PlayStyles</span>
+              <strong>{edition.hltb.allPlayStyles}</strong>
+            </div>
+          </div>
+          {edition.hltb.url && (
+            <p style={{ margin: '7px 0 0', fontSize: '0.78rem', color: 'var(--muted)' }}>
+              {edition.hltb.note ? `${edition.hltb.note} · ` : ''}
+              <a href={edition.hltb.url} target="_blank" rel="noreferrer">
+                Abrir no HowLongToBeat
+              </a>
+            </p>
+          )}
+        </div>
+
+        {edition.trailer && (
+          <details
+            className="trailer-details"
+            onToggle={(e) => setTrailerOpen((e.currentTarget as HTMLDetailsElement).open)}
+          >
+            <summary>{edition.trailer.summary || 'Assistir ao trailer'}</summary>
+            {trailerOpen && (
+              <div className="trailer-frame">
+                {edition.trailer.mode === 'iframe' && (
+                  <iframe
+                    src={edition.trailer.src}
+                    title={edition.trailer.title}
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                    referrerPolicy="strict-origin-when-cross-origin"
+                  />
+                )}
+                {(edition.trailer.mode === 'file' || edition.trailer.mode === 'video') && (
+                  <video controls preload="metadata" src={edition.trailer.src} />
+                )}
+                <p style={{ margin: '6px 0 0', fontSize: '0.8rem', color: 'var(--muted)' }}>
+                  Se o player não carregar,{' '}
+                  <a href={edition.trailer.sourceUrl} target="_blank" rel="noreferrer">
+                    abra direto na fonte
+                  </a>
+                  .
+                </p>
+              </div>
+            )}
+          </details>
+        )}
+      </div>
+    </section>
+  );
+}
+
+function classifyEditionKind(ed: GameEdition): string {
+  const raw = `${ed.type} ${ed.title}`.toLowerCase();
+  if (/\bremake\b|part i\b|\b3d\b/.test(raw)) return 'Remake';
+  if (/\bremaster|definitive edition|anniversary|hd\b/.test(raw)) return 'Remaster';
+  if (/\bport\b/.test(raw)) return 'Port';
+  if (/expandida|complete edition|royal|golden|director/.test(raw)) return 'Edição expandida';
+  return ed.type || 'Edição';
+}
+
+function isSimplePort(ed: GameEdition, primary: GameEdition | undefined): boolean {
+  if (!primary) return false;
+  const kind = classifyEditionKind(ed);
+  if (kind !== 'Port') return false;
+  if (ed.communityProjects.length > 0) return false;
+  // Se tem sinopse própria diferente da principal ou capa própria diferente, trata como edição completa
+  const sameSynopsis = !ed.synopsis || ed.synopsis.trim() === (primary.synopsis || '').trim();
+  const sameCover = !ed.coverUrl || ed.coverUrl === primary.coverUrl;
+  return sameSynopsis && sameCover;
+}
+
+function CompactPortsBox({ game, ports, lang }: { game: CatalogGame; ports: GameEdition[]; lang: Language }) {
+  const titleLabel = lang === 'en' ? 'Other official ports' : 'Outros ports oficiais';
+  return (
+    <section className="compact-ports-box">
+      <h4>
+        {titleLabel} ({ports.length})
+      </h4>
+      <ul className="compact-ports-list">
+        {ports.map((port, idx) => {
+          const links = buildEditionLinks(game, port);
+          return (
+            <li key={`${port.title}-${idx}`} className="compact-port-row">
+              <div className="compact-port-title">
+                <strong>{port.title}</strong>
+                {port.sourceUrl && (
+                  <a href={port.sourceUrl} target="_blank" rel="noreferrer" style={{ fontSize: '0.8rem' }}>
+                    {lang === 'en' ? 'Source' : 'Ficha'}
+                  </a>
+                )}
+              </div>
+              {links.length > 0 && (
+                <div className="quick-links-list">
+                  {links.map((lk) => (
+                    <a
+                      key={`${port.title}-${lk.url}`}
+                      href={lk.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className={`quick-link-pill kind-${lk.kind}`}
+                    >
+                      {lk.label} <ExternalLink size={11} />
+                    </a>
+                  ))}
+                </div>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
+
+export function GameCard({ game, rank, rankingMode, lang, entry, onSetStatus }: GameCardProps) {
+  const t = getTranslations(lang);
+  const status: GameStatus = entry?.status ?? 'unplayed';
+  const primaryEdition = game.editions[0];
+  const extraEditions = game.editions.slice(1);
+  const simplePorts = extraEditions.filter((ed) => isSimplePort(ed, primaryEdition));
+  const richEditions = extraEditions.filter((ed) => !isSimplePort(ed, primaryEdition));
+  const extraKinds = Array.from(new Set(extraEditions.map(classifyEditionKind)));
+
+  const toggleStatus = (target: GameStatus) => {
+    onSetStatus(game.id, status === target ? 'unplayed' : target);
+  };
+
+  return (
+    <article
+      id={`game-${game.id}`}
+      className={`game-card ${status === 'completed' ? 'is-completed' : ''} ${status === 'playing' ? 'is-playing' : ''}`}
+    >
+      <div className="game-header">
+        <div className="game-title-block">
+          <h2>
+            <span className="rank-num">#{rank}</span>
+            {game.title} {game.year ? `(${game.year})` : ''}
+          </h2>
+
+          <div className="score-badges">
+            {game.scores.combinedScore !== null && (
+              <span
+                className="badge badge-combined"
+                style={{ outline: rankingMode === 'combined' ? '2px solid var(--gold)' : undefined }}
+              >
+                {t.scoreAverage} {game.scores.combinedScore.toFixed(1)}
+              </span>
+            )}
+            {game.scores.metascore !== null && (
+              <span
+                className="badge badge-meta"
+                style={{ outline: rankingMode === 'critics' ? '2px solid var(--green)' : undefined }}
+              >
+                {t.scoreCritics} {game.scores.metascore}
+                {game.scores.criticCount ? ` (${game.scores.criticCount})` : ''}
+              </span>
+            )}
+            {game.scores.userScore !== null && (
+              <span
+                className="badge badge-user"
+                style={{ outline: rankingMode === 'users' ? '2px solid var(--blue)' : undefined }}
+              >
+                {t.scoreUsers} {game.scores.userScore.toFixed(1)}
+                {game.scores.userCount ? ` (${game.scores.userCount.toLocaleString(lang === 'en' ? 'en-US' : 'pt-BR')})` : ''}
+              </span>
+            )}
+            {game.hasRecomp && (
+              <span className="badge badge-recomp">
+                <Sparkles size={13} />
+                {game.recompCount} Recomp/Decomp PC
+              </span>
+            )}
+            {entry && (
+              <span className="badge badge-source">
+                {t.markedVia(SOURCE_LABELS[entry.source] ?? entry.source)}
+              </span>
+            )}
+          </div>
+
+          <div className="game-meta-line">
+            <span>{game.genre}</span>
+            {game.scores.criticPlatform && <span>· {game.scores.criticPlatform}</span>}
+            {game.scores.criticUrl && (
+              <a href={game.scores.criticUrl} target="_blank" rel="noreferrer">
+                Críticos
+              </a>
+            )}
+            {game.scores.userUrl && (
+              <a href={game.scores.userUrl} target="_blank" rel="noreferrer">
+                Usuários
+              </a>
+            )}
+          </div>
+        </div>
+
+        <div className="status-actions">
+          <button
+            type="button"
+            className={`btn btn-sm ${status === 'completed' ? 'btn-success-active' : ''}`}
+            onClick={() => toggleStatus('completed')}
+          >
+            <Check size={14} />
+            {status === 'completed' ? t.btnCompleted : t.btnMarkCompleted}
+          </button>
+          <button
+            type="button"
+            className={`btn btn-sm ${status === 'playing' ? 'btn-blue-active' : ''}`}
+            onClick={() => toggleStatus('playing')}
+          >
+            <Gamepad2 size={14} />
+            {t.btnPlaying}
+          </button>
+          <button
+            type="button"
+            className={`btn btn-sm ${status === 'hidden' ? 'btn-danger-active' : ''}`}
+            onClick={() => toggleStatus('hidden')}
+          >
+            <EyeOff size={14} />
+            {status === 'hidden' ? t.btnHidden : t.btnHide}
+          </button>
+        </div>
+      </div>
+
+      {game.officialPlatforms && (
+        <dl className="game-origin-dl">
+          <dt>{t.platforms}</dt>
+          <dd>
+            {game.officialPlatforms}
+            {game.officialLinks.length > 0 && (
+              <>
+                {' · '}
+                {game.officialLinks.slice(0, 4).map((lk, i) => (
+                  <span key={`${lk.url}-${i}`}>
+                    {i > 0 ? ' · ' : ''}
+                    <a href={lk.url} target="_blank" rel="noreferrer">
+                      {lk.label}
+                    </a>
+                  </span>
+                ))}
+              </>
+            )}
+          </dd>
+        </dl>
+      )}
+
+      {primaryEdition && <EditionBlock game={game} edition={primaryEdition} lang={lang} />}
+
+      {extraEditions.length > 0 && (
+        <details className="extra-editions-toggle">
+          <summary>
+            {t.otherVersions(extraEditions.length, extraKinds.join(' · '))}
+          </summary>
+          {richEditions.map((ed, idx) => (
+            <EditionBlock key={`${game.id}-rich-${idx}`} game={game} edition={ed} lang={lang} />
+          ))}
+          {simplePorts.length > 0 && (
+            <CompactPortsBox game={game} ports={simplePorts} lang={lang} />
+          )}
+        </details>
+      )}
+    </article>
+  );
+}

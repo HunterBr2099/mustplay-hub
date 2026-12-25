@@ -1,0 +1,226 @@
+import type { CatalogGame, FilterState, RankingMode, UserState } from '../types/catalog';
+import { normalizeTitle } from './matching';
+import { getEmulatorNamesForGame } from './whereToPlay';
+
+export interface RankedGame {
+  game: CatalogGame;
+  rank: number;
+  displayScore: number | null;
+}
+
+/**
+ * Unifica entradas da mesma obra (versões de plataformas diferentes, remakes e remasters)
+ * em um único card, mantendo a melhor nota no modo atual e juntando as edições.
+ */
+export function mergeGameVersions(games: CatalogGame[], mode: RankingMode): CatalogGame[] {
+  const groups = new Map<string, CatalogGame[]>();
+  for (const g of games) {
+    const key = normalizeTitle(g.title) || g.id;
+    const list = groups.get(key);
+    if (list) list.push(g);
+    else groups.set(key, [g]);
+  }
+
+  const merged: CatalogGame[] = [];
+  for (const group of groups.values()) {
+    if (group.length === 1) {
+      merged.push(group[0]);
+      continue;
+    }
+
+    // Prioriza entrada curada com dados ricos (HLTB/recomp) e depois maior nota no modo atual
+    const sorted = [...group].sort((a, b) => {
+      const aCurated = a.source === 'curated-legacy' ? 1 : 0;
+      const bCurated = b.source === 'curated-legacy' ? 1 : 0;
+      if (bCurated !== aCurated) return bCurated - aCurated;
+      return (getModeScore(b, mode) ?? -1) - (getModeScore(a, mode) ?? -1);
+    });
+
+    const primary = sorted[0];
+    const seenEditionTitles = new Set(primary.editions.map((e) => e.title.toLowerCase()));
+    const combinedEditions = [...primary.editions];
+    const extraAliases = new Set<string>(primary.aliases ?? []);
+
+    let bestMeta = primary.scores.metascore;
+    let bestUser = primary.scores.userScore;
+    let bestCombined = primary.scores.combinedScore;
+
+    for (const other of sorted.slice(1)) {
+      extraAliases.add(other.title);
+      if (other.scores.metascore !== null && (bestMeta === null || other.scores.metascore > bestMeta)) {
+        bestMeta = other.scores.metascore;
+      }
+      if (other.scores.userScore !== null && (bestUser === null || other.scores.userScore > bestUser)) {
+        bestUser = other.scores.userScore;
+      }
+      if (other.scores.combinedScore !== null && (bestCombined === null || other.scores.combinedScore > bestCombined)) {
+        bestCombined = other.scores.combinedScore;
+      }
+      for (const ed of other.editions) {
+        const key = ed.title.toLowerCase();
+        if (!seenEditionTitles.has(key)) {
+          seenEditionTitles.add(key);
+          combinedEditions.push(ed);
+        }
+      }
+    }
+
+    merged.push({
+      ...primary,
+      aliases: Array.from(extraAliases),
+      editions: combinedEditions,
+      hasRecomp: combinedEditions.some((e) => e.communityProjects.length > 0),
+      recompCount: combinedEditions.reduce((acc, e) => acc + e.communityProjects.length, 0),
+      scores: {
+        ...primary.scores,
+        metascore: bestMeta,
+        userScore: bestUser,
+        combinedScore:
+          bestMeta !== null && bestUser !== null
+            ? Number(((bestMeta + bestUser * 10) / 2).toFixed(2))
+            : bestCombined,
+      },
+    });
+  }
+
+  return merged;
+}
+
+/**
+ * Calcula a pontuação principal usada para ordenação de acordo com o modo escolhido.
+ */
+export function getModeScore(game: CatalogGame, mode: RankingMode): number | null {
+  const { metascore, userScore, combinedScore } = game.scores;
+  if (mode === 'critics') return metascore;
+  if (mode === 'users') return userScore !== null ? Number((userScore * 10).toFixed(2)) : null;
+  if (combinedScore !== null) return combinedScore;
+  if (metascore !== null && userScore !== null) {
+    return Number(((metascore + userScore * 10) / 2).toFixed(2));
+  }
+  if (metascore !== null) return metascore;
+  if (userScore !== null) return Number((userScore * 10).toFixed(2));
+  return null;
+}
+
+/**
+ * Ordena e filtra elegibilidade dos jogos conforme o modo de ranking:
+ * - 'critics': apenas jogos com Metascore >= 90 (remove jogos que só entraram por User Score, ex.: Críticos 54)
+ * - 'users': apenas jogos com User Score >= 8.5 (remove jogos que só entraram por Metascore mas têm nota baixa dos jogadores)
+ * - 'combined': todos os jogos elegíveis ordenados pela média de Críticos + Usuários
+ */
+export function sortGamesByMode(games: CatalogGame[], mode: RankingMode): RankedGame[] {
+  const eligible = games.filter((game) => {
+    if (mode === 'critics') return (game.scores.metascore ?? 0) >= 90;
+    if (mode === 'users') return (game.scores.userScore ?? 0) >= 8.5;
+    return true;
+  });
+
+  const withScores = eligible.map((game) => ({
+    game,
+    score: getModeScore(game, mode),
+  }));
+
+  withScores.sort((a, b) => {
+    const scoreA = a.score ?? -1;
+    const scoreB = b.score ?? -1;
+    if (scoreB !== scoreA) return scoreB - scoreA;
+
+    // Desempate secundário
+    if (mode === 'critics') {
+      const uA = a.game.scores.userScore ?? -1;
+      const uB = b.game.scores.userScore ?? -1;
+      if (uB !== uA) return uB - uA;
+      return (b.game.scores.criticCount ?? 0) - (a.game.scores.criticCount ?? 0);
+    }
+    if (mode === 'users') {
+      const mA = a.game.scores.metascore ?? -1;
+      const mB = b.game.scores.metascore ?? -1;
+      if (mB !== mA) return mB - mA;
+      return (b.game.scores.userCount ?? 0) - (a.game.scores.userCount ?? 0);
+    }
+    // combined tie-break: metascore, then userScore, then title
+    const mA = a.game.scores.metascore ?? -1;
+    const mB = b.game.scores.metascore ?? -1;
+    if (mB !== mA) return mB - mA;
+    const uA = a.game.scores.userScore ?? -1;
+    const uB = b.game.scores.userScore ?? -1;
+    if (uB !== uA) return uB - uA;
+    return a.game.title.localeCompare(b.game.title);
+  });
+
+  return withScores.map((item, idx) => ({
+    game: item.game,
+    rank: idx + 1,
+    displayScore: item.score,
+  }));
+}
+
+/**
+ * Aplica filtros interativos ao catálogo já ranqueado, preservando a posição global no modo atual.
+ */
+export function filterRankedGames(
+  ranked: RankedGame[],
+  filters: FilterState,
+  userState: UserState,
+): RankedGame[] {
+  const q = filters.search.trim().toLowerCase();
+
+  return ranked.filter(({ game, rank }) => {
+    if (filters.topLimit === 100 && rank > 100) return false;
+    const entry = userState.entries[game.id];
+    const status = entry?.status ?? 'unplayed';
+
+    if (filters.hideCompleted && status === 'completed') return false;
+    if (filters.hideHidden && status === 'hidden') return false;
+    if (filters.statusFilter !== 'all' && status !== filters.statusFilter) return false;
+
+    if (filters.onlyRecomp && !game.hasRecomp) return false;
+
+    if (filters.onlyOfficialMustPlay) {
+      const m = game.scores.metascore ?? 0;
+      const c = game.scores.criticCount ?? 0;
+      if (m < 90 || c < 15) return false;
+    }
+
+    if (filters.genre !== 'all') {
+      if (!game.genre.toLowerCase().includes(filters.genre.toLowerCase())) return false;
+    }
+
+    if (filters.platform !== 'all') {
+      const haystack = `${game.officialPlatforms} ${game.scores.criticPlatform ?? ''} ${game.scores.userPlatform ?? ''}`.toLowerCase();
+      if (!haystack.includes(filters.platform.toLowerCase())) return false;
+    }
+
+    if (filters.maxHours !== null) {
+      if (game.mainHours === null || game.mainHours > filters.maxHours) return false;
+    }
+
+    if (q) {
+      const inTitle = game.title.toLowerCase().includes(q);
+      const inGenre = game.genre.toLowerCase().includes(q);
+      const inPlat = game.officialPlatforms.toLowerCase().includes(q);
+      const inEmulators = getEmulatorNamesForGame(game).some((e) => e.toLowerCase().includes(q));
+      const inEditions = game.editions.some(
+        (ed) =>
+          ed.title.toLowerCase().includes(q) ||
+          ed.howToPlay.toLowerCase().includes(q) ||
+          ed.communityProjects.some((p) => p.name.toLowerCase().includes(q)),
+      );
+      if (!inTitle && !inGenre && !inPlat && !inEmulators && !inEditions) return false;
+    }
+
+    return true;
+  });
+}
+
+export function extractTopGenres(games: CatalogGame[]): string[] {
+  const counts = new Map<string, number>();
+  for (const g of games) {
+    const raw = g.genre.trim();
+    if (!raw) continue;
+    counts.set(raw, (counts.get(raw) ?? 0) + 1);
+  }
+  return Array.from(counts.entries())
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .map(([genre]) => genre);
+}

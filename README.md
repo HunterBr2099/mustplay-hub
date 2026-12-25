@@ -1,0 +1,26 @@
+# Must-Play Hub
+
+Ranking público e interativo de jogos Must-Play do Metacritic (Críticos, Usuários e Média combinada), com tempos do HowLongToBeat, edições/remakes/remasters unificados, links de compra/emuladores/recompilação, roleta de sorteio e sincronização automática de backlog.
+
+## Recursos
+
+- **Rankings flexíveis:** Média combinada, Só Críticos (Metascore 90+) ou Só Usuários (User Score 8.5+), começando no Top 100 com opção de expandir todo o catálogo (377 jogos).
+- **Sincronização de backlog:** Your Gamer Profile (via extensão MV3 em `extension/`), Steam, RetroAchievements, Xbox (OpenXBL), RecompLauncher / RecompAchievements e backup JSON local.
+- **Onde jogar por edição:** Steam, GOG, IsThereAnyDeal, GG.deals, PCGamingWiki, PS Store, Xbox Store, Nintendo Switch Online, emuladores por plataforma e projetos de Recomp/Decomp para PC.
+- **Roleta Must-Play:** sorteio animado filtrado por ranking e faixa, com marcação direta de status.
+- **Bilíngue:** Português (PT-BR) e Inglês (EN).
+
+## Desenvolvimento local
+
+```bash
+npm install
+cp .env.example .env.local
+npm run dev
+```
+
+## Variáveis de ambiente (Vercel ou `.env.local`)
+
+- `STEAM_API_KEY` (grátis em https://steamcommunity.com/dev/apikey)
+- `RA_API_KEY` (grátis em https://retroachievements.org/controlpanel.php)
+- `OPENXBL_API_KEY` (grátis em https://xbl.io/)
+- `DISCORD_FEEDBACK_WEBHOOK_URL` (opcional, para receber envios da caixa de feedback)

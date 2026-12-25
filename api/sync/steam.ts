@@ -1,0 +1,88 @@
+import type { IncomingMessage, ServerResponse } from 'node:http';
+
+interface SteamOwnedGame {
+  appid: number;
+  name?: string;
+  playtime_forever?: number;
+}
+
+function sendJson(res: ServerResponse, status: number, body: unknown): void {
+  res.statusCode = status;
+  res.setHeader('Content-Type', 'application/json; charset=utf-8');
+  res.setHeader('Cache-Control', 's-maxage=300, stale-while-revalidate=600');
+  res.end(JSON.stringify(body));
+}
+
+function extractSteamInput(raw: string): { type: 'steamid' | 'vanity'; value: string } | null {
+  const cleaned = raw.trim().replace(/\/+$/, '');
+  if (!cleaned) return null;
+  if (/^\d{17}$/.test(cleaned)) return { type: 'steamid', value: cleaned };
+
+  const profileMatch = cleaned.match(/steamcommunity\.com\/profiles\/(\d{17})/i);
+  if (profileMatch) return { type: 'steamid', value: profileMatch[1] };
+
+  const vanityMatch = cleaned.match(/steamcommunity\.com\/id\/([^/?#]+)/i);
+  if (vanityMatch) return { type: 'vanity', value: vanityMatch[1] };
+
+  if (/^[a-zA-Z0-9_-]{2,64}$/.test(cleaned)) {
+    return { type: 'vanity', value: cleaned };
+  }
+  return null;
+}
+
+export default async function handler(req: IncomingMessage, res: ServerResponse): Promise<void> {
+  const url = new URL(req.url || '/', 'http://localhost');
+  const profileParam = url.searchParams.get('profile') || '';
+  const minMinutes = Number(url.searchParams.get('minMinutes') || '60');
+  const apiKey = process.env.STEAM_API_KEY;
+
+  if (!apiKey) {
+    sendJson(res, 503, {
+      error: 'STEAM_API_KEY não configurada no servidor. Configure a variável de ambiente gratuita da Steam Web API no deploy.',
+    });
+    return;
+  }
+
+  const parsed = extractSteamInput(profileParam);
+  if (!parsed) {
+    sendJson(res, 400, { error: 'Informe um SteamID64 ou URL pública da Steam (ex.: steamcommunity.com/id/seu_nome).' });
+    return;
+  }
+
+  try {
+    let steamId = parsed.value;
+    if (parsed.type === 'vanity') {
+      const resolveResp = await fetch(
+        `https://api.steampowered.com/ISteamUser/ResolveVanityURL/v1/?key=${encodeURIComponent(apiKey)}&vanityurl=${encodeURIComponent(parsed.value)}`,
+      );
+      const resolveData = (await resolveResp.json()) as { response?: { success?: number; steamid?: string } };
+      if (resolveData.response?.success !== 1 || !resolveData.response.steamid) {
+        sendJson(res, 404, { error: 'Perfil Steam não encontrado. Verifique se o nome/URL está correto.' });
+        return;
+      }
+      steamId = resolveData.response.steamid;
+    }
+
+    const ownedResp = await fetch(
+      `https://api.steampowered.com/IPlayerService/GetOwnedGames/v1/?key=${encodeURIComponent(apiKey)}&steamid=${encodeURIComponent(steamId)}&include_appinfo=1&include_played_free_games=1`,
+    );
+    const ownedData = (await ownedResp.json()) as { response?: { games?: SteamOwnedGame[] } };
+    const games = (ownedData.response?.games ?? [])
+      .filter((g) => g.name && (g.playtime_forever ?? 0) >= minMinutes)
+      .map((g) => ({
+        appid: g.appid,
+        name: g.name as string,
+        playtimeMinutes: g.playtime_forever ?? 0,
+      }));
+
+    sendJson(res, 200, {
+      source: 'steam',
+      steamId,
+      total: games.length,
+      titles: games.map((g) => g.name),
+      games,
+    });
+  } catch {
+    sendJson(res, 502, { error: 'Erro ao consultar a Steam Web API. Tente novamente em instantes.' });
+  }
+}

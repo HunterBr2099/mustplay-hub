@@ -1,0 +1,149 @@
+import { describe, expect, it } from 'vitest';
+import { matchExternalTitles, normalizeTitle } from './matching';
+import type { CatalogGame } from '../types/catalog';
+
+const SAMPLE_CATALOG: CatalogGame[] = [
+  {
+    id: 'the-legend-of-zelda-ocarina-of-time',
+    legacyOrder: 1,
+    title: 'The Legend of Zelda: Ocarina of Time',
+    year: 1998,
+    genre: 'Ação e aventura',
+    statusNote: '',
+    officialPlatforms: 'Nintendo 64, 3DS',
+    officialLinks: [],
+    coverUrl: null,
+    scores: {
+      metascore: 99,
+      criticPlatform: 'Nintendo 64',
+      criticCount: 22,
+      userScore: 9.1,
+      userPlatform: 'Nintendo 64',
+      userCount: 14916,
+      combinedScore: 95,
+      criticRankOrigin: 1,
+      userRankOrigin: 7,
+      originLabel: 'Críticos #1 · Usuários #7',
+      criticUrl: null,
+      userUrl: null,
+    },
+    mainHours: 26.75,
+    hasRecomp: true,
+    recompCount: 1,
+    editions: [],
+    source: 'curated-legacy',
+  },
+  {
+    id: 'the-witcher-3-wild-hunt',
+    legacyOrder: 10,
+    title: 'The Witcher 3: Wild Hunt',
+    year: 2015,
+    genre: 'RPG de ação',
+    statusNote: '',
+    officialPlatforms: 'PC, PS5',
+    officialLinks: [],
+    coverUrl: null,
+    scores: {
+      metascore: 94,
+      criticPlatform: 'PS5',
+      criticCount: 37,
+      userScore: 8.7,
+      userPlatform: 'PS5',
+      userCount: 793,
+      combinedScore: 90.5,
+      criticRankOrigin: 40,
+      userRankOrigin: 6,
+      originLabel: 'Críticos #40 · Usuários #6',
+      criticUrl: null,
+      userUrl: null,
+    },
+    mainHours: 51.6,
+    hasRecomp: false,
+    recompCount: 0,
+    editions: [],
+    source: 'curated-legacy',
+  },
+];
+
+describe('matching', () => {
+  it('normaliza sufixos de edição e numerais romanos', () => {
+    expect(normalizeTitle('The Witcher III: Wild Hunt - Complete Edition (PS5)')).toBe(
+      'witcher 3 wild hunt',
+    );
+    expect(normalizeTitle('The Legend of Zelda: Ocarina of Time 3D')).toBe(
+      'legend of zelda ocarina of time',
+    );
+  });
+
+  it('reconhece jogos do YGP com variações de edição e expande coletâneas como Master Chief Collection', () => {
+    const extendedCatalog: CatalogGame[] = [
+      ...SAMPLE_CATALOG,
+      {
+        ...SAMPLE_CATALOG[0],
+        id: 'halo-combat-evolved',
+        title: 'Halo: Combat Evolved',
+        year: 2001,
+      },
+    ];
+
+    const report = matchExternalTitles(
+      [
+        'The Legend of Zelda: Ocarina of Time 3D',
+        'The Witcher 3: Wild Hunt – Complete Edition',
+        'Halo: The Master Chief Collection',
+        'Jogo Inexistente 999',
+      ],
+      extendedCatalog,
+      'ygp',
+    );
+
+    expect(report.autoMatched.map((m) => m.gameId)).toEqual([
+      'the-legend-of-zelda-ocarina-of-time',
+      'the-witcher-3-wild-hunt',
+    ]);
+    expect(report.needsReview.map((m) => m.gameId)).toEqual(['halo-combat-evolved']);
+    expect(report.unmatched).toEqual(['Jogo Inexistente 999']);
+  });
+
+  it('não confunde Super Mario 3D World com Super Mario World', () => {
+    expect(normalizeTitle('Super Mario 3D World')).toBe('super mario 3d world');
+    expect(normalizeTitle('Super Mario World')).toBe('super mario world');
+  });
+
+  it('bloqueia falsos positivos de spin-offs e aceita Master Collection Version automaticamente', () => {
+    const catalog: CatalogGame[] = [
+      { ...SAMPLE_CATALOG[0], id: 'mgs1', title: 'Metal Gear Solid' },
+      { ...SAMPLE_CATALOG[0], id: 'mgs2', title: 'Metal Gear Solid 2: Sons of Liberty' },
+      { ...SAMPLE_CATALOG[0], id: 'mgs4', title: 'Metal Gear Solid 4: Guns of the Patriots' },
+      { ...SAMPLE_CATALOG[0], id: 'gta-vc', title: 'Grand Theft Auto: Vice City' },
+      { ...SAMPLE_CATALOG[0], id: 're1', title: 'Resident Evil (Remake)' },
+      { ...SAMPLE_CATALOG[0], id: 're2', title: 'Resident Evil 2' },
+      { ...SAMPLE_CATALOG[0], id: 're3', title: 'Resident Evil 3: Nemesis' },
+      { ...SAMPLE_CATALOG[0], id: 'myth', title: 'Myth: The Fallen Lords' },
+      { ...SAMPLE_CATALOG[0], id: 'cod1', title: 'Call of Duty' },
+      { ...SAMPLE_CATALOG[0], id: 'hl1', title: 'Half-Life' },
+      { ...SAMPLE_CATALOG[0], id: 'smbw', title: 'Super Mario Bros. Wonder' },
+    ];
+
+    const report = matchExternalTitles(
+      [
+        'Metal Gear Solid 4: Guns of the Patriots - Master Collection Version',
+        'Grand Theft Auto: Vice City Stories',
+        'Resident Evil: Survivor',
+        'Resident Evil Requiem',
+        'Lords of the Fallen',
+        'Call of Duty: WWII',
+        'Call of Duty HQ',
+        'Resident Evil: Revelations 2',
+        'Half-Life: Decay',
+        'New Super Mario Bros.',
+        'Resident Evil 3',
+      ],
+      catalog,
+      'ygp',
+    );
+
+    expect(report.autoMatched.map((m) => m.gameId)).toEqual(['mgs4']);
+    expect(report.needsReview.map((m) => m.gameId)).toEqual(['re3']);
+  });
+});
