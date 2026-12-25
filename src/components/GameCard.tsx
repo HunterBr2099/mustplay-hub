@@ -27,25 +27,36 @@ const SOURCE_LABELS: Record<string, string> = {
 function EditionBlock({ game, edition, lang }: { game: CatalogGame; edition: GameEdition; lang: Language }) {
   const t = getTranslations(lang);
   const [trailerOpen, setTrailerOpen] = useState(false);
+  const [imgSrc, setImgSrc] = useState<string | null>(edition.coverUrl || game.coverUrl || null);
   const edLinks = buildEditionLinks(game, edition);
   const recompLinks = edLinks.filter((l) => l.kind === 'recomp');
   const emuLinks = edLinks.filter((l) => l.kind === 'emulator');
   const storeLinks = edLinks.filter((l) => l.kind === 'store');
   const synopsisText = lang === 'en' && edition.synopsisEn ? edition.synopsisEn : edition.synopsis;
 
+  const handleImgError = () => {
+    if (imgSrc && game.coverUrl && imgSrc !== game.coverUrl) {
+      setImgSrc(game.coverUrl);
+    } else {
+      setImgSrc(null);
+    }
+  };
+
   return (
     <section className="edition-box">
-      {edition.coverUrl ? (
-        <img
-          className="edition-cover"
-          loading="lazy"
-          src={edition.coverUrl}
-          alt={edition.coverAlt || `Capa de ${edition.title}`}
-          width={185}
-          height={278}
-        />
+      {imgSrc ? (
+        <div className="edition-cover-frame">
+          <img
+            className="edition-cover"
+            loading="lazy"
+            referrerPolicy="no-referrer"
+            src={imgSrc}
+            alt={edition.coverAlt || `Capa de ${edition.title}`}
+            onError={handleImgError}
+          />
+        </div>
       ) : (
-        <div className="cover-placeholder">Sem capa disponível</div>
+        <div className="cover-placeholder">{lang === 'en' ? 'No cover available' : 'Sem capa disponível'}</div>
       )}
 
       <div className="edition-body">
