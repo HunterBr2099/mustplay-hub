@@ -180,12 +180,16 @@ export function App() {
   }, [visibleLimit, filteredGames.length]);
 
   const stats = useMemo(() => {
-    if (!catalog) return { completed: 0, playing: 0, remainingHours: 0 };
+    if (!catalog) return { completed: 0, playing: 0, completedHours: 0, remainingHours: 0 };
     let completed = 0;
     let playing = 0;
+    let completedHours = 0;
     for (const g of catalog.games) {
       const st = userState.entries[g.id]?.status;
-      if (st === 'completed') completed++;
+      if (st === 'completed') {
+        completed++;
+        completedHours += g.mainHours ?? 0;
+      }
       if (st === 'playing') playing++;
     }
     const remainingHours = filteredGames.reduce((acc, item) => {
@@ -193,7 +197,7 @@ export function App() {
       if (st === 'completed') return acc;
       return acc + (item.game.mainHours ?? 0);
     }, 0);
-    return { completed, playing, remainingHours };
+    return { completed, playing, completedHours, remainingHours };
   }, [catalog, userState, filteredGames]);
 
   function handleSetStatus(gameId: string, status: GameStatus) {
@@ -286,6 +290,7 @@ export function App() {
         visibleCount={filteredGames.length}
         completedCount={stats.completed}
         playingCount={stats.playing}
+        completedHours={stats.completedHours}
         remainingHours={stats.remainingHours}
         updatedAt={catalog.meta.updatedAt}
         theme={theme}
@@ -394,10 +399,17 @@ export function App() {
         {lang === 'en' ? (
           <>
             <p>
-              <strong>Must-Play Hub</strong> is an independent, non-commercial fan project. Not affiliated with or endorsed by Metacritic, HowLongToBeat, Valve Corporation (Steam), Sony, Microsoft (Xbox), Nintendo, RetroAchievements, Your Gamer Profile, or RecompAchievements. Powered by Steam Web API.
+              <strong>Must-Play Hub</strong> · Open-source project by{' '}
+              <a href="https://github.com/HunterBr2099/mustplay-hub" target="_blank" rel="noreferrer">
+                HunterBr2099 (GitHub)
+              </a>{' '}
+              · Combined score formula: <code>(Metascore + User Score × 10) / 2</code>.
             </p>
             <p>
-              This site does not host or distribute ROMs, ISOs, BIOS files, or copyrighted game assets; all links point strictly to official stores, emulators, and open-source community projects. Your backlog and connected profile links are stored locally in your browser (<code>localStorage</code>) and are never saved in a central database.
+              Independent, non-commercial fan project. Not affiliated with or endorsed by Metacritic, HowLongToBeat, Valve Corporation (Steam), Sony, Microsoft (Xbox), Nintendo, RetroAchievements, Your Gamer Profile, or RecompAchievements. Powered by Steam Web API.
+            </p>
+            <p>
+              This site does not host or distribute ROMs, ISOs, BIOS files, or copyrighted game assets; all links point strictly to official stores, emulators, and open-source community projects. Your backlog and connected profile links are stored locally in your browser (<code>localStorage</code>). The optional YGP browser extension only reads your public <code>yourgamerprofile.com</code> profile directly in your browser and never sends your data to external servers.
             </p>
             <p>
               Copyright holders or platform owners may request immediate content or link removal via{' '}
@@ -410,10 +422,17 @@ export function App() {
         ) : (
           <>
             <p>
-              <strong>Must-Play Hub</strong> é um projeto independente e sem fins lucrativos. Não possui afiliação nem endosso de Metacritic, HowLongToBeat, Valve Corporation (Steam), Sony, Microsoft (Xbox), Nintendo, RetroAchievements, Your Gamer Profile ou RecompAchievements. Integração Steam via Steam Web API.
+              <strong>Must-Play Hub</strong> · Projeto open-source criado por{' '}
+              <a href="https://github.com/HunterBr2099/mustplay-hub" target="_blank" rel="noreferrer">
+                HunterBr2099 (GitHub)
+              </a>{' '}
+              · Fórmula da média combinada: <code>(Críticos + Usuários × 10) / 2</code>.
             </p>
             <p>
-              Este site não hospeda nem distribui ROMs, ISOs, BIOS ou arquivos protegidos por direitos autorais; os links são apenas informativos para lojas oficiais, emuladores e projetos open-source. Seu backlog e perfis salvos ficam armazenados apenas localmente no seu navegador (<code>localStorage</code>), sem banco de dados central.
+              Projeto independente e sem fins lucrativos. Não possui afiliação nem endosso de Metacritic, HowLongToBeat, Valve Corporation (Steam), Sony, Microsoft (Xbox), Nintendo, RetroAchievements, Your Gamer Profile ou RecompAchievements. Integração Steam via Steam Web API.
+            </p>
+            <p>
+              Este site não hospeda nem distribui ROMs, ISOs, BIOS ou arquivos protegidos por direitos autorais; os links são apenas informativos para lojas oficiais, emuladores e projetos open-source. Seu backlog e perfis salvos ficam armazenados apenas localmente no seu navegador (<code>localStorage</code>). A extensão opcional do YGP lê apenas seu perfil público em <code>yourgamerprofile.com</code> direto no navegador, sem enviar seus dados para servidores externos.
             </p>
             <p>
               Titulares de direitos autorais ou responsáveis por plataformas podem solicitar remoção imediata de qualquer conteúdo ou link pelo canal de{' '}

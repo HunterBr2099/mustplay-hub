@@ -81,6 +81,9 @@ export interface CatalogGame {
   aliases?: string[];
   year: number | null;
   genre: string;
+  developer?: string;
+  publisher?: string;
+  ptBr?: 'dubbed' | 'subtitled';
   statusNote: string;
   officialPlatforms: string;
   officialLinks: ExternalLink[];

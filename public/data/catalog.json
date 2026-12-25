@@ -199,7 +199,9 @@
       "source": "curated-legacy",
       "aliases": [
         "The Legend of Zelda: Ocarina of Time / Master Quest"
-      ]
+      ],
+      "developer": "Nintendo",
+      "publisher": "Nintendo"
     },
     {
       "id": "castlevania-symphony-of-the-night",
@@ -308,7 +310,9 @@
           "trailer": null
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Digital Eclipse",
+      "publisher": "Konami"
     },
     {
       "id": "the-legend-of-zelda-majora-s-mask",
@@ -429,7 +433,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Nintendo",
+      "publisher": "Nintendo"
     },
     {
       "id": "soulcalibur",
@@ -501,7 +507,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Namco",
+      "publisher": "Namco"
     },
     {
       "id": "splatoon-raiders",
@@ -571,7 +579,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Nintendo",
+      "publisher": "Nintendo"
     },
     {
       "id": "super-mario-odyssey",
@@ -637,7 +647,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Nintendo",
+      "publisher": "Nintendo"
     },
     {
       "id": "chrono-trigger",
@@ -773,7 +785,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "TOSE",
+      "publisher": "Square Enix"
     },
     {
       "id": "the-legend-of-zelda-breath-of-the-wild",
@@ -911,7 +925,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Nintendo",
+      "publisher": "Nintendo"
     },
     {
       "id": "super-mario-galaxy",
@@ -983,7 +999,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Nintendo",
+      "publisher": "Nintendo"
     },
     {
       "id": "the-witcher-3-wild-hunt",
@@ -1117,7 +1135,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "CD Projekt Red Studio",
+      "publisher": "CD Projekt Red Studio"
     },
     {
       "id": "metroid-prime",
@@ -1213,7 +1233,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Retro Studios",
+      "publisher": "Nintendo"
     },
     {
       "id": "half-life-alyx",
@@ -1283,7 +1305,10 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Valve Software",
+      "publisher": "Valve Software",
+      "ptBr": "subtitled"
     },
     {
       "id": "perfect-dark",
@@ -1404,7 +1429,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Rare Ltd.",
+      "publisher": "Rare Ltd."
     },
     {
       "id": "hollow-knight",
@@ -1474,7 +1501,10 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Team Cherry",
+      "publisher": "Team Cherry",
+      "ptBr": "dubbed"
     },
     {
       "id": "persona-4-golden",
@@ -1634,7 +1664,9 @@
       "source": "curated-legacy",
       "aliases": [
         "Shin Megami Tensei: Persona 4"
-      ]
+      ],
+      "developer": "Atlus",
+      "publisher": "Atlus"
     },
     {
       "id": "the-legend-of-zelda-tears-of-the-kingdom",
@@ -1741,7 +1773,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Nintendo",
+      "publisher": "Nintendo"
     },
     {
       "id": "mass-effect-2",
@@ -1837,7 +1871,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "BioWare",
+      "publisher": "Electronic Arts"
     },
     {
       "id": "xenoblade-chronicles",
@@ -1939,7 +1975,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Monster Games Inc.",
+      "publisher": "Nintendo"
     },
     {
       "id": "the-elder-scrolls-v-skyrim",
@@ -2069,7 +2107,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Bethesda Game Studios",
+      "publisher": "Bethesda Softworks"
     },
     {
       "id": "pokemon-mystery-dungeon-explorers-of-sky",
@@ -2145,7 +2185,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "ChunSoft",
+      "publisher": "Nintendo"
     },
     {
       "id": "bioshock",
@@ -2287,7 +2329,9 @@
           "trailer": null
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Irrational Games",
+      "publisher": "2K Games"
     },
     {
       "id": "the-legend-of-zelda-the-wind-waker",
@@ -2399,7 +2443,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Nintendo",
+      "publisher": "Nintendo"
     },
     {
       "id": "goldeneye-007",
@@ -2514,7 +2560,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Rare Ltd.",
+      "publisher": "Nintendo"
     },
     {
       "id": "astral-chain",
@@ -2586,7 +2634,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "PlatinumGames",
+      "publisher": "Nintendo"
     },
     {
       "id": "the-legend-of-zelda-twilight-princess",
@@ -2696,7 +2746,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Nintendo",
+      "publisher": "Nintendo"
     },
     {
       "id": "tekken-3",
@@ -2772,7 +2824,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Namco",
+      "publisher": "Namco"
     },
     {
       "id": "halo-2",
@@ -2878,7 +2932,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Bungie",
+      "publisher": "Microsoft Game Studios"
     },
     {
       "id": "littlebigplanet",
@@ -2944,7 +3000,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Media Molecule",
+      "publisher": "SCEA"
     },
     {
       "id": "persona-5",
@@ -3040,7 +3098,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Atlus",
+      "publisher": "Atlus"
     },
     {
       "id": "bayonetta-2",
@@ -3112,7 +3172,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "PlatinumGames",
+      "publisher": "Nintendo"
     },
     {
       "id": "hades-ii",
@@ -3182,7 +3244,10 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Supergiant Games",
+      "publisher": "Supergiant Games",
+      "ptBr": "subtitled"
     },
     {
       "id": "deus-ex",
@@ -3258,7 +3323,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Ion Storm",
+      "publisher": "Eidos Interactive"
     },
     {
       "id": "kingdom-hearts-ii",
@@ -3388,7 +3455,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Square Enix",
+      "publisher": "Square Enix"
     },
     {
       "id": "hollow-knight-silksong",
@@ -3454,7 +3523,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Team Cherry",
+      "publisher": "Team Cherry"
     },
     {
       "id": "call-of-duty-modern-warfare-2",
@@ -3556,7 +3627,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Infinity Ward",
+      "publisher": "Activision"
     },
     {
       "id": "crash-bandicoot-warped",
@@ -3656,7 +3729,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Naughty Dog",
+      "publisher": "SCEA"
     },
     {
       "id": "the-elder-scrolls-iv-oblivion",
@@ -3756,7 +3831,10 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Bethesda Game Studios",
+      "publisher": "2K Games",
+      "ptBr": "subtitled"
     },
     {
       "id": "omori",
@@ -3822,7 +3900,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "OMOCAT",
+      "publisher": "Playism"
     },
     {
       "id": "gears-of-war",
@@ -3952,7 +4032,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Epic Games",
+      "publisher": "Microsoft Game Studios"
     },
     {
       "id": "digimon-story-time-stranger",
@@ -4018,7 +4100,10 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Media.Vision",
+      "publisher": "Bandai Namco Games",
+      "ptBr": "subtitled"
     },
     {
       "id": "banjo-kazooie",
@@ -4107,7 +4192,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Rare Ltd.",
+      "publisher": "Nintendo"
     },
     {
       "id": "paper-mario-the-thousand-year-door",
@@ -4207,7 +4294,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Intelligent Systems",
+      "publisher": "Nintendo"
     },
     {
       "id": "tom-clancy-s-splinter-cell-chaos-theory",
@@ -4277,7 +4366,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Ubisoft Montreal",
+      "publisher": "Ubisoft"
     },
     {
       "id": "system-shock-2",
@@ -4377,7 +4468,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Irrational Games",
+      "publisher": "Looking Glass Studios"
     },
     {
       "id": "call-of-duty-4-modern-warfare",
@@ -4473,7 +4566,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Infinity Ward",
+      "publisher": "Activision"
     },
     {
       "id": "devil-may-cry-3-dante-s-awakening",
@@ -4573,7 +4668,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Capcom",
+      "publisher": "Capcom"
     },
     {
       "id": "bioshock-infinite",
@@ -4639,7 +4736,10 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Irrational Games",
+      "publisher": "2K Games",
+      "ptBr": "subtitled"
     },
     {
       "id": "dragon-ball-z-budokai-tenkaichi-3",
@@ -4715,7 +4815,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Spike",
+      "publisher": "Atari SA"
     },
     {
       "id": "street-fighter-iv",
@@ -4815,7 +4917,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Capcom",
+      "publisher": "Capcom"
     },
     {
       "id": "metaphor-refantazio",
@@ -4885,7 +4989,10 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Studio Zero",
+      "publisher": "Sega",
+      "ptBr": "subtitled"
     },
     {
       "id": "fire-emblem-three-houses",
@@ -4957,7 +5064,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Intelligent Systems",
+      "publisher": "Nintendo"
     },
     {
       "id": "super-mario-bros-wonder",
@@ -5023,7 +5132,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Nintendo",
+      "publisher": "Nintendo"
     },
     {
       "id": "devil-may-cry",
@@ -5123,7 +5234,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Capcom",
+      "publisher": "Capcom"
     },
     {
       "id": "donkey-kong-bananza",
@@ -5195,7 +5308,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Nintendo",
+      "publisher": "Nintendo"
     },
     {
       "id": "ninja-gaiden-black",
@@ -5271,7 +5386,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Team Ninja",
+      "publisher": "Tecmo"
     },
     {
       "id": "super-mario-bros-3",
@@ -5371,7 +5488,9 @@
           "trailer": null
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Nintendo",
+      "publisher": "Nintendo"
     },
     {
       "id": "final-fantasy-x",
@@ -5467,7 +5586,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "SquareSoft",
+      "publisher": "Square EA"
     },
     {
       "id": "jet-set-radio",
@@ -5561,7 +5682,9 @@
           "trailer": null
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Smilebit",
+      "publisher": "Sega"
     },
     {
       "id": "outer-wilds",
@@ -5627,7 +5750,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Mobius Digital, LLC",
+      "publisher": "Annapurna Interactive"
     },
     {
       "id": "final-fantasy-ix",
@@ -5699,7 +5824,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "SquareSoft",
+      "publisher": "Square EA"
     },
     {
       "id": "the-legend-of-zelda-a-link-between-worlds",
@@ -5765,7 +5892,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Nintendo",
+      "publisher": "Nintendo"
     },
     {
       "id": "fire-emblem-awakening",
@@ -5831,7 +5960,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Intelligent Systems",
+      "publisher": "Nintendo"
     },
     {
       "id": "world-of-goo",
@@ -5931,7 +6062,10 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "2D Boy",
+      "publisher": "2D Boy",
+      "ptBr": "subtitled"
     },
     {
       "id": "resident-evil-code-veronica",
@@ -6008,7 +6142,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "NexTech",
+      "publisher": "Capcom"
     },
     {
       "id": "pokemon-platinum",
@@ -6080,7 +6216,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Game Freak",
+      "publisher": "Nintendo"
     },
     {
       "id": "chrono-cross",
@@ -6176,7 +6314,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "SquareSoft",
+      "publisher": "Square EA"
     },
     {
       "id": "silent-hill",
@@ -6248,7 +6388,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "KCET",
+      "publisher": "Konami"
     },
     {
       "id": "grim-fandango",
@@ -6344,7 +6486,10 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "LucasArts",
+      "publisher": "LucasArts",
+      "ptBr": "dubbed"
     },
     {
       "id": "gears-of-war-2",
@@ -6416,7 +6561,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Epic Games",
+      "publisher": "Microsoft Game Studios"
     },
     {
       "id": "super-smash-bros-melee",
@@ -6488,7 +6635,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "HAL Labs",
+      "publisher": "Nintendo"
     },
     {
       "id": "grand-theft-auto-chinatown-wars",
@@ -6562,7 +6711,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Rockstar Leeds",
+      "publisher": "Rockstar Games"
     },
     {
       "id": "donkey-kong-country-tropical-freeze",
@@ -6628,7 +6779,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Retro Studios",
+      "publisher": "Nintendo"
     },
     {
       "id": "fallout-3",
@@ -6698,7 +6851,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Bethesda Game Studios",
+      "publisher": "Bethesda Softworks"
     },
     {
       "id": "super-mario-3d-world",
@@ -6798,7 +6953,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Nintendo",
+      "publisher": "Nintendo"
     },
     {
       "id": "vampire-the-masquerade-bloodlines",
@@ -6864,7 +7021,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Troika Games",
+      "publisher": "Activision"
     },
     {
       "id": "pikmin-4",
@@ -6960,7 +7119,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Nintendo",
+      "publisher": "Nintendo"
     },
     {
       "id": "super-smash-bros-brawl",
@@ -7037,7 +7198,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Game Arts",
+      "publisher": "Nintendo"
     },
     {
       "id": "hades",
@@ -7107,7 +7270,10 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Supergiant Games",
+      "publisher": "Supergiant Games",
+      "ptBr": "subtitled"
     },
     {
       "id": "the-legend-of-zelda-skyward-sword",
@@ -7211,7 +7377,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Nintendo",
+      "publisher": "Nintendo"
     },
     {
       "id": "divinity-original-sin-ii",
@@ -7401,7 +7569,10 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Larian Studios Games",
+      "publisher": "Larian Studios Games",
+      "ptBr": "subtitled"
     },
     {
       "id": "tom-clancy-s-splinter-cell-pandora-tomorrow",
@@ -7471,7 +7642,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Ubisoft Shanghai",
+      "publisher": "Ubisoft"
     },
     {
       "id": "shin-megami-tensei-persona-3-fes",
@@ -7627,7 +7800,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Atlus",
+      "publisher": "Atlus"
     },
     {
       "id": "mass-effect-3",
@@ -7723,7 +7898,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "BioWare",
+      "publisher": "Electronic Arts"
     },
     {
       "id": "ratchet-clank-up-your-arsenal",
@@ -7789,7 +7966,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Insomniac Games",
+      "publisher": "SCEA"
     },
     {
       "id": "okami",
@@ -7889,7 +8068,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Clover Studio",
+      "publisher": "Capcom"
     },
     {
       "id": "astro-bot-rescue-mission",
@@ -7955,7 +8136,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Team Asobi",
+      "publisher": "JapanStudio"
     },
     {
       "id": "mario-luigi-bowser-s-inside-story",
@@ -8051,7 +8234,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Alphadream Corporation",
+      "publisher": "Nintendo"
     },
     {
       "id": "braid",
@@ -8151,7 +8336,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Number None Inc.",
+      "publisher": "Number None Inc."
     },
     {
       "id": "final-fantasy-vii-rebirth",
@@ -8225,7 +8412,10 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Square Enix",
+      "publisher": "Square Enix",
+      "ptBr": "subtitled"
     },
     {
       "id": "viewtiful-joe",
@@ -8291,7 +8481,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Clover Studio",
+      "publisher": "Capcom"
     },
     {
       "id": "fallout-new-vegas",
@@ -8391,7 +8583,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Obsidian Entertainment",
+      "publisher": "Bethesda Softworks"
     },
     {
       "id": "dragon-age-origins",
@@ -8493,7 +8687,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "BioWare",
+      "publisher": "Electronic Arts"
     },
     {
       "id": "tom-clancy-s-splinter-cell",
@@ -8617,7 +8813,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Ubisoft Montreal",
+      "publisher": "Ubisoft"
     },
     {
       "id": "metroid-dread",
@@ -8693,7 +8891,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Mercury Steam",
+      "publisher": "Nintendo"
     },
     {
       "id": "soulcalibur-ii",
@@ -8801,7 +9001,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Namco",
+      "publisher": "Namco"
     },
     {
       "id": "spongebob-squarepants-battle-for-bikini-bottom",
@@ -8897,7 +9099,10 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Purple Lamp",
+      "publisher": "THQ Nordic",
+      "ptBr": "subtitled"
     },
     {
       "id": "yakuza-0",
@@ -8997,7 +9202,10 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Ryu ga Gotoku Studios",
+      "publisher": "Sega",
+      "ptBr": "subtitled"
     },
     {
       "id": "xenoblade-chronicles-3",
@@ -9097,7 +9305,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Monolith Soft",
+      "publisher": "Nintendo"
     },
     {
       "id": "to-the-moon",
@@ -9167,7 +9377,10 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Freebird Games",
+      "publisher": "Freebird Games",
+      "ptBr": "subtitled"
     },
     {
       "id": "skies-of-arcadia",
@@ -9263,7 +9476,9 @@
           "trailer": null
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Overworks",
+      "publisher": "Sega"
     },
     {
       "id": "dragon-quest-xi-echoes-of-an-elusive-age",
@@ -9424,7 +9639,9 @@
       "source": "curated-legacy",
       "aliases": [
         "Dragon Quest XI S: Echoes of an Elusive Age - Definitive Edition"
-      ]
+      ],
+      "developer": "Square Enix",
+      "publisher": "Nintendo"
     },
     {
       "id": "bully",
@@ -9550,7 +9767,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Rockstar Vancouver",
+      "publisher": "Rockstar Games"
     },
     {
       "id": "paper-mario",
@@ -9627,7 +9846,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Intelligent Systems",
+      "publisher": "Nintendo"
     },
     {
       "id": "pikmin-3",
@@ -9723,7 +9944,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Nintendo",
+      "publisher": "Nintendo"
     },
     {
       "id": "street-fighter-6",
@@ -9789,7 +10012,10 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Capcom",
+      "publisher": "Capcom",
+      "ptBr": "subtitled"
     },
     {
       "id": "jak-and-daxter-the-precursor-legacy",
@@ -9891,7 +10117,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Naughty Dog",
+      "publisher": "SCEA"
     },
     {
       "id": "the-legend-of-zelda-the-minish-cap",
@@ -9967,7 +10195,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Flagship",
+      "publisher": "Nintendo"
     },
     {
       "id": "hitman-blood-money",
@@ -10091,7 +10321,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Io Interactive",
+      "publisher": "Eidos Interactive"
     },
     {
       "id": "ratchet-clank-future-a-crack-in-time",
@@ -10163,7 +10395,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Insomniac Games",
+      "publisher": "SCEA"
     },
     {
       "id": "metroid-fusion",
@@ -10233,7 +10467,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Nintendo",
+      "publisher": "Nintendo"
     },
     {
       "id": "killzone-mercenary",
@@ -10299,7 +10535,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Guerilla Cambridge",
+      "publisher": "SCEA"
     },
     {
       "id": "the-house-in-fata-morgana",
@@ -10389,7 +10627,10 @@
           "trailer": null
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "HuneX",
+      "publisher": "Limited Run Games",
+      "ptBr": "subtitled"
     },
     {
       "id": "quake",
@@ -10491,7 +10732,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "id Software",
+      "publisher": "id Software"
     },
     {
       "id": "prince-of-persia-the-sands-of-time",
@@ -10563,7 +10806,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Ubisoft",
+      "publisher": "Ubisoft"
     },
     {
       "id": "eternal-darkness-sanity-s-requiem",
@@ -10635,7 +10880,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Silicon Knights",
+      "publisher": "Nintendo"
     },
     {
       "id": "celeste",
@@ -10701,7 +10948,10 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Maddy Makes Games",
+      "publisher": "Maddy Makes Games",
+      "ptBr": "subtitled"
     },
     {
       "id": "advance-wars",
@@ -10791,7 +11041,9 @@
           "trailer": null
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Intelligent Systems",
+      "publisher": "Nintendo"
     },
     {
       "id": "vagrant-story",
@@ -10868,7 +11120,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "SquareSoft",
+      "publisher": "Square EA"
     },
     {
       "id": "blue-prince",
@@ -10934,7 +11188,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Dogubomb",
+      "publisher": "Raw Fury"
     },
     {
       "id": "final-fantasy-xii",
@@ -11030,7 +11286,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Square Enix",
+      "publisher": "Square Enix"
     },
     {
       "id": "super-mario-world",
@@ -11143,7 +11401,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Nintendo R&D2",
+      "publisher": "Nintendo"
     },
     {
       "id": "undertale",
@@ -11209,7 +11469,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "tobyfox",
+      "publisher": "tobyfox"
     },
     {
       "id": "super-mario-sunshine",
@@ -11281,7 +11543,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Nintendo",
+      "publisher": "Nintendo"
     },
     {
       "id": "thief-the-dark-project",
@@ -11371,7 +11635,9 @@
           "trailer": null
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Looking Glass Studios",
+      "publisher": "Eidos Interactive"
     },
     {
       "id": "conker-s-bad-fur-day",
@@ -11472,7 +11738,9 @@
           "trailer": null
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Rare Ltd.",
+      "publisher": "Rare Ltd."
     },
     {
       "id": "medal-of-honor",
@@ -11544,7 +11812,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Dreamworks Interactive",
+      "publisher": "Electronic Arts"
     },
     {
       "id": "metroid-prime-2-echoes",
@@ -11634,7 +11904,9 @@
           "trailer": null
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Retro Studios",
+      "publisher": "Nintendo"
     },
     {
       "id": "final-fantasy-vi",
@@ -11748,7 +12020,10 @@
           "trailer": null
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "TOSE",
+      "publisher": "Nintendo",
+      "ptBr": "subtitled"
     },
     {
       "id": "rayman-legends",
@@ -11814,7 +12089,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Ubisoft Montpellier",
+      "publisher": "Ubisoft"
     },
     {
       "id": "ufo-50",
@@ -11880,7 +12157,10 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Mossmouth",
+      "publisher": "Mossmouth",
+      "ptBr": "subtitled"
     },
     {
       "id": "medal-of-honor-allied-assault",
@@ -11952,7 +12232,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "2015",
+      "publisher": "Electronic Arts"
     },
     {
       "id": "littlebigplanet-2",
@@ -12018,7 +12300,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Media Molecule",
+      "publisher": "SCEA"
     },
     {
       "id": "slay-the-princess",
@@ -12114,7 +12398,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Black Tabby Games",
+      "publisher": "Serenity Forge"
     },
     {
       "id": "i-was-a-teenage-exocolonist",
@@ -12180,7 +12466,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Northway Games",
+      "publisher": "Finji"
     },
     {
       "id": "klonoa-2-lunatea-s-veil",
@@ -12276,7 +12564,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Namco",
+      "publisher": "Namco"
     },
     {
       "id": "freespace-2",
@@ -12342,7 +12632,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Volition Inc.",
+      "publisher": "Interplay"
     },
     {
       "id": "colony-wars",
@@ -12414,7 +12706,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Psygnosis",
+      "publisher": "Psygnosis"
     },
     {
       "id": "twisted-metal-black",
@@ -12486,7 +12780,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Incognito Inc.",
+      "publisher": "SCEA"
     },
     {
       "id": "spyro-year-of-the-dragon",
@@ -12582,7 +12878,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Insomniac Games",
+      "publisher": "SCEA"
     },
     {
       "id": "tomb-raider",
@@ -12714,7 +13012,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Core Design Ltd.",
+      "publisher": "Eidos Interactive"
     },
     {
       "id": "dead-or-alive-2",
@@ -12840,7 +13140,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Team Ninja",
+      "publisher": "Tecmo"
     },
     {
       "id": "super-mario-world-2-yoshi-s-island",
@@ -12936,7 +13238,9 @@
           "trailer": null
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Nintendo",
+      "publisher": "Nintendo"
     },
     {
       "id": "star-wars-jedi-knight-dark-forces-ii",
@@ -13008,7 +13312,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "LucasArts",
+      "publisher": "LucasArts"
     },
     {
       "id": "the-longest-journey",
@@ -13074,7 +13380,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Funcom",
+      "publisher": "Funcom"
     },
     {
       "id": "killzone-2",
@@ -13146,7 +13454,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Guerrilla",
+      "publisher": "SCEA"
     },
     {
       "id": "mass-effect",
@@ -13236,7 +13546,9 @@
           "trailer": null
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "BioWare",
+      "publisher": "Microsoft Game Studios"
     },
     {
       "id": "the-operative-no-one-lives-forever",
@@ -13308,7 +13620,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Monolith Productions",
+      "publisher": "Fox Interactive"
     },
     {
       "id": "gears-of-war-3",
@@ -13380,7 +13694,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Epic Games",
+      "publisher": "Microsoft Game Studios"
     },
     {
       "id": "castlevania-aria-of-sorrow",
@@ -13470,7 +13786,9 @@
           "trailer": null
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "KCET",
+      "publisher": "Konami"
     },
     {
       "id": "no-one-lives-forever-2-a-spy-in-h-a-r-m-s-way",
@@ -13536,7 +13854,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Monolith Productions",
+      "publisher": "Sierra Entertainment"
     },
     {
       "id": "legacy-of-kain-soul-reaver",
@@ -13638,7 +13958,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Crystal Dynamics",
+      "publisher": "Eidos Interactive"
     },
     {
       "id": "golden-sun",
@@ -13710,7 +14032,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Camelot Software Planning",
+      "publisher": "Nintendo"
     },
     {
       "id": "disco-elysium",
@@ -13806,7 +14130,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "ZA/UM",
+      "publisher": "ZA/UM"
     },
     {
       "id": "castlevania-circle-of-the-moon",
@@ -13896,7 +14222,9 @@
           "trailer": null
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "KCEK",
+      "publisher": "Konami"
     },
     {
       "id": "shovel-knight",
@@ -13992,7 +14320,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Yacht Club Games",
+      "publisher": "Yacht Club Games"
     },
     {
       "id": "call-of-duty",
@@ -14058,7 +14388,10 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Infinity Ward",
+      "publisher": "Activision",
+      "ptBr": "dubbed"
     },
     {
       "id": "assassin-s-creed-ii",
@@ -14154,7 +14487,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Ubisoft Montreal",
+      "publisher": "Ubisoft"
     },
     {
       "id": "animal-well",
@@ -14220,7 +14555,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Shared Memory",
+      "publisher": "Bigmode"
     },
     {
       "id": "tom-clancy-s-ghost-recon-advanced-warfighter",
@@ -14286,7 +14623,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Ubisoft Paris",
+      "publisher": "Ubisoft"
     },
     {
       "id": "mario-luigi-superstar-saga",
@@ -14382,7 +14721,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Alphadream Corporation",
+      "publisher": "Nintendo"
     },
     {
       "id": "syphon-filter",
@@ -14454,7 +14795,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Eidetic",
+      "publisher": "989 Studios"
     },
     {
       "id": "ape-escape",
@@ -14550,7 +14893,9 @@
           "trailer": null
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "SCE Japan Studio",
+      "publisher": "SCEA"
     },
     {
       "id": "ratchet-clank-going-commando",
@@ -14646,7 +14991,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Insomniac Games",
+      "publisher": "SCEA"
     },
     {
       "id": "the-legend-of-zelda-phantom-hourglass",
@@ -14718,7 +15065,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Nintendo",
+      "publisher": "Nintendo"
     },
     {
       "id": "jack-jeanne",
@@ -14784,7 +15133,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Broccoli",
+      "publisher": "Aksys Games"
     },
     {
       "id": "advance-wars-dual-strike",
@@ -14850,7 +15201,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Intelligent Systems",
+      "publisher": "Nintendo"
     },
     {
       "id": "mina-the-hollower",
@@ -14916,7 +15269,10 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Yacht Club Games",
+      "publisher": "Yacht Club Games",
+      "ptBr": "subtitled"
     },
     {
       "id": "star-wars-rogue-leader-rogue-squadron-ii",
@@ -14982,7 +15338,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Factor 5",
+      "publisher": "LucasArts"
     },
     {
       "id": "donkey-kong-64",
@@ -15054,7 +15412,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Rare Ltd.",
+      "publisher": "Nintendo"
     },
     {
       "id": "tsukihime",
@@ -15150,7 +15510,9 @@
           "trailer": null
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Type-Moon",
+      "publisher": "Aniplex Inc."
     },
     {
       "id": "panzer-dragoon-orta",
@@ -15222,7 +15584,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Smilebit",
+      "publisher": "Sega"
     },
     {
       "id": "blast-corps",
@@ -15299,7 +15663,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Rare Ltd.",
+      "publisher": "Nintendo"
     },
     {
       "id": "the-legend-of-heroes-trails-in-the-sky-sc",
@@ -15395,7 +15761,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Falcom",
+      "publisher": "GungHo"
     },
     {
       "id": "videoverse",
@@ -15461,7 +15829,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Kinmoku",
+      "publisher": "Kinmoku"
     },
     {
       "id": "dave-the-diver",
@@ -15527,7 +15897,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "MINT ROCKET",
+      "publisher": "MINT ROCKET"
     },
     {
       "id": "mark-of-the-ninja",
@@ -15623,7 +15995,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Klei Entertainment",
+      "publisher": "Microsoft Game Studios"
     },
     {
       "id": "chained-echoes",
@@ -15689,7 +16063,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Matthias Linda",
+      "publisher": "DECK13 Spotlight"
     },
     {
       "id": "super-meat-boy",
@@ -15755,7 +16131,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Team Meat",
+      "publisher": "Team Meat"
     },
     {
       "id": "dead-space-2",
@@ -15821,7 +16199,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Visceral Games",
+      "publisher": "Electronic Arts"
     },
     {
       "id": "pikmin-2",
@@ -15941,7 +16321,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Nintendo",
+      "publisher": "Nintendo"
     },
     {
       "id": "super-mario-3d-land",
@@ -16007,7 +16389,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Nintendo",
+      "publisher": "Nintendo"
     },
     {
       "id": "the-stanley-parable",
@@ -16103,7 +16487,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Crows Crows Crows",
+      "publisher": "Crows Crows Crows"
     },
     {
       "id": "metroid-prime-3-corruption",
@@ -16175,7 +16561,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Retro Studios",
+      "publisher": "Nintendo"
     },
     {
       "id": "monster-hunter-world",
@@ -16241,7 +16629,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Capcom",
+      "publisher": "Capcom"
     },
     {
       "id": "timesplitters-2",
@@ -16307,7 +16697,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Free Radical Design",
+      "publisher": "Eidos Interactive"
     },
     {
       "id": "freedom-force",
@@ -16373,7 +16765,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Irrational Games",
+      "publisher": "Crave"
     },
     {
       "id": "and-roger",
@@ -16439,7 +16833,10 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Tearyhand studio",
+      "publisher": "Kodansha",
+      "ptBr": "subtitled"
     },
     {
       "id": "into-the-breach",
@@ -16505,7 +16902,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Subset Games",
+      "publisher": "Subset Games"
     },
     {
       "id": "sekiro-shadows-die-twice",
@@ -16571,7 +16970,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "From Software",
+      "publisher": "Activision"
     },
     {
       "id": "tekken-8",
@@ -16637,7 +17038,10 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Bandai Namco Games",
+      "publisher": "Bandai Namco Games",
+      "ptBr": "subtitled"
     },
     {
       "id": "chicory-a-colorful-tale",
@@ -16703,7 +17107,10 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "Greg Lobanov",
+      "publisher": "Finji",
+      "ptBr": "subtitled"
     },
     {
       "id": "final-fantasy-viii",
@@ -16805,7 +17212,9 @@
           }
         }
       ],
-      "source": "curated-legacy"
+      "source": "curated-legacy",
+      "developer": "SquareSoft",
+      "publisher": "Square EA"
     },
     {
       "id": "grand-theft-auto-vi",
@@ -16872,7 +17281,9 @@
           "synopsisEn": "Vice City, USA. Jason and Lucia have always known the deck is stacked against them. But when an easy score goes wrong, they find themselves on the darkest side of the sunniest place in America, in the middle of a criminal conspiracy stretching across the state of Leonida – forced to rely on each other more than ever if they want to make it out alive. [GTA VI]"
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Rockstar Games",
+      "publisher": "Rockstar Games"
     },
     {
       "id": "super-mario-galaxy-2",
@@ -16970,7 +17381,9 @@
           "synopsisEn": "Super Mario Galaxy 2, the sequel to the galaxy-hopping original game, includes the gravity-defying, physics-based exploration from the first game, but is loaded with entirely new galaxies and features to challenge players. On some stages, Mario can pair up with his dinosaur buddy Yoshi and use his tongue to grab items and spit them back at enemies. Players can also have fun with new items such as a drill that lets our hero tunnel through solid rock. [Nintendo]"
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Nintendo EAD Tokyo",
+      "publisher": "Nintendo"
     },
     {
       "id": "grand-theft-auto-iv",
@@ -17037,7 +17450,9 @@
           "synopsisEn": "[Metacritic's 2008 Xbox 360 Game of the Year; Also known as \"GTA IV\"]  What does the American Dream mean today? For Niko Belic, fresh off the boat from Europe. It's the hope he can escape his past. For his cousin, Roman, it is the vision that together they can find fortune in Liberty City, gateway to the land of opportunity. As they slip into debt and are dragged into a criminal underworld by a series of shysters, thieves and sociopaths, they discover that the reality is very different from the dream in a city that worships money and status, and is heaven for those who have them an a living nightmare for those who don't. [Rockstar Games]"
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Rockstar North",
+      "publisher": "Rockstar Games"
     },
     {
       "id": "grand-theft-auto-v",
@@ -17166,7 +17581,9 @@
           "synopsisEn": "Los Santos is a vast, sun-soaked metropolis full of self-help gurus, starlets and once-important, formerly-known-as celebrities. The city was once the envy of the Western world, but is now struggling to stay afloat in an era of economic uncertainty and reality TV. Amidst the chaos, three unique criminals plot their own chances of survival and success:  Franklin, a former street gangster in search of real opportunities and serious cheddar; Michael, a professional ex-con whose retirement is a lot less rosy than he hoped it would be; and Trevor, a violent maniac driven by the chance of a cheap high and the next big score. Quickly running out of options, the crew risks it all in a sequence of daring and dangerous heists that could set them up for life."
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Rockstar North",
+      "publisher": "Rockstar Games"
     },
     {
       "id": "tony-hawks-pro-skater-3",
@@ -17258,7 +17675,10 @@
           "trailer": null
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Neversoft Entertainment",
+      "publisher": "Activision",
+      "ptBr": "dubbed"
     },
     {
       "id": "red-dead-redemption-2",
@@ -17325,7 +17745,9 @@
           "synopsisEn": "Developed by the creators of Grand Theft Auto V and Red Dead Redemption, Red Dead Redemption 2 is an epic tale of life in America’s unforgiving heartland. The game’s vast and atmospheric world also provides the foundation for a brand new online multiplayer experience. America, 1899. The end of the Wild West era has begun. After a robbery goes badly wrong in the western town of Blackwater, Arthur Morgan and the Van der Linde gang are forced to flee. With federal agents and the best bounty hunters in the nation massing on their heels, the gang has to rob, steal and fight their way across the rugged heartland of America in order to survive. As deepening internal fissures threaten to tear the gang apart, Arthur must make a choice between his own ideals and loyalty to the gang that raised him. [Rockstar]"
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Rockstar Games",
+      "publisher": "Rockstar Games"
     },
     {
       "id": "grand-theft-auto-iii",
@@ -17510,7 +17932,9 @@
           "trailer": null
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "DMA Design",
+      "publisher": "Rockstar Games"
     },
     {
       "id": "halo-combat-evolved",
@@ -17633,7 +18057,9 @@
           "synopsisEn": "In a desperate attempt to keep a conquering alien race called the Covenant from finding Earth, you--a cybernteically enhanced soldier representing the peak of human military evolution--and a ragtag group of Marines flee to a distant uncharted system where you unexpectedly stumble across Halo, an enormous alien artifact in orbit between a gas giant and its moon. Your objective: Uncover Halo's horrible secret, and destroy mankind's nemesis - the Covenant. [Microsoft]"
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Bungie",
+      "publisher": "Microsoft Game Studios"
     },
     {
       "id": "nfl-2k1",
@@ -17700,7 +18126,9 @@
           "synopsisEn": "In the end, NFL 2K1 is a deeper, more refined version of the original game."
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Visual Concepts",
+      "publisher": "Sega"
     },
     {
       "id": "half-life-2",
@@ -17767,7 +18195,9 @@
           "synopsisEn": "[Metacritic's 2004 PC Game of the Year]  By taking the suspense, challenge and visceral charge of the original, and adding startling new realism and responsiveness, Half-Life 2 opens the door to a world where the player's presence affects everything around him, from the physical environment to the behaviors -- even the emotions -- of both friends and enemies. The player again picks up the crowbar of research scientist Gordon Freeman, who finds himself on an alien-infested Earth being picked to the bone, its resources depleted, its populace dwindling. Freeman is thrust into the unenviable role of rescuing the world from the wrong he unleashed back at Black Mesa. And a lot of people -- people he cares about -- are counting on him. [Vivendi Universal]"
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Valve Software",
+      "publisher": "VU Games"
     },
     {
       "id": "uncharted-2-among-thieves",
@@ -17859,7 +18289,9 @@
           "trailer": null
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Naughty Dog",
+      "publisher": "SCEA"
     },
     {
       "id": "resident-evil-4-2005",
@@ -17988,7 +18420,9 @@
           "synopsisEn": "Resident Evil 4 marks a new chapter in the Resident Evil series. You'll rejoin Leon S. Kennedy six years after his first mission as a rookie cop from Resident Evil 2. Now a US agent, Leon is on a top secret mission to investigate the disappearance of the president's daughter. As Leon, you must make your way to a mysterious location in Europe, where new enemies await. Take them down by using enhanced aim-and-shoot features and a new action button."
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Capcom",
+      "publisher": "Capcom"
     },
     {
       "id": "baldurs-gate-3",
@@ -18055,7 +18489,9 @@
           "synopsisEn": "An ancient evil has returned to Baldur's Gate, intent on devouring it from the inside out. The fate of Faerun lies in your hands. Alone, you may resist. But together, you can overcome. Gather your party and return to the Forgotten Realms in a tale of fellowship and betrayal, sacrifice and survival, and the lure of absolute power. Mysterious abilities are awakening inside you, drawn from a mind flayer parasite planted in your brain. Resist, and turn darkness against itself. Or embrace corruption, and become ultimate evil."
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Larian Studios Games",
+      "publisher": "Larian Studios Games"
     },
     {
       "id": "elden-ring",
@@ -18156,7 +18592,9 @@
       "source": "metacritic-sync",
       "aliases": [
         "Elden Ring: Tarnished Edition"
-      ]
+      ],
+      "developer": "From Software",
+      "publisher": "Bandai Namco Games"
     },
     {
       "id": "half-life",
@@ -18304,7 +18742,10 @@
           "synopsisEn": "Half-Life combines great storytelling in the tradition of Stephen King with intense action and advanced technology to create a frighteningly realistic world where players need to think smart to survive. Half-Life has won more than 50 Game of the Year awards from publications around the world, and was named 'Best PC Game Ever' in PC Gamer's November 1999 issue. [Sierra]"
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Valve Software",
+      "publisher": "Sierra On-Line",
+      "ptBr": "subtitled"
     },
     {
       "id": "gran-turismo",
@@ -18371,7 +18812,9 @@
           "synopsisEn": "With authentic cars, courses, and car physics, Gran Turismo 4 adds an even more realistic racing simulation to the series. The characteristics of each car take into account weight, speed, friction, and more to deliver realistic handling. Test-drive new vehicles in courses located in various sites, such as Nurburgring Nordschleife, New York City, the Grand Canyon, and Tsukuba Circuit. The PSP version of Gran Turismo 4 lets you race against your friends via wireless network."
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Polyphony Digital",
+      "publisher": "SCEA"
     },
     {
       "id": "metal-gear-solid-2-sons-of-liberty",
@@ -18513,7 +18956,9 @@
           "trailer": null
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "KCEJ",
+      "publisher": "Konami"
     },
     {
       "id": "baldurs-gate-ii-shadows-of-amn",
@@ -18580,7 +19025,9 @@
           "synopsisEn": "An epic continuation of the story that began in \"Baldur's Gate,\" this RPG is set along the southern portion of the Sword Coast, a detailed and rich area of the Forgotten Realms called Amn. It features 300 spells and 130-plus monster types compared to only 130 spells and 60 monster types in Baldur's Gate. [Interplay]"
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "BioWare",
+      "publisher": "Interplay"
     },
     {
       "id": "grand-theft-auto-san-andreas",
@@ -18765,7 +19212,9 @@
           "trailer": null
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Rockstar North",
+      "publisher": "Rockstar Games"
     },
     {
       "id": "grand-theft-auto-vice-city",
@@ -18888,7 +19337,9 @@
           "trailer": null
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Rockstar North",
+      "publisher": "Rockstar Games"
     },
     {
       "id": "gran-turismo-3-a-spec",
@@ -18955,7 +19406,9 @@
           "synopsisEn": "With the addition of two new courses (a downtown Tokyo circuit and the Monte Carlo Grand Prix course), an impressive range of cars (from Vipers to Cooper Minis), and a soundtrack featuring everything from Lenny Kravitz to Jimi Hendrix, this highly anticipated title is finally ready to be driven."
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Polyphony Digital",
+      "publisher": "SCEA"
     },
     {
       "id": "the-legend-of-zelda-a-link-to-the-past-four-swords",
@@ -19047,7 +19500,9 @@
           "trailer": null
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Nintendo",
+      "publisher": "Nintendo"
     },
     {
       "id": "the-last-of-us",
@@ -19170,7 +19625,10 @@
           "trailer": null
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Naughty Dog",
+      "publisher": "SCEA",
+      "ptBr": "dubbed"
     },
     {
       "id": "madden-nfl-2003",
@@ -19237,7 +19695,9 @@
           "synopsisEn": "Take Your Game Online: Access an online community where you can meet, chat, and play head-to-head against other gamers. Audio Dream Team: Dynamic play-by-play and analysis by Madden and Michaels. All-New Mini-camp: Hop on John Madden's Cruiser Tour Bus and travel to all NFL cities to complete skilled tasks. Create-A-Playbook: Customize receiver routes, player formations, and your team's entire playbook. Deepest Franchise Mode Ever: Play 30 years of Franchise mode and draft players each season with tips from your scouts. [EA Sports]"
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "EA Sports",
+      "publisher": "EA Sports"
     },
     {
       "id": "red-dead-redemption",
@@ -19329,7 +19789,10 @@
           "trailer": null
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Rockstar San Diego",
+      "publisher": "Rockstar San Diego",
+      "ptBr": "dubbed"
     },
     {
       "id": "portal-2",
@@ -19396,7 +19859,9 @@
           "synopsisEn": "Valve is working on a full-length sequel to its award-winning, mind-bending puzzle action game for the Xbox 360 and PC."
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Valve Software",
+      "publisher": "Valve Software"
     },
     {
       "id": "astro-bot",
@@ -19463,7 +19928,9 @@
           "synopsisEn": "When the PS5 mothership is attacked by ASTRO’s long-standing galactic nemesis, scrambling its wires and scattering the crew throughout space, only ASTRO can make things right. Setting off on his biggest mission yet, he needs your help to rescue the stranded crew and rebuild the mothership. Make the most of ASTRO’s new power-ups, handcrafted to level up your immersion: from springy punches and rockets all the way to a giant sponge! Buckle up for some epic PlayStation camaraderie, join forces with your favourite PlayStation icons and show the universe that small is mighty in this fresh new ASTRO adventure, exclusive to PS5 consoles."
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Team Asobi",
+      "publisher": "Sony Interactive Entertainment"
     },
     {
       "id": "god-of-war",
@@ -19561,7 +20028,9 @@
           "synopsisEn": "His vengeance against the gods of Olympus far behind him, Kratos now lives as a man in the lands of Norse Gods and monsters. It is in this harsh, unforgiving world that he must fight to survive… and teach his son to do the same. As mentor and protector to a son determined to earn his respect, Kratos is faced with an unexpected opportunity to master the rage that has long defined him. Questioning the dark lineage he’s passed on to his son, he hopes to make amends for the shortcomings of his past. Set within the untamed forests, mountains, and realms of Norse lore, God of War features a distinctly new setting with its own pantheon of creatures, monsters, and gods. [Playstation.com]"
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "SCE Santa Monica",
+      "publisher": "Sony Interactive Entertainment"
     },
     {
       "id": "tony-hawks-pro-skater-4",
@@ -19653,7 +20122,10 @@
           "trailer": null
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Neversoft Entertainment",
+      "publisher": "Activision",
+      "ptBr": "dubbed"
     },
     {
       "id": "madden-nfl-2002",
@@ -19720,7 +20192,9 @@
           "synopsisEn": "The industry football standard returns featuring the Houston Texans, new player face and body technology, the ability to create your own team with custom helmets, uniforms, and stadiums, and a new training mode that let's you learn from Madden, the master himself."
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "EA Sports",
+      "publisher": "EA Sports"
     },
     {
       "id": "batman-arkham-city",
@@ -19818,7 +20292,9 @@
           "synopsisEn": "Developed by Rocksteady Studios, Batman: Arkham City builds upon the intense, atmospheric foundation of Batman: Arkham Asylum, sending players soaring into Arkham City, the new maximum security \"home\" for all of Gotham City's thugs, gangsters and insane criminal masterminds. Set inside the heavily fortified walls of a sprawling district in the heart of Gotham City, this highly anticipated sequel introduces a brand-new story that draws together a new all-star cast of classic characters and murderous villains from the Batman universe, as well as a vast range of new and enhanced gameplay features to deliver the ultimate experience as the Dark Knight."
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Rocksteady Studios",
+      "publisher": "Warner Bros. Interactive Entertainment"
     },
     {
       "id": "madden-nfl-2004",
@@ -19885,7 +20361,9 @@
           "synopsisEn": "[Metacritic's 2003 Playstation 2 Game of the Year] Key Features for 2004 include New Playmaker Control - Make pre-snap adjustments to your receiver routes, direct receiver routes during a scramble, direct blocking down field during a run, or read and react to the offense to deliver a crushing tackle; New Owner Mode - Hire your own staff, set your team's ticket prices, build your own stadium, reward key players with signing bonuses and boost player attributes in Mini-Camp drills; Most Realistic NFL Playbooks Ever -  Tons of new trick plays, multiple formation variations, and the deepest NFL playbooks from all 32 officially licensed Coaches Club Head Coaches; New Animations and Enhancements - New QB scramble transitions to improve throwing on the run, stumbles, open field blocks, whirlwind defensive reaction moves, sideline wrap tackles, and out of bound pushes. [Electronic Arts]"
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "EA Tiburon",
+      "publisher": "EA Sports"
     },
     {
       "id": "sid-meiers-civilization-ii",
@@ -19983,7 +20461,9 @@
           "synopsisEn": "An empire-building turn-based strategy game. The game starts at the Old Stone Age in 4000 BC. Your tribe begins with a Settlers unit and has no knowledge about the surrounding area. As you found new cities and explore the surroundings, you may find hostile barbarians, villages, and other competing cultures. [Civ Fantatics' Center]"
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "MPS Labs",
+      "publisher": "MicroProse"
     },
     {
       "id": "halo-3",
@@ -20081,7 +20561,9 @@
           "synopsisEn": "Halo 3 is the third game in the Halo Trilogy and provides the thrilling conclusion to the events begun in \"Halo: Combat Evolved.\" Halo 3 picks up where \"Halo 2\" left off. The Master Chief is returning to Earth to finish the fight. The Covenant occupation of Earth has uncovered a massive and ancient object beneath the African sands - an object who's secrets have yet to be revealed. Earth's forces are battered and beaten. The Master Chief's AI companion Cortana is still trapped in the clutches of the Gravemind - a horrifying Flood intelligence, and a civil war is raging in the heart of the Covenant. This is how the world ends... [Bungie]"
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Bungie",
+      "publisher": "Microsoft Game Studios"
     },
     {
       "id": "metal-gear-solid",
@@ -20229,7 +20711,9 @@
           "synopsisEn": "You are Snake, a government agent on a mission to regain control of a secret nuclear weapons base from terrorist hands. Lightly armed and facing an army of foes, Snake must avoid firefights in order to survive. If Snake can locate them he can utilize advanced hardware, ranging from silenced pistols to ground-to-air missiles. Enemies react to sight and sound - so stay quiet and stay in the shadows. State-of-the-art graphics: textures, transparencies, models and explosions. Taut, gripping story with multiple endings - a truly cinematic experience."
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "KCEJ",
+      "publisher": "Konami"
     },
     {
       "id": "god-of-war-ragnarok",
@@ -20327,7 +20811,9 @@
           "synopsisEn": "The freezing winds of Fimbulwinter have come to Midgard, making survival for Kratos, Atreus, and Mimir in the Norse wilds even more challenging than before.  Kratos, still bearing the knowledge of his past mistakes, wants to spare Atreus the bloody lessons he learned from his conflict with gods. He wants to keep his son safe, above all, and their confrontation with Baldur has vindicated the belief that only tragedy will come from further entanglements with the Aesir. Together, Kratos and Atreus will have to make a choice about which path they will take. Whatever they choose will define the fate of all those living in the Nine Realms as Ragnarok approaches. Whatever your choice of combat strategy, the enemies that await in God of War Ragnarök will be ready. The realms have grown harsher, and a whole host of new creatures from across Norse mythology will test your skills. God of War Ragnarök will take you to the previously unreachable Vanaheim, Svartalfheim, and Asgard - as well as to new areas from locations featured in the last game. Exploring the realms will take you everywhere from verdant, otherworldly jungles to intricate subterranean mining networks. This next installment in the series will bring you a more diverse, beautiful, and mysterious variety of locations than in any other God of War game."
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "SCE Santa Monica",
+      "publisher": "PlayStation Studios"
     },
     {
       "id": "burnout-3-takedown",
@@ -20394,7 +20880,9 @@
           "synopsisEn": "Burnout 3 takes the hit series even further, now featuring a unique \"crash and burn\" racing concept and a one-of-a-kind special effects engine that delivers spectacular visuals. The intensity heats up as players race, and often crash, their way through oncoming traffic in an attempt to claim the top spot. Boasting multiple single-player, multiplayer and online crash and race modes, Burnout 3 offers players the opportunity to race through busy city streets and be rewarded for taking risks that result in heart-pounding action and electrifying crashes. [Electronic Arts]"
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Criterion Games",
+      "publisher": "EA Games"
     },
     {
       "id": "diablo",
@@ -20492,7 +20980,9 @@
           "synopsisEn": "The kingdom of Khandaras has fallen into chaos. An unknown force of evil has swept across the land. Plunging it nto civil war and terrorizing the populace. A mad king, his missing son, and a mysterious archbishop are all pieces to the puzzle that faces you. You have journeyed to the source of the evil. The town of Tristram. Now inhabited by only a handful of survivors. The catherdal there is buildt over the ruins of an ancient monastary, and now eerie lights and sounds are heard echoing through its abandoned halls. Perhaps the answer lies withing the remains of a forgotten past... Diablo invites you to enter a world of dark gothic fantasy. Play as a brave warrior, cunning rogue or mysterious sorceror. As you venture deeper into the labyrinth, you'll discover weapons, armor, and magical treasures, and develop your character's skills and abilities. [Blizzard]"
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Blizzard Entertainment",
+      "publisher": "Blizzard Entertainment"
     },
     {
       "id": "metal-gear-solid-4-guns-of-the-patriots",
@@ -20584,7 +21074,9 @@
           "trailer": null
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Kojima Productions",
+      "publisher": "Konami"
     },
     {
       "id": "star-wars-knights-of-the-old-republic",
@@ -20713,7 +21205,9 @@
           "synopsisEn": "Long before the Galactic Civil War, an epic drama begins.  Engage in this saga set in the Golden Age of the Republic--over 4,000 years before the first Star Wars film, when both Jedi and Sith number in the thousands.  With the Galaxy reeling from a recent conflict with the Dark Lords, the ongoing battle between the Jedi and the Sith rages on.  It's up to guide your customizable and evolving characters through ten different worlds, fast-paced minigames, and locations including a Sith world, the Wookie homeworld, and the Jedi Academy.  Your actions determine the outcome of this colossal galactic war--and your destiny as a Jedi."
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "BioWare",
+      "publisher": "LucasArts"
     },
     {
       "id": "sid-meiers-civilization-iv",
@@ -20780,7 +21274,9 @@
           "synopsisEn": "Faster-Paced Fun - Gameplay has been streamlined for a tighter, faster, and more compelling experience.Greater Accessibility and Ease of Play - An easy-to-use interface will be immediately familiar to RTS and action game players, and newcomers to the series will be able to jump in and play. Tech Tree - Flexible Tech tree allows players more strategic choices for developing their civilizations along unique paths. More Civs, Units, and Improvements to enhance and grow your empire. Multiplayer -LAN, Internet, PBEM, and Persistent Turn-Based Server (PTBS) offer players all-new strategies and ways to play when competing or cooperating with live opponents. Team Play - Whether playing multiplayer or single player, team play offers a new way of setting locked alliances that result in shared wonder effects, visibility, unit trading, and shared territory that delivers a plethora of new strategic and tactical options. Civ IV comes to life! - Beautiful 3D world with dozens of fully animated units (including culturally unique units), and totally customizable armies. Cities and wonders will appear on the map. Wonder movies are back! [2K Games]"
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Firaxis Games",
+      "publisher": "2K Games"
     },
     {
       "id": "super-mario-64",
@@ -20903,7 +21399,9 @@
           "trailer": null
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Nintendo",
+      "publisher": "Nintendo"
     },
     {
       "id": "virtua-fighter-4",
@@ -21004,7 +21502,9 @@
       "source": "metacritic-sync",
       "aliases": [
         "Virtua Fighter 4: Evolution"
-      ]
+      ],
+      "developer": "Sega AM2",
+      "publisher": "Sega"
     },
     {
       "id": "company-of-heroes",
@@ -21102,7 +21602,9 @@
           "synopsisEn": "A real-time strategy game set in World War II, Company of Heroes brings to life, in full cinematic detail, the greatest war mankind has ever known. Company of Heroes is built on Relic's next-generation Essence Engine and also utilizes the Havok Physics engine, delivering cinematic visual detail in a world completely driven by realistic physics. Gamers will experience the journey of the brave men of Able Company in a deep single-player campaign that begins with the invasion of Normandy through their fight across Europe, all set against the most dynamic battlefield ever seen in a game. Company of Heroes' completely destructable environment means no two battles ever play out in the same way. Advanced squad AI delivers startling new realism and responsiveness, bringing soldiers to life as they interact with the environment and execute advanced squad tactics to eliminate the opposition forces. [THQ]"
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Relic Entertainment",
+      "publisher": "THQ"
     },
     {
       "id": "gran-turismo-2",
@@ -21200,7 +21702,9 @@
           "synopsisEn": "The world's most advanced racing game returns with thunderous new features."
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Polyphony Digital",
+      "publisher": "SCEA"
     },
     {
       "id": "the-last-of-us-part-ii",
@@ -21298,7 +21802,9 @@
           "synopsisEn": "Play the winner of over 300 Game of the Year awards, now remastered for the PlayStation5 console. \r\n\r\nExperience for the first time or relive Ellie and Abby's story with graphical enhancements, new gameplay modes like the roguelike survival experience No Return, full DualSense wireless controller integration, and more."
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Naughty Dog",
+      "publisher": "Sony Interactive Entertainment"
     },
     {
       "id": "pac-man-championship-edition-dx",
@@ -21396,7 +21902,9 @@
           "synopsisEn": "PAC-MAN Championship Edition DX continues to uphold NAMCO BANDAI's tradition of enhancing a classic franchise for today's gamer. Building upon PAC-MAN Championship Edition’s original six courses, the new game features more than 100 varied and mind-boggling mazes to navigate. Several new modes will also be available to test a player's pellet-munching aptitude. In Time Attack Mode, players will vie for the quickest clear time. Fulfill a series of objectives in Mission Mode or compete to devour the most number of ghosts gobbled in Ghost Mode."
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Namco Bandai Games",
+      "publisher": "Namco Bandai Games"
     },
     {
       "id": "unreal-tournament-2004",
@@ -21463,7 +21971,9 @@
           "synopsisEn": "Reload, rev up and ride out. The new Tournament is faster, higher and meaner. Land and air based vehicles take combat to a new level; while an arsenal of new weaponry, daunting arenas and battlefields and the challenge of the Assault and Onslaught modes make the gladiator blood sport of the future a brand new experience. Buckle up; it?s gonna be one hell of a ride!  [Atari]"
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Epic Games",
+      "publisher": "Atari SA"
     },
     {
       "id": "god-of-war-ii",
@@ -21561,7 +22071,9 @@
           "synopsisEn": "[Metacritic's 2007 PS2 Game of the Year]  God of War saw Kratos, a mortal warrior, set upon an epic quest to dethrone a God. But his journey did not end there. In God of War II, Kratos sits atop his Olympus throne, as the new God of War – far more ruthless than Ares ever was. To end his continued torment, Kratos must journey to the far reaches of the earth and defeat untold horrors and alter that which no mortal, or god has ever changed, his fate. God of War II sets an epic stage for a devastating mythological war to end all wars. In God of War II, players retake the role of Kratos. Armed with the deadly blades and blistering rage, players are aided by new breath-taking magic and new brutal combat moves. The journey takes them through vividly striking environments where they are faced with a labyrinth of challenging puzzles and mini-games intricately woven into the story. The violent world of Greek mythology comes to life in gory detail as Kratos encounters new mythical characters, and compete in epic boss battles in his quest. [SCEA]"
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "SCE Santa Monica",
+      "publisher": "SCEA"
     },
     {
       "id": "starcraft-ii-wings-of-liberty",
@@ -21628,7 +22140,9 @@
           "synopsisEn": "StarCraft II continues the epic saga of the Protoss, Terran, and Zerg. These three distinct and powerful races clash once again in the fast-paced real-time strategy sequel to the legendary original, StarCraft. Legions of veteran, upgraded, and brand-new unit types do battle across the galaxy, as each faction struggles for survival. Featuring a unique single-player campaign that picks up where StarCraft: Brood War left off, StarCraft II presents a cast of new heroes and familiar faces in an edgy sci-fi story filled with adventure and intrigue. In addition, Blizzard again offers unparalleled online play through Battle.net, the company's world-renowned gaming service, with several enhancements and new features to make StarCraft II the ultimate competitive real-time strategy game. Features fast-paced, hard-hitting, tightly balanced competitive real-time strategy gameplay that recaptures and improves on the magic of the original game. New units and gameplay mechanics further distinguish each race. Vibrant new 3D-graphics engine with support for dazzling visual effects and massive unit and army sizes. Full map-making and scripting tools to give players incredible freedom in customizing and personalizing their gameplay experience. [Blizzard]"
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Blizzard Entertainment",
+      "publisher": "Blizzard Entertainment"
     },
     {
       "id": "ssx-2000",
@@ -21695,7 +22209,9 @@
           "synopsisEn": "Remember when snowboard sims used to suck?  The times have truly changed with the monster speed, detailed tracks and super-fast frame rates of EA's first extreme sports game for the PS2."
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "EA Sports Big",
+      "publisher": "EA Sports Big"
     },
     {
       "id": "minecraft",
@@ -21979,7 +22495,9 @@
           "synopsisEn": "The game involves players creating and destroying various types of blocks in a three dimensional environment. The player takes an avatar that can destroy or create blocks, forming fantastic structures, creations and artwork across the various multiplayer servers in multiple game modes."
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Mojang AB",
+      "publisher": "Mojang AB"
     },
     {
       "id": "homeworld",
@@ -22071,7 +22589,9 @@
           "trailer": null
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Relic Entertainment",
+      "publisher": "Sierra On-Line"
     },
     {
       "id": "quake-iii-arena-1999",
@@ -22138,7 +22658,9 @@
           "synopsisEn": "Quake III Arena offers a complete deathmatch experience. The game features new 3D arenas, weapons, and character models."
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Raster",
+      "publisher": "Sega"
     },
     {
       "id": "ssx-3",
@@ -22205,7 +22727,9 @@
           "synopsisEn": "Embark on the ultimate adventure and conquer the mountain with SSX 3. Life begins at the summit where a wide-open mountain awaits you -- board it, explore it, and beat it. Featuring all-new freestyle events and race courses, jaw-dropping tricks, and a cast of cool, customizable characters, SSX 3 is yours to conquer. Redefine the boundaries what you do and what you earn, and go anywhere gravity takes you with SSX 3!  [Electronic Arts]"
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "EA Canada",
+      "publisher": "EA Sports Big"
     },
     {
       "id": "pro-evolution-soccer-2",
@@ -22272,7 +22796,9 @@
           "synopsisEn": "North America, the wait is over. Experience the most realistic virtual recreation of the sport to date. Life-like player models, staggeringly realistic animations, and renowned gameplay bring a soccer experience that can't be beat. This critically acclaimed title is the must have soccer game of the year. Find out what you've been missing. Create your own dream team in the Master League. [Konami]"
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "KCET",
+      "publisher": "Konami"
     },
     {
       "id": "metal-gear-solid-v-the-phantom-pain",
@@ -22339,7 +22865,9 @@
           "synopsisEn": "Following the prologue METAL GEAR SOLID V: GROUND ZEROES, METAL GEAR SOLID V: THE PHANTOM PAIN concludes the METAL GEAR SOLID V experience by following the story of the protagonist of the series, Big Boss (a.k.a. Snake). The METAL GEAR SOLID V experience is Creator and Director Hideo Kojima's first time incorporating open world gameplay to the groundbreaking METAL GEAR franchise."
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Kojima Productions",
+      "publisher": "Konami"
     },
     {
       "id": "mario-kart-super-circuit",
@@ -22406,7 +22934,9 @@
           "synopsisEn": "Whoever hands out driver's licenses in the Mushroom Kingdom is about to be in some serious trouble.  Classic Mario Kart action is back once again, this time in a colorful, lightning-fast game that you can take anywhere.  Mario, Luigi, Peach, Toad, Wario, Yoshi, and Bowser are all tearing up the track, tossing Koopa Shells and laying banana peels along the way. Mario Kart: Super Circuit puts your driving skills to the test on 40 tracks, each littered with wild weapons and obstacles.  Four players can compete in Mario Kart: Super Circuit using only one Game Pak.  If each player has a copy of the game, bonus features and new modes of play become available."
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Intelligent Systems",
+      "publisher": "Nintendo"
     },
     {
       "id": "rock-band-3",
@@ -22473,7 +23003,9 @@
           "synopsisEn": "Rock Band returns with another iteration of the popular music game featuring new songs and instruments."
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Harmonix Music Systems",
+      "publisher": "MTV Games"
     },
     {
       "id": "nba-2k1",
@@ -22540,7 +23072,9 @@
           "synopsisEn": "Visual Concepts has tweaked and buffed out the annoying gameplay traits that plagued its original hoops game, and the result is a highly polished product."
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Visual Concepts",
+      "publisher": "Sega"
     },
     {
       "id": "uncharted-4-a-thiefs-end",
@@ -22607,7 +23141,9 @@
           "synopsisEn": "Set 3 years after the events of Uncharted 3, Nathan Drake has apparently left the world of fortune hunting behind. However, it doesn’t take long for adventure to come calling when Drake’s brother, Sam, re-emerges asking for his help to save his own life and offering an adventure Drake cannot resist. On the hunt for Captain Henry Avery’s long-lost treasure, Sam and Drake embark on a journey to find Libertalia, the pirate utopia deep in the forests of Madagascar. Uncharted 4: A Thief’s End takes players around the globe, through jungle isles, urban cities and snow-capped peaks on the search for Avery’s fortune. [Naughty Dog]"
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Naughty Dog",
+      "publisher": "Sony Interactive Entertainment"
     },
     {
       "id": "super-smash-bros-ultimate",
@@ -22674,7 +23210,9 @@
           "synopsisEn": "Inklings from the Splatoon series, as well as returning Smash characters like Mario and Link will be making appearances in this classic Nintendo franchise's Switch debut. Faster combat, new items, new attacks, new defensive options, and more will keep the battle raging whether you’re at home or on the go."
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Nintendo",
+      "publisher": "Nintendo"
     },
     {
       "id": "wipeout-xl",
@@ -22741,7 +23279,9 @@
           "synopsisEn": "The game moves incredibly well, and looks fantastic in the process."
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Psygnosis",
+      "publisher": "SCEA"
     },
     {
       "id": "resident-evil-2",
@@ -22901,7 +23441,9 @@
           "synopsisEn": "In Resident Evil 2, the classic action, tense exploration, and puzzle solving gameplay that defined the Resident Evil series returns. Players join rookie police officer Leon Kennedy and college student Claire Redfield, who are thrust together by a disastrous outbreak in Raccoon City that transformed its population into deadly zombies. Both Leon and Claire have their own separate playable campaigns, allowing players to see the story from both characters’ perspectives. The fate of these two fan favorite characters is in players hands as they work together to survive and get to the bottom of what is behind the terrifying attack on the city. Will they make it out alive?"
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Capcom R&D Division 1",
+      "publisher": "Capcom"
     },
     {
       "id": "inside",
@@ -22999,7 +23541,9 @@
           "synopsisEn": "Hunted and alone, a boy finds himself drawn into the center of a dark project. The second game from Limbo developer Playdead."
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "PLAYDEAD",
+      "publisher": "PLAYDEAD"
     },
     {
       "id": "world-of-warcraft",
@@ -23066,7 +23610,9 @@
           "synopsisEn": "Four years have passed since the aftermath of Warcraft III: Reign of Chaos, and a great tension now smolders throughout the ravaged world of Azeroth. As the battle-worn races begin to rebuild their shattered kingdoms, new threats, both ancient and ominous, arise to plague the world once again. World of Warcraft is an online role-playing experience set in the award-winning Warcraft universe. Players assume the roles of Warcraft heroes as they explore, adventure, and quest across a vast world. Being \"Massively Multiplayer,\" World of Warcraft allows thousands of players to interact within the same world. Whether adventuring together or fighting against each other in epic battles, players will form friendships, forge alliances, and compete with enemies for power and glory. A dedicated live team will create a constant stream of new adventures to undertake, lands to explore, and monsters to vanquish. This content ensures that the game will never be the same from month to month, and will continue to offer new challenges and adventures for years to come. [Blizzard Entertainment]"
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Blizzard Entertainment",
+      "publisher": "Blizzard Entertainment"
     },
     {
       "id": "world-soccer-winning-eleven-7-international",
@@ -23133,7 +23679,9 @@
           "synopsisEn": "Winning Eleven 7 International features 100 teams, 21 stadiums, new player models and key additions to the Master League. Winning Eleven 7 also utilizes a custom designed engine that allows for great flexibility and customization. Upon entering a match, players will find incredibly masterful gameplay, beautifully rendered stadiums and picture-perfect player models. While on the field, players will experience true-to-life gameplay, with carefully tuned A.I., realistic pace and balance. [Konami]"
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "KCET",
+      "publisher": "Konami"
     },
     {
       "id": "flipnote-studio",
@@ -23200,7 +23748,9 @@
           "synopsisEn": "[DSiWare]  Let your inner artist loose with Flipnote Studio, an easy to use and surprisingly powerful animation application. Create Flipnotes by using the stylus to write letters and draw pictures, capture sounds using the microphone, and even insert photos captured with the Nintendo DSi Camera. Save a Flipnote with multiple pages that run successively and you've just made an animated Flipnote that works like a flip book! And if you feel like sharing your masterpiece, send it to your Flipnote friends or, if you are a registered Hatena.com user, release it via Flipnote Hatena, an online service run by Japanese Web-service provider Hatena. With such a large set of tools available, you’ll quickly find that there are many ways to enjoy Flipnote Studio. [Nintendo]"
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Nintendo",
+      "publisher": "Nintendo"
     },
     {
       "id": "clair-obscur-expedition-33",
@@ -23267,7 +23817,9 @@
           "synopsisEn": "Once a year, the Paintress wakes and paints upon her monolith. Paints her cursed number. And everyone of that age turns to smoke and fades away. Year by year, that number ticks down and more of us are erased. Tomorrow she’ll wake and paint “33.” And tomorrow we depart on our final mission - Destroy the Paintress, so she can never paint death again. We are Expedition 33. Clair Obscur: Expedition 33 is a turn-based RPG with unique real-time mechanics, making battles more immersive and addictive than ever. Explore a fantasy world inspired by Belle Époque France in which you battle devastating enemies. In this evolution of JRPGs, real-time actions enhance the heart of turn-based combat. Craft unique builds for your Expeditioners that fit your playstyle via gear, stats, skills, and character synergies. Open an active dimension in combat - dodge, parry, and counter in real time, chain combos by mastering attack rhythms, and target enemy weak points using a free aim system. With only one year left to live, join Gustave, Maelle, and their fellow Expeditioners as they embark upon a desperate quest to break the Paintress’ cycle of death. Follow the trail of previous expeditions and discover their fate. Get to know the members of Expedition 33 as they learn to work together against impossible odds. Explore an enchanting realm populated by surreal adversaries. Wander through breathtaking landscapes, from the Island of Visages to the Forgotten Battlefield, discovering secrets and hidden quests along the way. Find allies of fortune in creatures of legend. Recruit special companions to access new travel methods and discover secret areas in the World Map."
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Sandfall Interactive",
+      "publisher": "Kepler Interactive"
     },
     {
       "id": "forza-horizon-4",
@@ -23365,7 +23917,9 @@
           "synopsisEn": "For the first time in the racing and driving genre, experience dynamic seasons in a shared open-world. Explore beautiful scenery, collect over 450 cars, and become a Horizon Superstar in historic Britain."
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Playground Games",
+      "publisher": "Microsoft Game Studios"
     },
     {
       "id": "god-of-war-iii",
@@ -23457,7 +24011,9 @@
           "trailer": null
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "SCE Santa Monica",
+      "publisher": "SCEA"
     },
     {
       "id": "nhl-2002",
@@ -23524,7 +24080,9 @@
           "synopsisEn": "The PlayStation 2 version features include Career Mode, allowing you to compete for the Stanley Cup for 10 consecutive years and build a true hockey dynasty. Also included are Quick Game, Season, Playoffs, Shootout, and Tournament modes.  [EA Sports]"
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "EA Sports",
+      "publisher": "Electronic Arts"
     },
     {
       "id": "nfl-2k3",
@@ -23591,7 +24149,9 @@
           "synopsisEn": "NFL 2K3 upgrades Sega Sports' football series with realistic player animations, play-calling intelligence, and an on-the-fly audible system. With Franchise mode, you get total team control as player, coach, and general manager. A new ESPN broadcast system lets you review all the highlights from your games. Now you can track the best players, make the smartest trades, and build the most dominant team in the league. NFL 2K3 also brings you closer to the action with updated rosters and authentic stadiums."
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Visual Concepts",
+      "publisher": "Sega"
     },
     {
       "id": "ssx-tricky",
@@ -23658,7 +24218,9 @@
           "synopsisEn": "Second-generation rider physics provide more in-air and on-snow user control. Compete in the World Circuit, go head-to-head in the unique Showoff (trick) versions of nine courses on the World Circuit, or just kick it in Free Ride. New Garibaldi and Alaska courses let you get more vertical and catch more air, while all the original courses have some new surprises. [Electronic Arts]"
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "EA Canada",
+      "publisher": "EA Sports Big"
     },
     {
       "id": "uncharted-3-drakes-deception",
@@ -23750,7 +24312,9 @@
           "trailer": null
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Naughty Dog",
+      "publisher": "SCEA"
     },
     {
       "id": "rock-band",
@@ -23848,7 +24412,9 @@
           "synopsisEn": "Play together in your living room or across the world! Rock Band offers deep online functionality, allowing players to rock together whether they’re in Rhode Island or Reykjavik. Major record labels and leading music publishers have signed on to provide unrivaled access to master recordings and legendary rock artists – from punk, metal and alternative to classic and southern rock. Rock Band ships with 45 fearsome tracks from artists like Bon Jovi and The Ramones to Black Sabbath and Stone Temple Pilots. Full support for downloadable content delivers never-ending challenges. New content will be available every week. Download full albums for play with Rock Band including the iconic rock album 'Who's Next' by The Who. Metallica has signed on to offer several tracks as digitally-distributed game levels for Rock Band as well as \"Enter Sandman\" for the Rock Band ship disc. Create your own rock avatar! Mold a unique rocker using Rock Band's character creator. Chose from gender, body shape, face, hair, clothes, tattoos and signature moves. Don't forget to pick your specialized rockin’ instrument. Drumming in the spotlight! Showcase a real drum solo with Rock Band's freestyle drum fill windows featured in each song. Break out your own rhythm and style as anything goes! Vocalists can bring the crowd to their feet during Rock Band’s freestyle vocal fill windows. Ad-lib your own words or shout to the crowd to raise the rock intensity of the performance. Band mates can fail out of a song for poor performance, but the band still plays on. Rescue your failing mate by busting out signature moves and blistering solos to wow the crowd with showmanship. Earn bonus points for your band during Rock Band’s Unison Phrase opportunities if everyone plays perfectly. [Harmonix]"
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Harmonix Music Systems",
+      "publisher": "MTV Games"
     },
     {
       "id": "bloodborne",
@@ -23915,7 +24481,9 @@
           "synopsisEn": "Bloodborne is an action RPG in which you hunt for answers in the ancient city of Yharnam, now cursed with a strange endemic illness spreading through the streets like a disease. Peril, death and madness infest this dark world, and you're tasked with uncovering its darkest secrets which will be necessary for you to survive. Armed with a singular arsenal of weaponry, including guns and saw cleavers, you'll require wits, strategy and reflexes to dispatch the agile and intelligent enemies that guard the city's underbelly. You will utility holy chalices to access an array of vast underground ruins, chock full of traps, beasts, and rewards, to explore and conquer on your own or with other people."
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "From Software",
+      "publisher": "SCEA"
     },
     {
       "id": "warcraft-iii-reign-of-chaos",
@@ -23982,7 +24550,9 @@
           "synopsisEn": "[Metacritic's 2002 PC Game of the Year] It has been nearly fifteen years since the war between the orcs and humans ended. An uneasy peace settled over the land while, for years, the drums of war were silent. Yet the kingdoms of men grew complacent in their victory - and slowly, the defeated orcish clans regrouped under the banner of a new visionary leader. Now a darker shadow has fallen over the world, threatening to extinguish all life - all hope. The drums of war play upon the winds once again - rising urgently towards the inevitable hour when the skies will rain fire - and the world will tremble before the coming of the Burning Legion. The Day of Judgment has come... [Blizzard]"
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Blizzard Entertainment",
+      "publisher": "Blizzard Entertainment"
     },
     {
       "id": "sid-meiers-gettysburg",
@@ -24049,7 +24619,9 @@
           "synopsisEn": "Experience victory in Sid Meier's Gettysburg! It's the most engrossing and sophisticated real-time strategy game ever. In a stunning 3D battlefield, you plan the tactics, lead the troops, and take history into your own hands. Attack from the trees to protect your brigade,rally around a General for a quicker recovery, entrench your troops as your cannons blast the hillside, and much, much more with just a click of the mouse! Complete multiplayer support via internet, LAN, modem and serial link. [Firaxis]"
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Firaxis Games",
+      "publisher": "Electronic Arts"
     },
     {
       "id": "the-sims",
@@ -24147,7 +24719,9 @@
           "synopsisEn": "In \"SimCity,\" you had the power to build and control cities ... with The Sims, you'll create and control people!"
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Maxis",
+      "publisher": "Maxis"
     },
     {
       "id": "forza-motorsport-2005",
@@ -24214,7 +24788,9 @@
           "synopsisEn": "Forza Motorsport lets you own, customize, and race your favorite cars. You can collect models from more than 60 manufacturers and then race to earn money for upgrades and aftermarket parts. Test-drive your vehicle on various tracks, ranging from the challenging Nurburgring Nordschleife to the streets of Rio de Janeiro. You can even train your own &quot;Drivatars&quot; to use the same racing techniques you do, so they can race for you in competitions or train new drivers on your team. In addition to single-player challenges, the game includes multiplayer modes that are playable via Xbox Live."
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Microsoft Game Studios",
+      "publisher": "Microsoft Game Studios"
     },
     {
       "id": "forza-horizon-5",
@@ -24312,7 +24888,9 @@
           "synopsisEn": "Your Ultimate Horizon Adventure awaits! Explore the vibrant and ever-evolving open world landscapes of Mexico with limitless, fun driving action in hundreds of the world’s greatest cars."
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Playground Games",
+      "publisher": "Xbox Game Studios"
     },
     {
       "id": "sektori",
@@ -24379,7 +24957,9 @@
           "synopsisEn": "Sektori is an intense, fast paced twin-stick shooter infused with hard hitting techno music. A game where the high-adrenaline gameplay, visuals, and music come together to transport you into another state of consciousness."
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Kimmo Factor",
+      "publisher": "Kimmo Factor"
     },
     {
       "id": "team-fortress-2",
@@ -24446,7 +25026,9 @@
           "synopsisEn": "Team Fortress 2 (TF2) is the sequel to the game that put class-based, multiplayer team warfare on the map. TF2 delivers new gametypes, a signature art style powered by Valve’s next generation animation technology, persistent player statistics, and more. Unlike other \"class-based\" games that offer a variety of combat classes only, Team Fortress 2 packs a wild variety of classes which provide a broad range of tactical abilities and personalities, and lend themselves to a variety of player skills. Play as the flame-throwing Pyro, the room clearing Heavy, or the Spy, a master of disguises. Other classes include: Scout, Sniper, Medic, Engineer, Demoman, or Soldier. TF2 features the most advanced graphics of any Source-based game released to date – and the most exciting class-based action ever created. [Valve]"
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Valve Software",
+      "publisher": "Valve Software"
     },
     {
       "id": "espn-nfl-2k5",
@@ -24513,7 +25095,9 @@
           "synopsisEn": "ESPN NFL 2K5 is uniting fans with a coupling of the most responsive and intense gameplay and the richest multi-player gaming experience possible. Maximum Tackling brings unique on-field control allowing gamers to go for the wrap-up tackle or deliver the big highlight hit. The addition of the V.I.P. System? allows gamers to play friends, even if they're not there! Players are invited to show off their coaching skills in Franchise mode and utilize Weekly Prep to fully plan the training schedule, intensity, and regimen each week. Full online leagues and tournament play with living rosters rounds out the most complete online experience. [Sega]"
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Visual Concepts",
+      "publisher": "Sega"
     },
     {
       "id": "virtua-tennis",
@@ -24611,7 +25195,9 @@
           "synopsisEn": "Imagine how a tennis player feels when he enters the arena, the crowd is cheering, the atmosphere electric, the adrenaline rushes... Well now you can with Virtua Tennis, the most lifelike and playable tennis game ever! Play as one of eight licensed players and uncover the secret stars. As well as the traditional arcade mode you can play in the exhibition mode, with 4 player action via doubles play. Once you're mastered these modes take on the world in the world circuit mode, with unique training games, different challenges and shops to buy clothing, equipment, stages and playing partners. Virtua Tennis - so realisitc you can almost taste the strawberries and cream."
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Hitmaker",
+      "publisher": "Sega"
     },
     {
       "id": "rome-total-war",
@@ -24734,7 +25320,9 @@
           "trailer": null
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Creative Assembly",
+      "publisher": "Activision"
     },
     {
       "id": "forza-motorsport-3",
@@ -24801,7 +25389,9 @@
           "synopsisEn": "Whether it's an exotic sports car like the new Audi R8 V10, a classic American muscle car such as the Ford GT, or a hot Asian import such as the Nissan 370Z, everyone has a dream car. The game makes it possible for everyone to experience the thrill of owning the world's most exotic and exquisite cars. Live the most realistic racing experience ever as you take the wheel of more than 400 of the most-beloved cars on over 100 renowned real-world tracks and exotic road courses from around the globe. With breathtaking HD graphics and the most advanced vehicle performance modeling in a video game, Forza Motorsport 3 includes a host of driving assists and adjustable skill levels to make the game a gripping pick-up-and-play experience for audiences of all ages and skill levels. [Microsoft]"
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Turn 10",
+      "publisher": "Microsoft Game Studios"
     },
     {
       "id": "demons-souls",
@@ -24893,7 +25483,9 @@
           "trailer": null
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Bluepoint Games",
+      "publisher": "Sony Interactive Entertainment"
     },
     {
       "id": "batman-arkham-asylum",
@@ -24991,7 +25583,9 @@
           "synopsisEn": "In Batman: Arkham Asylum, the player assumes the role of Batman as he delivers The Joker to Arkham Asylum. There, the imprisoned super-villains have set a trap and an immersive combat gaming experience unfolds. With an original script penned by Emmy Award-winning Batman writer Paul Dini, the game brings the universe of DC Comics' detective to life with stunning graphics. Batman: Arkham Asylum offers players the chance to battle Gotham's worst villains with Batman's physical and psychological strength in a graphically distinct and story-driven game. [Eidos Interactive]"
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Rocksteady Studios",
+      "publisher": "Eidos Interactive"
     },
     {
       "id": "tony-hawks-pro-skater",
@@ -25083,7 +25677,10 @@
           "trailer": null
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Neversoft Entertainment",
+      "publisher": "Activision",
+      "ptBr": "dubbed"
     },
     {
       "id": "age-of-empires-ii-the-age-of-kings",
@@ -25206,7 +25803,10 @@
           "trailer": null
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Ensemble Studios",
+      "publisher": "Microsoft Game Studios",
+      "ptBr": "dubbed"
     },
     {
       "id": "sid-meiers-alpha-centauri",
@@ -25273,7 +25873,9 @@
           "synopsisEn": "Legendary designer Sid Meier presents the next evolution in strategy games, with the most addictive, compelling gameplay yet. Explore the alien planet that is your new home and uncover its myriad mysteries. Discover over 75 extraordinary technologies. Build over 60 base upgrades and large-scale secret projects for your empire. Conquer your enemies with a war machine that you design from over 32,000 possible unit types. [Firaxis]"
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Firaxis Games",
+      "publisher": "Electronic Arts"
     },
     {
       "id": "wave-race-64",
@@ -25340,7 +25942,9 @@
           "synopsisEn": "Wave Race 64 is sure to provide some of the most exciting racing you've ever experienced. Feel the pounding and crashing of the waves as you accelerate into straight-aways, whip around the marker buoys and go airborne on the jump ramps. Don't race alone - challenge a friend! Take control in three different modes of play - Championship, Time Trials and Stunt Mode. Nine challenging courses set in exotic locales - race conditions change and the wave action responds to the way both you and your opponents race!"
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Nintendo",
+      "publisher": "Nintendo"
     },
     {
       "id": "super-smash-bros-for-nintendo-3ds-wii-u",
@@ -25407,7 +26011,9 @@
           "synopsisEn": "Return to a world of exciting battles with Super Smash Bros. as you fight your way through a host of fan-favorite opponents. Make your way through memorable stages inspired by the most notorious classic Nintendo games. Challenge a myriad of familiar faces to battle, including Mario, Link, Samus and Pikachu, or take on new contenders, such as Mega Man, Little Mac and Palutena, the Goddess of Light from the Kid Icarus games. Leap into battle as your own personalized Mii characters. Dive into a thrilling new mode, exclusive to the Nintendo 3DS, Smash Run. Fight solo through a battlefield of enemies, and snatch up their dropped powerups before the clock runs out — and the real battle begins. Customize your fighter for when you're playing locally or online. Experience all the stunning beauty of the Super Smash Bros. world rendered in immersive 3D. Challenge family and friends locally or online, or seek out new competition from around the globe in online For Fun or For Glory matches."
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Bandai Namco Games",
+      "publisher": "Nintendo"
     },
     {
       "id": "guitar-hero-ii",
@@ -25474,7 +26080,9 @@
           "synopsisEn": "Rock the Rhythm, Lead, and Bass Guitar tracks in the follow-up sequel to \"Guitar Hero.\" Form your guitar duo and shred riffs cooperatively or go head to head in all new multiplayer modes. With over 55 tracks to rock out to, you'll go from Guitar Hero to Guitar god in one press of a fret button. Choose from multiple rock characters and jam at concert venues that grow in size as your rock career progresses. You'll start your rock career playing small clubs and bars, but if you play well you'll work your way up to stadiums and arenas. Guitar Hero II takes the guitar rock experience to new volumes by allowing players to play 3 different guitar tracks: Rhythm, Bass, and Lead. Guitar Hero II introduces all new multiplayer modes like: cooperative, pro-face off, and face off, letting 2 Guitar Heroes conduct their own symphonies of destruction. Shred School: Guitar Hero II features an all new practice mode, allowing Guitar Zeroes to become Guitar Heroes with enough practice. [RedOctane]"
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Harmonix Music Systems",
+      "publisher": "RedOctane"
     },
     {
       "id": "final-fantasy-vii",
@@ -25653,7 +26261,10 @@
           "synopsisEn": "An epic adventure across 3 cd-roms. What begins as a rebellion against an evil corporation becomes much more. And what erupts goes beyond imagination. With vivid landscapes, lush 3D animation and environments, Square Soft's multi-million dollar masterpiece is like nothing ever seen before."
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "SquareSoft",
+      "publisher": "SCEA",
+      "ptBr": "subtitled"
     },
     {
       "id": "journey",
@@ -25782,7 +26393,9 @@
           "synopsisEn": "Enter the world of Journey, the third game from indie developers thatgamecompany (creators of \"flOw\" and \"Flower\"). Journey is an interactive parable, an anonymous online adventure to experience a person’s life passage and their intersections with other’s. You wake alone and surrounded by miles of burning, sprawling desert, and soon discover the looming mountaintop which is your goal. Faced with rolling sand dunes, age-old ruins, caves and howling winds, your passage will not be an easy one. The goal is to get to the mountaintop, but the experience is discovering who you are, what this place is, and what is your purpose. Travel and explore this ancient, mysterious world alone, or with a stranger you meet along the way. Soar above ruins and glide across sands as you discover the secrets of a forgotten civilization. [thatgamecompany]"
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "ThatGameCompany",
+      "publisher": "SCEA"
     },
     {
       "id": "rock-band-2",
@@ -25849,7 +26462,9 @@
           "synopsisEn": "Rock Band 2 builds upon its foundation as the first music game to introduce co-operative band gameplay, multiple instruments, a robust online multiplayer experience, an unrivaled offering of downloadable content and raises the bar by delivering an entirely new level of depth, connectivity, authenticity and features including: Backwards compatibility with Rock Band downloadable music content. All previously purchased tracks immediately load into your Rock Band 2 song list. No need to re-purchase or re-download. The biggest and most diverse soundtrack ever featuring some of rock's most prolific acts, comprised entirely of master recordings. Major new and dynamic online modes that connect the entire Rock Band community in more ways than ever before both locally and globally. More variety of instrument choices than ever before with new and improved drum and guitar peripherals, enhanced functionality and innovative new designs - all fully compatible with the original Rock Band instruments. [MTV]"
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Harmonix Music Systems",
+      "publisher": "MTV Games"
     },
     {
       "id": "mario-kart-8-deluxe",
@@ -25916,7 +26531,9 @@
           "synopsisEn": "Race and battle your friends in the definitive version of Mario Kart 8. Hit the road with the definitive version of Mario Kart 8 and play anytime, anywhere! Race your friends or battle them in a revised battle mode on new and returning battle courses. Play locally in up to 4-player multiplayer in 1080p while playing in TV Mode. Every track from the Wii U version, including DLC, makes a glorious return. Plus, the Inklings appear as all-new guest characters, along with returning favorites, such as King Boo, Dry Bones, and Bowser Jr. Race your friends in the definitive version of Mario Kart 8, only on Nintendo Switch. Race as every character on every track from the Wii U version, including DLC characters and tracks. Pop some balloons in the revamped Battle mode, complete with Balloon Battle and Bob-omb Blast. Battle on new courses, like Urchin Underpass and Battle Stadium, or returning ones, such as GCN Luigi's Mansion and SNES Battle Course 1. Inkling Girl & Inkling Boy from Splatoon, King Boo, Dry Bones, and Bowser Jr. join the roster. Players can choose a new Smart Steering feature which makes driving and staying on the track easy for novice players and kids even at 200cc. Three new vehicles have been added, two are even inspired by Splatoon. Carry two items at the same time. Returning items include Boo, the item stealing ghost, and the Feather, which gives you a high jump in battle mode. Play your friends in local wireless multiplayer with up to 8 players. Drive through in 1080p HD quality in TV mode. Play on the go with handheld mode and play anytime, anywhere."
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Nintendo",
+      "publisher": "Nintendo"
     },
     {
       "id": "out-of-the-park-baseball-17",
@@ -25983,7 +26600,9 @@
           "synopsisEn": "Step into the shoes of a team owner, GM, and/or field manager to own the future or rewrite the past of your favorite real-world club. Start a new career with 2016 Opening Day rosters of the real major or minor leagues, or span through 150 years of history and run any club from the past! Perform drafts, trades, scouting, waivers, team finances and personnel. Negotiate player contracts. Dive into the more hands-on management and set your team's lineups, pitching staffs, and in-game strategy. You can oversee your league at a high level, or play out each game, managing play by play or even pitch by pitch!"
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Out Of The Park Developments",
+      "publisher": "Out Of The Park Developments"
     },
     {
       "id": "madden-nfl-2005",
@@ -26050,7 +26669,9 @@
           "synopsisEn": "Madden NFL 2005 introduces the Hit Stick, a new feature that lets players turn a game around with a crucial tackle. Along with all-new defensive preplay controls and defensive artificial intelligence enhancements, the defense now has a diverse arsenal of weapons available. Also, the depth of Franchise mode grows with the addition of Storyline Central, a weekly radio talk show that discusses current stories regarding your team and the league. With even more Franchise mode additions, hundreds of new animations, and the new Create-a-Fan feature, Madden NFL 2005 takes the series to the next level."
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "EA Tiburon",
+      "publisher": "EA Sports"
     },
     {
       "id": "against-the-storm",
@@ -26148,7 +26769,9 @@
           "synopsisEn": "Banished meets Slay the Spire.\r\n\r\nAgainst the Storm is a roguelite city builder set in a fantasy world where it never stops raining. You are the Queen's viceroy - a pioneer sent into the wilds to establish and manage new settlements inhabited by beavers, lizards, and humans.\r\n\r\nYour goal is to survive long enough and gather the valuable resources necessary to rebuild and upgrade the Smouldering City. It's the only safe haven against the Blightstorm - a vile cycle of destruction ravaging everything in its path. Do you have what it takes to weather the storm?"
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Eremite Games",
+      "publisher": "Hooded Horse"
     },
     {
       "id": "myth-the-fallen-lords",
@@ -26215,7 +26838,9 @@
           "synopsisEn": "Myth is arguably the first real-time strategy game to put the player in a true 3D landscape, with an emphasis on tactical battlefield action rather than base construction. Myth also happens to be one of Bungie's most successful pre-Halo releases, and shows off the company's range and ability in genres outside of first-person shooters. A single player mode features an engrossing and enjoyable plot, with you battling the evil and eponymous Fallen Lords, their evil leader, Balor and all manner of undead creatures, but Myth's multiplayer is where it really stands out. Bungie.net's game-matching technology has been much-emulated since, and at Myth's release, was something truly special. Multiple game modes including King of the Hill, Steal the Bacon and even co-op added huge variety to what was an outstanding and standard-setting game - and it still is. If ever an older game deserved another visit, it's Myth, with a huge, loyal and highly motivated following. [Bungie]"
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Bungie",
+      "publisher": "Bungie"
     },
     {
       "id": "microsoft-flight-simulator",
@@ -26282,7 +26907,9 @@
           "synopsisEn": "From light planes to wide-body jets, fly highly detailed and accurate aircraft in the next generation of Microsoft Flight Simulator. Test your piloting skills against the challenges of night flying, real-time atmospheric simulation and live weather in a dynamic and living world."
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Asobo Studio",
+      "publisher": "Xbox Game Studios"
     },
     {
       "id": "guitar-hero",
@@ -26349,7 +26976,9 @@
           "synopsisEn": "Strap on your Guitar Hero SG controller, plug-in, and CRANK IT UP. Guitar Hero creates all the sensations of being a rock star, as you rock out to 30 of the greatest rock anthems of all time and more. Soundtrack includes songs as made famous by such legendary artists as the Red Hot Chili Peppers, David Bowie, Boston, Sum 41, Ozzy Osbourne, Audioslave, White Zombie, Franz Ferdinand, and The Ramones. So kiss that air guitar goodbye and get ready to rock. Features over 30 of the greatest rock songs of all-time. 4 difficulty levels (Easy, Medium, Hard, and Expert). 6 venues that range from basement parties to sold out stadiums. 8 different characters that each offer their own look and unique style of playing, from metal head to classic rocker. Two-player mode that offers tons of multiplayer fun. [Red Octane]"
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Harmonix Music Systems",
+      "publisher": "RedOctane"
     },
     {
       "id": "overwatch-2016",
@@ -26447,7 +27076,9 @@
           "synopsisEn": "Overwatch is a highly stylized team-based shooter set on earth in the near future. Every match is an intense multiplayer showdown pitting a diverse cast of soldiers, mercenaries, scientists, adventurers, and oddities against each other in an epic, globe-spanning conflict."
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Blizzard Entertainment",
+      "publisher": "Blizzard Entertainment"
     },
     {
       "id": "madden-nfl-2001",
@@ -26514,7 +27145,9 @@
           "synopsisEn": "EA Sports steps up to the challenge of Sega's \"NFL2k1\" with mind-blowing graphics and innovative \"Madden Cards\" -- Upper Deck creations purchased with tokens earned by completing in-game challenges which can be used as power-ups during the game.  Match up all current NFL teams as well as great teams from the past in Season, Franchise, or Practice modes."
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "EA Sports",
+      "publisher": "EA Sports"
     },
     {
       "id": "baldurs-gate",
@@ -26581,7 +27214,9 @@
           "synopsisEn": "Baldur's Gate takes you back to the Forgotten Realms on a visually dazzling role-playing adventure, one that brings to life the grand tradition of Advanced Dungeons & Dragons through cutting edge art and technology. Immerse yourself in this quintessential medieval fantasy world, where entire nations hang in the balance of your actions, dark prophecies test your resolve, and heroic dreams can be fulfilled at last. [Interplay]"
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "BioWare",
+      "publisher": "Interplay"
     },
     {
       "id": "big-walk",
@@ -26648,7 +27283,9 @@
           "synopsisEn": "Big Walk is a cooperative multiplayer adventure about teamwork and talking.\n\nSet out with your friends through a wide-open world full of challenges, puzzles, and discoveries. You'll need to work together to find your way around, stay in contact using an assortment of tools and toys, and figure out new ways to communicate when you suddenly find yourself speechless.\n\nAdventuring aside, there's plenty of time to just hang out. Sit and watch the sunset, or steal your friend's binoculars and kick them into the ocean. Spending time with friends is the best part of a big walk."
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "House House",
+      "publisher": "Panic Inc."
     },
     {
       "id": "mario-tennis",
@@ -26715,7 +27352,9 @@
           "synopsisEn": "All of your favorite characters hit the court in a wild and wacky multiplayer tennis game from the makers of Mario Golf. Mario, Luigi, Bowser, Peach, Toad, and Donkey Kong lead off the all-star, 14-player line-up. The fast-paced action will have you unleashing vicious volleys, life-saving lobs, ballistic backhands and electrifying super-charged smashes!"
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Camelot Software Planning",
+      "publisher": "Nintendo"
     },
     {
       "id": "il-2-sturmovik",
@@ -26782,7 +27421,9 @@
           "synopsisEn": "Fly 31 types of Russian, German and American planes. Engage in air-to-air and air-to-ground battles. Multiplay with up to 32 players in dogfight and 16 players in cooperative missions. Use custom paint schemes, squadron nose art, numbering on wings, and national markings for each plane. [Ubi Soft]"
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "1C Entertainment",
+      "publisher": "Ubisoft"
     },
     {
       "id": "resident-evil-remake",
@@ -26880,7 +27521,9 @@
           "synopsisEn": "Raccoon City has been completely overrun by mutant beasts and bloodthirsty zombies. You are a member of S.T.A.R.S.--a rescue squad sent into the community to investigate the ominous mansion at the core of the disaster. Take the role of operative Jill Valentine or Chris Redfield and uncover the secrets behind a radical, genetic research facility. With an array of weapons to master and horrors around every corner, the ultimate test may be just to make it out alive."
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Capcom",
+      "publisher": "Capcom"
     },
     {
       "id": "metal-gear-solid-3-snake-eater",
@@ -27062,7 +27705,9 @@
       "source": "metacritic-sync",
       "aliases": [
         "Metal Gear Solid 3: Subsistence"
-      ]
+      ],
+      "developer": "KCEJ",
+      "publisher": "Konami"
     },
     {
       "id": "forza-horizon-3",
@@ -27129,7 +27774,9 @@
           "synopsisEn": "You are now in charge of the Horizon Festival. Customize everything, hire and fire your friends, and explore Australia in over 350 of the world’s greatest cars. Make your Horizon the ultimate celebration of cars, music, and freedom of the open road. How you get there is up to you. With the new Horizon Blueprint feature, you have the power to create and instantly share your custom gameplay. You can even hire friends to star in your festival and win you more fans. If they’re not winning you fans, fire them. Danger Sign Jumps, Convoys, Drift Zones, and Showcase events that pit you and against a fleet of speedboats, a giant zeppelin, and more. Select your own driver character, customize your cars, create vanity license plates – even choose your own horn sound. Drive to the music you love choosing from eight diverse radio stations, or create a custom station using your own music collection. In addition to 12-player online free roam and multiplayer racing, all-new 4-player online co-op allows you and your friends to enjoy the variety, competition, and rewards of a Horizon campaign together for the first time. [Xbox.com]"
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Playground Games",
+      "publisher": "Microsoft Game Studios"
     },
     {
       "id": "ncaa-football-2003",
@@ -27196,7 +27843,9 @@
           "synopsisEn": "The College Game: Feel all the pageantry with over 200 fight songs, 3D cheerleaders, and 117 Division I-A schools. My Favorite Team: Personalize the game interface based on your team's fight song, mascot, logos, and school colors. Build A Dynasty: Create your own school and schedule, recruit star athletes, and redshirt developing players to build a national powerhouse. Rivalry Mode: Beat your school's archrival and win one of 23 coveted trophies. Trophy Room: Display up to 59 total trophies including conference championships and individual player awards. [EA Sports]"
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "EA Sports",
+      "publisher": "EA Sports"
     },
     {
       "id": "crysis",
@@ -27319,7 +27968,9 @@
           "trailer": null
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Crytek",
+      "publisher": "EA Games"
     },
     {
       "id": "ninja-gaiden-2004",
@@ -27411,7 +28062,9 @@
           "trailer": null
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Team Ninja",
+      "publisher": "Tecmo"
     },
     {
       "id": "god-of-war-chains-of-olympus",
@@ -27509,7 +28162,9 @@
           "synopsisEn": "[Metacritic's 2008 PSP Game of the Year] Unleash the power of the Gods and embark on a merciless quest as Kratos, an ex-Spartan warrior driven to destroy Ares, the God of War. Armed with lethal double chainblades, Kratos must carve through mythology's darkest creatures including Medusa, Cyclops, the Hydra and more, while solving intricate puzzles in breathtaking environments. Driven by pure revenge, nothing can stop Kratos from achieving absolution. [SCEA]"
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Ready at Dawn",
+      "publisher": "SCEA"
     },
     {
       "id": "mlb-10-the-show",
@@ -27576,7 +28231,9 @@
           "synopsisEn": "MLB 10 The Show NEW Features: HR Derby – The Home Run Derby and MLB All-Star Futures Game are now available during the All-Star break in our season modes and as a stand-alone experience. Catcher Calling the Game – Call pitches and play as the field general, just like Joe Mauer. Online Gameplay Improved – This year the online gameplay experience has been vastly improved and will detect and respond better to adverse network conditions along with reduced bandwidth to help the speed and flow of online gameplay. User Controlled Pick-Offs – Surprise a base runner with a quick move or lull him to sleep with our new pick-off mechanism. Custom Music, Fan Yells, and Chants – Assign music or a recording to an entire team, edit tracks to assign batter walk-up music, or record your own voice and assign it to play for the team or player during the situation of your choice. [SCEA]"
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "SCEA",
+      "publisher": "SCEA"
     },
     {
       "id": "shadow-of-the-colossus",
@@ -27668,7 +28325,9 @@
           "trailer": null
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Bluepoint Games",
+      "publisher": "Sony Interactive Entertainment"
     },
     {
       "id": "espn-nfl-football",
@@ -27735,7 +28394,9 @@
           "synopsisEn": "ESPN NFL Football brings the complete NFL experience. Whether it's by making an opponent lose his shorts from a stop-and-go juke, by scraping your toes down as you make an acrobatic first-down catch along the sideline, or by piling on top of a swarming gang tackle on fourth and short -- you will truly feel everything that makes the National Football League so intense. Don't look. Don't listen. Feel."
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Visual Concepts",
+      "publisher": "Sega"
     },
     {
       "id": "tony-hawks-pro-skater-2",
@@ -27858,7 +28519,10 @@
           "trailer": null
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Neversoft Entertainment",
+      "publisher": "Activision",
+      "ptBr": "dubbed"
     },
     {
       "id": "halo-reach",
@@ -27925,7 +28589,9 @@
           "synopsisEn": "From the beginning, you know the end. In Halo: Reach, players experience the fateful moments that forged the Halo legend. It's the story of Noble Team, a squad of heroic Spartan soldiers, and their final stand on the planet Reach, humanity's last line of defense between the terrifying Covenant and Earth. This darker story is echoed by grittier visuals amid a backdrop of massive, awe-inspiring environments. Characters, enemies and environments are rendered in amazing detail by an all-new engine designed to deliver epic-scale encounters against the cunning and ruthless Covenant."
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Bungie",
+      "publisher": "Microsoft Game Studios"
     },
     {
       "id": "resident-evil-3-nemesis",
@@ -28110,7 +28776,10 @@
           "trailer": null
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Capcom",
+      "publisher": "Capcom",
+      "ptBr": "subtitled"
     },
     {
       "id": "forza-motorsport-4",
@@ -28177,7 +28846,9 @@
           "synopsisEn": "Forza Motorsport 4 is the biggest entry in the series to date. Hundreds of the world’s most exciting cars spanning more than eighty manufacturers. The best driving circuits in the world. Bringing you closer to the cars of your dreams. Online features that redefine online community. Forza Motorsport 4 promises to be an entirely new car experience."
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Turn 10",
+      "publisher": "Microsoft Game Studios"
     },
     {
       "id": "crusader-kings-iii",
@@ -28275,7 +28946,9 @@
           "synopsisEn": "Paradox Development Studio brings you the sequel to one of the most popular strategy games ever made. Crusader Kings III is the heir to a long legacy of historical grand strategy experiences and arrives with a host of new ways to ensure the success of your royal house."
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Paradox Interactive",
+      "publisher": "Paradox Interactive"
     },
     {
       "id": "split-fiction",
@@ -28342,7 +29015,9 @@
           "synopsisEn": "Embrace mind-blowing moments as you’re pulled deep into the many worlds of Split Fiction, a boundary-pushing co-op action adventure from the studio behind 2021 Game of the Year Winner, It Takes Two. Mio and Zoe are contrasting writers – one writes sci-fi and the other writes fantasy – who become trapped in their own stories after being hooked up to a machine designed to steal their creative ideas. They’ll have to rely on each other to break free with their memories in-tact, working together to master a variety of abilities and overcome diverse challenges while jumping between sci-fi and fantasy worlds in this unexpected tale of friendship. Split Fiction is a unique action-adventure experience that keeps you on the edge of your couch with unexpected moments. One minute you’re taming adorable dragons and the next you’re fighting as cyber ninjas, escaping terrifying trolls, or dodging hover cars thrown by a robotic parking attendant. It’s weird, it’s wild, and it’s designed to be shared. Grab your co-op partner and get ready to overcome any obstacle thrown your way."
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Hazelight",
+      "publisher": "EA Originals"
     },
     {
       "id": "battlefield-2",
@@ -28409,7 +29084,9 @@
           "synopsisEn": "In Battlefield 2, players will choose to fight for one of three military superpowers: the United States, China, or the newly formed Middle East Coalition. Armed with the latest modern weaponry, players can take control of any of the game's 30+ vehicles to engage in major conflicts with over 100 players in some of the largest online battles on the PC. Battlefield 2 features immense, richly detailed, destructible environments, from city streets to remote forests, in some of the most notorious hot spots around the world. Each map in Battlefield 2 adjusts in scale to support the number of players in the world, providing the ideal vehicle-to-player ratio and an optimized game play experience.  Enhanced team play features allow players to enter the action on the front lines as part of a formal squad, or work behind the scenes in Commander Mode to direct the strategic assaults of their teammates.  With in-game success, players increase their rank from recruit all the way to General and unlock awards, including new weapons, vehicle decals, medals, and more. Additionally, Battlefield 2 showcases an all-new game engine and physics system to bring the modern battlefield to life like never before. The new material penetration feature measures weapons' ability to fire through barriers based on their composition and players will need to know the difference between concealment and cover in order to survive. [Electronic Arts]"
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Digital Illusions",
+      "publisher": "EA Games"
     },
     {
       "id": "planescape-torment",
@@ -28507,7 +29184,9 @@
           "synopsisEn": "Welcome to Sigil, the \"City of Doors\", a place with gates that lead anywhere in existence, provided you have the proper key. It is a neutral ground and watering hole for races across the multiverse, all under the watchful shadow of the Lady of Pain, the enigmatic ruler of the city. It is a place where the word is mightier than the sword, where thought defines reality, where belief has the power to reshape worlds and change the laws of physics. [Interplay]"
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Black Isle Studios",
+      "publisher": "Interplay"
     },
     {
       "id": "neverwinter-nights",
@@ -28605,7 +29284,9 @@
           "synopsisEn": "A hideous evil has awoken in the Forgotten Realms. Now, in order to save the inhabitants of the town of Neverwinter you must uncover a sinister conspiracy, unmask your mysterious betrayer and complete an epic struggle to defeat the powerful forces that look to halt your quest and unleash an evil your people would surely never survive. [Infogrames]"
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "BioWare",
+      "publisher": "Infogrames"
     },
     {
       "id": "world-soccer-winning-eleven-8-international",
@@ -28672,7 +29353,9 @@
           "synopsisEn": "Winning Eleven 8 once again raises the bar with in-depth gameplay, improved realism and increased control. The game now features all the teams from the Italian, Spanish and Dutch leagues under the official license. Featuring 136 club teams and 57 national teams, Winning Eleven 8 offers gamers control of up to 4,500 of the world's greatest soccer players. The game introduces a wealth of new moves and tricks including new free kick and penalty kick techniques, an innovative indirect free kick move and a new dribbling system that offers more control as gamers go one-on-one and try to pass opposing players. Also featured is the first-ever on-screen referee in the history of the series. Boasting an enhanced ref AI, the referee will run up and down the field reacting realistically and instinctively to fouls, giving advantage for minor infringements and even stepping in to calm things down when the action gets heated. Winning Eleven 8 also features improvements to the popular Master League, which now has more strategy through player development and injury, and a new 'My Best Eleven' option so fans can save their greatest teams. [Konami]"
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "KCET",
+      "publisher": "Konami"
     },
     {
       "id": "nier-automata-game-of-the-yorha-edition",
@@ -28804,7 +29487,9 @@
       "source": "metacritic-sync",
       "aliases": [
         "NieR: Automata - Become as Gods Edition"
-      ]
+      ],
+      "developer": "PlatinumGames",
+      "publisher": "Square Enix"
     },
     {
       "id": "satisfactory",
@@ -28871,7 +29556,9 @@
           "synopsisEn": "Satisfactory is a first-person open-world factory building game with a dash of exploration and combat. Pioneering for FICSIT Incorporated means charting and exploiting an alien planet, battling alien lifeforms, creating multi-story factories, entering conveyor belt heaven, automating vehicles, and researching new technologies."
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Coffee Stain Studios",
+      "publisher": "Coffee Stain Studios"
     },
     {
       "id": "caves-of-qud",
@@ -28969,7 +29656,9 @@
           "synopsisEn": "Caves of Qud is a science fantasy roguelike epic steeped in retrofuturism, deep simulation, and swathes of sentient plants. Come inhabit an exotic world and chisel through layers of thousand-year-old civilizations."
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Freehold Games",
+      "publisher": "Kitfox Games"
     },
     {
       "id": "dark-souls-ii",
@@ -29036,7 +29725,9 @@
           "synopsisEn": "Prepare to die... Again. Dare yourself to engage against intense gameplay in a vast world powered by a new engine. Immerse yourself into mind-bending environments filled with new twisted monsters and deadly bosses. A vast array of threats will prey on human senses & phobias - auditory hallucinations, vertigo, acrophobia, etc. More intricate customization options provide weapons and armor tailoring to player style. [Namco Bandai Games]"
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "From Software",
+      "publisher": "Namco Bandai Games"
     },
     {
       "id": "mario-golf",
@@ -29103,7 +29794,9 @@
           "synopsisEn": "Forget buying expensive golf gear--Mario brings the game to you.  Mario Golf features four complete 18-hole courses, 11 golfers, and precise play control.  Create your own golfer and build up his or her experience and skill levels by competing in various tournaments and head-to-head matches.  The more you play, the stronger and more accurate your golfer becomes.  There are many different modes of play in Mario Golf, including a wide variety of minigames designed to challenge even the most level-headed swingers."
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Camelot Software Planning",
+      "publisher": "Nintendo"
     },
     {
       "id": "mario-kart-ds",
@@ -29170,7 +29863,9 @@
           "synopsisEn": "Race and battle with up to eight karts at once, regardless of whether or not everyone has a Game Card. The all–star cast includes Mario, Luigi, Peach, Yoshi, Donkey Kong, Wario, Bowser, and Toad. With courses drawn from every Mario Kart game - Super Mario Kart, Mario Kart 64, Mario Kart: Super Circuit, Mario Kart: Double Dash - players may tour many of their favorites as well as all-new tracks and battle arenas. The game has a new dimension of fun, since players can battle others around the world by connecting to Nintendo's new wireless gaming service, Nintendo Wi-Fi Connection, via Wi-Fi. With over 30 courses and all the crazy items and frantic speed players would expect, this game is a Mario Kart fan's dream. [Nintendo]"
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Nintendo",
+      "publisher": "Nintendo"
     },
     {
       "id": "balatro",
@@ -29268,7 +29963,9 @@
           "synopsisEn": "Balatro is a poker-inspired roguelike deck builder all about creating powerful synergies and winning big.\r\n\r\nCombine valid poker hands with unique Joker cards in order to create varied synergies and builds. Earn enough chips to beat devious blinds, all while uncovering hidden bonus hands and decks as you progress. You're going to need every edge you can get in order to reach the boss blind, beat the final ante and secure victory."
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "LocalThunk",
+      "publisher": "Playstack"
     },
     {
       "id": "project-gotham-racing-2",
@@ -29335,7 +30032,9 @@
           "synopsisEn": "Project Gotham Racing 2 is a true test of racing skill, style, and daring that rewards you not only for how fast you drive, but also for how you drive fast. Earn Kudos and gain recognition for cornering on two wheels around the Sears Tower in Chicago; power-sliding through the ancient streets of Florence, Italy; or maneuvering along the racing line through the slick streets of Edinburgh, Scotland--all while racing some of the most exotic high-performance vehicles available. You can even challenge other gamers online, using Xbox Live, or take on your friends in a multiplayer race via System Link."
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Bizarre Creations",
+      "publisher": "Microsoft Game Studios"
     },
     {
       "id": "animal-crossing-new-horizons",
@@ -29433,7 +30132,9 @@
           "synopsisEn": "If the hustle and bustle of modern life’s got you down, Tom Nook has a new business venture up his sleeve that he knows you’ll adore: the Nook Inc. Deserted Island Getaway Package. Sure, you’ve crossed paths with colorful characters near and far. Had a grand time as one of the city folk. May’ve even turned over a new leaf and dedicated yourself to public service. But deep down, isn’t there a part of you that longs for…freedom? Then perhaps a long walk on the beach of a deserted island, where a rich wealth of untouched nature awaits, is just what the doctor ordered. Peaceful creativity and charm await as you roll up your sleeves and make your new life whatever you want it to be. Collect resources and craft everything from creature comforts to handy tools. Embrace your green thumb as you interact with flowers and trees in new ways. Set up a homestead where the rules of what goes indoors and out no longer apply. Make friends with new arrivals, enjoy the seasons, pole-vault across rivers as you explore, and more."
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Nintendo",
+      "publisher": "Nintendo"
     },
     {
       "id": "the-sims-2",
@@ -29500,7 +30201,9 @@
           "synopsisEn": "The Sims 2 is the first entirely-new generation of The Sims, the ground-breaking game that allowed players to create and control people. The Sims 2 challenges you to direct the journey of your Sims' lives as they grow from infancy through childhood, teenage life and adulthood. Starting with a personality that you give them (or that they inherit from their parents), your Sims will develop in unique ways based on your choices and influence. As they progress through life, your Sims will collect memories which shape who they are, what options they have and how they behave. These experiences can have a short or long-term effect on relationships between family members and friends. Experiences between Sims when they are children can affect their relationships as teens and adults. Your Sims can have casual friendships or make life-long enemies. [Electronic Arts]"
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Maxis",
+      "publisher": "EA Games"
     },
     {
       "id": "forza-horizon-6",
@@ -29567,7 +30270,9 @@
           "synopsisEn": "The critically acclaimed and award-winning open world driving series returns!\r\n\r\nDiscover the breathtaking landscapes of Japan and become a racing Legend at the Horizon Festival in Forza Horizon 6."
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Playground Games",
+      "publisher": "Xbox Game Studios"
     },
     {
       "id": "bayonetta",
@@ -29758,7 +30463,9 @@
           "synopsisEn": "Bayonetta is a stylish and cinematic action game directed by creator Hideki Kamiya. A member of an ancient witch clan and possessing powers beyond the comprehension of mere mortals, Bayonetta faces-off against countless ethereal enemies, many reaching epic proportions, in a game of 100% pure, unadulterated all-out action. Outlandish finishing moves are performed with balletic grace as Bayonetta flows from one fight to another. With over-the-top action taking place in stages that are a veritable theme park of exciting attractions, Bayonetta pushes the limits of the action genre, bringing to life its fast-paced, dynamic climax combat. [Sega]"
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "PlatinumGames",
+      "publisher": "Sega"
     },
     {
       "id": "diablo-iii-ultimate-evil-edition",
@@ -29856,7 +30563,9 @@
           "synopsisEn": "PlayStation 4 players can now experience the full adventure of Blizzard’s epic action RPG, Diablo III, and the upcoming expansion, Reaper of Souls all from the comfort of their couch in Diablo III: Ultimate Evil Edition! Take on the role of one of six powerful character class Barbarian, Demon Hunter, Monk, Witch Doctor, Wizard, or the all-new Crusader and embark on a dark journey through Acts I-V to save the world of Sanctuary from ancient and sinister forces. With the new DUALSHOCK 4 wireless controller and a custom-designed console interface, players will be outfitted with touch pad functionality and new social features as they engage in pulse-pounding combat with hordes of monsters and acquire items of incredible power."
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Blizzard Entertainment",
+      "publisher": "Blizzard Entertainment"
     },
     {
       "id": "ico",
@@ -29954,7 +30663,9 @@
           "synopsisEn": "Assume the role of Ico, a courageous young boy born with horns who has been delivered to a mysterious castle to be sacrificed so that, according to legend, the community will be saved.  Attempt to escape the grounds and save a princess through a variety of mazes, brainteasers, and other puzzles."
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "SCE Japan Studio",
+      "publisher": "SCEA"
     },
     {
       "id": "marvel-vs-capcom-2",
@@ -30145,7 +30856,9 @@
           "synopsisEn": "The world's most insane tag-team fantasy fighter is bigger than ever!  An unprecedented 56 characters include the debut of Jill from Resident Evil, Servbots from Mega Man and Cable from Marvel Comics fame.  Experience arcade perfect fighting with 3 on 3 tag-team battles, unbelievable control and hyper-fast animation.  Pick a fight with legendary Capcom characters and Super Heroes from the Marvel Universe and prepare to be amazed."
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Capcom",
+      "publisher": "Capcom"
     },
     {
       "id": "tony-hawks-underground",
@@ -30212,7 +30925,9 @@
           "synopsisEn": "Get ready for a totally new breed of the Tony Hawk experience. Play as yourself, not a pro skater, and make your way through a plot-twisting, true-to-life story that takes you from unknown local skate punk to fame and fortune as a superstar skater. For the first time ever, you'll be able to get off your board and explore 9 expansive levels on foot or by vehicle. Enjoy unprecedented customization by designing and naming your own original tricks through the all-new Create-a-Trick. Or create bigger parks and include your own goals in the expanded Skate Park Editor. After you're done, share your tricks and parks online with your friends. You can even download your own face into the game! And, with all-new online play - new games, stats, and online rankings - you'll have infinite expansion through downloadable content. You're the star...you own the Underground! [Activision]"
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Neversoft Entertainment",
+      "publisher": "Activision"
     },
     {
       "id": "trials-evolution",
@@ -30310,7 +31025,9 @@
           "synopsisEn": "The follow-up to Trials HD brings the bike-racing action back to the Xbox 360. Ride in real-time multiplayer with two to four players, either locally or through XBLA. Take part in single player career with 50 tracks, challenging unlocks, and tricky achievements. A massive, track editor lets you build the track of your choosing and share it with the world. Or simply download highly-rated tracks from around the globe using Track Central."
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "RedLynx",
+      "publisher": "Microsoft Game Studios"
     },
     {
       "id": "fifa-soccer-12",
@@ -30377,7 +31094,9 @@
           "synopsisEn": "FIFA Soccer 12 brings a new physics engine into the soccer gameplay."
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Electronic Arts",
+      "publisher": "Electronic Arts"
     },
     {
       "id": "factorio",
@@ -30506,7 +31225,9 @@
           "synopsisEn": "Factorio is a game about building and creating automated factories to produce items of increasing complexity, within an infinite 2D world. Use your imagination to design your factory, combine simple elements into ingenious structures, and finally protect it from the creatures who don't really like you."
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Wube Software LTD.",
+      "publisher": "Wube Software LTD."
     },
     {
       "id": "black-and-white",
@@ -30573,7 +31294,9 @@
           "synopsisEn": "Peter Molyneux's highly anticipated \"god game,\" a blend of the genres including strategy, sim, RPG, and puzzle, features the player as a new god in the lands of Eden who must reign with the help of uniquely evolving animals in either a benign or evil fashion."
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Lionhead Studios",
+      "publisher": "EA Games"
     },
     {
       "id": "fifa-soccer-10",
@@ -30640,7 +31363,9 @@
           "synopsisEn": "On the pitch, critical gameplay fundamentals have been enhanced to ensure that FIFA Soccer 10 mirrors real-world soccer, providing more sophisticated ball control, and physical interaction between players. In addition, players now move, behave and position themselves more realistically. On attack, players analyze space more effectively, curve their runs in an attempt to stay onside, create passing lanes naturally, and drive for more variety in attacking options. On defense, new concepts like position priority enable defenders to multitask so dangerous spaces left open by teammates out of position are covered. Plus, slide tackle targeting, press marking, and better-urgency clearance logic provide new options that make defending a tactical skill in FIFA Soccer 10. In goal, a myriad of improvements and refinements to goalkeeper intelligence result in a more responsive and powerful rushing system and ultra-realistic saves. Better balance on lofted through balls, improved goalkeeper intelligence, more realistic shooting mechanics with less shots hitting the goal posts, a practice arena to perfect skills, and a more immersive soccer experience through continuous play and quick free kicks are just a few of the issues raised by fans and addressed in FIFA Soccer 10. Three new innovations revealed today at E3 have been developed to change the player control experience in FIFA Soccer 10. The first-ever true 360 degree dribbling system gives players finer control of the ball, enabling them to find spaces between defenders that previously were not possible. Using an all-new animation technology, skilled dribblers now have the ability to face the defender and use highly responsive lateral dribbling to skip past him. An innovative concept called Freedom in Physical Play enables players to perform wider dribble touches and new collision sharing creates a varied, less predictable, and extended fight for possession between the dribbler and a defender.\r\nFIFA Soccer 10 also features a deeper iteration of the ever-popular Manager Mode with more than 50 major improvements, including new match realism, realistic player transfers based on multiple decision points, and true-to-life player growth curves. [Electronic Arts]"
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "EA Sports",
+      "publisher": "Electronic Arts"
     },
     {
       "id": "nba-street-vol-2",
@@ -30707,7 +31432,9 @@
           "synopsisEn": "25 NBA legends scrap, battle and brawl for ultimate bragging rights. Play as Dr. J, Bird, Wilt, Moses, and more! Seven authentic urban courts including Soul in the Hole in NYC, Mosswood in Oakland, and more. All-new electrifying moves, passes and alley-oops. Play against the CPU or with up to four ballers. Customize the rules and players to your liking. [Electronic Arts]"
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Electronic Arts",
+      "publisher": "EA Sports Big"
     },
     {
       "id": "portal",
@@ -30808,7 +31535,9 @@
       "source": "metacritic-sync",
       "aliases": [
         "Portal: Still Alive"
-      ]
+      ],
+      "developer": "Valve Software",
+      "publisher": "Valve Software"
     },
     {
       "id": "nhl-2001",
@@ -30875,7 +31604,9 @@
           "synopsisEn": "High-flyin', hard hittin', intense powerplay hockey is back with EA Sports' NHL 2001, bringing gamers out of the stands and onto the ice. Lace up the skates and play with or against all 30 National Hockey League teams, including the expansion Columbus Blue Jackets and Minnesota Wild.  [Electronic Arts]"
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "EA Sports",
+      "publisher": "EA Sports"
     },
     {
       "id": "dance-dance-revolution",
@@ -30942,7 +31673,9 @@
           "synopsisEn": "Dance Dance Revolution is a great introduction to a truly unique series with incredibly addictive gameplay and a soundtrack that will have you humming for days."
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Konami",
+      "publisher": "Konami"
     },
     {
       "id": "marvels-spider-man-2",
@@ -31040,7 +31773,9 @@
           "synopsisEn": "Spider-Men, Peter Parker and Miles Morales, return for an exciting new adventure in Marvel’s Spider-Man franchise for PS5. Swing, jump and utilize the new Web Wings to travel across Marvel’s New York, quickly switching between Peter Parker and Miles Morales to experience different stories and epic new powers, as the iconic villain Venom threatens to destroy their lives, their city and the ones they love. The incredible power of the symbiote forces Peter and Miles to face the ultimate test of strength, both inside and outside the mask, as they balance their lives, friendships and their duty to protect those in need. Quickly swap between both Spider-Men as you explore an expanded Marvel’s New York. Fight against a variety of new and iconic villains, including an original take on the monstrous Venom, the ruthless Kraven the Hunter, the volatile Lizard and many more. Explore a larger Marvel’s New York than ever before, featuring two new boroughs – Brooklyn and Queens – as well as locations like Coney Island and more."
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Insomniac Games",
+      "publisher": "Sony Interactive Entertainment"
     },
     {
       "id": "mlb-11-the-show",
@@ -31107,7 +31842,9 @@
           "synopsisEn": "The #1 selling, highest rated baseball franchise is back in MLB&reg; The Show '11. Experience new ways to play The Show with the NEW PURE Analog controls. Team up in ALL NEW CO-OP play, get called up to the Big Leagues with new and improved Road to the Show features and compete for real world prizes in MLB&reg; The Show's ALL NEW Challenge of the Week."
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "SCEA San Diego Studios",
+      "publisher": "SCEA"
     },
     {
       "id": "stephens-sausage-roll",
@@ -31174,7 +31911,9 @@
           "synopsisEn": "The focus of Stephen's Sausage Roll involves nudging sausages around to fully cook them."
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "increpare",
+      "publisher": "increpare"
     },
     {
       "id": "ncaa-football-2002",
@@ -31241,7 +31980,9 @@
           "synopsisEn": "Gamers can select from any of 117 Division 1-A or 27 Division 1-AA teams. Play-by-play and color commentary are provided by ESPN's Brad Nessler, Lee Corso and Kirk Herbstreit.  Brand-new team-specific playbooks emulate actual college plays run by 117 Division 1-A teams.  [EA Sports]"
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "EA Sports",
+      "publisher": "EA Sports"
     },
     {
       "id": "mlb-09-the-show",
@@ -31308,7 +32049,9 @@
           "synopsisEn": "Road to the Show 3.0. Now includes interactive training, new settings, a new steal/ lead-off system, presentations and coach interactions. Interactive training will consist of a set of mini-games designed to improve a player’s ability and performance in various areas of baseball. Franchise Mode 2.0. Improvements include the long awaited 40-man roster! The latest Franchise Mode improvements will also offer Salary Arbitration, Waiver Transactions and September call-ups. Training/Practice Drills. In MLB 09 users will have the ability to choose from a number of different Training/Practice drills. The drills will be of various concentrations of the game. These drills are a perfect way to polish and improve your baseball skills in The Show. Details & Subtleties. Details and subtleties play a huge role in legitimizing a game and helping you lose yourself in the suspension of disbelief. MLB 09 The Show sinks it's teeth into the details with realistic stadiums and signage, wear and tear on field, dusk to night lighting transitions, stadium Jumbotron animations and even crowd atmosphere - reaching up for foul balls out of play and home runs in addition to crowd rivalries and weather appropriate clothing. [SCEA]"
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "SCEA San Diego Studios",
+      "publisher": "SCEA"
     },
     {
       "id": "ori-and-the-will-of-the-wisps",
@@ -31375,7 +32118,9 @@
           "synopsisEn": "The little spirit Ori is no stranger to peril, but when a fateful flight puts the owlet Ku in harm’s way, it will take more than bravery to bring a family back together, heal a broken land, and discover Ori’s true destiny. From the creators of the acclaimed action-platformer Ori and the Blind Forest comes the highly anticipated sequel. Embark on an all-new adventure in a vast world filled with new friends and foes that come to life in stunning, hand-painted artwork. Set to a fully orchestrated original score, Ori and the Will of the Wisps continues the Moon Studios tradition of tightly crafted platforming action and deeply emotional storytelling."
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Moon Studios",
+      "publisher": "Microsoft Game Studios"
     },
     {
       "id": "sid-meiers-civilization-iii",
@@ -31442,7 +32187,9 @@
           "synopsisEn": "In Civilization III, you'll find new pathways to explore and strategies to employ, greatly expanded diplomacy, more powerful combat, a new trade system, new technologies, more powerful tools to build and manage your empire, and the most detailed and beautiful art, animations and sound ever found in the genre. [Infogrames]"
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Firaxis Games",
+      "publisher": "Infogrames"
     },
     {
       "id": "wwf-smackdown-2-know-your-role",
@@ -31509,7 +32256,9 @@
           "synopsisEn": "Prepare for the most outrageous WF experience ever created. Brawl in the ring, backstage, in the VIP room, the parking lot of the new WF New York. Let your fury rage in the new Tornado Tag Team mode. If that's not hardcore enough, pull out the tables, ladders or chairs and really get nasty."
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Yuke's",
+      "publisher": "THQ"
     },
     {
       "id": "mvp-baseball-2004",
@@ -31576,7 +32325,9 @@
           "synopsisEn": "Step up to the plate with MVP Baseball 2004. The fundamentals of hitting, pitching, fielding, and base running have been reproduced like never before to give you complete control over every aspect of the game. From swinging for the fences or protecting the plate when you have a two-strike count, the all-new batting model provides unprecedented command of each type of swing in every situation. With great gameplay and many additional features such as Pitching Challenge and Dynasty Mode, MVP Baseball 2004 wins the pennant as the most innovative and realistic baseball experience ever created. Groundbreaking Hitting Control: From hitting to the opposite field to pulling the ball down the line to swinging for the fences, every swing type is included. You Control the Field: Leap over the wall and rob home runs, hook slide to avoid tags, and take out the catcher at home with all-new player control. Pick Your Park: With all-new crowd chants, the addition of classic stadiums, and new lighting to signify various start times for your biggest games, MVP Baseball 2004 puts you in the best seat in the house. Your Dynasty Begins Now: Take full control of your franchise on all the levels -- from the minors to the pros. Play, sim, or manage each game all the way to the World Series. Swing for the Fences Online: Go yard against players across the country in one-on-one or Tournament games, while talking up your game with EA SPORTS? Talk [Electronic Arts]"
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "EA Sports",
+      "publisher": "EA Sports"
     },
     {
       "id": "limbo",
@@ -31767,7 +32518,9 @@
           "synopsisEn": "[Xbox Live Arcade]  Uncertain of his sister's fate, a boy enters LIMBO."
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "PLAYDEAD",
+      "publisher": "PLAYDEAD"
     },
     {
       "id": "silent-hunter-iii",
@@ -31834,7 +32587,9 @@
           "synopsisEn": "Command the cunning and deadly U-boats of the North Atlantic and experience the tension-filled atmosphere of a WWII submarine movie. The king of submarine simulations returns with an all-new 3D game engine, new crew-command features, and more realistic action than ever before. The game includes a career campaign, patrols that have both single and historical missions, a mission editor, and a multiplayer feature. Whether it’s stalking destroyers or hiding from depth charges, players will experience their own personal war story. The spectacular graphics, multiplayer options, and suspenseful gameplay combine to create the most impressive submarine simulation ever. [Ubisoft]"
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Ubisoft",
+      "publisher": "Ubisoft"
     },
     {
       "id": "geometry-wars-retro-evolved-2",
@@ -31901,7 +32656,9 @@
           "synopsisEn": "[Xbox Live Arcade]  Experience the adrenaline rush from playing the latest version of the frenetic retro shooter Geometry Wars: Retro Evolved 2. New features include six action-packed gameplay modes, new enemies, new scoring strategies, and a diverse list of exciting achievements. If that's not crazy enough for you, try multiplayer mayhem for up to four players. Use power-ups in versus mode to boost your stats or handicap your opponent, or team up with others in co-op mode. Play it all in razor-sharp 1080p to new pulse-pounding music. Unlock all six of these innovative and challenging modes -- Deadline, Evolved, King, Pacifism, Waves, and Sequence. Achievements: Go for 12 entertaining and inventive ways to boost your gamerscore. Geoms: Collect Geoms to increase your multiplier -- but act fast, they won't last forever! New enemies: Shoot down all the usual suspects, then say \"Hello\" to new enemies that have found additional ways to hunt you down. [Activision]"
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Bizarre Creations",
+      "publisher": "Bizarre Creations"
     },
     {
       "id": "sid-meiers-civilization-v",
@@ -31968,7 +32725,9 @@
           "synopsisEn": "With over nine million units sold worldwide, and unprecedented critical acclaim from fans and press around the world, Sid Meier's Civilization is recognized as one of the greatest strategy franchises of all-time. Now, Firaxis Games will take this incredibly fun and addictive strategy game to unprecedented heights by adding new ways to play and win; new tools to manage and expand your civilization; extensive modding capabilities; and intensely competitive multiplayer options. Civilization V will come to life in a beautifully detailed, living world that will elevate the gameplay experience to a whole new level making it a must-have for gamers around the globe!"
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Firaxis Games",
+      "publisher": "2K Games"
     },
     {
       "id": "falcon-4-0-allied-force",
@@ -32035,7 +32794,9 @@
           "synopsisEn": "Pilot three different variants of the F-16 Fighting Falcon -- the best multi-role fighter ever built -- including Block 40, Block 50/52 and MLU variants. Ultra-high fidelity physics modeling closely simulates actual aircraft performance. Engage the enemy in two operational theaters -- Korea and the Balkans -- each covering over a million square Kilometers of territory. Dogfight over a wide variety of landscapes: wide seas, open grasslands, dense forests and snow capped mountains. Fly nap-of-earth missions through detailed terrain and undulating valleys. Launch a variety of air-to-air missiles like the AIM-120 AMRAAM and AIM-9 Sidewinder. Deploy a vast array of air-to-ground weaponry including the AGM-65 Maverick, AGM-88 HARM, cluster bombs, slick and high drag bombs and laser guided ordnance. Weapon systems are simulated using the most accurate publicly available specifications. Simulate an entire war with the most advanced dynamic campaign engine ever made for your PC. This remarkable feature presides over tens of thousands of vehicles: air, land and sea. No two missions ever fly the same! [Graphsim]"
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Lead Pursuit",
+      "publisher": "Graphsim Entertainment"
     },
     {
       "id": "lost-and-found-co",
@@ -32102,7 +32863,9 @@
           "synopsisEn": "Lost and Found Co. is a whimsical hidden object game where you help Ducky, a duck-turned-human intern, at Goddess Mei’s company - a magical startup dedicated to finding lost items for its quirky townspeople.\r\n\r\nTravel through charming locales that bring your childhood puzzle books to life in a heartwarming and whimsical world filled with bunch of items to discover!\r\n\r\nReturn lost items to their rightful owners in this adorable world, filled with thousands of interactive characters and objects - and we really mean thousands!\r\n\r\nPut your object-hunting skills to the test on these fun challenging levels, delivering pure hidden object gameplay goodness."
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Bit Egg Inc.",
+      "publisher": "Bit Egg Inc."
     },
     {
       "id": "queens-domain",
@@ -32169,7 +32932,9 @@
           "synopsisEn": "Queen’s Domain is a retro-fantasy action RPG. Washed up on the shores of the Isle of Neasied, you set out to find your father and uncover the dark heart of this mysterious isle. \r\n\r\nWield the Legendary Holy Sword Endu to take flight from platform to platform, and discover an interconnected, labyrinthine world where secrets and dangers lurk around every corner. \r\n\r\nFight action-oriented battles with a classic stamina meter, powerful charge attacks, weapon specific special attacks, and secondary throwing weapons. Level up, accessorize, and choose from a huge catalogue of melee weapons on your quest to fight your way through the hordes of monsters and powerful bosses awaiting you in the darkest depths of the isle. \r\n\r\nFeatures:\r\n\r\nExplore an interconnected island filled with hidden secrets\r\n\r\nLovingly crafted retro-fantasy aesthetic \r\n\r\nAction-combat with a stamina meter, special attacks, throwing weapons & more\r\n\r\nFly across gaps with your Holy Sword – use upgrades to fly further!\r\n\r\nDozens of hours of adventuring and exploration\r\n\r\n50+ melee weapons to discover, equip, and upgrade\r\n\r\nUse XP to level up, and eat delicious food to further increase your stats\r\n\r\n20+ types of secondary throwing weapons allow for varied strategies in combat\r\n\r\nOver 100 enemies, mini bosses, and bosses to defeat"
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Freshly Baked Games",
+      "publisher": "Future Friends Games"
     },
     {
       "id": "flight-simulator-2002",
@@ -32236,7 +33001,9 @@
           "synopsisEn": "Includes a wide variety of aircraft for you to fly-from a new Cessna 172S single-engine trainer and a Caravan floatplane to the Boeing 747-400 jumbo jet. You can splash down in a lake, hover in the Bell 206B JetRanger III helicopter, or practice aerobatics in the Extra 300S. [Microsoft]"
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Microsoft Game Studios",
+      "publisher": "Microsoft Game Studios"
     },
     {
       "id": "dota-2",
@@ -32303,7 +33070,9 @@
           "synopsisEn": "Dota 2 features the characters and factions from the original Defense of the Ancients title with new features."
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Valve Software",
+      "publisher": "Valve Software"
     },
     {
       "id": "guild-wars-2",
@@ -32370,7 +33139,9 @@
           "synopsisEn": "Guild Wars 2 draws from the game mechanics that made the original Guild Wars one of the most popular online games and adds a fully persistent world. Like its predecessors, Guild Wars 2 does not have a subscription fee. Guild Wars Eye of the North provide a Hall of Monuments where players' accomplishments are memorialized and eventually inherited by their Guild Wars 2 characters, unlocking exclusive items and bonuses in Guild Wars 2. [NCsoft]"
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "ArenaNet",
+      "publisher": "NCSOFT"
     },
     {
       "id": "forza-motorsport-2",
@@ -32437,7 +33208,9 @@
           "synopsisEn": "From the all-new world famous Nürburgring Nordschleife and Sebring tracks to the spectator-lined streets of New York City in the New York Circuit, race on meticulously designed tracks with an incredible sense of speed and realism. Forza Motorsport 2 features over 60 tracks carved out of 18 environments, including 13 real-world licensed circuits such as Road America, Silverstone, Tsukuba, and Laguna Seca. Four new real-world licensed circuits further expand the world of Forza Motorsport 2. Collect, upgrade, and tune hundreds of cars. From sport compacts to purpose-built race cars, collect more than 300 cars from over 50 of the world’s leading manufacturers including Ferrari, Porsche, Nissan, VW, GM, and Lamborghini. Take your car to the garage and install alternative engines, suspension kits, bolt-on superchargers, brakes, rims, racing slicks, and more. Dial in advanced suspension settings, tire pressure, and gear ratios. Forza Motorsport 2 allows you to own the cars that will own the competition. Create and share your masterpiece with the world. Express your inner artist in the paint and upgrade shops with near endless visual personalization. Customize the shape of your car by combining different licensed rims, performance parts, and aftermarket body kits. Create your own unique paint scheme using millions of paint and decal options. Take in-game pictures of your creation in the Forza Motorsport 2 photo mode. Take your personalized car onto Xbox Live for some intense online wheel-to-wheel racing. Earn in-game credits and even complete single player career objectives while racing over Xbox Live. Watch the best racers from around the world complete on Forza Motorsport 2 TV. [Microsoft]"
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Turn 10",
+      "publisher": "Microsoft Game Studios"
     },
     {
       "id": "pushmo",
@@ -32504,7 +33277,9 @@
           "synopsisEn": "(Also known at \"Pullblox\" in the UK/EU)  Pushmo is a puzzle-action game in which you pull and push blocks to create a place to stand so you can jump up and down on your way to a goal. At first glance, some places may look out of reach, but if you use your head, you just may see a way to the goal..."
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Intelligent Systems",
+      "publisher": "Nintendo"
     },
     {
       "id": "fifa-soccer-13",
@@ -32571,7 +33346,9 @@
           "synopsisEn": "The way players control the ball has been transformed, eliminating near-perfect touch for every player on the pitch, and creating more opportunities for defenders to win back possession. Poor passes are harder to control, enabling defenders to capitalize on errant balls and poor touches. Factors such as defensive pressure, trajectory of the ball, and velocity of the pass all factor into a player’s success."
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Electronic Arts",
+      "publisher": "EA Sports"
     },
     {
       "id": "gtr-2",
@@ -32638,7 +33415,9 @@
           "synopsisEn": "Extending the ground-breaking physics engine found in GTR, GTR 2 takes the thrill of driving to new heights. GTR 2, which is the official simulation of the FIA GT championship, features more than 140 high detailed cars and 34 different track-layouts in a hyper realistic racing world with breathtaking real-world-like effects. With a revolutionary Driving School Mode, GTR 2 will teach everybody how to become a real race driver. [10Tacle Studios]"
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "SimBin",
+      "publisher": "10tacle Studios"
     },
     {
       "id": "total-war-shogun-2",
@@ -32705,7 +33484,9 @@
           "synopsisEn": "Shogun 2 is the ultimate refinement of the original formula with a new, cutting-edge AI, more polish and online functionality than ever before. The result is the perfect mix of real-time and turn-based strategy gaming that invites both veterans of Total War and new players to experience the enjoyment and depth of the series."
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Creative Assembly",
+      "publisher": "Sega"
     },
     {
       "id": "empire-total-war",
@@ -32772,7 +33553,9 @@
           "synopsisEn": "Empire: Total War is set in the 18th century, a turbulent era that is the most requested by Total War’s loyal fan base and a period alive with global conflict, revolutionary fervour and technological advances. The game features themes such as the Industrial Revolution, America's struggle for independence, the race to control Eastern trade routes and the globalisation of war on land and sea. Empire: Total War sees the debut of 3D naval combat within the Total War franchise. PC Gamers intuitively command vast fleets or single ships upon seascapes rich with extraordinary water and weather effects that play a huge role in your eventual glorious success or ignominious defeat. After pummelling your enemy with cannon fire, close in to grapple their ship and prepare to board taking control your men as they fight hand to hand on the decks. Empire: Total War also sees further enhancements to the Total War series signature 3D battles and turn based campaign map. Real time battles pose new challenges with the addition of cannon and musket, challenging players to master new formations and tactics as a result of the increasing role of gunpowder within warfare. And the Campaign Map – for many the heart of Total War – will see new improved systems for Trade, Diplomacy and Espionage with agents, a refined and streamlined UI, improved Advisors and extended scope taking in the riches of India, the turbulence of Europe and the untapped potential of North America. [Sega]"
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Creative Assembly",
+      "publisher": "Sega"
     },
     {
       "id": "command-and-conquer-red-alert",
@@ -32895,7 +33678,9 @@
           "trailer": null
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Westwood Studios",
+      "publisher": "Westwood Studios"
     },
     {
       "id": "beetle-adventure-racing",
@@ -32962,7 +33747,9 @@
           "synopsisEn": "The adventure begins when you leave the road behind! Smashing, bashing fun! Crash and dash! Ultra-fast nitro blast! Go anywhere - choose your own routes, find surprises at every turn! Do anything - grab big-time air, engage in four-car mayhem!"
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Paradigm Entertainment",
+      "publisher": "Electronic Arts"
     },
     {
       "id": "nba-2k12",
@@ -33029,7 +33816,9 @@
           "synopsisEn": "The NBA 2k Franchise is back with NBA 2K12."
         }
       ],
-      "source": "metacritic-sync"
+      "source": "metacritic-sync",
+      "developer": "Visual Concepts",
+      "publisher": "2K Sports"
     }
   ]
 }

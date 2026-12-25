@@ -51,6 +51,7 @@ function EditionBlock({ game, edition, lang }: { game: CatalogGame; edition: Gam
       <div className="edition-body">
         <h3>
           {edition.type} · {edition.title}
+          {edition.year && !edition.title.includes(`(${edition.year})`) ? ` (${edition.year})` : ''}
         </h3>
 
         <dl className="game-origin-dl">
@@ -333,6 +334,17 @@ export function GameCard({ game, rank, rankingMode, lang, entry, onSetStatus }: 
                 {game.recompCount} Recomp/Decomp PC
               </span>
             )}
+            {game.ptBr && (
+              <span className="badge badge-ptbr">
+                {game.ptBr === 'dubbed'
+                  ? lang === 'en'
+                    ? 'PT-BR Audio & Sub'
+                    : 'PT-BR Dublado'
+                  : lang === 'en'
+                    ? 'PT-BR Subtitles'
+                    : 'PT-BR Legendas'}
+              </span>
+            )}
             {entry && (
               <span className="badge badge-source">
                 {t.markedVia(SOURCE_LABELS[entry.source] ?? entry.source)}
@@ -342,15 +354,23 @@ export function GameCard({ game, rank, rankingMode, lang, entry, onSetStatus }: 
 
           <div className="game-meta-line">
             <span>{game.genre}</span>
+            {(game.developer || game.publisher) && (
+              <span>
+                ·{' '}
+                {game.developer && game.publisher && game.developer !== game.publisher
+                  ? `${game.developer} / ${game.publisher}`
+                  : game.developer || game.publisher}
+              </span>
+            )}
             {game.scores.criticPlatform && <span>· {game.scores.criticPlatform}</span>}
             {game.scores.criticUrl && (
               <a href={game.scores.criticUrl} target="_blank" rel="noreferrer">
-                Críticos
+                {t.scoreCritics}
               </a>
             )}
             {game.scores.userUrl && (
               <a href={game.scores.userUrl} target="_blank" rel="noreferrer">
-                Usuários
+                {t.scoreUsers}
               </a>
             )}
           </div>
