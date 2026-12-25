@@ -1,4 +1,5 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
+import { guardApiRequest } from './_security';
 
 interface FeedbackPayload {
   category?: string;
@@ -28,6 +29,9 @@ function readBody(req: IncomingMessage): Promise<string> {
 }
 
 export default async function handler(req: IncomingMessage, res: ServerResponse): Promise<void> {
+  if (!guardApiRequest(req, res, { bucket: 'feedback', maxPerMinute: 5, requireOrigin: true })) {
+    return;
+  }
   if (req.method !== 'POST') {
     sendJson(res, 405, { error: 'Use POST para enviar feedback.' });
     return;

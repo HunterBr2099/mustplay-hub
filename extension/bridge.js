@@ -1,13 +1,15 @@
 // Sinaliza para a página do Must-Play Hub que a extensão está instalada e ativa
-window.postMessage({ type: 'MUSTPLAY_EXT_READY', version: '0.1.0' }, '*');
+const TARGET_ORIGIN = window.location.origin;
+
+window.postMessage({ type: 'MUSTPLAY_EXT_READY', version: '0.1.1' }, TARGET_ORIGIN);
 
 window.addEventListener('message', (event) => {
-  if (event.source !== window) return;
+  if (event.source !== window || event.origin !== TARGET_ORIGIN) return;
   const data = event.data;
   if (!data || typeof data !== 'object') return;
 
   if (data.type === 'MUSTPLAY_EXT_PING') {
-    window.postMessage({ type: 'MUSTPLAY_EXT_READY', version: '0.1.0' }, '*');
+    window.postMessage({ type: 'MUSTPLAY_EXT_READY', version: '0.1.1' }, TARGET_ORIGIN);
     return;
   }
 
@@ -22,11 +24,11 @@ window.addEventListener('message', (event) => {
               ok: false,
               error: 'A extensão não respondeu. Recarregue a página e tente novamente.',
             },
-            '*',
+            TARGET_ORIGIN,
           );
           return;
         }
-        window.postMessage({ type: 'MUSTPLAY_YGP_SYNC_RESPONSE', ...response }, '*');
+        window.postMessage({ type: 'MUSTPLAY_YGP_SYNC_RESPONSE', ...response }, TARGET_ORIGIN);
       },
     );
   }

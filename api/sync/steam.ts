@@ -1,4 +1,5 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
+import { guardApiRequest } from '../_security';
 
 interface SteamOwnedGame {
   appid: number;
@@ -31,6 +32,7 @@ function extractSteamInput(raw: string): { type: 'steamid' | 'vanity'; value: st
 }
 
 export default async function handler(req: IncomingMessage, res: ServerResponse): Promise<void> {
+  if (!guardApiRequest(req, res, { bucket: 'steam', maxPerMinute: 20 })) return;
   const url = new URL(req.url || '/', 'http://localhost');
   const profileParam = url.searchParams.get('profile') || '';
   const minMinutes = Number(url.searchParams.get('minMinutes') || '60');

@@ -1,4 +1,5 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
+import { guardApiRequest } from '../_security';
 
 const YGP_BASE = 'https://yourgamerprofile.com/trpc';
 const USER_AGENT =
@@ -129,6 +130,7 @@ export async function fetchYgpFinishedGames(username: string): Promise<{
 }
 
 export default async function handler(req: IncomingMessage, res: ServerResponse): Promise<void> {
+  if (!guardApiRequest(req, res, { bucket: 'ygp', maxPerMinute: 15 })) return;
   const url = new URL(req.url || '/', 'http://localhost');
   const rawProfile = url.searchParams.get('profile') || url.searchParams.get('url') || '';
   const username = extractYgpUsername(rawProfile);

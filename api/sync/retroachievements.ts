@@ -1,4 +1,5 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
+import { guardApiRequest } from '../_security';
 
 interface RaAward {
   AwardType?: string;
@@ -28,6 +29,7 @@ function extractRaUsername(raw: string): string | null {
 }
 
 export default async function handler(req: IncomingMessage, res: ServerResponse): Promise<void> {
+  if (!guardApiRequest(req, res, { bucket: 'ra', maxPerMinute: 20 })) return;
   const url = new URL(req.url || '/', 'http://localhost');
   const rawInput = url.searchParams.get('user') || url.searchParams.get('profile') || '';
   const user = extractRaUsername(rawInput);

@@ -1,4 +1,5 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
+import { guardApiRequest } from '../_security';
 
 function sendJson(res: ServerResponse, status: number, body: unknown): void {
   res.statusCode = status;
@@ -12,6 +13,7 @@ function sendJson(res: ServerResponse, status: number, body: unknown): void {
  * Quando PSN_NPSSO não está configurado, orienta a usar a conexão do Your Gamer Profile (YGP).
  */
 export default async function handler(req: IncomingMessage, res: ServerResponse): Promise<void> {
+  if (!guardApiRequest(req, res, { bucket: 'psn', maxPerMinute: 15 })) return;
   const url = new URL(req.url || '/', 'http://localhost');
   const onlineId = (url.searchParams.get('user') || '').trim();
   const npsso = process.env.PSN_NPSSO;

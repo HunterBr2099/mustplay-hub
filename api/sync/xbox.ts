@@ -1,4 +1,5 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
+import { guardApiRequest } from '../_security';
 
 interface OpenXblTitle {
   name?: string;
@@ -61,6 +62,7 @@ async function resolveXuid(gamertag: string, apiKey: string): Promise<string | n
  * Integração direta de Xbox via OpenXBL (requer OPENXBL_API_KEY gratuita no servidor).
  */
 export default async function handler(req: IncomingMessage, res: ServerResponse): Promise<void> {
+  if (!guardApiRequest(req, res, { bucket: 'xbox', maxPerMinute: 12 })) return;
   const url = new URL(req.url || '/', 'http://localhost');
   const gamertag = (url.searchParams.get('user') || '').trim();
   const apiKey = process.env.OPENXBL_API_KEY;

@@ -1,4 +1,5 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
+import { guardApiRequest } from '../_security';
 
 function sendJson(res: ServerResponse, status: number, body: unknown): void {
   res.statusCode = status;
@@ -66,6 +67,7 @@ function parseProfileHtml(html: string): Array<{ name: string; rawName: string; 
  * e retorna os jogos com selo Beaten ou Mastered sem precisar de chave de API.
  */
 export default async function handler(req: IncomingMessage, res: ServerResponse): Promise<void> {
+  if (!guardApiRequest(req, res, { bucket: 'recomp', maxPerMinute: 20 })) return;
   const url = new URL(req.url || '/', 'http://localhost');
   const rawInput = url.searchParams.get('user') || url.searchParams.get('profile') || '';
   const user = extractRecompUsername(rawInput);
