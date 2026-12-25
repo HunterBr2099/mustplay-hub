@@ -13,6 +13,7 @@ import { getTranslations, type Language } from './lib/i18n';
 import { matchExternalTitles } from './lib/matching';
 import { extractTopGenres, filterRankedGames, mergeGameVersions, sortGamesByMode } from './lib/ranking';
 import { loadUserState, saveUserState, setGameStatusInState } from './lib/storage';
+import { downloadProgressCardPng } from './lib/shareCard';
 import type {
   CatalogData,
   CatalogGame,
@@ -26,12 +27,15 @@ import type {
 
 const DEFAULT_FILTERS: FilterState = {
   rankingMode: 'combined',
+  sortBy: 'score',
+  decade: 'all',
   topLimit: 100,
   search: '',
   genre: 'all',
   platform: 'all',
   maxHours: null,
   onlyRecomp: false,
+  onlyPtBr: false,
   onlyOfficialMustPlay: false,
   hideCompleted: true,
   hideHidden: true,
@@ -257,6 +261,22 @@ export function App() {
     }));
   }
 
+  function handleDownloadShareCard() {
+    if (!catalog) return;
+    const top100 = rankedAll.slice(0, 100);
+    const completedTop100Items = top100.filter((r) => userState.entries[r.game.id]?.status === 'completed');
+    downloadProgressCardPng({
+      completedTotal: stats.completed,
+      catalogTotal: catalog.games.length,
+      completedTop100: completedTop100Items.length,
+      playingCount: stats.playing,
+      completedHours: stats.completedHours,
+      topCompletedTitles: completedTop100Items.slice(0, 4).map((r) => r.game.title),
+      lang,
+    });
+    showToast(lang === 'en' ? 'Progress PNG card downloaded!' : 'Cartão PNG do seu progresso baixado!');
+  }
+
   function handleCopyMarkdown() {
     const modeLabel =
       filters.rankingMode === 'critics'
@@ -312,6 +332,7 @@ export function App() {
         onOpenFeedback={() => setFeedbackOpen(true)}
         onPickRandom={handlePickRandom}
         onCopyMarkdown={handleCopyMarkdown}
+        onDownloadShareCard={handleDownloadShareCard}
       />
 
       <FilterBar

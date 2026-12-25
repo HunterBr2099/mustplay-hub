@@ -1,0 +1,17 @@
+{
+  "name": "Must-Play Hub",
+  "short_name": "Must-Play Hub",
+  "description": "Ranking público de jogos Must-Play do Metacritic com HowLongToBeat, Recomps/Decomps e sincronização automática de backlog.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b0f17",
+  "theme_color": "#0b0f17",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

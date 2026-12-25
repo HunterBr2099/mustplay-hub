@@ -131,14 +131,20 @@ export interface UserState {
   lastSyncAt?: Record<string, string>;
 }
 
+export type SortByOption = 'score' | 'shortest' | 'newest' | 'oldest';
+export type DecadeOption = 'all' | '1990s' | '2000s' | '2010s' | '2020s';
+
 export interface FilterState {
   rankingMode: RankingMode;
+  sortBy?: SortByOption;
+  decade?: DecadeOption;
   topLimit: 'all' | 100;
   search: string;
   genre: string;
   platform: string;
   maxHours: number | null;
   onlyRecomp: boolean;
+  onlyPtBr?: boolean;
   onlyOfficialMustPlay: boolean;
   hideCompleted: boolean;
   hideHidden: boolean;

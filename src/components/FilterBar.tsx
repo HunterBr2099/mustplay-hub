@@ -1,6 +1,6 @@
 import { LayoutGrid, LayoutList, RotateCcw } from 'lucide-react';
 import { getTranslations, type Language } from '../lib/i18n';
-import type { FilterState, RankingMode } from '../types/catalog';
+import type { DecadeOption, FilterState, RankingMode, SortByOption } from '../types/catalog';
 
 interface FilterBarProps {
   filters: FilterState;
@@ -113,6 +113,31 @@ export function FilterBar({ filters, genres, lang, viewMode, onChangeViewMode, o
 
         <select
           className="select"
+          value={filters.decade ?? 'all'}
+          onChange={(e) => update('decade', e.target.value as DecadeOption)}
+          aria-label={lang === 'en' ? 'Decade' : 'Década'}
+        >
+          <option value="all">{lang === 'en' ? 'All decades' : 'Todas as décadas'}</option>
+          <option value="1990s">{lang === 'en' ? '1990s & earlier' : 'Anos 90 e antes'}</option>
+          <option value="2000s">{lang === 'en' ? '2000s (2000–2009)' : 'Anos 2000 (2000–2009)'}</option>
+          <option value="2010s">{lang === 'en' ? '2010s (2010–2019)' : 'Anos 2010 (2010–2019)'}</option>
+          <option value="2020s">{lang === 'en' ? '2020s (2020+)' : 'Anos 2020 (2020+)'}</option>
+        </select>
+
+        <select
+          className="select"
+          value={filters.sortBy ?? 'score'}
+          onChange={(e) => update('sortBy', e.target.value as SortByOption)}
+          aria-label={lang === 'en' ? 'Sort order' : 'Ordenação'}
+        >
+          <option value="score">{lang === 'en' ? 'Sort: Highest score' : 'Ordem: Maior nota'}</option>
+          <option value="shortest">{lang === 'en' ? 'Sort: Shortest first (HLTB)' : 'Ordem: Mais curto (HLTB)'}</option>
+          <option value="newest">{lang === 'en' ? 'Sort: Newest first' : 'Ordem: Mais novo'}</option>
+          <option value="oldest">{lang === 'en' ? 'Sort: Chronological (oldest)' : 'Ordem: Cronológica (antigos)'}</option>
+        </select>
+
+        <select
+          className="select"
           value={filters.statusFilter}
           onChange={(e) => update('statusFilter', e.target.value as FilterState['statusFilter'])}
           aria-label={t.anyStatus}
@@ -152,6 +177,15 @@ export function FilterBar({ filters, genres, lang, viewMode, onChangeViewMode, o
               onChange={(e) => update('onlyRecomp', e.target.checked)}
             />
             {t.onlyRecomp}
+          </label>
+
+          <label className="toggle-chip">
+            <input
+              type="checkbox"
+              checked={Boolean(filters.onlyPtBr)}
+              onChange={(e) => update('onlyPtBr', e.target.checked)}
+            />
+            {lang === 'en' ? 'PT-BR official only' : 'Só com PT-BR oficial'}
           </label>
 
           <label className="toggle-chip">

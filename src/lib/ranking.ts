@@ -165,7 +165,7 @@ export function filterRankedGames(
 ): RankedGame[] {
   const q = filters.search.trim().toLowerCase();
 
-  return ranked.filter(({ game, rank }) => {
+  const filtered = ranked.filter(({ game, rank }) => {
     if (filters.topLimit === 100 && rank > 100) return false;
     const entry = userState.entries[game.id];
     const status = entry?.status ?? 'unplayed';
@@ -175,6 +175,16 @@ export function filterRankedGames(
     if (filters.statusFilter !== 'all' && status !== filters.statusFilter) return false;
 
     if (filters.onlyRecomp && !game.hasRecomp) return false;
+    if (filters.onlyPtBr && !game.ptBr) return false;
+
+    if (filters.decade && filters.decade !== 'all') {
+      const y = game.year;
+      if (y === null) return false;
+      if (filters.decade === '1990s' && y > 1999) return false;
+      if (filters.decade === '2000s' && (y < 2000 || y > 2009)) return false;
+      if (filters.decade === '2010s' && (y < 2010 || y > 2019)) return false;
+      if (filters.decade === '2020s' && y < 2020) return false;
+    }
 
     if (filters.onlyOfficialMustPlay) {
       const m = game.scores.metascore ?? 0;
@@ -198,6 +208,7 @@ export function filterRankedGames(
     if (q) {
       const inTitle = game.title.toLowerCase().includes(q);
       const inGenre = game.genre.toLowerCase().includes(q);
+      const inDev = `${game.developer ?? ''} ${game.publisher ?? ''}`.toLowerCase().includes(q);
       const inPlat = game.officialPlatforms.toLowerCase().includes(q);
       const inEmulators = getEmulatorNamesForGame(game).some((e) => e.toLowerCase().includes(q));
       const inEditions = game.editions.some(
@@ -206,11 +217,39 @@ export function filterRankedGames(
           ed.howToPlay.toLowerCase().includes(q) ||
           ed.communityProjects.some((p) => p.name.toLowerCase().includes(q)),
       );
-      if (!inTitle && !inGenre && !inPlat && !inEmulators && !inEditions) return false;
+      if (!inTitle && !inGenre && !inDev && !inPlat && !inEmulators && !inEditions) return false;
     }
 
     return true;
   });
+
+  const sortBy = filters.sortBy ?? 'score';
+  if (sortBy === 'shortest') {
+    return [...filtered].sort((a, b) => {
+      const hA = a.game.mainHours ?? Number.POSITIVE_INFINITY;
+      const hB = b.game.mainHours ?? Number.POSITIVE_INFINITY;
+      if (hA !== hB) return hA - hB;
+      return a.rank - b.rank;
+    });
+  }
+  if (sortBy === 'newest') {
+    return [...filtered].sort((a, b) => {
+      const yA = a.game.year ?? -1;
+      const yB = b.game.year ?? -1;
+      if (yB !== yA) return yB - yA;
+      return a.rank - b.rank;
+    });
+  }
+  if (sortBy === 'oldest') {
+    return [...filtered].sort((a, b) => {
+      const yA = a.game.year ?? 9999;
+      const yB = b.game.year ?? 9999;
+      if (yA !== yB) return yA - yB;
+      return a.rank - b.rank;
+    });
+  }
+
+  return filtered;
 }
 
 export function extractTopGenres(games: CatalogGame[]): string[] {

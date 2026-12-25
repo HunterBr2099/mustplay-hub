@@ -1,4 +1,4 @@
-import { Copy, Dices, Globe, MessageSquarePlus, Moon, RefreshCw, Sun, Trophy } from 'lucide-react';
+import { Copy, Dices, Globe, ImageDown, MessageSquarePlus, Moon, RefreshCw, Sun, Trophy } from 'lucide-react';
 import { getTranslations, type Language } from '../lib/i18n';
 
 interface HeaderStatsProps {
@@ -17,6 +17,7 @@ interface HeaderStatsProps {
   onOpenFeedback: () => void;
   onPickRandom: () => void;
   onCopyMarkdown: () => void;
+  onDownloadShareCard: () => void;
 }
 
 export function HeaderStats({
@@ -35,6 +36,7 @@ export function HeaderStats({
   onOpenFeedback,
   onPickRandom,
   onCopyMarkdown,
+  onDownloadShareCard,
 }: HeaderStatsProps) {
   const t = getTranslations(lang);
   const pct = totalCatalog > 0 ? Math.round((completedCount / totalCatalog) * 100) : 0;
@@ -61,6 +63,10 @@ export function HeaderStats({
           <button type="button" className="btn" onClick={onPickRandom}>
             <Dices size={16} />
             {t.randomPick}
+          </button>
+          <button type="button" className="btn" onClick={onDownloadShareCard} title={lang === 'en' ? 'Download shareable PNG progress card' : 'Baixar cartão PNG do seu progresso para compartilhar'}>
+            <ImageDown size={16} />
+            {lang === 'en' ? 'Share Card' : 'Cartão PNG'}
           </button>
           <button type="button" className="btn" onClick={onCopyMarkdown} title="Copiar lista filtrada em Markdown para Discord">
             <Copy size={16} />

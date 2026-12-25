@@ -1,12 +1,12 @@
 {
   "meta": {
     "version": "1.0.0-beta",
-    "updatedAt": "2026-12-25T05:38:08.333059+00:00",
-    "totalGames": 377,
+    "updatedAt": "2026-12-25T23:57:17.003374+00:00",
+    "totalGames": 379,
     "withRecomp": 71,
-    "withHltb": 357,
+    "withHltb": 359,
     "sourceNote": "Migrado do catálogo curado (capas, HLTB 4 métricas, trailers e projetos de recomp/decomp) + pronto para atualização Metacritic.",
-    "metacriticSyncedAt": "2026-12-25T02:32:25.535894+00:00"
+    "metacriticSyncedAt": "2026-12-25T23:57:17.003374+00:00"
   },
   "games": [
     {
@@ -1453,13 +1453,13 @@
       ],
       "coverUrl": "https://www.metacritic.com/a/img/resize/c9b4e2fba1d7b24ea6054131b0abdcf866bf11c0/catalog/provider/6/3/6-1-707177-13.jpg?auto=webp&fit=cover&height=288&quality=70&width=192",
       "scores": {
-        "metascore": 87,
+        "metascore": 90,
         "criticPlatform": "PC",
-        "criticCount": 27,
+        "criticCount": 30,
         "userScore": 9.1,
         "userPlatform": "PC",
         "userCount": 2969,
-        "combinedScore": 89.0,
+        "combinedScore": 90.5,
         "criticRankOrigin": null,
         "userRankOrigin": 10,
         "originLabel": "Só usuários #10",
@@ -33819,6 +33819,144 @@
       "source": "metacritic-sync",
       "developer": "Visual Concepts",
       "publisher": "2K Sports"
+    },
+    {
+      "id": "dwarf-fortress",
+      "legacyOrder": null,
+      "title": "Dwarf Fortress",
+      "year": 2006,
+      "genre": "Management",
+      "developer": "Bay 12 Games",
+      "publisher": "Bay 12 Games",
+      "statusNote": "Edição PC (2006). Sincronizado automaticamente via Metacritic 90+.",
+      "officialPlatforms": "PC",
+      "officialLinks": [
+        {
+          "label": "Metacritic",
+          "url": "https://www.metacritic.com/game/dwarf-fortress/"
+        }
+      ],
+      "coverUrl": "https://www.metacritic.com/a/img/catalog/provider/6/12/6-1-97239-52.jpg",
+      "scores": {
+        "metascore": 91,
+        "criticPlatform": "PC",
+        "criticCount": 13,
+        "userScore": 8.4,
+        "userPlatform": "PC",
+        "userCount": 336,
+        "combinedScore": 87.5,
+        "criticRankOrigin": null,
+        "userRankOrigin": null,
+        "originLabel": "Metacritic 90+ (PC)",
+        "criticUrl": "https://www.metacritic.com/game/dwarf-fortress/critic-reviews/",
+        "userUrl": "https://www.metacritic.com/game/dwarf-fortress/user-reviews/"
+      },
+      "mainHours": 48.01,
+      "hasRecomp": false,
+      "recompCount": 0,
+      "editions": [
+        {
+          "type": "Edição principal",
+          "title": "Dwarf Fortress (PC)",
+          "year": 2006,
+          "coverUrl": "https://www.metacritic.com/a/img/catalog/provider/6/12/6-1-97239-52.jpg",
+          "coverAlt": "Capa de Dwarf Fortress",
+          "synopsis": "A simulação mais profunda e complexa de um mundo já criado. A lendária Fortaleza dos Anões está agora no Steam. Construa uma fortaleza e tente ajudar seus anões a sobreviver em um mundo profundamente gerado.",
+          "synopsisEn": "The deepest, most intricate simulation of a world that's ever been created. The legendary Dwarf Fortress is now on Steam. Build a fortress and try to help your dwarves survive against a deeply generated world.",
+          "howToPlay": "Disponível oficialmente em: PC.",
+          "sourceUrl": "https://www.metacritic.com/game/dwarf-fortress/",
+          "communityProjects": [],
+          "hltb": {
+            "main": "48 h",
+            "mainHours": 48.01,
+            "mainSides": "108 h 17 min",
+            "mainSidesHours": 108.29,
+            "completionist": "200 h",
+            "completionistHours": 200.0,
+            "allPlayStyles": "91 h 20 min",
+            "allPlayStylesHours": 91.33,
+            "url": "https://howlongtobeat.com/game/58828",
+            "note": null
+          },
+          "trailer": {
+            "mode": "link",
+            "src": "https://www.youtube.com/results?search_query=Dwarf%20Fortress%20official%20trailer",
+            "title": "Buscar trailer oficial de Dwarf Fortress no YouTube",
+            "summary": "Buscar trailer oficial no YouTube",
+            "sourceUrl": "https://www.metacritic.com/game/dwarf-fortress/"
+          }
+        }
+      ],
+      "source": "metacritic-sync"
+    },
+    {
+      "id": "half-life-2-episode-two",
+      "legacyOrder": null,
+      "title": "Half-Life 2: Episode Two",
+      "year": 2007,
+      "genre": "FPS",
+      "developer": "Valve Software",
+      "publisher": "Valve Software",
+      "statusNote": "Edição PC (2007). Sincronizado automaticamente via Metacritic 90+.",
+      "officialPlatforms": "PC",
+      "officialLinks": [
+        {
+          "label": "Metacritic",
+          "url": "https://www.metacritic.com/game/half-life-2-episode-two/"
+        }
+      ],
+      "coverUrl": "https://www.metacritic.com/a/img/catalog/provider/6/12/6-1-89129-52.jpg",
+      "scores": {
+        "metascore": 90,
+        "criticPlatform": "PC",
+        "criticCount": 21,
+        "userScore": 9.0,
+        "userPlatform": "PC",
+        "userCount": 2376,
+        "combinedScore": 90.0,
+        "criticRankOrigin": null,
+        "userRankOrigin": null,
+        "originLabel": "Metacritic 90+ (PC)",
+        "criticUrl": "https://www.metacritic.com/game/half-life-2-episode-two/critic-reviews/",
+        "userUrl": "https://www.metacritic.com/game/half-life-2-episode-two/user-reviews/"
+      },
+      "mainHours": 5.08,
+      "hasRecomp": false,
+      "recompCount": 0,
+      "editions": [
+        {
+          "type": "Edição principal",
+          "title": "Half-Life 2: Episode Two (PC)",
+          "year": 2007,
+          "coverUrl": "https://www.metacritic.com/a/img/catalog/provider/6/12/6-1-89129-52.jpg",
+          "coverAlt": "Capa de Half-Life 2: Episode Two",
+          "synopsis": "Half-Life 2: Episode Two é o segundo de uma trilogia de novos jogos criada pela Valve que estende a premiada e mais vendida aventura Half-Life. Como Dr. Gordon Freeman, você foi visto pela última vez saindo da Cidade 17 com Alyx Vance quando a Cidadela entrou em erupção em meio a uma tempestade de proporções desconhecidas. No Episódio Dois, você deve lutar e correr contra as forças Combine enquanto atravessa a Floresta Branca para entregar um pacote de informações cruciais roubado da Cidadela a um enclave de colegas cientistas da resistência. O Episódio Dois estende a jogabilidade premiada do Half-Life com armas, veículos e criaturas recém-criadas exclusivas. [Válvula]",
+          "synopsisEn": "Half-Life 2: Episode Two is the second in a trilogy of new games created by Valve that extends the award-winning and best-selling Half-Life adventure. As Dr. Gordon Freeman, you were last seen exiting City 17 with Alyx Vance as the Citadel erupted amidst a storm of unknown proportions. In Episode Two, you must battle and race against Combine forces as you traverse the White Forest to deliver a crucial information packet stolen from the Citadel to an enclave of fellow resistance scientists. Episode Two extends the award-winning Half-Life gameplay with unique weapons, vehicles, and newly-spawned creatures. [Valve]",
+          "howToPlay": "Disponível oficialmente em: PC.",
+          "sourceUrl": "https://www.metacritic.com/game/half-life-2-episode-two/",
+          "communityProjects": [],
+          "hltb": {
+            "main": "5 h 05 min",
+            "mainHours": 5.08,
+            "mainSides": "6 h 04 min",
+            "mainSidesHours": 6.06,
+            "completionist": "9 h 05 min",
+            "completionistHours": 9.09,
+            "allPlayStyles": "5 h 39 min",
+            "allPlayStylesHours": 5.65,
+            "url": "https://howlongtobeat.com/game/4251",
+            "note": null
+          },
+          "trailer": {
+            "mode": "link",
+            "src": "https://www.youtube.com/results?search_query=Half-Life%202%3A%20Episode%20Two%20official%20trailer",
+            "title": "Buscar trailer oficial de Half-Life 2: Episode Two no YouTube",
+            "summary": "Buscar trailer oficial no YouTube",
+            "sourceUrl": "https://www.metacritic.com/game/half-life-2-episode-two/"
+          }
+        }
+      ],
+      "source": "metacritic-sync"
     }
   ]
 }
