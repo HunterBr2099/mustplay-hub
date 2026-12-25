@@ -389,6 +389,42 @@ export function App() {
       />
 
       {toast && <div className="toast" role="status">{toast}</div>}
+
+      <footer className="site-footer">
+        {lang === 'en' ? (
+          <>
+            <p>
+              <strong>Must-Play Hub</strong> is an independent, non-commercial fan project. Not affiliated with or endorsed by Metacritic, HowLongToBeat, Valve Corporation (Steam), Sony, Microsoft (Xbox), Nintendo, RetroAchievements, Your Gamer Profile, or RecompAchievements. Powered by Steam Web API.
+            </p>
+            <p>
+              This site does not host or distribute ROMs, ISOs, BIOS files, or copyrighted game assets; all links point strictly to official stores, emulators, and open-source community projects. Your backlog and connected profile links are stored locally in your browser (<code>localStorage</code>) and are never saved in a central database.
+            </p>
+            <p>
+              Copyright holders or platform owners may request immediate content or link removal via{' '}
+              <button type="button" className="footer-link-btn" onClick={() => setFeedbackOpen(true)}>
+                Feedback / Contact
+              </button>
+              .
+            </p>
+          </>
+        ) : (
+          <>
+            <p>
+              <strong>Must-Play Hub</strong> é um projeto independente e sem fins lucrativos. Não possui afiliação nem endosso de Metacritic, HowLongToBeat, Valve Corporation (Steam), Sony, Microsoft (Xbox), Nintendo, RetroAchievements, Your Gamer Profile ou RecompAchievements. Integração Steam via Steam Web API.
+            </p>
+            <p>
+              Este site não hospeda nem distribui ROMs, ISOs, BIOS ou arquivos protegidos por direitos autorais; os links são apenas informativos para lojas oficiais, emuladores e projetos open-source. Seu backlog e perfis salvos ficam armazenados apenas localmente no seu navegador (<code>localStorage</code>), sem banco de dados central.
+            </p>
+            <p>
+              Titulares de direitos autorais ou responsáveis por plataformas podem solicitar remoção imediata de qualquer conteúdo ou link pelo canal de{' '}
+              <button type="button" className="footer-link-btn" onClick={() => setFeedbackOpen(true)}>
+                Feedback / Contato
+              </button>
+              .
+            </p>
+          </>
+        )}
+      </footer>
     </main>
   );
 }
