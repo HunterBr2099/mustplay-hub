@@ -1,4 +1,4 @@
-import { RotateCcw } from 'lucide-react';
+import { LayoutGrid, LayoutList, RotateCcw } from 'lucide-react';
 import { getTranslations, type Language } from '../lib/i18n';
 import type { FilterState, RankingMode } from '../types/catalog';
 
@@ -6,6 +6,8 @@ interface FilterBarProps {
   filters: FilterState;
   genres: string[];
   lang: Language;
+  viewMode: 'list' | 'grid';
+  onChangeViewMode: (mode: 'list' | 'grid') => void;
   onChange: (next: FilterState) => void;
   onReset: () => void;
 }
@@ -29,7 +31,7 @@ const PLATFORM_OPTIONS = [
   '3DS',
 ];
 
-export function FilterBar({ filters, genres, lang, onChange, onReset }: FilterBarProps) {
+export function FilterBar({ filters, genres, lang, viewMode, onChangeViewMode, onChange, onReset }: FilterBarProps) {
   const t = getTranslations(lang);
   const update = <K extends keyof FilterState>(key: K, value: FilterState[K]) => {
     onChange({ ...filters, [key]: value });
@@ -171,10 +173,33 @@ export function FilterBar({ filters, genres, lang, onChange, onReset }: FilterBa
           </label>
         </div>
 
-        <button type="button" className="btn btn-sm" onClick={onReset}>
-          <RotateCcw size={14} />
-          {t.clearFilters}
-        </button>
+        <div className="filter-right-actions">
+          <div className="view-mode-toggle" role="group" aria-label={lang === 'en' ? 'View mode' : 'Modo de visualização'}>
+            <button
+              type="button"
+              className={`btn btn-sm ${viewMode === 'list' ? 'btn-primary' : ''}`}
+              onClick={() => onChangeViewMode('list')}
+              aria-pressed={viewMode === 'list'}
+            >
+              <LayoutList size={14} />
+              {lang === 'en' ? 'List' : 'Lista'}
+            </button>
+            <button
+              type="button"
+              className={`btn btn-sm ${viewMode === 'grid' ? 'btn-primary' : ''}`}
+              onClick={() => onChangeViewMode('grid')}
+              aria-pressed={viewMode === 'grid'}
+            >
+              <LayoutGrid size={14} />
+              {lang === 'en' ? 'Grid' : 'Grade'}
+            </button>
+          </div>
+
+          <button type="button" className="btn btn-sm" onClick={onReset}>
+            <RotateCcw size={14} />
+            {t.clearFilters}
+          </button>
+        </div>
       </div>
     </section>
   );

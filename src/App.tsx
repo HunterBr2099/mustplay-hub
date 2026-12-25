@@ -1,7 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { X } from 'lucide-react';
 import { FeedbackModal } from './components/FeedbackModal';
 import { FilterBar } from './components/FilterBar';
 import { GameCard } from './components/GameCard';
+import { GameGridCard } from './components/GameGridCard';
 import { HeaderStats } from './components/HeaderStats';
 import { MatchReviewDrawer } from './components/MatchReviewDrawer';
 import { RandomRouletteModal } from './components/RandomRouletteModal';
@@ -13,6 +15,7 @@ import { extractTopGenres, filterRankedGames, mergeGameVersions, sortGamesByMode
 import { loadUserState, saveUserState, setGameStatusInState } from './lib/storage';
 import type {
   CatalogData,
+  CatalogGame,
   FilterState,
   GameStatus,
   SyncMatchCandidate,
@@ -67,7 +70,15 @@ export function App() {
   const [lang, setLang] = useState<Language>(() => {
     return (localStorage.getItem('mustplay_lang') as Language) || 'pt-BR';
   });
+  const [viewMode, setViewMode] = useState<'list' | 'grid'>(() => {
+    return (localStorage.getItem('mustplay_view_mode') as 'list' | 'grid') || 'list';
+  });
+  const [detailGame, setDetailGame] = useState<{ game: CatalogGame; rank: number } | null>(null);
   const t = getTranslations(lang);
+
+  useEffect(() => {
+    localStorage.setItem('mustplay_view_mode', viewMode);
+  }, [viewMode]);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -307,6 +318,8 @@ export function App() {
         filters={filters}
         genres={genres}
         lang={lang}
+        viewMode={viewMode}
+        onChangeViewMode={setViewMode}
         onChange={setFilters}
         onReset={() => setFilters(DEFAULT_FILTERS)}
       />
@@ -317,6 +330,21 @@ export function App() {
             {t.noGamesFound}
           </p>
         </div>
+      ) : viewMode === 'grid' ? (
+        <section className="game-grid" aria-label="Grade de jogos">
+          {visibleSlice.map(({ game, rank }) => (
+            <GameGridCard
+              key={game.id}
+              game={game}
+              rank={rank}
+              rankingMode={filters.rankingMode}
+              lang={lang}
+              entry={userState.entries[game.id]}
+              onSetStatus={handleSetStatus}
+              onOpenDetails={(g, r) => setDetailGame({ game: g, rank: r })}
+            />
+          ))}
+        </section>
       ) : (
         <section className="game-list" aria-label="Lista de jogos">
           {visibleSlice.map(({ game, rank }) => (
@@ -385,6 +413,40 @@ export function App() {
       />
 
       <FeedbackModal open={feedbackOpen} onClose={() => setFeedbackOpen(false)} />
+
+      {detailGame && (
+        <div
+          className="modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-label={detailGame.game.title}
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setDetailGame(null);
+          }}
+        >
+          <div className="game-detail-modal">
+            <div className="game-detail-modal-bar">
+              <span>{lang === 'en' ? 'Full Game Sheet' : 'Ficha completa do jogo'}</span>
+              <button
+                type="button"
+                className="btn btn-sm"
+                onClick={() => setDetailGame(null)}
+                aria-label={lang === 'en' ? 'Close' : 'Fechar'}
+              >
+                <X size={16} />
+              </button>
+            </div>
+            <GameCard
+              game={detailGame.game}
+              rank={detailGame.rank}
+              rankingMode={filters.rankingMode}
+              lang={lang}
+              entry={userState.entries[detailGame.game.id]}
+              onSetStatus={handleSetStatus}
+            />
+          </div>
+        </div>
+      )}
 
       <MatchReviewDrawer
         report={syncReport}
