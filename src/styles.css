@@ -1214,6 +1214,15 @@ textarea {
   cursor: pointer;
 }
 
+.grid-cover-frame .edition-cover,
+.release-cover-wrap .edition-cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
 .grid-cover-frame {
   width: 100%;
   aspect-ratio: 3 / 4;

@@ -146,4 +146,12 @@ describe('matching', () => {
     expect(report.autoMatched.map((m) => m.gameId)).toEqual(['mgs4']);
     expect(report.needsReview.map((m) => m.gameId)).toEqual(['re3']);
   });
+
+  it("reconhece Demon's Souls com variações de apóstrofo, plataforma e remake", () => {
+    const catalog: CatalogGame[] = [{ ...SAMPLE_CATALOG[0], id: 'demons-souls', title: "Demon's Souls" }];
+    for (const raw of ["Demon's Souls", "Demon’s Souls", "Demon's Souls (PS5)", "Demon's Souls Remake", 'Demons Souls']) {
+      const rep = matchExternalTitles([raw], catalog, 'ygp');
+      expect(rep.autoMatched.map((m) => m.gameId)).toEqual(['demons-souls']);
+    }
+  });
 });

@@ -33,21 +33,28 @@ async function syncYgpProfile(profileUrl) {
   }
 
   const titlesSet = new Set();
-  let cursor = undefined;
-  for (let page = 0; page < 25; page++) {
-    const payload = { username: prof.username, tab: 'finished', limit: 50 };
-    if (cursor !== undefined) payload.cursor = cursor;
+  for (const tabName of ['finished', 'completed']) {
+    let cursor = undefined;
+    for (let page = 0; page < 25; page++) {
+      const payload = { username: prof.username, tab: tabName, limit: 50 };
+      if (cursor !== undefined) payload.cursor = cursor;
 
-    const gamesResp = await fetchTrpc('profile.getGames', payload);
-    const data = gamesResp?.result?.data;
-    if (!data) break;
+      let gamesResp;
+      try {
+        gamesResp = await fetchTrpc('profile.getGames', payload);
+      } catch {
+        break;
+      }
+      const data = gamesResp?.result?.data;
+      if (!data) break;
 
-    for (const item of data.items || []) {
-      if (item?.title) titlesSet.add(String(item.title).trim());
+      for (const item of data.items || []) {
+        if (item?.title) titlesSet.add(String(item.title).trim());
+      }
+
+      if (data.nextCursor === null || data.nextCursor === undefined) break;
+      cursor = data.nextCursor;
     }
-
-    if (data.nextCursor === null || data.nextCursor === undefined) break;
-    cursor = data.nextCursor;
   }
 
   // Também detecta coletâneas com conquistas/progresso na aba 'all' (ex.: Halo: Master Chief Collection)

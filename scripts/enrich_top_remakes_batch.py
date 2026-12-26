@@ -227,7 +227,7 @@ def main() -> None:
             "type": "Original",
             "title": "Demon's Souls (PlayStation 3) (2009)",
             "year": 2009,
-            "coverUrl": "https://www.metacritic.com/a/img/catalog/provider/6/3/6-1-96200-13.jpg",
+            "coverUrl": "https://www.metacritic.com/a/img/catalog/provider/6/3/6-1-105496-13.jpg",
             "coverAlt": "Capa de Demon's Souls (PS3)",
             "synopsis": "Versão original de 2009 desenvolvida pela FromSoftware para PlayStation 3, marco inicial do gênero soulslike.",
             "synopsisEn": "Original 2009 PlayStation 3 release by FromSoftware that launched the soulslike genre.",

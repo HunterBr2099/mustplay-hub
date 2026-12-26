@@ -78,41 +78,48 @@ export async function fetchYgpFinishedGames(username: string): Promise<{
 
   const allGames: Array<{ title: string; platform: string; subPlatform: string | null }> = [];
   let tabCounts: Record<string, number> = {};
-  let cursor: number | undefined = undefined;
-  const maxPages = 25; // Até 1.250 jogos zerados
+  const maxPages = 25; // Até 1.250 jogos zerados por aba
 
-  for (let page = 0; page < maxPages; page++) {
-    const payload: Record<string, unknown> = {
-      username: profileData.username,
-      tab: 'finished',
-      limit: 50,
-    };
-    if (cursor !== undefined) {
-      payload.cursor = cursor;
+  for (const tabName of ['finished', 'completed']) {
+    let cursor: number | undefined = undefined;
+    for (let page = 0; page < maxPages; page++) {
+      const payload: Record<string, unknown> = {
+        username: profileData.username,
+        tab: tabName,
+        limit: 50,
+      };
+      if (cursor !== undefined) {
+        payload.cursor = cursor;
+      }
+
+      let resp: YgpGamesResponse;
+      try {
+        resp = await fetchTrpc<YgpGamesResponse>('profile.getGames', payload);
+      } catch {
+        break;
+      }
+      const data = resp.result?.data;
+      if (!data) break;
+
+      if (tabName === 'finished' && page === 0 && data.tabCounts) {
+        tabCounts = data.tabCounts;
+      }
+
+      for (const item of data.items ?? []) {
+        const title = (item.title || '').trim();
+        if (!title) continue;
+        allGames.push({
+          title,
+          platform: item.platform || '',
+          subPlatform: item.subPlatform ?? null,
+        });
+      }
+
+      if (data.nextCursor === null || data.nextCursor === undefined) {
+        break;
+      }
+      cursor = data.nextCursor;
     }
-
-    const resp = await fetchTrpc<YgpGamesResponse>('profile.getGames', payload);
-    const data = resp.result?.data;
-    if (!data) break;
-
-    if (page === 0 && data.tabCounts) {
-      tabCounts = data.tabCounts;
-    }
-
-    for (const item of data.items ?? []) {
-      const title = (item.title || '').trim();
-      if (!title) continue;
-      allGames.push({
-        title,
-        platform: item.platform || '',
-        subPlatform: item.subPlatform ?? null,
-      });
-    }
-
-    if (data.nextCursor === null || data.nextCursor === undefined) {
-      break;
-    }
-    cursor = data.nextCursor;
   }
 
   const uniqueTitles = Array.from(new Set(allGames.map((g) => g.title)));

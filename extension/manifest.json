@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Must-Play Hub Sync (YGP & RecompAchievements)",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Sincroniza automaticamente seus jogos zerados do Your Gamer Profile (YGP) com o Must-Play Hub.",
   "permissions": [],
   "host_permissions": [
