@@ -1,12 +1,12 @@
 {
   "meta": {
     "version": "1.0.0-beta",
-    "updatedAt": "2026-12-25T23:57:17.003374+00:00",
+    "updatedAt": "2026-12-26T00:05:58.233908+00:00",
     "totalGames": 379,
     "withRecomp": 71,
     "withHltb": 359,
     "sourceNote": "Migrado do catálogo curado (capas, HLTB 4 métricas, trailers e projetos de recomp/decomp) + pronto para atualização Metacritic.",
-    "metacriticSyncedAt": "2026-12-25T23:57:17.003374+00:00"
+    "metacriticSyncedAt": "2026-12-26T00:05:58.233908+00:00"
   },
   "games": [
     {
