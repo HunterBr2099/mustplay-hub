@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Check, ExternalLink, EyeOff, Gamepad2, ShoppingCart, Sparkles } from 'lucide-react';
+import { Check, ExternalLink, EyeOff, Gamepad2, Play, ShoppingCart, Sparkles } from 'lucide-react';
 import { getTranslations, type Language } from '../lib/i18n';
 import { buildEditionLinks } from '../lib/whereToPlay';
 import type { CatalogGame, GameEdition, GameStatus, RankingMode, UserGameEntry } from '../types/catalog';
@@ -46,6 +46,14 @@ function EditionBlock({ game, edition, lang }: { game: CatalogGame; edition: Gam
     <section className="edition-box">
       {imgSrc ? (
         <div className="edition-cover-frame">
+          <img
+            className="cover-backdrop"
+            aria-hidden="true"
+            loading="lazy"
+            referrerPolicy="no-referrer"
+            src={imgSrc}
+            alt=""
+          />
           <img
             className="edition-cover"
             loading="lazy"
@@ -189,35 +197,52 @@ function EditionBlock({ game, edition, lang }: { game: CatalogGame; edition: Gam
         </div>
 
         {edition.trailer && (
-          <details
-            className="trailer-details"
-            onToggle={(e) => setTrailerOpen((e.currentTarget as HTMLDetailsElement).open)}
-          >
-            <summary>{edition.trailer.summary || 'Assistir ao trailer'}</summary>
-            {trailerOpen && (
-              <div className="trailer-frame">
-                {edition.trailer.mode === 'iframe' && (
-                  <iframe
-                    src={edition.trailer.src}
-                    title={edition.trailer.title}
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowFullScreen
-                    referrerPolicy="strict-origin-when-cross-origin"
-                  />
-                )}
-                {(edition.trailer.mode === 'file' || edition.trailer.mode === 'video') && (
-                  <video controls preload="metadata" src={edition.trailer.src} />
-                )}
-                <p style={{ margin: '6px 0 0', fontSize: '0.8rem', color: 'var(--muted)' }}>
-                  Se o player não carregar,{' '}
-                  <a href={edition.trailer.sourceUrl} target="_blank" rel="noreferrer">
-                    abra direto na fonte
-                  </a>
-                  .
-                </p>
-              </div>
-            )}
-          </details>
+          edition.trailer.mode === 'iframe' ||
+          edition.trailer.mode === 'video' ||
+          edition.trailer.mode === 'file' ? (
+            <details
+              className="trailer-details"
+              onToggle={(e) => setTrailerOpen((e.currentTarget as HTMLDetailsElement).open)}
+            >
+              <summary>{edition.trailer.summary || (lang === 'en' ? 'Watch trailer' : 'Assistir ao trailer')}</summary>
+              {trailerOpen && (
+                <div className="trailer-frame">
+                  {edition.trailer.mode === 'iframe' && (
+                    <iframe
+                      src={edition.trailer.src}
+                      title={edition.trailer.title}
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                      referrerPolicy="strict-origin-when-cross-origin"
+                    />
+                  )}
+                  {(edition.trailer.mode === 'file' || edition.trailer.mode === 'video') && (
+                    <video controls preload="metadata" src={edition.trailer.src} />
+                  )}
+                  <p style={{ margin: '6px 0 0', fontSize: '0.8rem', color: 'var(--muted)' }}>
+                    {lang === 'en' ? 'If the player fails to load, ' : 'Se o player não carregar, '}
+                    <a href={edition.trailer.sourceUrl || edition.trailer.src} target="_blank" rel="noreferrer">
+                      {lang === 'en' ? 'open directly on YouTube' : 'abra direto na fonte'}
+                    </a>
+                    .
+                  </p>
+                </div>
+              )}
+            </details>
+          ) : (
+            <div className="trailer-direct-wrap">
+              <a
+                href={edition.trailer.src}
+                target="_blank"
+                rel="noreferrer"
+                className="quick-link-pill kind-emulator"
+              >
+                <Play size={12} />
+                {lang === 'en' ? 'Search official trailer on YouTube' : 'Buscar trailer oficial no YouTube'}
+                <ExternalLink size={11} />
+              </a>
+            </div>
+          )
         )}
       </div>
     </section>

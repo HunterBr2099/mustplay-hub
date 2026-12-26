@@ -50,20 +50,30 @@ export function GameGridCard({
       >
         <div className="grid-cover-frame">
           {imgSrc ? (
-            <img
-              className="edition-cover"
-              loading="lazy"
-              referrerPolicy="no-referrer"
-              src={imgSrc}
-              alt={primaryEdition?.coverAlt || `Capa de ${game.title}`}
-              onError={() => {
-                if (imgSrc && game.coverUrl && imgSrc !== game.coverUrl) {
-                  setImgSrc(game.coverUrl);
-                } else {
-                  setImgSrc(null);
-                }
-              }}
-            />
+            <>
+              <img
+                className="cover-backdrop"
+                aria-hidden="true"
+                loading="lazy"
+                referrerPolicy="no-referrer"
+                src={imgSrc}
+                alt=""
+              />
+              <img
+                className="edition-cover"
+                loading="lazy"
+                referrerPolicy="no-referrer"
+                src={imgSrc}
+                alt={primaryEdition?.coverAlt || `Capa de ${game.title}`}
+                onError={() => {
+                  if (imgSrc && game.coverUrl && imgSrc !== game.coverUrl) {
+                    setImgSrc(game.coverUrl);
+                  } else {
+                    setImgSrc(null);
+                  }
+                }}
+              />
+            </>
           ) : (
             <div className="cover-placeholder">{lang === 'en' ? 'No cover' : 'Sem capa'}</div>
           )}

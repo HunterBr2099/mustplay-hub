@@ -497,6 +497,7 @@ textarea {
 }
 
 .edition-cover-frame {
+  position: relative;
   width: 100%;
   aspect-ratio: 3 / 4;
   border-radius: 8px;
@@ -508,12 +509,30 @@ textarea {
   justify-content: center;
 }
 
+.cover-backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(18px) brightness(0.42) saturate(1.25);
+  transform: scale(1.18);
+  pointer-events: none;
+  z-index: 0;
+}
+
 .edition-cover {
+  position: relative;
+  z-index: 1;
   width: 100%;
   height: 100%;
   object-fit: contain;
   object-position: center;
   display: block;
+}
+
+.trailer-direct-wrap {
+  margin-top: 10px;
 }
 
 .cover-placeholder {
@@ -1214,16 +1233,8 @@ textarea {
   cursor: pointer;
 }
 
-.grid-cover-frame .edition-cover,
-.release-cover-wrap .edition-cover {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center top;
-  display: block;
-}
-
 .grid-cover-frame {
+  position: relative;
   width: 100%;
   aspect-ratio: 3 / 4;
   background: #0c0f14;
@@ -1237,6 +1248,7 @@ textarea {
   position: absolute;
   top: 8px;
   left: 8px;
+  z-index: 2;
   padding: 3px 8px;
   border-radius: 999px;
   background: rgba(10, 14, 22, 0.85);
@@ -1250,6 +1262,7 @@ textarea {
   position: absolute;
   top: 8px;
   right: 8px;
+  z-index: 2;
   display: inline-flex;
   align-items: center;
   gap: 3px;
@@ -1457,6 +1470,7 @@ textarea {
   bottom: 8px;
   left: 8px;
   right: 8px;
+  z-index: 2;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1493,6 +1507,7 @@ textarea {
   position: absolute;
   top: 8px;
   left: 8px;
+  z-index: 2;
   display: inline-flex;
   align-items: center;
   gap: 3px;

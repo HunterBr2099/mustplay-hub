@@ -120,14 +120,24 @@ function ReleaseCover({ item, lang }: { item: ReleaseItem; lang: Language }) {
   }
 
   return (
-    <img
-      className="edition-cover"
-      loading="lazy"
-      referrerPolicy="no-referrer"
-      src={src}
-      alt={item.title}
-      onError={handleError}
-    />
+    <>
+      <img
+        className="cover-backdrop"
+        aria-hidden="true"
+        loading="lazy"
+        referrerPolicy="no-referrer"
+        src={src}
+        alt=""
+      />
+      <img
+        className="edition-cover"
+        loading="lazy"
+        referrerPolicy="no-referrer"
+        src={src}
+        alt={item.title}
+        onError={handleError}
+      />
+    </>
   );
 }
 
