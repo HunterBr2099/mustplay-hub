@@ -129,6 +129,7 @@ export interface UserState {
     xbox?: string;
   };
   lastSyncAt?: Record<string, string>;
+  dismissedMatches?: string[];
 }
 
 export type SortByOption = 'score' | 'shortest' | 'newest' | 'oldest';

@@ -169,6 +169,16 @@ export function App() {
   function handleImportTitles(titles: string[], source: SyncSource) {
     if (!catalog) return;
     const report = matchExternalTitles(titles, catalog.games, source);
+    const dismissedSet = new Set(userState.dismissedMatches ?? []);
+    const existingIds = new Set(Object.keys(userState.entries));
+    const filteredNeedsReview = report.needsReview.filter(
+      (cand) => !dismissedSet.has(cand.gameId) && !existingIds.has(cand.gameId),
+    );
+    const filteredReport: SyncMatchReport = {
+      ...report,
+      needsReview: filteredNeedsReview,
+    };
+
     setUserState((prev) => {
       let next = prev;
       for (const m of report.autoMatched) {
@@ -183,8 +193,17 @@ export function App() {
         lastSyncAt: { ...(next.lastSyncAt ?? {}), [source]: new Date().toISOString() },
       };
     });
-    setSyncReport(report);
-    setSyncOpen(false);
+
+    if (filteredNeedsReview.length > 0) {
+      setSyncReport(filteredReport);
+      setSyncOpen(false);
+    } else {
+      showToast(
+        lang === 'en'
+          ? `Sync complete (${source.toUpperCase()}): ${report.autoMatched.length} games matched!`
+          : `Sincronização (${source.toUpperCase()}): ${report.autoMatched.length} jogos reconhecidos!`,
+      );
+    }
   }
 
   // Lê payload enviado pelo Bookmarklet (#sync=...)
@@ -263,6 +282,11 @@ export function App() {
   }
 
   function handleDismissReview(gameId: string) {
+    setUserState((prev) => {
+      const cur = prev.dismissedMatches ?? [];
+      if (cur.includes(gameId)) return prev;
+      return { ...prev, dismissedMatches: [...cur, gameId] };
+    });
     setSyncReport((prev) =>
       prev ? { ...prev, needsReview: prev.needsReview.filter((item) => item.gameId !== gameId) } : null,
     );

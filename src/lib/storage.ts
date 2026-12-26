@@ -6,6 +6,7 @@ export const DEFAULT_USER_STATE: UserState = {
   entries: {},
   profiles: {},
   lastSyncAt: {},
+  dismissedMatches: [],
 };
 
 export function loadUserState(): UserState {
@@ -17,6 +18,7 @@ export function loadUserState(): UserState {
       entries: parsed.entries ?? {},
       profiles: parsed.profiles ?? {},
       lastSyncAt: parsed.lastSyncAt ?? {},
+      dismissedMatches: Array.isArray(parsed.dismissedMatches) ? parsed.dismissedMatches : [],
     };
   } catch {
     return DEFAULT_USER_STATE;
