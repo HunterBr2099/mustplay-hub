@@ -184,6 +184,123 @@ export function SyncModal({
     await runServerSync('ygp', `/api/sync/ygp?profile=${encodeURIComponent(clean)}`, 'ygp');
   }
 
+  const filledCount = [ygpLink, steamProfile, raUser, recompUser, xboxUser].filter((v) => v.trim().length > 0).length;
+
+  async function handleSyncAll() {
+    if (filledCount === 0) {
+      setFeedback({ kind: 'info', text: 'Preencha pelo menos um perfil abaixo para sincronizar.' });
+      return;
+    }
+    setLoadingKey('all');
+    setFeedback(null);
+
+    const tasks: Array<Promise<{ label: string; ok: boolean; count: number; error?: string }>> = [];
+
+    const ygpClean = ygpLink.trim();
+    if (ygpClean) {
+      onSaveProfile('ygp', ygpClean);
+      tasks.push(
+        (async () => {
+          try {
+            const data = extReady
+              ? await syncYgpViaExtension(ygpClean)
+              : ((await (await fetch(`/api/sync/ygp?profile=${encodeURIComponent(ygpClean)}`)).json()) as SyncApiResponse);
+            const titles = data.titles ?? [];
+            if ((extReady && !data.ok) || (data.error && titles.length === 0)) {
+              return { label: 'YGP', ok: false, count: 0, error: data.error || 'Falha no YGP' };
+            }
+            if (titles.length > 0) onImportTitles(titles, 'ygp');
+            return { label: 'YGP', ok: true, count: titles.length };
+          } catch {
+            return { label: 'YGP', ok: false, count: 0, error: 'Erro de rede' };
+          }
+        })(),
+      );
+    }
+
+    const runOne = (label: string, endpoint: string, source: SyncSource) =>
+      (async () => {
+        try {
+          const resp = await fetch(endpoint);
+          const data = (await resp.json()) as SyncApiResponse;
+          if (!resp.ok) {
+            return { label, ok: false, count: 0, error: data.error || `HTTP ${resp.status}` };
+          }
+          const titles = data.titles ?? [];
+          if (titles.length > 0) onImportTitles(titles, source);
+          return { label, ok: true, count: titles.length };
+        } catch {
+          return { label, ok: false, count: 0, error: 'Erro de rede' };
+        }
+      })();
+
+    const steamClean = steamProfile.trim();
+    if (steamClean) {
+      const mins = Math.max(0, Math.round(Number(steamMinHours || '0') * 60));
+      onSaveProfile('steam', steamClean);
+      tasks.push(
+        runOne(
+          'Steam',
+          `/api/sync/steam?profile=${encodeURIComponent(steamClean)}&minMinutes=${mins}`,
+          'steam',
+        ),
+      );
+    }
+
+    const raClean = raUser.trim();
+    if (raClean) {
+      onSaveProfile('retroachievements', raClean);
+      tasks.push(
+        runOne(
+          'RetroAchievements',
+          `/api/sync/retroachievements?user=${encodeURIComponent(raClean)}`,
+          'retroachievements',
+        ),
+      );
+    }
+
+    const recompClean = recompUser.trim();
+    if (recompClean) {
+      onSaveProfile('recompachievements', recompClean);
+      tasks.push(
+        runOne(
+          'Recomp',
+          `/api/sync/recompachievements?user=${encodeURIComponent(recompClean)}`,
+          'recompachievements',
+        ),
+      );
+    }
+
+    const xboxClean = xboxUser.trim();
+    if (xboxClean) {
+      onSaveProfile('xbox', xboxClean);
+      tasks.push(runOne('Xbox', `/api/sync/xbox?user=${encodeURIComponent(xboxClean)}`, 'xbox'));
+    }
+
+    const results = await Promise.all(tasks);
+    setLoadingKey(null);
+
+    const okParts = results.filter((r) => r.ok).map((r) => `${r.label} (${r.count})`);
+    const errParts = results.filter((r) => !r.ok).map((r) => `${r.label}: ${r.error}`);
+
+    if (okParts.length > 0 && errParts.length === 0) {
+      setFeedback({
+        kind: 'success',
+        text: `Tudo sincronizado de uma vez! ${okParts.join(' · ')}.`,
+      });
+    } else if (okParts.length > 0) {
+      setFeedback({
+        kind: 'info',
+        text: `Sincronizados: ${okParts.join(' · ')}. Falhas: ${errParts.join(' | ')}.`,
+      });
+    } else {
+      setFeedback({
+        kind: 'error',
+        text: `Não foi possível sincronizar: ${errParts.join(' | ')}.`,
+      });
+    }
+  }
+
   function handlePasteImport(source: SyncSource) {
     const lines = pastedText
       .split(/\r?\n|,|;/)
@@ -282,9 +399,31 @@ export function SyncModal({
 
         {tab === 'connections' && (
           <div className="connections-list">
-            <p style={{ margin: '0 0 8px', color: 'var(--muted)', fontSize: '0.88rem' }}>
-              Seus perfis e jogos marcados ficam <strong>salvos automaticamente neste navegador</strong> para você não precisar preencher toda hora.
-            </p>
+            <div
+              style={{
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                gap: '10px',
+                flexWrap: 'wrap',
+                marginBottom: '4px',
+              }}
+            >
+              <p style={{ margin: 0, color: 'var(--muted)', fontSize: '0.86rem', flex: 1, minWidth: '220px' }}>
+                Seus perfis e jogos marcados ficam <strong>salvos automaticamente neste navegador</strong> para você não precisar preencher toda hora.
+              </p>
+              <button
+                type="button"
+                className="btn btn-primary btn-sm"
+                disabled={loadingKey !== null || filledCount === 0}
+                onClick={() => void handleSyncAll()}
+              >
+                <RefreshCw size={14} className={loadingKey === 'all' ? 'dice-spin' : ''} />
+                {loadingKey === 'all'
+                  ? 'Sincronizando tudo...'
+                  : `Sincronizar todas (${filledCount})`}
+              </button>
+            </div>
 
             {/* YGP */}
             <div className="connection-row connection-row-featured" style={{ flexDirection: 'column', alignItems: 'stretch' }}>
