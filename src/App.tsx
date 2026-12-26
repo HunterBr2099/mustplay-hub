@@ -12,7 +12,7 @@ import { ShareCardModal } from './components/ShareCardModal';
 import { SyncModal } from './components/SyncModal';
 import { readSyncPayloadFromHash } from './lib/bookmarklet';
 import { getTranslations, type Language } from './lib/i18n';
-import { matchExternalTitles } from './lib/matching';
+import { matchExternalTitles, normalizeTitle } from './lib/matching';
 import { extractTopGenres, filterRankedGames, mergeGameVersions, sortGamesByMode } from './lib/ranking';
 import { loadUserState, saveUserState, setGameStatusInState } from './lib/storage';
 import type {
@@ -89,6 +89,14 @@ export function App() {
       return [];
     }
   });
+  const [completedReleaseIds, setCompletedReleaseIds] = useState<string[]>(() => {
+    try {
+      const raw = localStorage.getItem('mustplay_completed_releases_v1');
+      return raw ? (JSON.parse(raw) as string[]) : [];
+    } catch {
+      return [];
+    }
+  });
   const [detailGame, setDetailGame] = useState<{ game: CatalogGame; rank: number } | null>(null);
   const t = getTranslations(lang);
 
@@ -103,6 +111,27 @@ export function App() {
       // Ignore storage errors
     }
   }, [watchlist]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('mustplay_completed_releases_v1', JSON.stringify(completedReleaseIds));
+    } catch {
+      // Ignore storage errors
+    }
+  }, [completedReleaseIds]);
+
+  const completedTitleKeys = useMemo(() => {
+    const keys = new Set<string>();
+    if (!catalog) return keys;
+    for (const g of catalog.games) {
+      const entry = userState.entries[g.id];
+      if (entry?.status === 'completed') {
+        keys.add(normalizeTitle(g.title));
+        if (entry.matchedTitle) keys.add(normalizeTitle(entry.matchedTitle));
+      }
+    }
+    return keys;
+  }, [catalog, userState.entries]);
 
   useEffect(() => {
     let active = true;
@@ -428,8 +457,13 @@ export function App() {
           data={releasesData}
           lang={lang}
           watchlist={watchlist}
+          completedTitleKeys={completedTitleKeys}
+          completedReleaseIds={completedReleaseIds}
           onToggleWatchlist={(id) =>
             setWatchlist((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]))
+          }
+          onToggleReleaseCompleted={(id) =>
+            setCompletedReleaseIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]))
           }
         />
       ) : (

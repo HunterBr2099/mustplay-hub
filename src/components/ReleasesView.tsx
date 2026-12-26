@@ -3,6 +3,7 @@ import {
   Bookmark,
   BookmarkCheck,
   Calendar,
+  Check,
   ExternalLink,
   Flame,
   Info,
@@ -12,6 +13,7 @@ import {
   Sparkles,
   X,
 } from 'lucide-react';
+import { normalizeTitle } from '../lib/matching';
 import type { Language } from '../lib/i18n';
 
 export interface ReleaseItem {
@@ -54,7 +56,10 @@ interface ReleasesViewProps {
   data: ReleasesData | null;
   lang: Language;
   watchlist: string[];
+  completedTitleKeys: Set<string>;
+  completedReleaseIds: string[];
   onToggleWatchlist: (id: string) => void;
+  onToggleReleaseCompleted: (id: string) => void;
 }
 
 type ReleaseFilterTab = 'all' | 'upcoming' | 'recent' | 'watchlist';
@@ -126,16 +131,32 @@ function ReleaseCover({ item, lang }: { item: ReleaseItem; lang: Language }) {
   );
 }
 
-export function ReleasesView({ data, lang, watchlist, onToggleWatchlist }: ReleasesViewProps) {
+export function ReleasesView({
+  data,
+  lang,
+  watchlist,
+  completedTitleKeys,
+  completedReleaseIds,
+  onToggleWatchlist,
+  onToggleReleaseCompleted,
+}: ReleasesViewProps) {
   const [tab, setTab] = useState<ReleaseFilterTab>('all');
   const [search, setSearch] = useState('');
   const [platform, setPlatform] = useState('all');
+  const [hideCompleted, setHideCompleted] = useState(true);
   const [viewMode, setViewMode] = useState<'list' | 'grid'>(() => {
     return (localStorage.getItem('mustplay_releases_view_mode') as 'list' | 'grid') || 'grid';
   });
   const [selectedItem, setSelectedItem] = useState<ReleaseItem | null>(null);
   const isEn = lang === 'en';
   const watchSet = useMemo(() => new Set(watchlist), [watchlist]);
+  const completedReleaseSet = useMemo(() => new Set(completedReleaseIds), [completedReleaseIds]);
+
+  const isItemCompleted = (item: ReleaseItem): boolean => {
+    if (completedReleaseSet.has(item.id)) return true;
+    const norm = normalizeTitle(item.title);
+    return Boolean(norm && completedTitleKeys.has(norm));
+  };
 
   useEffect(() => {
     localStorage.setItem('mustplay_releases_view_mode', viewMode);
@@ -145,6 +166,7 @@ export function ReleasesView({ data, lang, watchlist, onToggleWatchlist }: Relea
     if (!data) return [];
     const q = search.trim().toLowerCase();
     return data.items.filter((item) => {
+      if (hideCompleted && isItemCompleted(item)) return false;
       if (tab === 'upcoming' && item.kind !== 'upcoming') return false;
       if (tab === 'recent' && item.kind !== 'recent') return false;
       if (tab === 'watchlist' && !watchSet.has(item.id)) return false;
@@ -160,7 +182,7 @@ export function ReleasesView({ data, lang, watchlist, onToggleWatchlist }: Relea
       }
       return true;
     });
-  }, [data, tab, search, platform, watchSet]);
+  }, [data, tab, search, platform, watchSet, hideCompleted, completedTitleKeys, completedReleaseSet]);
 
   if (!data) {
     return (
@@ -203,25 +225,36 @@ export function ReleasesView({ data, lang, watchlist, onToggleWatchlist }: Relea
             </button>
           </div>
 
-          <div className="view-mode-toggle" role="group" aria-label={isEn ? 'View mode' : 'Modo de visualização'}>
-            <button
-              type="button"
-              className={`btn btn-sm ${viewMode === 'list' ? 'btn-primary' : ''}`}
-              onClick={() => setViewMode('list')}
-              aria-pressed={viewMode === 'list'}
-            >
-              <LayoutList size={14} />
-              {isEn ? 'List' : 'Lista'}
-            </button>
-            <button
-              type="button"
-              className={`btn btn-sm ${viewMode === 'grid' ? 'btn-primary' : ''}`}
-              onClick={() => setViewMode('grid')}
-              aria-pressed={viewMode === 'grid'}
-            >
-              <LayoutGrid size={14} />
-              {isEn ? 'Grid' : 'Grade'}
-            </button>
+          <div className="filter-right-actions">
+            <label className="toggle-chip">
+              <input
+                type="checkbox"
+                checked={hideCompleted}
+                onChange={(e) => setHideCompleted(e.target.checked)}
+              />
+              {isEn ? 'Hide beaten' : 'Ocultar já zerados'}
+            </label>
+
+            <div className="view-mode-toggle" role="group" aria-label={isEn ? 'View mode' : 'Modo de visualização'}>
+              <button
+                type="button"
+                className={`btn btn-sm ${viewMode === 'list' ? 'btn-primary' : ''}`}
+                onClick={() => setViewMode('list')}
+                aria-pressed={viewMode === 'list'}
+              >
+                <LayoutList size={14} />
+                {isEn ? 'List' : 'Lista'}
+              </button>
+              <button
+                type="button"
+                className={`btn btn-sm ${viewMode === 'grid' ? 'btn-primary' : ''}`}
+                onClick={() => setViewMode('grid')}
+                aria-pressed={viewMode === 'grid'}
+              >
+                <LayoutGrid size={14} />
+                {isEn ? 'Grid' : 'Grade'}
+              </button>
+            </div>
           </div>
         </div>
 
@@ -306,6 +339,16 @@ export function ReleasesView({ data, lang, watchlist, onToggleWatchlist }: Relea
                     >
                       {watched ? <BookmarkCheck size={13} /> : <Bookmark size={13} />}
                     </button>
+                    {item.kind === 'recent' && (
+                      <button
+                        type="button"
+                        className={`btn btn-sm ${isItemCompleted(item) ? 'btn-success-active' : ''}`}
+                        onClick={() => onToggleReleaseCompleted(item.id)}
+                        title={isItemCompleted(item) ? (isEn ? 'Beaten' : 'Zerado') : isEn ? 'Mark as beaten' : 'Marcar como zerado'}
+                      >
+                        <Check size={13} />
+                      </button>
+                    )}
                     <button
                       type="button"
                       className="btn btn-sm grid-details-btn"
@@ -360,14 +403,26 @@ export function ReleasesView({ data, lang, watchlist, onToggleWatchlist }: Relea
                       </div>
                     </div>
 
-                    <button
-                      type="button"
-                      className={`btn btn-sm ${watched ? 'btn-primary' : ''}`}
-                      onClick={() => onToggleWatchlist(item.id)}
-                    >
-                      {watched ? <BookmarkCheck size={14} /> : <Bookmark size={14} />}
-                      {watched ? (isEn ? 'Watching' : 'Na mira') : isEn ? 'Watch' : 'Quero jogar'}
-                    </button>
+                    <div style={{ display: 'flex', gap: '6px', flexShrink: 0 }}>
+                      {item.kind === 'recent' && (
+                        <button
+                          type="button"
+                          className={`btn btn-sm ${isItemCompleted(item) ? 'btn-success-active' : ''}`}
+                          onClick={() => onToggleReleaseCompleted(item.id)}
+                        >
+                          <Check size={14} />
+                          {isItemCompleted(item) ? (isEn ? 'Beaten' : 'Zerado') : isEn ? 'Beat it' : 'Zerei'}
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        className={`btn btn-sm ${watched ? 'btn-primary' : ''}`}
+                        onClick={() => onToggleWatchlist(item.id)}
+                      >
+                        {watched ? <BookmarkCheck size={14} /> : <Bookmark size={14} />}
+                        {watched ? (isEn ? 'Watching' : 'Na mira') : isEn ? 'Watch' : 'Quero jogar'}
+                      </button>
+                    </div>
                   </div>
 
                   <div className="score-badges" style={{ marginTop: '6px' }}>
