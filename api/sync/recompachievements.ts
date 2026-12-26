@@ -11,7 +11,7 @@ function sendJson(res: ServerResponse, status: number, body: unknown): void {
 function extractRecompUsername(raw: string): string | null {
   const cleaned = raw.trim().replace(/\/+$/, '');
   if (!cleaned) return null;
-  const urlMatch = cleaned.match(/recompachievements\.(?:org|com)\/(?:account|user|u|profile)\/([^/?#]+)/i);
+  const urlMatch = cleaned.match(/(?:recompachievements|recomplauncher)\.(?:org|com)\/(?:account|user|u|profile)\/([^/?#]+)/i);
   const candidate = urlMatch ? urlMatch[1] : cleaned.replace(/^@/, '');
   return /^[a-zA-Z0-9_.-]{2,50}$/.test(candidate) ? candidate : null;
 }

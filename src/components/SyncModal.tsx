@@ -295,6 +295,14 @@ export function SyncModal({
                 ) : (
                   <span className="badge badge-combined">Recomendado · Todas as plataformas</span>
                 )}
+                <a
+                  href="https://yourgamerprofile.com/"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="connection-open-link"
+                >
+                  Abrir site <ExternalLink size={12} />
+                </a>
               </div>
               <div className="connection-sub">
                 Lê toda a aba <strong>Finished</strong> do seu perfil público (PlayStation, Xbox, Steam, Switch, GOG, Epic, Battle.net, Ubisoft, EA e RPCS3).
@@ -344,6 +352,14 @@ export function SyncModal({
                   ) : (
                     <span className="badge badge-combined">Requer STEAM_API_KEY (grátis)</span>
                   )}
+                  <a
+                    href="https://steamcommunity.com/my/profile"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="connection-open-link"
+                  >
+                    Abrir meu perfil <ExternalLink size={12} />
+                  </a>
                 </div>
                 <div className="connection-sub">
                   API oficial (perfil público). Informe o link do perfil e o mínimo de horas jogadas para contar como zerado.
@@ -409,6 +425,14 @@ export function SyncModal({
                   ) : (
                     <span className="badge badge-combined">Requer RA_API_KEY (grátis)</span>
                   )}
+                  <a
+                    href="https://retroachievements.org/"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="connection-open-link"
+                  >
+                    Abrir site <ExternalLink size={12} />
+                  </a>
                 </div>
                 <div className="connection-sub">
                   API oficial. Cole o link do seu perfil para puxar jogos clássicos com selo Beaten ou Mastered.
@@ -456,9 +480,25 @@ export function SyncModal({
                 <div className="connection-title">
                   RecompLauncher / RecompAchievements
                   <span className="badge badge-meta">Automático · Sem chave</span>
+                  <a
+                    href="https://recompachievements.org/"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="connection-open-link"
+                  >
+                    RecompAchievements <ExternalLink size={12} />
+                  </a>
+                  <a
+                    href="https://recomplauncher.com/"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="connection-open-link"
+                  >
+                    RecompLauncher <ExternalLink size={12} />
+                  </a>
                 </div>
                 <div className="connection-sub">
-                  Cole o link do seu perfil em <strong>recompachievements.org</strong> (ou seu usuário) para puxar jogos Beaten e Mastered.
+                  Cole o link do seu perfil em <strong>recompachievements.org</strong> ou <strong>recomplauncher.com</strong> (ou só o usuário) para puxar jogos Beaten e Mastered.
                 </div>
                 <div style={{ display: 'flex', gap: '6px', marginTop: '8px', flexWrap: 'wrap' }}>
                   <input
@@ -499,6 +539,14 @@ export function SyncModal({
                   ) : (
                     <span className="badge badge-source">Já incluído via YGP (ou chave OpenXBL)</span>
                   )}
+                  <a
+                    href="https://www.xbox.com/play/user"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="connection-open-link"
+                  >
+                    Abrir perfil Xbox <ExternalLink size={12} />
+                  </a>
                 </div>
                 <div className="connection-sub">
                   {apiStatus?.xbox

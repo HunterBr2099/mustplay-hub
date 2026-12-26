@@ -824,6 +824,26 @@ textarea {
   margin-top: 2px;
 }
 
+.connection-open-link {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+  padding: 2px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  background: rgba(59, 130, 246, 0.08);
+}
+
+.connection-open-link:hover {
+  text-decoration: none;
+  background: rgba(59, 130, 246, 0.16);
+}
+
 .platform-pill-grid {
   display: flex;
   flex-wrap: wrap;
