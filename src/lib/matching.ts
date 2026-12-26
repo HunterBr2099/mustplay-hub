@@ -1,7 +1,7 @@
 import type { CatalogGame, SyncMatchCandidate, SyncMatchReport, SyncSource } from '../types/catalog';
 
 const EDITION_SUFFIX_REGEX =
-  /\b(master collection version|remastered|remake|definitive edition|complete edition|goty|game of the year|edition|version|hd|hd collection|directors cut|director s cut|royal|golden|fes|reload|deluxe|ultimate|anniversary|special edition|switch 2 edition|dx|plus|ps5|ps4|pc|nintendo switch|xbox|steam|part i)\b/gi;
+  /\b(master collection version|scholar of the first sin|remastered|remake|definitive edition|complete edition|goty|game of the year|edition|version|hd|hd collection|directors cut|director s cut|royal|golden|fes|reload|deluxe|ultimate|anniversary|special edition|switch 2 edition|dx|plus|ps5|ps4|pc|nintendo switch|xbox|steam|part i)\b/gi;
 
 // Remove "3d" apenas quando NÃO está em "3d world" ou "3d land"
 const STANDALONE_3D_REGEX = /\b3d\b(?!\s+(?:world|land))/gi;

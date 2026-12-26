@@ -29667,7 +29667,7 @@
       "year": 2014,
       "genre": "Action RPG",
       "statusNote": "Edição PlayStation 3 (2014). Adicionado na atualização pública Metacritic 90+.",
-      "officialPlatforms": "PlayStation 3, Xbox 360, PC",
+      "officialPlatforms": "PlayStation 3, Xbox 360, PC, PlayStation 4, Xbox One",
       "officialLinks": [
         {
           "label": "Metacritic",
@@ -29723,11 +29723,37 @@
             "sourceUrl": "https://www.youtube.com/results?search_query=Dark+Souls+II+2014+official+trailer"
           },
           "synopsisEn": "Prepare to die... Again. Dare yourself to engage against intense gameplay in a vast world powered by a new engine. Immerse yourself into mind-bending environments filled with new twisted monsters and deadly bosses. A vast array of threats will prey on human senses & phobias - auditory hallucinations, vertigo, acrophobia, etc. More intricate customization options provide weapons and armor tailoring to player style. [Namco Bandai Games]"
+        },
+        {
+          "type": "Edição expandida / Remaster",
+          "title": "Dark Souls II: Scholar of the First Sin (PC / PS4 / Xbox One) (2015)",
+          "year": 2015,
+          "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/335300/library_600x900_2x.jpg",
+          "coverAlt": "Capa de Dark Souls II: Scholar of the First Sin",
+          "synopsis": "Versão definitiva em DirectX 11 (60 FPS) lançada para PC, PS4 e Xbox One, reunindo o jogo base e as três DLCs da trilogia The Lost Crowns, além de posicionamento reformulado de inimigos, novos NPCs invasores e iluminação aprimorada.",
+          "synopsisEn": "Definitive DirectX 11 (60 FPS) edition for PC, PS4, and Xbox One bundling the base game with all three The Lost Crowns DLCs, rearranged enemy placements, new NPC invaders, and upgraded lighting.",
+          "howToPlay": "Port nativo de PC (Steam); também disponível oficialmente para PS4/PS5 e Xbox One/Series X|S.",
+          "sourceUrl": "https://store.steampowered.com/app/335300/DARK_SOULS_II_Scholar_of_the_First_Sin/",
+          "communityProjects": [],
+          "hltb": {
+            "main": "46 h 30 min",
+            "mainHours": 46.5,
+            "mainSides": "65 h",
+            "mainSidesHours": 65.0,
+            "completionist": "116 h",
+            "completionistHours": 116.0,
+            "allPlayStyles": "61 h",
+            "allPlayStylesHours": 61.0,
+            "url": "https://howlongtobeat.com/game/24410",
+            "note": null
+          },
+          "trailer": null
         }
       ],
       "source": "metacritic-sync",
       "developer": "From Software",
-      "publisher": "Namco Bandai Games"
+      "publisher": "Namco Bandai Games",
+      "ptBr": "subtitled"
     },
     {
       "id": "mario-golf",
