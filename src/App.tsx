@@ -8,13 +8,13 @@ import { HeaderStats } from './components/HeaderStats';
 import { MatchReviewDrawer } from './components/MatchReviewDrawer';
 import { RandomRouletteModal } from './components/RandomRouletteModal';
 import { ReleasesView, type ReleasesData } from './components/ReleasesView';
+import { ShareCardModal } from './components/ShareCardModal';
 import { SyncModal } from './components/SyncModal';
 import { readSyncPayloadFromHash } from './lib/bookmarklet';
 import { getTranslations, type Language } from './lib/i18n';
 import { matchExternalTitles } from './lib/matching';
 import { extractTopGenres, filterRankedGames, mergeGameVersions, sortGamesByMode } from './lib/ranking';
 import { loadUserState, saveUserState, setGameStatusInState } from './lib/storage';
-import { downloadProgressCardPng } from './lib/shareCard';
 import type {
   CatalogData,
   CatalogGame,
@@ -67,6 +67,7 @@ export function App() {
   const [syncOpen, setSyncOpen] = useState(false);
   const [rouletteOpen, setRouletteOpen] = useState(false);
   const [feedbackOpen, setFeedbackOpen] = useState(false);
+  const [shareCardOpen, setShareCardOpen] = useState(false);
   const [syncReport, setSyncReport] = useState<SyncMatchReport | null>(null);
   const [toast, setToast] = useState<string | null>(null);
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
@@ -296,20 +297,29 @@ export function App() {
   }
 
   function handleDownloadShareCard() {
-    if (!catalog) return;
+    setShareCardOpen(true);
+  }
+
+  const shareCardStats = useMemo(() => {
     const top100 = rankedAll.slice(0, 100);
     const completedTop100Items = top100.filter((r) => userState.entries[r.game.id]?.status === 'completed');
-    downloadProgressCardPng({
+    return {
       completedTotal: stats.completed,
-      catalogTotal: catalog.games.length,
+      catalogTotal: catalog?.games.length ?? 0,
       completedTop100: completedTop100Items.length,
       playingCount: stats.playing,
       completedHours: stats.completedHours,
-      topCompletedTitles: completedTop100Items.slice(0, 4).map((r) => r.game.title),
+      topCompletedTitles: completedTop100Items.slice(0, 5).map((r) => r.game.title),
       lang,
-    });
-    showToast(lang === 'en' ? 'Progress PNG card downloaded!' : 'Cartão PNG do seu progresso baixado!');
-  }
+    };
+  }, [rankedAll, userState.entries, stats, catalog, lang]);
+
+  const defaultPlayerName = useMemo(() => {
+    const ygp = userState.profiles.ygp || '';
+    const m = ygp.match(/yourgamerprofile\.com\/([^/?#]+)/i);
+    if (m) return m[1];
+    return userState.profiles.xbox || '';
+  }, [userState.profiles]);
 
   function handleCopyMarkdown() {
     const modeLabel =
@@ -501,6 +511,13 @@ export function App() {
       />
 
       <FeedbackModal open={feedbackOpen} onClose={() => setFeedbackOpen(false)} />
+
+      <ShareCardModal
+        open={shareCardOpen}
+        stats={shareCardStats}
+        defaultName={defaultPlayerName}
+        onClose={() => setShareCardOpen(false)}
+      />
 
       {detailGame && (
         <div

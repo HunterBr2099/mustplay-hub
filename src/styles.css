@@ -1524,3 +1524,26 @@ textarea {
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
+
+.release-cover-clickable {
+  padding: 0;
+  cursor: pointer;
+}
+
+.share-card-modal {
+  width: min(860px, 100%);
+}
+
+.share-preview-frame {
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #070b14;
+}
+
+.share-preview-frame img {
+  width: 100%;
+  height: auto;
+  display: block;
+}

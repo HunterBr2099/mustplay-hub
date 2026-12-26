@@ -1,5 +1,5 @@
-"""Coleta os Grandes Lançamentos (Próximos mais aguardados via Steam Top Wishlisted +
-Maiores Recém-Lançados do ano via Metacritic) e salva em public/data/releases.json.
+"""Coleta os Grandes Lançamentos (Steam Top Wishlisted + Exclusivos/Grandes Jogos de Console via Metacritic +
+Maiores Recém-Lançados do ano via Metacritic com capa e estúdio) e salva em public/data/releases.json.
 """
 from __future__ import annotations
 
@@ -22,9 +22,37 @@ HEADERS = {
 }
 
 SKIP_RECENT = re.compile(
-    r"\b(collection|trilogy|bundle|deluxe edition|gold edition|complete edition|expansion|dlc|remastered|switch 2 edition)\b",
+    r"(\b(collection|trilogy|bundle|deluxe edition|gold edition|complete edition|tarnished edition|"
+    r"expansion|dlc|remastered|switch 2 edition|intergrade|revelations|repentance|ocarina of time|valheim)\b|\s\+\s)",
     re.I,
 )
+
+# Grandes lançamentos de consoles e multiplataforma que podem não estar na Steam Wishlist (ex.: exclusivos PS5, Switch 2, Xbox)
+MAJOR_CONSOLE_UPCOMING_SLUGS = [
+    "intergalactic-the-heretic-prophet",
+    "the-duskbloods",
+    "splatoon-raiders",
+    "marvels-wolverine",
+    "kingdom-hearts-iv",
+    "the-elder-scrolls-vi",
+    "judas",
+    "gears-of-war-e-day",
+    "clockwork-revolution",
+    "state-of-decay-3",
+    "onimusha-way-of-the-sword",
+    "marvels-blade",
+    "od",
+    "physint",
+    "star-wars-eclipse",
+    "saros",
+    "phantom-blade-zero",
+    "pragmata",
+    "007-first-light",
+    "control-2",
+    "max-payne-1-2-remake",
+    "the-wolf-among-us-2",
+    "hollow-knight-silksong",
+]
 
 
 def norm_title(raw: str) -> str:
@@ -71,7 +99,6 @@ def translate_ptbr(text: str) -> str:
 
 
 def parse_steam_release_date(raw_date: str) -> str | None:
-    """Converte datas como '19 Nov, 2026' ou 'Nov 19, 2026' em YYYY-MM-DD quando possível."""
     raw = (raw_date or "").strip()
     for fmt in ("%d %b, %Y", "%b %d, %Y", "%d %B, %Y", "%B %d, %Y", "%Y-%m-%d"):
         try:
@@ -79,6 +106,68 @@ def parse_steam_release_date(raw_date: str) -> str | None:
         except ValueError:
             continue
     return None
+
+
+def fetch_mc_full_item(slug: str) -> dict[str, Any] | None:
+    url = f"https://backend.metacritic.com/games/metacritic/{slug}/web?apiKey={MC_API_KEY}"
+    data = fetch_json(url, extra_headers={"Referer": "https://www.metacritic.com/"})
+    item = ((data or {}).get("data") or {}).get("item")
+    if not item or not item.get("title"):
+        return None
+
+    cover_url = None
+    for im in item.get("images") or []:
+        if im.get("bucketPath"):
+            cand = f"https://www.metacritic.com/a/img/catalog{im['bucketPath']}"
+            if head_ok(cand):
+                cover_url = cand
+                break
+
+    companies = (item.get("production") or {}).get("companies") or []
+    dev = next((c.get("name") for c in companies if "developer" in (c.get("typeName") or "").lower() and c.get("name")), None)
+    pub = next((c.get("name") for c in companies if "publisher" in (c.get("typeName") or "").lower() and c.get("name")), None)
+    platforms = [
+        p.get("name").replace("Xbox Series X", "Xbox Series X|S")
+        for p in (item.get("platforms") or [])
+        if p.get("name")
+    ]
+    genres = [g.get("name") for g in (item.get("genres") or []) if g.get("name")]
+    cs = item.get("criticScoreSummary") or {}
+    metascore = int(cs["score"]) if cs.get("score") is not None else None
+
+    us_data = fetch_json(
+        f"https://backend.metacritic.com/reviews/metacritic/user/games/{slug}/stats/web?apiKey={MC_API_KEY}",
+        extra_headers={"Referer": "https://www.metacritic.com/"},
+    )
+    us_raw = (((us_data or {}).get("data") or {}).get("item") or {}).get("score")
+    user_score = None
+    if us_raw is not None:
+        try:
+            f = float(us_raw)
+            user_score = round(f / 10.0, 1) if f > 10 else round(f, 1)
+        except Exception:
+            pass
+
+    rel_raw = str(item.get("releaseDate") or "").strip()
+    iso_date = rel_raw[:10] if re.match(r"\d{4}-\d{2}-\d{2}", rel_raw) else None
+    desc_en = (item.get("description") or "").strip()
+    desc_pt = translate_ptbr(desc_en) if desc_en else ""
+
+    return {
+        "slug": slug,
+        "title": item["title"].strip(),
+        "releaseDate": iso_date,
+        "releaseRaw": rel_raw,
+        "platforms": platforms or ["Multiplataforma"],
+        "genre": ", ".join(genres[:2]) if genres else "Ação e aventura",
+        "developer": dev,
+        "publisher": pub,
+        "coverUrl": cover_url,
+        "synopsis": desc_pt or desc_en,
+        "synopsisEn": desc_en,
+        "metascore": metascore,
+        "userScore": user_score,
+    }
 
 
 def fetch_steam_upcoming_item(appid: str, rank: int, fallback_name: str) -> dict[str, Any] | None:
@@ -90,7 +179,6 @@ def fetch_steam_upcoming_item(appid: str, rank: int, fallback_name: str) -> dict
     if info_en.get("type") not in ("game", None):
         return None
 
-    # Tenta pegar descrição nativa em PT-BR da Steam
     d_pt = fetch_json(f"https://store.steampowered.com/api/appdetails?appids={appid}&l=brazilian")
     info_pt = ((d_pt or {}).get(str(appid)) or {}).get("data") or {}
 
@@ -101,9 +189,9 @@ def fetch_steam_upcoming_item(appid: str, rank: int, fallback_name: str) -> dict
     iso_date = parse_steam_release_date(raw_date_en)
     coming_soon = bool(rel.get("coming_soon", True))
 
-    # Capa vertical oficial da Steam (600x900) com fallback para header
     portrait = f"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/{appid}/library_600x900_2x.jpg"
-    cover_url = portrait if head_ok(portrait) else (info_en.get("header_image") or portrait)
+    header = info_en.get("header_image") or f"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/{appid}/header.jpg"
+    cover_url = portrait if head_ok(portrait) else header
 
     devs = info_en.get("developers") or []
     pubs = info_en.get("publishers") or []
@@ -151,7 +239,7 @@ def fetch_steam_upcoming_item(appid: str, rank: int, fallback_name: str) -> dict
     }
 
 
-def fetch_steam_top_wishlisted(limit: int = 36) -> list[dict[str, Any]]:
+def fetch_steam_top_wishlisted(limit: int = 45) -> list[dict[str, Any]]:
     url = f"https://store.steampowered.com/search/results/?query&start=0&count={limit}&filter=popularwishlist&category1=998&json=1"
     data = fetch_json(url)
     raw_items = (data or {}).get("items") or []
@@ -175,6 +263,48 @@ def fetch_steam_top_wishlisted(limit: int = 36) -> list[dict[str, Any]]:
     return results
 
 
+def fetch_major_console_upcoming() -> list[dict[str, Any]]:
+    today_iso = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    results: list[dict[str, Any]] = []
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        futs = [pool.submit(fetch_mc_full_item, slug) for slug in MAJOR_CONSOLE_UPCOMING_SLUGS]
+        for fut in as_completed(futs):
+            det = fut.result()
+            if not det or not det["coverUrl"]:
+                continue
+            is_future = not det["releaseDate"] or det["releaseDate"] >= today_iso
+            if not is_future and (det["metascore"] is None or det["metascore"] < 80):
+                continue
+            label_pt = det["releaseDate"] or "Em breve (TBA)"
+            label_en = det["releaseDate"] or "Coming soon (TBA)"
+            results.append({
+                "id": f"mc-{det['slug']}",
+                "title": det["title"],
+                "kind": "upcoming" if is_future else "recent",
+                "wishlistRank": None,
+                "releaseDate": det["releaseDate"],
+                "releaseLabelPt": label_pt,
+                "releaseLabelEn": label_en,
+                "platforms": det["platforms"],
+                "genre": det["genre"],
+                "developer": det["developer"],
+                "publisher": det["publisher"],
+                "coverUrl": det["coverUrl"],
+                "synopsis": det["synopsis"],
+                "synopsisEn": det["synopsisEn"],
+                "metascore": det["metascore"],
+                "userScore": det["userScore"],
+                "ptBr": None,
+                "steamAppId": None,
+                "storeUrl": f"https://www.metacritic.com/game/{det['slug']}/",
+                "itadUrl": f"https://isthereanydeal.com/game/{det['slug']}/info/",
+                "metacriticUrl": f"https://www.metacritic.com/game/{det['slug']}/",
+                "trailerUrl": f"https://www.youtube.com/results?search_query={urllib.parse.quote(det['title'] + ' official trailer')}",
+                "source": "metacritic-upcoming",
+            })
+    return results
+
+
 def fetch_metacritic_recent_highlights() -> list[dict[str, Any]]:
     year = datetime.now(timezone.utc).year
     url = (
@@ -185,7 +315,7 @@ def fetch_metacritic_recent_highlights() -> list[dict[str, Any]]:
     data = fetch_json(url, extra_headers={"Referer": "https://www.metacritic.com/"})
     items = ((data or {}).get("data") or {}).get("items") or []
 
-    results: list[dict[str, Any]] = []
+    slugs: list[str] = []
     seen: set[str] = set()
     for it in items:
         title = (it.get("title") or "").strip()
@@ -199,88 +329,69 @@ def fetch_metacritic_recent_highlights() -> list[dict[str, Any]]:
         if nt in seen:
             continue
         seen.add(nt)
-
         slug = it.get("slug") or re.sub(r"[^a-z0-9]+", "-", nt).strip("-")
-        rel_date = str(it.get("releaseDate") or "")
-        iso_date = rel_date[:10] if re.match(r"\d{4}-\d{2}-\d{2}", rel_date) else None
-
-        cover_url = None
-        for im in it.get("images") or []:
-            if im.get("bucketPath"):
-                cover_url = f"https://www.metacritic.com/a/img/catalog{im['bucketPath']}"
-                break
-
-        platforms = [
-            p.get("name").replace("Xbox Series X", "Xbox Series X|S")
-            for p in (it.get("platforms") or [])
-            if p.get("name")
-        ]
-        genres = [g.get("name") for g in (it.get("genres") or []) if g.get("name")]
-        desc_en = (it.get("description") or "").strip()
-        desc_pt = translate_ptbr(desc_en) if desc_en else ""
-
-        # User score
-        us_data = fetch_json(
-            f"https://backend.metacritic.com/reviews/metacritic/user/games/{slug}/stats/web?apiKey={MC_API_KEY}",
-            extra_headers={"Referer": "https://www.metacritic.com/"},
-        )
-        us_raw = (((us_data or {}).get("data") or {}).get("item") or {}).get("score")
-        user_score = None
-        if us_raw is not None:
-            try:
-                f = float(us_raw)
-                user_score = round(f / 10.0, 1) if f > 10 else round(f, 1)
-            except Exception:
-                pass
-
-        results.append({
-            "id": f"mc-{slug}",
-            "title": title,
-            "kind": "recent",
-            "wishlistRank": None,
-            "releaseDate": iso_date,
-            "releaseLabelPt": iso_date or str(year),
-            "releaseLabelEn": iso_date or str(year),
-            "platforms": platforms or ["Multiplataforma"],
-            "genre": ", ".join(genres[:2]) if genres else "Ação e aventura",
-            "developer": None,
-            "publisher": None,
-            "coverUrl": cover_url,
-            "synopsis": desc_pt or desc_en,
-            "synopsisEn": desc_en,
-            "metascore": int(ms),
-            "userScore": user_score,
-            "ptBr": None,
-            "steamAppId": None,
-            "storeUrl": f"https://www.metacritic.com/game/{slug}/",
-            "itadUrl": f"https://isthereanydeal.com/game/{slug}/info/",
-            "metacriticUrl": f"https://www.metacritic.com/game/{slug}/",
-            "trailerUrl": f"https://www.youtube.com/results?search_query={urllib.parse.quote(title + ' official trailer')}",
-            "source": "metacritic-recent",
-        })
-        if len(results) >= 24:
+        slugs.append(slug)
+        if len(slugs) >= 24:
             break
 
+    results: list[dict[str, Any]] = []
+    with ThreadPoolExecutor(max_workers=10) as pool:
+        for det in pool.map(fetch_mc_full_item, slugs):
+            if not det or not det["coverUrl"]:
+                continue
+            results.append({
+                "id": f"mc-{det['slug']}",
+                "title": det["title"],
+                "kind": "recent",
+                "wishlistRank": None,
+                "releaseDate": det["releaseDate"],
+                "releaseLabelPt": det["releaseDate"] or str(year),
+                "releaseLabelEn": det["releaseDate"] or str(year),
+                "platforms": det["platforms"],
+                "genre": det["genre"],
+                "developer": det["developer"],
+                "publisher": det["publisher"],
+                "coverUrl": det["coverUrl"],
+                "synopsis": det["synopsis"],
+                "synopsisEn": det["synopsisEn"],
+                "metascore": det["metascore"],
+                "userScore": det["userScore"],
+                "ptBr": None,
+                "steamAppId": None,
+                "storeUrl": f"https://www.metacritic.com/game/{det['slug']}/",
+                "itadUrl": f"https://isthereanydeal.com/game/{det['slug']}/info/",
+                "metacriticUrl": f"https://www.metacritic.com/game/{det['slug']}/",
+                "trailerUrl": f"https://www.youtube.com/results?search_query={urllib.parse.quote(det['title'] + ' official trailer')}",
+                "source": "metacritic-recent",
+            })
     return results
 
 
 def main() -> None:
     t0 = time.time()
-    print("Buscando Top Mais Aguardados (Steam Popular Wishlist)...")
-    upcoming = fetch_steam_top_wishlisted(limit=36)
-    print(f"  -> {len(upcoming)} próximos lançamentos coletados.")
+    print("1/3 Buscando Top 45 Mais Aguardados (Steam Popular Wishlist)...")
+    upcoming_steam = fetch_steam_top_wishlisted(limit=45)
+    print(f"  -> {len(upcoming_steam)} jogos Steam coletados.")
 
-    print("Buscando Maiores Recém-Lançados do ano (Metacritic 82+)...")
+    print("2/3 Buscando grandes exclusivos e blockbusters de console (Metacritic)...")
+    upcoming_console = fetch_major_console_upcoming()
+    print(f"  -> {len(upcoming_console)} jogos de console coletados.")
+
+    print("3/3 Buscando Maiores Recém-Lançados do ano com capas oficiais (Metacritic 82+)...")
     recent = fetch_metacritic_recent_highlights()
     print(f"  -> {len(recent)} destaques recém-lançados coletados.")
 
-    # Deduplica entre upcoming e recent
-    seen_norms = {norm_title(x["title"]) for x in upcoming}
-    combined = list(upcoming)
-    for r in recent:
-        if norm_title(r["title"]) not in seen_norms:
-            combined.append(r)
-            seen_norms.add(norm_title(r["title"]))
+    combined: list[dict[str, Any]] = []
+    seen_norms: set[str] = set()
+    for group in (upcoming_console, upcoming_steam, recent):
+        for item in group:
+            if not item.get("coverUrl"):
+                continue
+            nt = norm_title(item["title"])
+            if nt in seen_norms:
+                continue
+            seen_norms.add(nt)
+            combined.append(item)
 
     payload = {
         "meta": {
@@ -292,7 +403,7 @@ def main() -> None:
         "items": combined,
     }
     RELEASES_PATH.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"Salvo em {RELEASES_PATH} ({len(combined)} itens) em {time.time() - t0:.1f}s.")
+    print(f"Salvo em {RELEASES_PATH} ({len(combined)} itens, 100% com capa) em {time.time() - t0:.1f}s.")
 
 
 if __name__ == "__main__":

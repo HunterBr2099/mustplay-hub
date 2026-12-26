@@ -1,5 +1,17 @@
-import { useMemo, useState } from 'react';
-import { Bookmark, BookmarkCheck, Calendar, ExternalLink, Flame, Play, Sparkles } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
+import {
+  Bookmark,
+  BookmarkCheck,
+  Calendar,
+  ExternalLink,
+  Flame,
+  Info,
+  LayoutGrid,
+  LayoutList,
+  Play,
+  Sparkles,
+  X,
+} from 'lucide-react';
 import type { Language } from '../lib/i18n';
 
 export interface ReleaseItem {
@@ -83,12 +95,51 @@ function getCountdownBadge(item: ReleaseItem, lang: Language): { text: string; t
   };
 }
 
+function ReleaseCover({ item, lang }: { item: ReleaseItem; lang: Language }) {
+  const [src, setSrc] = useState<string | null>(item.coverUrl);
+
+  useEffect(() => {
+    setSrc(item.coverUrl);
+  }, [item.coverUrl]);
+
+  const handleError = () => {
+    if (src && item.steamAppId && src.includes('library_600x900')) {
+      setSrc(`https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${item.steamAppId}/header.jpg`);
+    } else {
+      setSrc(null);
+    }
+  };
+
+  if (!src) {
+    return <div className="cover-placeholder">{lang === 'en' ? 'No cover' : 'Sem capa'}</div>;
+  }
+
+  return (
+    <img
+      className="edition-cover"
+      loading="lazy"
+      referrerPolicy="no-referrer"
+      src={src}
+      alt={item.title}
+      onError={handleError}
+    />
+  );
+}
+
 export function ReleasesView({ data, lang, watchlist, onToggleWatchlist }: ReleasesViewProps) {
   const [tab, setTab] = useState<ReleaseFilterTab>('all');
   const [search, setSearch] = useState('');
   const [platform, setPlatform] = useState('all');
+  const [viewMode, setViewMode] = useState<'list' | 'grid'>(() => {
+    return (localStorage.getItem('mustplay_releases_view_mode') as 'list' | 'grid') || 'grid';
+  });
+  const [selectedItem, setSelectedItem] = useState<ReleaseItem | null>(null);
   const isEn = lang === 'en';
   const watchSet = useMemo(() => new Set(watchlist), [watchlist]);
+
+  useEffect(() => {
+    localStorage.setItem('mustplay_releases_view_mode', viewMode);
+  }, [viewMode]);
 
   const filtered = useMemo(() => {
     if (!data) return [];
@@ -130,25 +181,48 @@ export function ReleasesView({ data, lang, watchlist, onToggleWatchlist }: Relea
             </h2>
             <p style={{ margin: '4px 0 0', fontSize: '0.86rem', color: 'var(--muted)' }}>
               {isEn
-                ? 'Most-wishlisted upcoming games worldwide (Steam) + top critically acclaimed releases of the year (Metacritic 82+).'
-                : 'Jogos mais aguardados do mundo (Steam Top Wishlisted) + maiores destaques recém-lançados do ano (Metacritic 82+).'}
+                ? 'Top wishlisted PC games (Steam), major console exclusives (PS5, Switch 2, Xbox) & critically acclaimed recent hits (Metacritic 82+).'
+                : 'Jogos mais aguardados (Steam Wishlist), grandes exclusivos de consoles (PS5, Switch 2, Xbox) e destaques recém-lançados (Metacritic 82+).'}
             </p>
           </div>
         </div>
 
-        <div className="sync-tabs" role="tablist" style={{ marginBottom: 0 }}>
-          <button type="button" className={`sync-tab ${tab === 'all' ? 'active' : ''}`} onClick={() => setTab('all')}>
-            {isEn ? `All (${data.items.length})` : `Todos (${data.items.length})`}
-          </button>
-          <button type="button" className={`sync-tab ${tab === 'upcoming' ? 'active' : ''}`} onClick={() => setTab('upcoming')}>
-            {isEn ? `Upcoming (${data.meta.upcomingCount})` : `Em breve (${data.meta.upcomingCount})`}
-          </button>
-          <button type="button" className={`sync-tab ${tab === 'recent' ? 'active' : ''}`} onClick={() => setTab('recent')}>
-            {isEn ? `Recent Hits (${data.meta.recentCount})` : `Recém-lançados (${data.meta.recentCount})`}
-          </button>
-          <button type="button" className={`sync-tab ${tab === 'watchlist' ? 'active' : ''}`} onClick={() => setTab('watchlist')}>
-            {isEn ? `Watchlist (${watchlist.length})` : `Na minha mira (${watchlist.length})`}
-          </button>
+        <div className="toggles-row" style={{ marginTop: 0 }}>
+          <div className="sync-tabs" role="tablist" style={{ marginBottom: 0 }}>
+            <button type="button" className={`sync-tab ${tab === 'all' ? 'active' : ''}`} onClick={() => setTab('all')}>
+              {isEn ? `All (${data.items.length})` : `Todos (${data.items.length})`}
+            </button>
+            <button type="button" className={`sync-tab ${tab === 'upcoming' ? 'active' : ''}`} onClick={() => setTab('upcoming')}>
+              {isEn ? `Upcoming (${data.meta.upcomingCount})` : `Em breve (${data.meta.upcomingCount})`}
+            </button>
+            <button type="button" className={`sync-tab ${tab === 'recent' ? 'active' : ''}`} onClick={() => setTab('recent')}>
+              {isEn ? `Recent Hits (${data.meta.recentCount})` : `Recém-lançados (${data.meta.recentCount})`}
+            </button>
+            <button type="button" className={`sync-tab ${tab === 'watchlist' ? 'active' : ''}`} onClick={() => setTab('watchlist')}>
+              {isEn ? `Watchlist (${watchlist.length})` : `Na minha mira (${watchlist.length})`}
+            </button>
+          </div>
+
+          <div className="view-mode-toggle" role="group" aria-label={isEn ? 'View mode' : 'Modo de visualização'}>
+            <button
+              type="button"
+              className={`btn btn-sm ${viewMode === 'list' ? 'btn-primary' : ''}`}
+              onClick={() => setViewMode('list')}
+              aria-pressed={viewMode === 'list'}
+            >
+              <LayoutList size={14} />
+              {isEn ? 'List' : 'Lista'}
+            </button>
+            <button
+              type="button"
+              className={`btn btn-sm ${viewMode === 'grid' ? 'btn-primary' : ''}`}
+              onClick={() => setViewMode('grid')}
+              aria-pressed={viewMode === 'grid'}
+            >
+              <LayoutGrid size={14} />
+              {isEn ? 'Grid' : 'Grade'}
+            </button>
+          </div>
         </div>
 
         <div className="filter-row" style={{ gridTemplateColumns: '2fr 1fr' }}>
@@ -176,10 +250,75 @@ export function ReleasesView({ data, lang, watchlist, onToggleWatchlist }: Relea
           {tab === 'watchlist'
             ? isEn
               ? 'Your watchlist is empty. Click "Watch" on any release below to track it here.'
-              : 'Sua lista "Na mira" está vazia. Clique em "Na mira" em qualquer lançamento abaixo para acompanhar aqui.'
+              : 'Sua lista "Na mira" está vazia. Clique em "Quero jogar" em qualquer lançamento abaixo para acompanhar aqui.'
             : isEn
               ? 'No releases match the current filters.'
               : 'Nenhum lançamento encontrado com os filtros atuais.'}
+        </div>
+      ) : viewMode === 'grid' ? (
+        <div className="game-grid">
+          {filtered.map((item) => {
+            const countdown = getCountdownBadge(item, lang);
+            const watched = watchSet.has(item.id);
+            return (
+              <article key={item.id} className={`grid-card ${watched ? 'is-playing' : ''}`}>
+                <button
+                  type="button"
+                  className="grid-cover-btn"
+                  onClick={() => setSelectedItem(item)}
+                  aria-label={`${item.title} - ${isEn ? 'Expand details' : 'Expandir detalhes'}`}
+                >
+                  <div className="grid-cover-frame">
+                    <ReleaseCover item={item} lang={lang} />
+                  </div>
+                  <span className={`release-countdown tone-${countdown.tone}`}>
+                    <Calendar size={11} /> {countdown.text}
+                  </span>
+                  {item.wishlistRank && (
+                    <span className="release-wish-rank">
+                      <Sparkles size={11} /> #{item.wishlistRank}
+                    </span>
+                  )}
+                </button>
+
+                <div className="grid-card-body">
+                  <button type="button" className="grid-title-btn" onClick={() => setSelectedItem(item)}>
+                    <h3 className="grid-title">{item.title}</h3>
+                  </button>
+
+                  <div className="grid-meta">
+                    <span>{item.developer || item.genre}</span>
+                  </div>
+
+                  <div className="grid-scores">
+                    {item.metascore !== null && <span className="badge badge-meta">{item.metascore}</span>}
+                    {item.userScore !== null && <span className="badge badge-user">{item.userScore.toFixed(1)}</span>}
+                    {item.ptBr && <span className="badge badge-ptbr">PT-BR</span>}
+                    <span className="badge badge-source">{item.platforms[0]}</span>
+                  </div>
+
+                  <div className="grid-actions">
+                    <button
+                      type="button"
+                      className={`btn btn-sm ${watched ? 'btn-primary' : ''}`}
+                      onClick={() => onToggleWatchlist(item.id)}
+                      title={watched ? (isEn ? 'Watching' : 'Na mira') : isEn ? 'Watch' : 'Quero jogar'}
+                    >
+                      {watched ? <BookmarkCheck size={13} /> : <Bookmark size={13} />}
+                    </button>
+                    <button
+                      type="button"
+                      className="btn btn-sm grid-details-btn"
+                      onClick={() => setSelectedItem(item)}
+                    >
+                      <Info size={13} />
+                      {isEn ? 'Details' : 'Detalhes'}
+                    </button>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
         </div>
       ) : (
         <div className="releases-grid">
@@ -189,18 +328,13 @@ export function ReleasesView({ data, lang, watchlist, onToggleWatchlist }: Relea
             const synopsis = isEn && item.synopsisEn ? item.synopsisEn : item.synopsis;
             return (
               <article key={item.id} className={`release-card ${watched ? 'is-watched' : ''}`}>
-                <div className="release-cover-wrap">
-                  {item.coverUrl ? (
-                    <img
-                      className="edition-cover"
-                      loading="lazy"
-                      referrerPolicy="no-referrer"
-                      src={item.coverUrl}
-                      alt={item.title}
-                    />
-                  ) : (
-                    <div className="cover-placeholder">{isEn ? 'No cover' : 'Sem capa'}</div>
-                  )}
+                <button
+                  type="button"
+                  className="release-cover-wrap release-cover-clickable"
+                  onClick={() => setSelectedItem(item)}
+                  aria-label={`${item.title} - ${isEn ? 'Expand details' : 'Expandir detalhes'}`}
+                >
+                  <ReleaseCover item={item} lang={lang} />
                   <span className={`release-countdown tone-${countdown.tone}`}>
                     <Calendar size={11} /> {countdown.text}
                   </span>
@@ -209,12 +343,14 @@ export function ReleasesView({ data, lang, watchlist, onToggleWatchlist }: Relea
                       <Sparkles size={11} /> #{item.wishlistRank}
                     </span>
                   )}
-                </div>
+                </button>
 
                 <div className="release-body">
                   <div className="release-top-row">
                     <div>
-                      <h3 className="release-title">{item.title}</h3>
+                      <button type="button" className="grid-title-btn" onClick={() => setSelectedItem(item)}>
+                        <h3 className="release-title">{item.title}</h3>
+                      </button>
                       <div className="game-meta-line">
                         <span>{item.genre}</span>
                         {(item.developer || item.publisher) && (
@@ -272,19 +408,146 @@ export function ReleasesView({ data, lang, watchlist, onToggleWatchlist }: Relea
                         IsThereAnyDeal <ExternalLink size={11} />
                       </a>
                     )}
-                    {item.metacriticUrl && item.steamAppId && (
-                      <a href={item.metacriticUrl} target="_blank" rel="noreferrer" className="quick-link-pill">
-                        Metacritic <ExternalLink size={11} />
-                      </a>
-                    )}
                     <a href={item.trailerUrl} target="_blank" rel="noreferrer" className="quick-link-pill kind-emulator">
                       <Play size={11} /> Trailer
                     </a>
+                    <button
+                      type="button"
+                      className="btn btn-sm"
+                      style={{ marginLeft: 'auto' }}
+                      onClick={() => setSelectedItem(item)}
+                    >
+                      <Info size={13} />
+                      {isEn ? 'Expand' : 'Expandir'}
+                    </button>
                   </div>
                 </div>
               </article>
             );
           })}
+        </div>
+      )}
+
+      {selectedItem && (
+        <div
+          className="modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-label={selectedItem.title}
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setSelectedItem(null);
+          }}
+        >
+          <div className="modal-card" style={{ width: 'min(780px, 100%)' }}>
+            <div className="modal-header">
+              <h3 style={{ margin: 0 }}>{selectedItem.title}</h3>
+              <button
+                type="button"
+                className="btn btn-sm"
+                onClick={() => setSelectedItem(null)}
+                aria-label={isEn ? 'Close' : 'Fechar'}
+              >
+                <X size={16} />
+              </button>
+            </div>
+
+            <div className="edition-box" style={{ marginTop: 0 }}>
+              <div className="edition-cover-frame">
+                <ReleaseCover item={selectedItem} lang={lang} />
+              </div>
+
+              <div className="edition-body">
+                <div className="score-badges" style={{ marginBottom: '10px' }}>
+                  <span className="badge badge-combined">
+                    <Calendar size={12} />{' '}
+                    {isEn ? selectedItem.releaseLabelEn : selectedItem.releaseLabelPt}
+                  </span>
+                  {selectedItem.wishlistRank && (
+                    <span className="badge badge-recomp">
+                      <Sparkles size={12} /> #{selectedItem.wishlistRank} Steam Wishlist
+                    </span>
+                  )}
+                  {selectedItem.metascore !== null && (
+                    <span className="badge badge-meta">
+                      {isEn ? 'Critics' : 'Críticos'} {selectedItem.metascore}
+                    </span>
+                  )}
+                  {selectedItem.userScore !== null && (
+                    <span className="badge badge-user">
+                      {isEn ? 'Users' : 'Usuários'} {selectedItem.userScore.toFixed(1)}
+                    </span>
+                  )}
+                  {selectedItem.ptBr && (
+                    <span className="badge badge-ptbr">
+                      {selectedItem.ptBr === 'dubbed'
+                        ? isEn
+                          ? 'PT-BR Audio & Sub'
+                          : 'PT-BR Dublado'
+                        : isEn
+                          ? 'PT-BR Subtitles'
+                          : 'PT-BR Legendas'}
+                    </span>
+                  )}
+                </div>
+
+                <dl className="game-origin-dl">
+                  <dt>{isEn ? 'Platforms' : 'Plataformas'}</dt>
+                  <dd>{selectedItem.platforms.join(', ')}</dd>
+                  <dt>{isEn ? 'Genre' : 'Gênero'}</dt>
+                  <dd>{selectedItem.genre}</dd>
+                  {(selectedItem.developer || selectedItem.publisher) && (
+                    <>
+                      <dt>{isEn ? 'Studio' : 'Estúdio'}</dt>
+                      <dd>
+                        {selectedItem.developer && selectedItem.publisher && selectedItem.developer !== selectedItem.publisher
+                          ? `${selectedItem.developer} / ${selectedItem.publisher}`
+                          : selectedItem.developer || selectedItem.publisher}
+                      </dd>
+                    </>
+                  )}
+                  {(selectedItem.synopsis || selectedItem.synopsisEn) && (
+                    <>
+                      <dt>{isEn ? 'Synopsis' : 'Sinopse'}</dt>
+                      <dd>{isEn && selectedItem.synopsisEn ? selectedItem.synopsisEn : selectedItem.synopsis}</dd>
+                    </>
+                  )}
+                </dl>
+
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginTop: '14px' }}>
+                  <button
+                    type="button"
+                    className={`btn btn-sm ${watchSet.has(selectedItem.id) ? 'btn-primary' : ''}`}
+                    onClick={() => onToggleWatchlist(selectedItem.id)}
+                  >
+                    {watchSet.has(selectedItem.id) ? <BookmarkCheck size={14} /> : <Bookmark size={14} />}
+                    {watchSet.has(selectedItem.id)
+                      ? isEn
+                        ? 'In Watchlist'
+                        : 'Na minha mira'
+                      : isEn
+                        ? 'Add to Watchlist'
+                        : 'Quero jogar'}
+                  </button>
+                  <a href={selectedItem.storeUrl} target="_blank" rel="noreferrer" className="quick-link-pill kind-store">
+                    {selectedItem.steamAppId ? 'Steam' : 'Metacritic'} <ExternalLink size={11} />
+                  </a>
+                  {selectedItem.itadUrl && (
+                    <a href={selectedItem.itadUrl} target="_blank" rel="noreferrer" className="quick-link-pill kind-store">
+                      IsThereAnyDeal <ExternalLink size={11} />
+                    </a>
+                  )}
+                  {selectedItem.metacriticUrl && selectedItem.steamAppId && (
+                    <a href={selectedItem.metacriticUrl} target="_blank" rel="noreferrer" className="quick-link-pill">
+                      Metacritic <ExternalLink size={11} />
+                    </a>
+                  )}
+                  <a href={selectedItem.trailerUrl} target="_blank" rel="noreferrer" className="quick-link-pill kind-emulator">
+                    <Play size={11} /> {isEn ? 'Watch Trailer' : 'Ver Trailer'}
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       )}
     </section>
