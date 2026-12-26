@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { X } from 'lucide-react';
+import { Calendar, Trophy, X } from 'lucide-react';
 import { FeedbackModal } from './components/FeedbackModal';
 import { FilterBar } from './components/FilterBar';
 import { GameCard } from './components/GameCard';
@@ -7,6 +7,7 @@ import { GameGridCard } from './components/GameGridCard';
 import { HeaderStats } from './components/HeaderStats';
 import { MatchReviewDrawer } from './components/MatchReviewDrawer';
 import { RandomRouletteModal } from './components/RandomRouletteModal';
+import { ReleasesView, type ReleasesData } from './components/ReleasesView';
 import { SyncModal } from './components/SyncModal';
 import { readSyncPayloadFromHash } from './lib/bookmarklet';
 import { getTranslations, type Language } from './lib/i18n';
@@ -77,12 +78,45 @@ export function App() {
   const [viewMode, setViewMode] = useState<'list' | 'grid'>(() => {
     return (localStorage.getItem('mustplay_view_mode') as 'list' | 'grid') || 'list';
   });
+  const [activeSection, setActiveSection] = useState<'ranking' | 'releases'>('ranking');
+  const [releasesData, setReleasesData] = useState<ReleasesData | null>(null);
+  const [watchlist, setWatchlist] = useState<string[]>(() => {
+    try {
+      const raw = localStorage.getItem('mustplay_watchlist_v1');
+      return raw ? (JSON.parse(raw) as string[]) : [];
+    } catch {
+      return [];
+    }
+  });
   const [detailGame, setDetailGame] = useState<{ game: CatalogGame; rank: number } | null>(null);
   const t = getTranslations(lang);
 
   useEffect(() => {
     localStorage.setItem('mustplay_view_mode', viewMode);
   }, [viewMode]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('mustplay_watchlist_v1', JSON.stringify(watchlist));
+    } catch {
+      // Ignore storage errors
+    }
+  }, [watchlist]);
+
+  useEffect(() => {
+    let active = true;
+    fetch(`/data/releases.json?v=${Date.now()}`, { cache: 'no-store' })
+      .then((r) => (r.ok ? (r.json() as Promise<ReleasesData>) : null))
+      .then((data) => {
+        if (active && data) setReleasesData(data);
+      })
+      .catch(() => {
+        // Optional radar data
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -335,69 +369,102 @@ export function App() {
         onDownloadShareCard={handleDownloadShareCard}
       />
 
-      <FilterBar
-        filters={filters}
-        genres={genres}
-        lang={lang}
-        viewMode={viewMode}
-        onChangeViewMode={setViewMode}
-        onChange={setFilters}
-        onReset={() => setFilters(DEFAULT_FILTERS)}
-      />
+      <nav className="main-section-nav" aria-label={lang === 'en' ? 'Main sections' : 'Seções principais'}>
+        <button
+          type="button"
+          className={`main-nav-tab ${activeSection === 'ranking' ? 'active' : ''}`}
+          onClick={() => setActiveSection('ranking')}
+        >
+          <Trophy size={16} />
+          {lang === 'en' ? 'Must-Play Ranking' : 'Ranking Must-Play'}
+        </button>
+        <button
+          type="button"
+          className={`main-nav-tab ${activeSection === 'releases' ? 'active' : ''}`}
+          onClick={() => setActiveSection('releases')}
+        >
+          <Calendar size={16} />
+          {lang === 'en' ? 'Big Releases' : 'Grandes Lançamentos'}
+          {watchlist.length > 0 && <span className="nav-count-pill">{watchlist.length}</span>}
+        </button>
+      </nav>
 
-      {visibleSlice.length === 0 ? (
-        <div className="filter-panel" style={{ textAlign: 'center', padding: '32px' }}>
-          <p style={{ margin: 0, color: 'var(--muted)' }}>
-            {t.noGamesFound}
-          </p>
-        </div>
-      ) : viewMode === 'grid' ? (
-        <section className="game-grid" aria-label="Grade de jogos">
-          {visibleSlice.map(({ game, rank }) => (
-            <GameGridCard
-              key={game.id}
-              game={game}
-              rank={rank}
-              rankingMode={filters.rankingMode}
-              lang={lang}
-              entry={userState.entries[game.id]}
-              onSetStatus={handleSetStatus}
-              onOpenDetails={(g, r) => setDetailGame({ game: g, rank: r })}
-            />
-          ))}
-        </section>
+      {activeSection === 'releases' ? (
+        <ReleasesView
+          data={releasesData}
+          lang={lang}
+          watchlist={watchlist}
+          onToggleWatchlist={(id) =>
+            setWatchlist((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]))
+          }
+        />
       ) : (
-        <section className="game-list" aria-label="Lista de jogos">
-          {visibleSlice.map(({ game, rank }) => (
-            <GameCard
-              key={game.id}
-              game={game}
-              rank={rank}
-              rankingMode={filters.rankingMode}
-              lang={lang}
-              entry={userState.entries[game.id]}
-              onSetStatus={handleSetStatus}
-            />
-          ))}
-        </section>
-      )}
+        <>
+          <FilterBar
+            filters={filters}
+            genres={genres}
+            lang={lang}
+            viewMode={viewMode}
+            onChangeViewMode={setViewMode}
+            onChange={setFilters}
+            onReset={() => setFilters(DEFAULT_FILTERS)}
+          />
 
-      {visibleLimit < filteredGames.length && (
-        <div ref={loadMoreRef} className="load-more-wrap" style={{ color: 'var(--muted)', fontSize: '0.86rem' }}>
-          {t.loadingMore}
-        </div>
-      )}
+          {visibleSlice.length === 0 ? (
+            <div className="filter-panel" style={{ textAlign: 'center', padding: '32px' }}>
+              <p style={{ margin: 0, color: 'var(--muted)' }}>
+                {t.noGamesFound}
+              </p>
+            </div>
+          ) : viewMode === 'grid' ? (
+            <section className="game-grid" aria-label="Grade de jogos">
+              {visibleSlice.map(({ game, rank }) => (
+                <GameGridCard
+                  key={game.id}
+                  game={game}
+                  rank={rank}
+                  rankingMode={filters.rankingMode}
+                  lang={lang}
+                  entry={userState.entries[game.id]}
+                  onSetStatus={handleSetStatus}
+                  onOpenDetails={(g, r) => setDetailGame({ game: g, rank: r })}
+                />
+              ))}
+            </section>
+          ) : (
+            <section className="game-list" aria-label="Lista de jogos">
+              {visibleSlice.map(({ game, rank }) => (
+                <GameCard
+                  key={game.id}
+                  game={game}
+                  rank={rank}
+                  rankingMode={filters.rankingMode}
+                  lang={lang}
+                  entry={userState.entries[game.id]}
+                  onSetStatus={handleSetStatus}
+                />
+              ))}
+            </section>
+          )}
 
-      {visibleLimit >= filteredGames.length && filters.topLimit === 100 && rankedAll.length > 100 && (
-        <div className="load-more-wrap">
-          <button
-            type="button"
-            className="btn btn-primary"
-            onClick={() => setFilters((prev) => ({ ...prev, topLimit: 'all' }))}
-          >
-            {t.expandBeyondTop100(rankedAll.length - 100)}
-          </button>
-        </div>
+          {visibleLimit < filteredGames.length && (
+            <div ref={loadMoreRef} className="load-more-wrap" style={{ color: 'var(--muted)', fontSize: '0.86rem' }}>
+              {t.loadingMore}
+            </div>
+          )}
+
+          {visibleLimit >= filteredGames.length && filters.topLimit === 100 && rankedAll.length > 100 && (
+            <div className="load-more-wrap">
+              <button
+                type="button"
+                className="btn btn-primary"
+                onClick={() => setFilters((prev) => ({ ...prev, topLimit: 'all' }))}
+              >
+                {t.expandBeyondTop100(rankedAll.length - 100)}
+              </button>
+            </div>
+          )}
+        </>
       )}
 
       <SyncModal

@@ -503,6 +503,13 @@ def main() -> None:
     for line in added:
         print("  +", line)
 
+    # Também atualiza public/data/releases.json (Radar de Grandes Lançamentos)
+    try:
+        import sync_releases
+        sync_releases.main()
+    except Exception as exc:
+        print(f"Aviso: falha ao atualizar releases.json: {exc}")
+
 
 if __name__ == "__main__":
     main()
