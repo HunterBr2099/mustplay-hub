@@ -23083,11 +23083,15 @@
       "year": 2016,
       "genre": "Linear Action Adventure",
       "statusNote": "Edição PlayStation 4 (2016). Adicionado na atualização pública Metacritic 90+.",
-      "officialPlatforms": "PlayStation 4",
+      "officialPlatforms": "PlayStation 4, PlayStation 5, PC",
       "officialLinks": [
         {
           "label": "Metacritic",
           "url": "https://www.metacritic.com/game/uncharted-4-a-thiefs-end/"
+        },
+        {
+          "label": "Steam (Legacy of Thieves Collection)",
+          "url": "https://store.steampowered.com/app/1659420/UNCHARTED_Legacy_of_Thieves_Collection/"
         }
       ],
       "coverUrl": "https://www.metacritic.com/a/img/catalog/provider/6/12/6-1-518831-52.jpg",
@@ -23139,11 +23143,43 @@
             "sourceUrl": "https://www.youtube.com/results?search_query=Uncharted+4:+A+Thief's+End+2016+official+trailer"
           },
           "synopsisEn": "Set 3 years after the events of Uncharted 3, Nathan Drake has apparently left the world of fortune hunting behind. However, it doesn’t take long for adventure to come calling when Drake’s brother, Sam, re-emerges asking for his help to save his own life and offering an adventure Drake cannot resist. On the hunt for Captain Henry Avery’s long-lost treasure, Sam and Drake embark on a journey to find Libertalia, the pirate utopia deep in the forests of Madagascar. Uncharted 4: A Thief’s End takes players around the globe, through jungle isles, urban cities and snow-capped peaks on the search for Avery’s fortune. [Naughty Dog]"
+        },
+        {
+          "type": "Remaster",
+          "title": "UNCHARTED: Coleção Legado dos Ladrões (Legacy of Thieves Collection)",
+          "year": 2022,
+          "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1659420/library_600x900.jpg",
+          "coverAlt": "Capa de UNCHARTED: Coleção Legado dos Ladrões",
+          "synopsis": "Coletânea remasterizada para PlayStation 5 e PC que reúne Uncharted 4: A Thief's End e Uncharted: The Lost Legacy com suporte a 4K, altas taxas de quadros, ultrawide e recursos do DualSense.",
+          "synopsisEn": "Remastered collection for PlayStation 5 and PC bundling Uncharted 4: A Thief's End and Uncharted: The Lost Legacy with 4K, high framerate, ultrawide, and DualSense support.",
+          "howToPlay": "Disponível oficialmente para PlayStation 5 e PC (Steam / Epic Games). Inclui Uncharted 4 e The Lost Legacy remasterizados.",
+          "sourceUrl": "https://www.metacritic.com/game/uncharted-legacy-of-thieves-collection/",
+          "communityProjects": [],
+          "hltb": {
+            "main": "15 h 06 min",
+            "mainHours": 15.09,
+            "mainSides": "18 h 01 min",
+            "mainSidesHours": 18.01,
+            "completionist": "31 h 25 min",
+            "completionistHours": 31.42,
+            "allPlayStyles": "16 h 26 min",
+            "allPlayStylesHours": 16.44,
+            "url": "https://howlongtobeat.com/game/20077",
+            "note": null
+          },
+          "trailer": {
+            "mode": "link",
+            "src": "https://www.youtube.com/results?search_query=Uncharted+Legacy+of+Thieves+Collection+official+trailer",
+            "title": "UNCHARTED: Legacy of Thieves Collection - Official Trailer",
+            "summary": "Buscar trailer oficial no YouTube",
+            "sourceUrl": "https://www.youtube.com/results?search_query=Uncharted+Legacy+of+Thieves+Collection+official+trailer"
+          }
         }
       ],
       "source": "metacritic-sync",
       "developer": "Naughty Dog",
-      "publisher": "Sony Interactive Entertainment"
+      "publisher": "Sony Interactive Entertainment",
+      "ptBr": "dubbed"
     },
     {
       "id": "super-smash-bros-ultimate",

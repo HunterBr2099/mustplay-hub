@@ -1,8 +1,8 @@
 {
   "meta": {
-    "updatedAt": "2026-12-26T00:38:21.331869+00:00",
-    "total": 84,
-    "upcomingCount": 55,
+    "updatedAt": "2026-12-27T23:17:20.438804+00:00",
+    "total": 85,
+    "upcomingCount": 56,
     "recentCount": 29
   },
   "items": [
@@ -2348,6 +2348,35 @@
       "metacriticUrl": "https://www.metacritic.com/game/enshrouded/",
       "trailerUrl": "https://www.youtube.com/results?search_query=Enshrouded%20official%20trailer",
       "source": "metacritic-recent"
+    },
+    {
+      "id": "steam-2947860",
+      "title": "Untitled John Wick Game",
+      "kind": "upcoming",
+      "wishlistRank": null,
+      "releaseDate": null,
+      "releaseLabelPt": "Em breve",
+      "releaseLabelEn": "Coming Soon",
+      "platforms": [
+        "PC",
+        "PlayStation 5",
+        "Xbox Series X|S"
+      ],
+      "genre": "Ação e Aventura",
+      "developer": "Saber Interactive",
+      "publisher": "Saber Interactive / Lionsgate",
+      "coverUrl": "https://www.metacritic.com/a/img/catalog/provider/6/12/6-1-1206028-52.jpg",
+      "synopsis": "Jogo AAA oficial de ação em terceira pessoa baseado na franquia John Wick, desenvolvido pela Saber Interactive em colaboração com a Lionsgate e Chad Stahelski, trazendo combate gun-fu cinematográfico e uma história original no universo da Alta Cúpula.",
+      "synopsisEn": "Created in collaboration between Saber, Lionsgate, and Chad Stahelski, the new “Untitled John Wick Game” video game will feature an original gameplay narrative set in the John Wick timeline years before the Impossible Task. It will expand on the franchise’s lore during that time with familiar characters fans already know and love, as well as compelling new ones created specifically for this production.\r\n\r\nSaber’s authentic design will deliver on the signature style and unique elements fans expect from a John Wick mission, including a hard-hitting gun-fu combat system, jaw-dropping camerawork, intense driving experiences, cinematic storytelling, and a bold range of atmospherically immersive environments, all crafted to make players feel like they are in a John Wick movie, playing the role of the Baba Yaga himself.\r\n\r\nThis is the ultimate John Wick gaming experience that fans have been waiting for.",
+      "metascore": null,
+      "userScore": null,
+      "ptBr": null,
+      "steamAppId": "2947860",
+      "storeUrl": "https://store.steampowered.com/app/2947860/Untitled_John_Wick_Game/",
+      "itadUrl": "https://isthereanydeal.com/steam/app/2947860/",
+      "metacriticUrl": "https://www.metacritic.com/game/untitled-john-wick-game/",
+      "trailerUrl": "https://www.youtube.com/results?search_query=Untitled+John+Wick+Game+Saber+Interactive+official+trailer",
+      "source": "steam-metacritic-curated"
     }
   ]
 }

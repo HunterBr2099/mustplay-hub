@@ -126,6 +126,10 @@ const COLLECTION_EXPANSIONS: Array<{ pattern: RegExp; games: string[] }> = [
     games: ["Uncharted: Drake's Fortune", 'Uncharted 2: Among Thieves', "Uncharted 3: Drake's Deception"],
   },
   {
+    pattern: /uncharted.*(legacy of thieves|legado dos ladr[oõ]es)/i,
+    games: ["Uncharted 4: A Thief's End", 'Uncharted: The Lost Legacy'],
+  },
+  {
     pattern: /bioshock.*collection/i,
     games: ['BioShock', 'BioShock 2', 'BioShock Infinite'],
   },

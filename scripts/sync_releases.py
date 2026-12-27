@@ -52,6 +52,7 @@ MAJOR_CONSOLE_UPCOMING_SLUGS = [
     "max-payne-1-2-remake",
     "the-wolf-among-us-2",
     "hollow-knight-silksong",
+    "untitled-john-wick-game",
 ]
 
 
