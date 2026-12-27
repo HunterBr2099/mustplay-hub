@@ -160,15 +160,19 @@ class IGDBClient:
         return f"https://images.igdb.com/igdb/image/upload/t_cover_big/{image_id}.jpg"
 
     @staticmethod
-    def trailer_url(game: dict[str, Any]) -> str | None:
+    def trailer_video_id(game: dict[str, Any]) -> str | None:
         videos = game.get("videos") or []
         if not videos:
             return None
-        # Prefer official trailer video
         for v in videos:
             if "trailer" in (v.get("name") or "").lower() and v.get("video_id"):
-                return f"https://www.youtube.com/watch?v={v['video_id']}"
+                return str(v["video_id"])
         vid = videos[0].get("video_id")
+        return str(vid) if vid else None
+
+    @staticmethod
+    def trailer_url(game: dict[str, Any]) -> str | None:
+        vid = IGDBClient.trailer_video_id(game)
         return f"https://www.youtube.com/watch?v={vid}" if vid else None
 
 
@@ -257,28 +261,59 @@ def enrich_releases(sgdb: SteamGridDBClient | None, igdb: IGDBClient | None) -> 
     return covers_updated, trailers_updated
 
 
-def enrich_catalog(sgdb: SteamGridDBClient | None, igdb: IGDBClient | None) -> int:
+def enrich_catalog(sgdb: SteamGridDBClient | None, igdb: IGDBClient | None) -> tuple[int, int]:
     data = json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
     covers_updated = 0
+    trailers_updated = 0
 
-    for game in data["games"]:
+    for idx, game in enumerate(data["games"], start=1):
         title = game["title"]
-        if not game.get("coverUrl"):
-            cov = None
-            if sgdb:
-                cov = sgdb.get_portrait_grid(title)
-            if not cov and igdb:
-                g = igdb.query_game(title)
-                if g:
-                    cov = igdb.cover_url(g)
+        needs_cover = not game.get("coverUrl")
+        first_ed = game["editions"][0] if game.get("editions") else None
+        tr = (first_ed or {}).get("trailer") or {}
+        needs_trailer = bool(first_ed) and (
+            not tr or tr.get("mode") != "iframe" or "results?search_query=" in (tr.get("src") or "")
+        )
+
+        if not needs_cover and not needs_trailer:
+            continue
+
+        igdb_game = None
+        if needs_cover and sgdb:
+            cov = sgdb.get_portrait_grid(title)
             if cov:
                 game["coverUrl"] = cov
-                if game.get("editions") and not game["editions"][0].get("coverUrl"):
-                    game["editions"][0]["coverUrl"] = cov
+                if first_ed and not first_ed.get("coverUrl"):
+                    first_ed["coverUrl"] = cov
                 covers_updated += 1
+                needs_cover = False
+
+        if (needs_cover or needs_trailer) and igdb:
+            igdb_game = igdb.query_game(title)
+            if igdb_game:
+                if needs_cover:
+                    cov = igdb.cover_url(igdb_game)
+                    if cov:
+                        game["coverUrl"] = cov
+                        if first_ed and not first_ed.get("coverUrl"):
+                            first_ed["coverUrl"] = cov
+                        covers_updated += 1
+                if needs_trailer and first_ed is not None:
+                    vid = igdb.trailer_video_id(igdb_game)
+                    if vid:
+                        first_ed["trailer"] = {
+                            "mode": "iframe",
+                            "src": f"https://www.youtube-nocookie.com/embed/{vid}",
+                            "title": f"{title} - Trailer Oficial",
+                            "summary": "Assistir ao trailer oficial",
+                            "sourceUrl": f"https://www.youtube.com/watch?v={vid}",
+                        }
+                        trailers_updated += 1
+        if idx % 50 == 0:
+            print(f"  Catalog progress: {idx}/{len(data['games'])} | trailers upgraded: +{trailers_updated}")
 
     CATALOG_PATH.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
-    return covers_updated
+    return covers_updated, trailers_updated
 
 
 def main() -> None:
@@ -300,8 +335,8 @@ def main() -> None:
     print(f"Timelines enriched -> covers: +{tl_cov} | direct YouTube trailers: +{tl_tr}")
     rel_cov, rel_tr = enrich_releases(sgdb, igdb)
     print(f"Releases enriched  -> covers: +{rel_cov} | direct YouTube trailers: +{rel_tr}")
-    cat_cov = enrich_catalog(sgdb, igdb)
-    print(f"Catalog enriched   -> covers: +{cat_cov}")
+    cat_cov, cat_tr = enrich_catalog(sgdb, igdb)
+    print(f"Catalog enriched   -> covers: +{cat_cov} | embedded YouTube trailers: +{cat_tr}")
 
 
 if __name__ == "__main__":
