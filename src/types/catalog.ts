@@ -149,7 +149,7 @@ export interface FilterState {
   onlyOfficialMustPlay: boolean;
   hideCompleted: boolean;
   hideHidden: boolean;
-  statusFilter: 'all' | GameStatus;
+  statusFilter: 'all' | GameStatus | 'completed_or_hidden';
 }
 
 export interface SyncMatchCandidate {

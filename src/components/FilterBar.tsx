@@ -147,6 +147,9 @@ export function FilterBar({ filters, genres, lang, viewMode, onChangeViewMode, o
           <option value="playing">{t.playing}</option>
           <option value="completed">{t.completed}</option>
           <option value="hidden">{t.hidden}</option>
+          <option value="completed_or_hidden">
+            {lang === 'en' ? 'Completed & hidden only' : 'Só zerados e ignorados'}
+          </option>
         </select>
       </div>
 

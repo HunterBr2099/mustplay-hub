@@ -170,9 +170,14 @@ export function filterRankedGames(
     const entry = userState.entries[game.id];
     const status = entry?.status ?? 'unplayed';
 
-    if (filters.hideCompleted && status === 'completed') return false;
-    if (filters.hideHidden && status === 'hidden') return false;
-    if (filters.statusFilter !== 'all' && status !== filters.statusFilter) return false;
+    if (filters.statusFilter === 'completed_or_hidden') {
+      if (status !== 'completed' && status !== 'hidden') return false;
+    } else if (filters.statusFilter !== 'all') {
+      if (status !== filters.statusFilter) return false;
+    } else {
+      if (filters.hideCompleted && status === 'completed') return false;
+      if (filters.hideHidden && status === 'hidden') return false;
+    }
 
     if (filters.onlyRecomp && !game.hasRecomp) return false;
     if (filters.onlyPtBr && !game.ptBr) return false;
