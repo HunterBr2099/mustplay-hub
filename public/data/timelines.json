@@ -1,0 +1,3455 @@
+{
+  "meta": {
+    "updatedAt": "2026-12-27T20:30:08.699037+00:00",
+    "totalFranchises": 28,
+    "totalEntries": 303
+  },
+  "franchises": [
+    {
+      "id": "metal-gear",
+      "name": "Metal Gear",
+      "summary": "Linha do tempo canônica da saga Kojima (Era Big Boss, Era Solid Snake e epílogo Cyborg), atualizada com Metal Gear Solid Delta (2025) e Master Collection Vol. 2.",
+      "mediaTypes": [
+        "comic",
+        "game",
+        "other"
+      ],
+      "entries": [
+        {
+          "id": "1964-metal-gear-solid-3-snake-eater",
+          "orderLabel": "1964",
+          "title": "Metal Gear Solid 3: Snake Eater",
+          "mediaKind": "game",
+          "status": "Remake (2025): Metal Gear Solid Delta: Snake Eater substitui visualmente o original Metal Gear Solid 3: Snake Eater (2004) de PS2.",
+          "platforms": "PS2, PS3, Xbox 360, PS Vita, 3DS, PC, PS4, PS5, Xbox Series X|S, Switch (Master Collection Vol. 1 / Delta)",
+          "emulators": "Port nativo de PC (Steam). Clássico: PCSX2 (PS2), RPCS3 (PS3), Azahar (3DS).",
+          "retroAchievements": "Versão de PS2 suportada nativamente no PCSX2 e via RetroArch. Não aplicável ao PC/Delta."
+        },
+        {
+          "id": "1970-metal-gear-solid-portable-ops",
+          "orderLabel": "1970",
+          "title": "Metal Gear Solid: Portable Ops",
+          "mediaKind": "game",
+          "status": "Spin-off Semi-Canônico (eventos centrais de San Hieronymo aceitos na linha do tempo).",
+          "platforms": "PSP",
+          "emulators": "PPSSPP (PSP).",
+          "retroAchievements": "Suportado nativamente no PPSSPP e via RetroArch."
+        },
+        {
+          "id": "1974-metal-gear-solid-peace-walker",
+          "orderLabel": "1974",
+          "title": "Metal Gear Solid: Peace Walker",
+          "mediaKind": "game",
+          "status": "Jogo Original (100% canônico).",
+          "platforms": "PSP, PS3, Xbox 360 (HD Collection) e PC/Consoles Atuais (Master Collection Vol. 2)",
+          "emulators": "Port nativo de PC (Steam via Master Collection Vol. 2). Clássico: PPSSPP (PSP) ou RPCS3 (PS3).",
+          "retroAchievements": "Versão de PSP suportada nativamente no PPSSPP e via RetroArch. Sem suporte no RPCS3/PC."
+        },
+        {
+          "id": "1974-metal-gear-solid-peace-walker-heiwa-to-kazuhira-no-blues",
+          "orderLabel": "1974",
+          "title": "Metal Gear Solid: Peace Walker - Heiwa to Kazuhira no Blues",
+          "mediaKind": "other",
+          "status": "Transmídia Canônica (Áudio Drama japonês que expande o cotidiano na Mother Base).",
+          "platforms": "CD / Áudio Digital (YouTube/Traduções)",
+          "emulators": "Não aplicável.",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "1975-metal-gear-solid-v-ground-zeroes",
+          "orderLabel": "1975",
+          "title": "Metal Gear Solid V: Ground Zeroes",
+          "mediaKind": "game",
+          "status": "Jogo Original (Prólogo de The Phantom Pain).",
+          "platforms": "PC, PS3, PS4, Xbox 360, Xbox One",
+          "emulators": "Port nativo de PC (Steam).",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "1984-metal-gear-solid-v-the-phantom-pain",
+          "orderLabel": "1984",
+          "title": "Metal Gear Solid V: The Phantom Pain",
+          "mediaKind": "game",
+          "status": "Jogo Original (incluso em The Definitive Experience junto com Ground Zeroes).",
+          "platforms": "PC, PS3, PS4, Xbox 360, Xbox One",
+          "emulators": "Port nativo de PC (Steam).",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "1995-metal-gear-versao-msx2",
+          "orderLabel": "1995",
+          "title": "Metal Gear (Versão MSX2)",
+          "mediaKind": "game",
+          "status": "Jogo Original (a versão de NES de 1987 não é canônica).",
+          "platforms": "MSX2, PS2 (Subsistence), PC, PS4, PS5, Xbox Series X|S, Switch (Master Collection Vol. 1)",
+          "emulators": "Port nativo de PC (Master Collection Vol. 1). Clássico: openMSX / blueMSX.",
+          "retroAchievements": "Suportado via RetroArch (núcleos blueMSX ou fmsx)."
+        },
+        {
+          "id": "1999-metal-gear-2-solid-snake-msx2",
+          "orderLabel": "1999",
+          "title": "Metal Gear 2: Solid Snake (MSX2)",
+          "mediaKind": "game",
+          "status": "Jogo Original (a sequência ocidental Snake's Revenge de NES não é canônica).",
+          "platforms": "MSX2, PS2 (Subsistence), PC, PS4, PS5, Xbox Series X|S, Switch (Master Collection Vol. 1)",
+          "emulators": "Port nativo de PC (Master Collection Vol. 1). Clássico: openMSX / blueMSX.",
+          "retroAchievements": "Suportado via RetroArch (núcleos blueMSX ou fmsx)."
+        },
+        {
+          "id": "2005-metal-gear-solid",
+          "orderLabel": "2005",
+          "title": "Metal Gear Solid",
+          "mediaKind": "game",
+          "status": "Jogo Original (o remake The Twin Snakes de 2004 no GameCube é tratado como releitura de tom paralelo).",
+          "platforms": "PS1, PC, PS3/PSP/Vita, PS4, PS5, Xbox Series X|S, Switch (Master Collection Vol. 1)",
+          "emulators": "Port nativo de PC (Master Collection Vol. 1 / GOG). Clássico: DuckStation (PS1) ou Dolphin (Twin Snakes).",
+          "retroAchievements": "PS1 suportado nativamente no DuckStation e via RetroArch. Twin Snakes suportado no Dolphin."
+        },
+        {
+          "id": "2005-2007-metal-gear-solid-digital-graphic-novel-1-2",
+          "orderLabel": "2005-2007",
+          "title": "Metal Gear Solid: Digital Graphic Novel 1 & 2",
+          "mediaKind": "comic",
+          "status": "Transmídia (Graphic Novels oficiais com cenas extras narradas; inclusas na Master Collection Vol. 1).",
+          "platforms": "PSP, PS3, PC, Consoles Atuais (Master Collection Vol. 1)",
+          "emulators": "Incluso nativamente na Master Collection Vol. 1.",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "2005-2007-metal-gear-solid-mobile",
+          "orderLabel": "2005-2007",
+          "title": "Metal Gear Solid: Mobile",
+          "mediaKind": "game",
+          "status": "Spin-off Soft Canon (narra a fundação da ONG Philanthropy entre MGS1 e MGS2).",
+          "platforms": "Celulares (N-Gage 2.0)",
+          "emulators": "EKA2L1 (emulador Symbian/N-Gage 2.0).",
+          "retroAchievements": "Sem suporte."
+        },
+        {
+          "id": "2007-2009-metal-gear-solid-2-sons-of-liberty",
+          "orderLabel": "2007 / 2009",
+          "title": "Metal Gear Solid 2: Sons of Liberty",
+          "mediaKind": "game",
+          "status": "Jogo Original (versão expandida Substance incluída nas coletâneas).",
+          "platforms": "PS2, Xbox, PC, PS3, Xbox 360, PS Vita, PS4, PS5, Xbox Series X|S, Switch (Master Collection Vol. 1)",
+          "emulators": "Port nativo de PC (Master Collection Vol. 1). Clássico: PCSX2 (PS2).",
+          "retroAchievements": "Versão de PS2 suportada nativamente no PCSX2 e via RetroArch."
+        },
+        {
+          "id": "2014-metal-gear-solid-4-guns-of-the-patriots",
+          "orderLabel": "2014",
+          "title": "Metal Gear Solid 4: Guns of the Patriots",
+          "mediaKind": "game",
+          "status": "Jogo Original (conclusão da saga de Solid Snake).",
+          "platforms": "PS3 e PC/Consoles Atuais (Master Collection Vol. 2)",
+          "emulators": "Port nativo de PC (Master Collection Vol. 2). Clássico: RPCS3 (PS3).",
+          "retroAchievements": "Sem suporte atual no RPCS3 ou PC."
+        },
+        {
+          "id": "2018-metal-gear-rising-revengeance",
+          "orderLabel": "2018",
+          "title": "Metal Gear Rising: Revengeance",
+          "mediaKind": "game",
+          "status": "Spin-off Canônico (epílogo focado em Raiden).",
+          "platforms": "PC, PS3, Xbox 360 (Retrocompatível no Xbox Series X|S)",
+          "emulators": "Port nativo de PC (Steam).",
+          "retroAchievements": "Não aplicável."
+        }
+      ]
+    },
+    {
+      "id": "resident-evil",
+      "name": "Resident Evil",
+      "summary": "Cânone unificado da Capcom (Jogos + Remakes na RE Engine que substituem os clássicos + Filmes CGI + Série Netflix + Mangás + Teatro + Resident Evil Requiem).",
+      "mediaTypes": [
+        "dlc",
+        "game",
+        "manga",
+        "movie",
+        "other",
+        "series"
+      ],
+      "entries": [
+        {
+          "id": "jul-1998-resident-evil-0",
+          "orderLabel": "Jul/1998",
+          "title": "Resident Evil 0",
+          "mediaKind": "game",
+          "status": "Jogo Original (versão definitiva: Resident Evil 0 HD Remaster).",
+          "platforms": "GameCube, Wii, PC, PS3, PS4, Xbox 360, Xbox One, Switch",
+          "emulators": "Port nativo de PC (Steam). Clássico: Dolphin (GameCube).",
+          "retroAchievements": "GameCube suportado nativamente no Dolphin e via RetroArch."
+        },
+        {
+          "id": "jul-1998-resident-evil-incidente-da-mansao",
+          "orderLabel": "Jul/1998",
+          "title": "Resident Evil (Incidente da Mansão)",
+          "mediaKind": "game",
+          "status": "Remake (2002). Substitui o original Resident Evil (1996) de PS1 (versão definitiva: HD Remaster).",
+          "platforms": "GameCube, Wii, PC, PS3, PS4, Xbox 360, Xbox One, Switch",
+          "emulators": "Port nativo de PC (Steam). Clássico: Dolphin (GameCube) / DuckStation (PS1 1996).",
+          "retroAchievements": "GameCube (Dolphin) e PS1 (DuckStation) suportados nativamente e via RetroArch."
+        },
+        {
+          "id": "set-1998-resident-evil-outbreak-outbreak-file-2",
+          "orderLabel": "Set/1998",
+          "title": "Resident Evil Outbreak & Outbreak File #2",
+          "mediaKind": "game",
+          "status": "Jogos Originais Canônicos (colapso de Raccoon City pelos olhos dos civis).",
+          "platforms": "PS2",
+          "emulators": "PCSX2 (PS2).",
+          "retroAchievements": "Suportados nativamente no PCSX2 e via RetroArch."
+        },
+        {
+          "id": "28-set-1998-resident-evil-3-nemesis-1a-metade",
+          "orderLabel": "28 Set/1998",
+          "title": "Resident Evil 3: Nemesis (1ª Metade)",
+          "mediaKind": "game",
+          "status": "Remake (2020). Substitui o original Resident Evil 3: Nemesis (1999) de PS1.",
+          "platforms": "PC, PS4, PS5, Xbox One, Xbox Series X|S",
+          "emulators": "Port nativo de PC (Steam). Clássico PS1: DuckStation.",
+          "retroAchievements": "Não aplicável ao Remake PC. Clássico PS1 suportado no DuckStation e RetroArch."
+        },
+        {
+          "id": "29-set-1998-resident-evil-2",
+          "orderLabel": "29 Set/1998",
+          "title": "Resident Evil 2",
+          "mediaKind": "game",
+          "status": "Remake (2019). Substitui o original Resident Evil 2 (1998) de PS1.",
+          "platforms": "PC, PS4, PS5, Xbox One, Xbox Series X|S",
+          "emulators": "Port nativo de PC (Steam). Clássico PS1: DuckStation.",
+          "retroAchievements": "Não aplicável ao Remake PC. Clássico PS1 suportado no DuckStation e RetroArch."
+        },
+        {
+          "id": "01-out-1998-resident-evil-3-nemesis-2a-metade",
+          "orderLabel": "01 Out/1998",
+          "title": "Resident Evil 3: Nemesis (2ª Metade)",
+          "mediaKind": "game",
+          "status": "Remake (2020). Substitui o original Resident Evil 3: Nemesis (1999) de PS1.",
+          "platforms": "PC, PS4, PS5, Xbox One, Xbox Series X|S",
+          "emulators": "Port nativo de PC (Steam).",
+          "retroAchievements": "Não aplicável ao Remake PC."
+        },
+        {
+          "id": "nov-1998-resident-evil-survivor",
+          "orderLabel": "Nov/1998",
+          "title": "Resident Evil: Survivor",
+          "mediaKind": "game",
+          "status": "Spin-off Canônico (eventos da Ilha Sheena citados em RE0).",
+          "platforms": "PS1, PC",
+          "emulators": "DuckStation (PS1).",
+          "retroAchievements": "Suportado nativamente no DuckStation e via RetroArch."
+        },
+        {
+          "id": "dez-1998-resident-evil-code-veronica-x",
+          "orderLabel": "Dez/1998",
+          "title": "Resident Evil - Code: Veronica X",
+          "mediaKind": "game",
+          "status": "Jogo Original (sequência direta de Claire após RE2).",
+          "platforms": "Dreamcast, PS2, GameCube, PS3, PS4, Xbox 360",
+          "emulators": "PCSX2 (PS2), Flycast (Dreamcast), Dolphin (GameCube).",
+          "retroAchievements": "PS2 (PCSX2) e Dreamcast (Flycast) suportados nativamente e via RetroArch."
+        },
+        {
+          "id": "2002-resident-evil-the-darkside-chronicles-operation-javier",
+          "orderLabel": "2002",
+          "title": "Resident Evil: The Darkside Chronicles (Operation Javier)",
+          "mediaKind": "game",
+          "status": "Jogo Original (capítulo inédito canônico de Leon e Krauser).",
+          "platforms": "Wii, PS3",
+          "emulators": "Dolphin (Wii), RPCS3 (PS3).",
+          "retroAchievements": "Versão de Wii suportada nativamente no Dolphin e via RetroArch."
+        },
+        {
+          "id": "2002-resident-evil-dead-aim",
+          "orderLabel": "2002",
+          "title": "Resident Evil: Dead Aim",
+          "mediaKind": "game",
+          "status": "Spin-off Canônico.",
+          "platforms": "PS2",
+          "emulators": "PCSX2 (PS2).",
+          "retroAchievements": "Suportado nativamente no PCSX2 e via RetroArch."
+        },
+        {
+          "id": "2003-resident-evil-the-umbrella-chronicles-umbrella-s-end-dark-legacy",
+          "orderLabel": "2003",
+          "title": "Resident Evil: The Umbrella Chronicles (Umbrella's End & Dark Legacy)",
+          "mediaKind": "game",
+          "status": "Jogo Original (queda oficial da Umbrella na Rússia).",
+          "platforms": "Wii, PS3",
+          "emulators": "Dolphin (Wii), RPCS3 (PS3).",
+          "retroAchievements": "Versão de Wii suportada nativamente no Dolphin e via RetroArch."
+        },
+        {
+          "id": "2004-resident-evil-4-dlc-separate-ways",
+          "orderLabel": "2004",
+          "title": "Resident Evil 4 + DLC Separate Ways",
+          "mediaKind": "game",
+          "status": "Remake (2023). Substitui o original Resident Evil 4 (2005) de GameCube/PS2.",
+          "platforms": "PC, PS4, PS5, Xbox Series X|S, iOS, Mac",
+          "emulators": "Port nativo de PC (Steam). Clássico: PCSX2 (PS2) / Dolphin (GC/Wii).",
+          "retroAchievements": "Não aplicável ao Remake PC. Clássico suportado no PCSX2 e Dolphin."
+        },
+        {
+          "id": "2005-resident-evil-revelations",
+          "orderLabel": "2005",
+          "title": "Resident Evil: Revelations",
+          "mediaKind": "game",
+          "status": "Jogo Original (versão definitiva: HD Remaster).",
+          "platforms": "3DS, PC, PS3, PS4, Xbox 360, Xbox One, Wii U, Switch",
+          "emulators": "Port nativo de PC (Steam).",
+          "retroAchievements": "Não aplicável ao PC."
+        },
+        {
+          "id": "2005-resident-evil-degeneracao-degeneration",
+          "orderLabel": "2005",
+          "title": "Resident Evil: Degeneração (Degeneration)",
+          "mediaKind": "movie",
+          "status": "Transmídia Canônica (Filme CGI oficial).",
+          "platforms": "Digital / Blu-ray / Streaming",
+          "emulators": "Não aplicável.",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "2006-resident-evil-no-escuro-absoluto-infinite-darkness",
+          "orderLabel": "2006",
+          "title": "Resident Evil: No Escuro Absoluto (Infinite Darkness)",
+          "mediaKind": "series",
+          "status": "Transmídia Canônica (Série CGI oficial).",
+          "platforms": "Netflix",
+          "emulators": "Não aplicável.",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "2006-resident-evil-5-lost-in-nightmares",
+          "orderLabel": "2006",
+          "title": "Resident Evil 5: Lost in Nightmares",
+          "mediaKind": "dlc",
+          "status": "DLC Canônico (jogado dentro de Resident Evil 5).",
+          "platforms": "PC, PS3, PS4, Xbox 360, Xbox One, Switch",
+          "emulators": "Port nativo de PC (Steam).",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "2009-resident-evil-5-dlc-desperate-escape",
+          "orderLabel": "2009",
+          "title": "Resident Evil 5 + DLC Desperate Escape",
+          "mediaKind": "game",
+          "status": "Jogo Original.",
+          "platforms": "PC, PS3, PS4, Xbox 360, Xbox One, Switch",
+          "emulators": "Port nativo de PC (Steam).",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "2010-biohazard-the-stage",
+          "orderLabel": "2010",
+          "title": "Biohazard: The Stage",
+          "mediaKind": "other",
+          "status": "Transmídia Canônica (Peça de teatro oficial japonesa gravada em DVD).",
+          "platforms": "DVD / Digital",
+          "emulators": "Não aplicável.",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "2011-resident-evil-revelations-2",
+          "orderLabel": "2011",
+          "title": "Resident Evil: Revelations 2",
+          "mediaKind": "game",
+          "status": "Jogo Original.",
+          "platforms": "PC, PS3, PS4, PS Vita, Xbox 360, Xbox One, Switch",
+          "emulators": "Port nativo de PC (Steam).",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "2011-resident-evil-condenacao-damnation",
+          "orderLabel": "2011",
+          "title": "Resident Evil: Condenação (Damnation)",
+          "mediaKind": "movie",
+          "status": "Transmídia Canônica (Filme CGI oficial).",
+          "platforms": "Digital / Blu-ray",
+          "emulators": "Não aplicável.",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "2012-resident-evil-marhawa-desire",
+          "orderLabel": "2012",
+          "title": "Resident Evil: Marhawa Desire",
+          "mediaKind": "manga",
+          "status": "Transmídia Canônica (Mangá oficial em 5 volumes; prequela direta de RE6).",
+          "platforms": "Físico / Digital",
+          "emulators": "Não aplicável.",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "2012-2013-resident-evil-6",
+          "orderLabel": "2012/2013",
+          "title": "Resident Evil 6",
+          "mediaKind": "game",
+          "status": "Jogo Original.",
+          "platforms": "PC, PS3, PS4, Xbox 360, Xbox One, Switch",
+          "emulators": "Port nativo de PC (Steam).",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "2012-2013-resident-evil-umbrella-corps-the-experiment",
+          "orderLabel": "2012/2013",
+          "title": "Resident Evil: Umbrella Corps (The Experiment)",
+          "mediaKind": "game",
+          "status": "Spin-off com Lore Canônica.",
+          "platforms": "PC, PS4",
+          "emulators": "Port nativo de PC (Steam).",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "2014-resident-evil-heavenly-island",
+          "orderLabel": "2014",
+          "title": "Resident Evil: Heavenly Island",
+          "mediaKind": "manga",
+          "status": "Transmídia Canônica (Mangá oficial em 5 volumes).",
+          "platforms": "Físico / Digital",
+          "emulators": "Não aplicável.",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "2014-resident-evil-vendetta",
+          "orderLabel": "2014",
+          "title": "Resident Evil: Vendetta",
+          "mediaKind": "movie",
+          "status": "Transmídia Canônica (Filme CGI oficial).",
+          "platforms": "Digital / Blu-ray",
+          "emulators": "Não aplicável.",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "2015-resident-evil-ilha-da-morte-death-island",
+          "orderLabel": "2015",
+          "title": "Resident Evil: Ilha da Morte (Death Island)",
+          "mediaKind": "movie",
+          "status": "Transmídia Canônica (Filme CGI lançado em 2023, ambientado em 2015).",
+          "platforms": "Digital / Blu-ray / Streaming",
+          "emulators": "Não aplicável.",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "2017-resident-evil-7-biohazard-dlcs-not-a-hero-e-end-of-zoe",
+          "orderLabel": "2017",
+          "title": "Resident Evil 7: Biohazard (+ DLCs Not a Hero e End of Zoe)",
+          "mediaKind": "game",
+          "status": "Jogo Original.",
+          "platforms": "PC, PS4, PS5, Xbox One, Xbox Series X|S, Switch (Cloud), iOS, Mac",
+          "emulators": "Port nativo de PC (Steam).",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "2021-resident-evil-village-re8",
+          "orderLabel": "2021",
+          "title": "Resident Evil Village (RE8)",
+          "mediaKind": "game",
+          "status": "Jogo Original.",
+          "platforms": "PC, PS4, PS5, Xbox One, Xbox Series X|S, Switch (Cloud), iOS, Mac",
+          "emulators": "Port nativo de PC (Steam).",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "2026-resident-evil-requiem-re9",
+          "orderLabel": "2026",
+          "title": "Resident Evil Requiem (RE9)",
+          "mediaKind": "game",
+          "status": "Jogo Original (novo capítulo principal lançado em 2026).",
+          "platforms": "PC, PS5, Xbox Series X|S",
+          "emulators": "Port nativo de PC (Steam).",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "2037-resident-evil-village-shadows-of-rose",
+          "orderLabel": "2037",
+          "title": "Resident Evil Village: Shadows of Rose",
+          "mediaKind": "dlc",
+          "status": "Expansão Canônica (epílogo 16 anos após Village).",
+          "platforms": "PC, PS4, PS5, Xbox One, Xbox Series X|S",
+          "emulators": "Port nativo de PC (Steam).",
+          "retroAchievements": "Não aplicável."
+        }
+      ]
+    },
+    {
+      "id": "silent-hill",
+      "name": "Silent Hill",
+      "summary": "Cronologia canônica completa desde o ponto zero no Japão dos anos 60 (Silent Hill f) até a era moderna, incluindo mangás, HQs e Silent Hill 2 Remake.",
+      "mediaTypes": [
+        "comic",
+        "game",
+        "manga",
+        "series"
+      ],
+      "entries": [
+        {
+          "id": "anos-1960-silent-hill-f",
+          "orderLabel": "Anos 1960",
+          "title": "Silent Hill f",
+          "mediaKind": "game",
+          "status": "Jogo Original (ponto zero cronológico no Japão da era Showa, lançado em 2025).",
+          "platforms": "PC, PS5, Xbox Series X|S",
+          "emulators": "Port nativo de PC (Steam / Epic).",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "anos-1970-silent-hill-cage-of-cradle",
+          "orderLabel": "Anos 1970",
+          "title": "Silent Hill: Cage of Cradle",
+          "mediaKind": "manga",
+          "status": "Transmídia Canônica (Mangá oficial escrito por Hiroyuki Owaku, roteirista do Team Silent).",
+          "platforms": "Digital / Japão",
+          "emulators": "Não aplicável.",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "1976-silent-hill-origins",
+          "orderLabel": "1976",
+          "title": "Silent Hill: Origins",
+          "mediaKind": "game",
+          "status": "Jogo Original (prequela direta de Silent Hill 1).",
+          "platforms": "PSP, PS2",
+          "emulators": "PPSSPP (PSP) ou PCSX2 (PS2).",
+          "retroAchievements": "Suportado nativamente no PPSSPP, PCSX2 e via RetroArch."
+        },
+        {
+          "id": "1983-silent-hill",
+          "orderLabel": "1983",
+          "title": "Silent Hill",
+          "mediaKind": "game",
+          "status": "Jogo Original (inclui reconto expandido Play Novel no GBA).",
+          "platforms": "PS1, PS3/PSP/Vita (PS Classics)",
+          "emulators": "DuckStation (PS1).",
+          "retroAchievements": "Suportado nativamente no DuckStation e via RetroArch."
+        },
+        {
+          "id": "inicio-dos-anos-90-silent-hill-2",
+          "orderLabel": "Início dos anos 90",
+          "title": "Silent Hill 2",
+          "mediaKind": "game",
+          "status": "Remake (2024). Substitui visualmente o original Silent Hill 2 (2001) de PS2.",
+          "platforms": "PC, PS5 (Remake); PS2, Xbox, PC (Original)",
+          "emulators": "Port nativo de PC (Steam). Clássico: PCSX2 (PS2) ou PC Enhanced Edition.",
+          "retroAchievements": "Não aplicável ao Remake PC. Clássico PS2 suportado no PCSX2 e RetroArch."
+        },
+        {
+          "id": "2000-silent-hill-3",
+          "orderLabel": "2000",
+          "title": "Silent Hill 3",
+          "mediaKind": "game",
+          "status": "Jogo Original (evite a HD Collection por bugs).",
+          "platforms": "PS2, PC, PS3/Xbox 360 (HD Collection)",
+          "emulators": "PCSX2 (PS2) ou versão original de PC com patch widescreen.",
+          "retroAchievements": "PS2 suportado nativamente no PCSX2 e via RetroArch."
+        },
+        {
+          "id": "2001-silent-hill-4-the-room",
+          "orderLabel": "2001",
+          "title": "Silent Hill 4: The Room",
+          "mediaKind": "game",
+          "status": "Jogo Original.",
+          "platforms": "PC (GOG), PS2, Xbox",
+          "emulators": "Port nativo de PC (GOG). Clássico: PCSX2 (PS2).",
+          "retroAchievements": "PS2 suportado nativamente no PCSX2 e via RetroArch."
+        },
+        {
+          "id": "2007-silent-hill-homecoming",
+          "orderLabel": "2007",
+          "title": "Silent Hill: Homecoming",
+          "mediaKind": "game",
+          "status": "Jogo Original.",
+          "platforms": "PC, PS3, Xbox 360",
+          "emulators": "Port nativo de PC (Steam) ou RPCS3 (PS3).",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "2011-silent-hill-anne-s-story",
+          "orderLabel": "2011",
+          "title": "Silent Hill: Anne's Story",
+          "mediaKind": "comic",
+          "status": "Transmídia Canônica (HQ oficial da IDW essencial para Downpour).",
+          "platforms": "Físico / Digital",
+          "emulators": "Não aplicável.",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "2011-silent-hill-downpour",
+          "orderLabel": "2011",
+          "title": "Silent Hill: Downpour",
+          "mediaKind": "game",
+          "status": "Jogo Original.",
+          "platforms": "PS3, Xbox 360",
+          "emulators": "RPCS3 (PS3) ou Xenia (Xbox 360).",
+          "retroAchievements": "Sem suporte atual."
+        },
+        {
+          "id": "atualidade-silent-hill-the-short-message",
+          "orderLabel": "Atualidade",
+          "title": "Silent Hill: The Short Message",
+          "mediaKind": "game",
+          "status": "Jogo Original Gratuito (expande o Fenômeno Silent Hill globalmente).",
+          "platforms": "PS5",
+          "emulators": "Exclusivo de PS5.",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "atualidade-silent-hill-ascension",
+          "orderLabel": "Atualidade",
+          "title": "Silent Hill: Ascension",
+          "mediaKind": "series",
+          "status": "Série Interativa Canônica.",
+          "platforms": "Web, Android, iOS, PS4/PS5",
+          "emulators": "Não aplicável.",
+          "retroAchievements": "Não aplicável."
+        }
+      ]
+    },
+    {
+      "id": "god-of-war",
+      "name": "God of War",
+      "summary": "Jornada completa de Kratos da Era Grega à Era Nórdica, incluindo o jogo mobile canônico Betrayal, a aventura de texto de Atreus e as HQs oficiais que ligam as duas eras.",
+      "mediaTypes": [
+        "comic",
+        "game"
+      ],
+      "entries": [
+        {
+          "id": "ordem-1-god-of-war-ascension",
+          "orderLabel": "Ordem 1",
+          "title": "God of War: Ascension",
+          "mediaKind": "game",
+          "status": "Jogo Original (prequela absoluta).",
+          "platforms": "PS3",
+          "emulators": "RPCS3 (PS3).",
+          "retroAchievements": "Sem suporte atual."
+        },
+        {
+          "id": "ordem-2-god-of-war-chains-of-olympus",
+          "orderLabel": "Ordem 2",
+          "title": "God of War: Chains of Olympus",
+          "mediaKind": "game",
+          "status": "Jogo Original.",
+          "platforms": "PSP, PS3 (Origins Collection)",
+          "emulators": "PPSSPP (PSP) ou RPCS3 (PS3).",
+          "retroAchievements": "PSP suportado nativamente no PPSSPP e via RetroArch."
+        },
+        {
+          "id": "ordem-3-god-of-war-2005",
+          "orderLabel": "Ordem 3",
+          "title": "God of War (2005)",
+          "mediaKind": "game",
+          "status": "Jogo Original.",
+          "platforms": "PS2, PS3 (Collection), PS Vita",
+          "emulators": "PCSX2 (PS2), RPCS3 (PS3), Vita3K.",
+          "retroAchievements": "PS2 suportado nativamente no PCSX2 e via RetroArch."
+        },
+        {
+          "id": "ordem-4-god-of-war-dc-comics-2010",
+          "orderLabel": "Ordem 4",
+          "title": "God of War (DC Comics 2010)",
+          "mediaKind": "comic",
+          "status": "Transmídia Canônica (HQ em 6 edições com flashbacks na Grécia).",
+          "platforms": "Físico / Digital",
+          "emulators": "Não aplicável.",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "ordem-5-god-of-war-ghost-of-sparta",
+          "orderLabel": "Ordem 5",
+          "title": "God of War: Ghost of Sparta",
+          "mediaKind": "game",
+          "status": "Jogo Original.",
+          "platforms": "PSP, PS3 (Origins Collection)",
+          "emulators": "PPSSPP (PSP) ou RPCS3 (PS3).",
+          "retroAchievements": "PSP suportado nativamente no PPSSPP e via RetroArch."
+        },
+        {
+          "id": "ordem-6-god-of-war-betrayal",
+          "orderLabel": "Ordem 6",
+          "title": "God of War: Betrayal",
+          "mediaKind": "game",
+          "status": "Spin-off Canônico confirmado pela Santa Monica.",
+          "platforms": "Celulares Java (J2ME)",
+          "emulators": "KEmulator (PC) ou J2ME Loader (Android).",
+          "retroAchievements": "Sem suporte."
+        },
+        {
+          "id": "ordem-7-god-of-war-ii",
+          "orderLabel": "Ordem 7",
+          "title": "God of War II",
+          "mediaKind": "game",
+          "status": "Jogo Original.",
+          "platforms": "PS2, PS3 (Collection), PS Vita",
+          "emulators": "PCSX2 (PS2), RPCS3 (PS3), Vita3K.",
+          "retroAchievements": "PS2 suportado nativamente no PCSX2 e via RetroArch."
+        },
+        {
+          "id": "ordem-8-god-of-war-iii",
+          "orderLabel": "Ordem 8",
+          "title": "God of War III",
+          "mediaKind": "game",
+          "status": "Jogo Original (possui God of War III Remastered no PS4 com história idêntica).",
+          "platforms": "PS3, PS4 (Remastered)",
+          "emulators": "RPCS3 (PS3).",
+          "retroAchievements": "Sem suporte atual."
+        },
+        {
+          "id": "ordem-9-god-of-war-fallen-god",
+          "orderLabel": "Ordem 9",
+          "title": "God of War: Fallen God",
+          "mediaKind": "comic",
+          "status": "Transmídia Canônica (HQ Dark Horse que liga GoW III ao Egito e à jornada rumo ao Norte).",
+          "platforms": "Físico / Digital (Dark Horse)",
+          "emulators": "Não aplicável.",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "ordem-10-god-of-war-a-call-from-the-wilds",
+          "orderLabel": "Ordem 10",
+          "title": "God of War: A Call from the Wilds",
+          "mediaKind": "game",
+          "status": "Aventura de Texto Canônica (primeira aventura solo de Atreus).",
+          "platforms": "Web / Vídeo Interativo",
+          "emulators": "Não aplicável.",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "ordem-11-god-of-war-dark-horse-2018",
+          "orderLabel": "Ordem 11",
+          "title": "God of War (Dark Horse 2018)",
+          "mediaKind": "comic",
+          "status": "Transmídia Canônica (HQ prequela imediata do jogo de 2018).",
+          "platforms": "Físico / Digital (Dark Horse)",
+          "emulators": "Não aplicável.",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "ordem-12-god-of-war-2018",
+          "orderLabel": "Ordem 12",
+          "title": "God of War (2018)",
+          "mediaKind": "game",
+          "status": "Jogo Original.",
+          "platforms": "PC, PS4, PS5",
+          "emulators": "Port nativo de PC (Steam / Epic).",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "ordem-13-god-of-war-ragnarok-dlc-valhalla",
+          "orderLabel": "Ordem 13",
+          "title": "God of War Ragnarök + DLC Valhalla",
+          "mediaKind": "game",
+          "status": "Jogo Original + Epílogo Canônico gratuito.",
+          "platforms": "PC, PS4, PS5",
+          "emulators": "Port nativo de PC (Steam / Epic).",
+          "retroAchievements": "Não aplicável."
+        }
+      ]
+    },
+    {
+      "id": "zelda",
+      "name": "The Legend of Zelda",
+      "summary": "Cronologia oficial (Hyrule Historia) com a Linha Unificada, as 3 ramificações pós-Ocarina of Time e a Era da Selvagem, priorizando ports nativos recompilados de PC.",
+      "mediaTypes": [
+        "game"
+      ],
+      "entries": [
+        {
+          "id": "ordem-1-the-legend-of-zelda-skyward-sword",
+          "orderLabel": "Ordem 1",
+          "title": "The Legend of Zelda: Skyward Sword",
+          "mediaKind": "game",
+          "status": "Jogo Original (versão HD no Switch traz melhorias de qualidade de vida).",
+          "platforms": "Wii, Switch (HD)",
+          "emulators": "Dolphin (Wii) ou Ryujinx (Switch).",
+          "retroAchievements": "Versão de Wii suportada nativamente no Dolphin e via RetroArch.",
+          "timelineBranch": "Linha Unificada"
+        },
+        {
+          "id": "ordem-2-the-legend-of-zelda-the-minish-cap",
+          "orderLabel": "Ordem 2",
+          "title": "The Legend of Zelda: The Minish Cap",
+          "mediaKind": "game",
+          "status": "Jogo Original.",
+          "platforms": "GBA, Wii U, Switch (Nintendo Classics)",
+          "emulators": "Port nativo PC (Minish Cap PC Port) ou mGBA.",
+          "retroAchievements": "Suportado nativamente no mGBA e via RetroArch.",
+          "timelineBranch": "Linha Unificada"
+        },
+        {
+          "id": "ordem-3-the-legend-of-zelda-four-swords",
+          "orderLabel": "Ordem 3",
+          "title": "The Legend of Zelda: Four Swords",
+          "mediaKind": "game",
+          "status": "Jogo Original (Anniversary Edition no DSi/3DS).",
+          "platforms": "GBA, DSi, 3DS",
+          "emulators": "mGBA.",
+          "retroAchievements": "Suportado nativamente no mGBA e via RetroArch.",
+          "timelineBranch": "Linha Unificada"
+        },
+        {
+          "id": "ordem-4-the-legend-of-zelda-ocarina-of-time",
+          "orderLabel": "Ordem 4",
+          "title": "The Legend of Zelda: Ocarina of Time",
+          "mediaKind": "game",
+          "status": "Remake (2011): Ocarina of Time 3D (3DS) atualiza visualmente o original de 1998 (N64).",
+          "platforms": "N64, GameCube, 3DS, Switch (Nintendo Classics)",
+          "emulators": "Port nativo PC (Ship of Harkinian / Zelda64Recomp) ou Azahar (3DS).",
+          "retroAchievements": "N64 suportado via RetroArch; Ship of Harkinian possui integração nativa com RA.",
+          "timelineBranch": "Linha Unificada"
+        },
+        {
+          "id": "ordem-5-the-legend-of-zelda-a-link-to-the-past",
+          "orderLabel": "Ordem 5",
+          "title": "The Legend of Zelda: A Link to the Past",
+          "mediaKind": "game",
+          "status": "Jogo Original.",
+          "platforms": "SNES, GBA, Wii, Wii U, 3DS, Switch (Nintendo Classics)",
+          "emulators": "Port nativo PC (Zelda3) ou Snes9x.",
+          "retroAchievements": "Suportado via RetroArch e emuladores autônomos.",
+          "timelineBranch": "Linha do Herói Caído"
+        },
+        {
+          "id": "ordem-6-the-legend-of-zelda-link-s-awakening",
+          "orderLabel": "Ordem 6",
+          "title": "The Legend of Zelda: Link's Awakening",
+          "mediaKind": "game",
+          "status": "Remake (2019). Substitui o original Link's Awakening (1993) de Game Boy.",
+          "platforms": "Switch (Remake); GB/GBC/Switch Online (Original)",
+          "emulators": "Port nativo PC (Link's Awakening DX HD) ou Ryujinx (Remake Switch).",
+          "retroAchievements": "Original GB/GBC suportado nativamente no mGBA e via RetroArch.",
+          "timelineBranch": "Linha do Herói Caído"
+        },
+        {
+          "id": "ordem-7-the-legend-of-zelda-oracle-of-seasons-oracle-of-ages",
+          "orderLabel": "Ordem 7",
+          "title": "The Legend of Zelda: Oracle of Seasons & Oracle of Ages",
+          "mediaKind": "game",
+          "status": "Jogos Originais (histórias complementares interligadas por senha).",
+          "platforms": "GBC, 3DS, Switch (Nintendo Classics)",
+          "emulators": "mGBA ou Gambatte (RetroArch).",
+          "retroAchievements": "Suportado nativamente no mGBA e via RetroArch.",
+          "timelineBranch": "Linha do Herói Caído"
+        },
+        {
+          "id": "ordem-8-the-legend-of-zelda-a-link-between-worlds",
+          "orderLabel": "Ordem 8",
+          "title": "The Legend of Zelda: A Link Between Worlds",
+          "mediaKind": "game",
+          "status": "Jogo Original.",
+          "platforms": "3DS",
+          "emulators": "Azahar / Citra (3DS).",
+          "retroAchievements": "Sem suporte atual no emulador 3DS.",
+          "timelineBranch": "Linha do Herói Caído"
+        },
+        {
+          "id": "ordem-9-the-legend-of-zelda-tri-force-heroes",
+          "orderLabel": "Ordem 9",
+          "title": "The Legend of Zelda: Tri Force Heroes",
+          "mediaKind": "game",
+          "status": "Spin-off Canônico.",
+          "platforms": "3DS",
+          "emulators": "Azahar / Citra (3DS).",
+          "retroAchievements": "Sem suporte atual.",
+          "timelineBranch": "Linha do Herói Caído"
+        },
+        {
+          "id": "ordem-10-the-legend-of-zelda-1986",
+          "orderLabel": "Ordem 10",
+          "title": "The Legend of Zelda (1986)",
+          "mediaKind": "game",
+          "status": "Jogo Original.",
+          "platforms": "NES, GBA, GameCube, Switch (Nintendo Classics)",
+          "emulators": "Mesen ou FCEUmm (RetroArch).",
+          "retroAchievements": "Suportado via RetroArch e Mesen.",
+          "timelineBranch": "Linha do Herói Caído"
+        },
+        {
+          "id": "ordem-11-zelda-ii-the-adventure-of-link",
+          "orderLabel": "Ordem 11",
+          "title": "Zelda II: The Adventure of Link",
+          "mediaKind": "game",
+          "status": "Jogo Original.",
+          "platforms": "NES, GBA, GameCube, Switch (Nintendo Classics)",
+          "emulators": "Mesen ou FCEUmm (RetroArch).",
+          "retroAchievements": "Suportado via RetroArch e Mesen.",
+          "timelineBranch": "Linha do Herói Caído"
+        },
+        {
+          "id": "ordem-12-the-legend-of-zelda-majora-s-mask",
+          "orderLabel": "Ordem 12",
+          "title": "The Legend of Zelda: Majora's Mask",
+          "mediaKind": "game",
+          "status": "Remake (2015): Majora's Mask 3D atualiza o original de 2000 (N64).",
+          "platforms": "N64, GameCube, 3DS, Switch (Nintendo Classics)",
+          "emulators": "Port nativo PC (2Ship2Harkinian / Zelda64Recomp) ou Azahar (3DS).",
+          "retroAchievements": "N64 suportado via RetroArch; 2Ship2Harkinian possui suporte nativo ao RA.",
+          "timelineBranch": "Linha da Criança"
+        },
+        {
+          "id": "ordem-13-the-legend-of-zelda-twilight-princess",
+          "orderLabel": "Ordem 13",
+          "title": "The Legend of Zelda: Twilight Princess",
+          "mediaKind": "game",
+          "status": "Jogo Original (versão definitiva: Twilight Princess HD no Wii U).",
+          "platforms": "GameCube, Wii, Wii U (HD)",
+          "emulators": "Cemu (Wii U HD) ou Dolphin (GameCube/Wii).",
+          "retroAchievements": "GameCube suportado nativamente no Dolphin e via RetroArch.",
+          "timelineBranch": "Linha da Criança"
+        },
+        {
+          "id": "ordem-14-the-legend-of-zelda-four-swords-adventures",
+          "orderLabel": "Ordem 14",
+          "title": "The Legend of Zelda: Four Swords Adventures",
+          "mediaKind": "game",
+          "status": "Jogo Original.",
+          "platforms": "GameCube",
+          "emulators": "Dolphin (GameCube).",
+          "retroAchievements": "Suportado nativamente no Dolphin e via RetroArch.",
+          "timelineBranch": "Linha da Criança"
+        },
+        {
+          "id": "ordem-15-the-legend-of-zelda-the-wind-waker",
+          "orderLabel": "Ordem 15",
+          "title": "The Legend of Zelda: The Wind Waker",
+          "mediaKind": "game",
+          "status": "Jogo Original (versão definitiva: The Wind Waker HD no Wii U).",
+          "platforms": "GameCube, Wii U (HD)",
+          "emulators": "Cemu (Wii U HD) ou Dolphin (GameCube).",
+          "retroAchievements": "GameCube suportado nativamente no Dolphin e via RetroArch.",
+          "timelineBranch": "Linha do Adulto"
+        },
+        {
+          "id": "ordem-16-the-legend-of-zelda-phantom-hourglass",
+          "orderLabel": "Ordem 16",
+          "title": "The Legend of Zelda: Phantom Hourglass",
+          "mediaKind": "game",
+          "status": "Jogo Original.",
+          "platforms": "Nintendo DS, Wii U",
+          "emulators": "melonDS.",
+          "retroAchievements": "Suportado nativamente no melonDS e via RetroArch.",
+          "timelineBranch": "Linha do Adulto"
+        },
+        {
+          "id": "ordem-17-the-legend-of-zelda-spirit-tracks",
+          "orderLabel": "Ordem 17",
+          "title": "The Legend of Zelda: Spirit Tracks",
+          "mediaKind": "game",
+          "status": "Jogo Original.",
+          "platforms": "Nintendo DS, Wii U",
+          "emulators": "melonDS.",
+          "retroAchievements": "Suportado nativamente no melonDS e via RetroArch.",
+          "timelineBranch": "Linha do Adulto"
+        },
+        {
+          "id": "ordem-18-the-legend-of-zelda-breath-of-the-wild",
+          "orderLabel": "Ordem 18",
+          "title": "The Legend of Zelda: Breath of the Wild",
+          "mediaKind": "game",
+          "status": "Jogo Original (recomeço no futuro distante onde todas as linhas convergem).",
+          "platforms": "Wii U, Switch, Switch 2",
+          "emulators": "Cemu (Wii U) ou Ryujinx (Switch).",
+          "retroAchievements": "Sem suporte atual.",
+          "timelineBranch": "Era da Selvagem"
+        },
+        {
+          "id": "ordem-19-the-legend-of-zelda-tears-of-the-kingdom",
+          "orderLabel": "Ordem 19",
+          "title": "The Legend of Zelda: Tears of the Kingdom",
+          "mediaKind": "game",
+          "status": "Jogo Original.",
+          "platforms": "Switch, Switch 2",
+          "emulators": "Ryujinx (Switch).",
+          "retroAchievements": "Não aplicável.",
+          "timelineBranch": "Era da Selvagem"
+        },
+        {
+          "id": "ordem-20-the-legend-of-zelda-echoes-of-wisdom",
+          "orderLabel": "Ordem 20",
+          "title": "The Legend of Zelda: Echoes of Wisdom",
+          "mediaKind": "game",
+          "status": "Jogo Original (2024).",
+          "platforms": "Switch",
+          "emulators": "Ryujinx (Switch).",
+          "retroAchievements": "Não aplicável.",
+          "timelineBranch": "Era da Selvagem"
+        }
+      ]
+    },
+    {
+      "id": "drakengard-nier",
+      "name": "Drakengard / NieR (YokoVerso)",
+      "summary": "A linha do tempo mais transmídia dos games: mangás, livros, peças de teatro, CDs de drama, anime e todos os jogos de Drakengard e NieR (incluindo SINoALICE via The Cage).",
+      "mediaTypes": [
+        "anime",
+        "book",
+        "game",
+        "manga",
+        "other"
+      ],
+      "entries": [
+        {
+          "id": "ano-856-drag-on-dragoon-utahime-five",
+          "orderLabel": "Ano 856",
+          "title": "Drag-on Dragoon: Utahime Five",
+          "mediaKind": "manga",
+          "status": "Transmídia Canônica (Mangá prequela direta de Drakengard 3).",
+          "platforms": "Físico / Digital",
+          "emulators": "Não aplicável.",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "ano-999-drag-on-dragoon-shi-ni-itaru-aka",
+          "orderLabel": "Ano 999",
+          "title": "Drag-on Dragoon: Shi ni Itaru Aka",
+          "mediaKind": "manga",
+          "status": "Transmídia Canônica (Mangá que liga Drakengard 3 a Drakengard 1).",
+          "platforms": "Físico / Digital",
+          "emulators": "Não aplicável.",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "ano-1000-drakengard-3-livro-story-side",
+          "orderLabel": "Ano 1000",
+          "title": "Drakengard 3 (+ Livro Story Side)",
+          "mediaKind": "game",
+          "status": "Jogo Original (o livro Story Side traz o caminho definitivo que liga ao 1).",
+          "platforms": "PS3",
+          "emulators": "RPCS3 (PS3).",
+          "retroAchievements": "Sem suporte atual."
+        },
+        {
+          "id": "ano-1099-drakengard",
+          "orderLabel": "Ano 1099",
+          "title": "Drakengard",
+          "mediaKind": "game",
+          "status": "Jogo Original (Final A leva a Drakengard 2; Final E cria o universo NieR).",
+          "platforms": "PS2",
+          "emulators": "PCSX2 (PS2).",
+          "retroAchievements": "Suportado nativamente no PCSX2 e via RetroArch."
+        },
+        {
+          "id": "ano-1117-drakengard-2",
+          "orderLabel": "Ano 1117",
+          "title": "Drakengard 2",
+          "mediaKind": "game",
+          "status": "Jogo Original (Ramo A: continuação do Final A de Drakengard 1).",
+          "platforms": "PS2",
+          "emulators": "PCSX2 (PS2).",
+          "retroAchievements": "Sem suporte atual.",
+          "timelineBranch": "Ramo A"
+        },
+        {
+          "id": "2003-evento-grimoire-nier-the-space-war",
+          "orderLabel": "2003 (Evento)",
+          "title": "Grimoire NieR / The Space War",
+          "mediaKind": "book",
+          "status": "Transmídia Canônica (Livro + Áudio Drama sobre a queda de Tóquio pós-Final E).",
+          "platforms": "Livro / Áudio",
+          "emulators": "Não aplicável.",
+          "retroAchievements": "Não aplicável.",
+          "timelineBranch": "Ramo E (NieR)"
+        },
+        {
+          "id": "ano-3361-nier-replicant-ver-1-22474487139",
+          "orderLabel": "Ano 3361",
+          "title": "NieR Replicant ver.1.22474487139...",
+          "mediaKind": "game",
+          "status": "Remake (2021). Substitui os originais NieR Gestalt e NieR Replicant (2010) e inclui a novella The Lost World como Final E.",
+          "platforms": "PC, PS4, Xbox One",
+          "emulators": "Port nativo de PC (Steam).",
+          "retroAchievements": "Não aplicável.",
+          "timelineBranch": "Ramo E (NieR)"
+        },
+        {
+          "id": "ano-11939-cd-drama-the-space-war-emil-s-story",
+          "orderLabel": "Ano 11939",
+          "title": "CD Drama: The Space War (Emil's Story)",
+          "mediaKind": "other",
+          "status": "Transmídia Canônica (explica a guerra contra os aliens entre Replicant e Automata).",
+          "platforms": "CD / Digital",
+          "emulators": "Não aplicável.",
+          "retroAchievements": "Não aplicável.",
+          "timelineBranch": "Ramo E (NieR)"
+        },
+        {
+          "id": "ano-11941-yorha-pearl-harbor-descent-record",
+          "orderLabel": "Ano 11941",
+          "title": "YoRHa: Pearl Harbor Descent Record",
+          "mediaKind": "manga",
+          "status": "Transmídia Canônica Crucial (Peça/Mangá que explica o passado de A2 e Anemone).",
+          "platforms": "Mangá / Peça",
+          "emulators": "Não aplicável.",
+          "retroAchievements": "Não aplicável.",
+          "timelineBranch": "Ramo E (NieR)"
+        },
+        {
+          "id": "ano-11942-yorha-boys",
+          "orderLabel": "Ano 11942",
+          "title": "YoRHa Boys",
+          "mediaKind": "book",
+          "status": "Transmídia Canônica (Livro/Peça sobre o projeto masculino da YoRHa).",
+          "platforms": "Livro / Peça",
+          "emulators": "Não aplicável.",
+          "retroAchievements": "Não aplicável.",
+          "timelineBranch": "Ramo E (NieR)"
+        },
+        {
+          "id": "ano-11945-nier-automata",
+          "orderLabel": "Ano 11945",
+          "title": "NieR: Automata",
+          "mediaKind": "game",
+          "status": "Jogo Original.",
+          "platforms": "PC, PS4, Xbox One, Switch",
+          "emulators": "Port nativo de PC (Steam).",
+          "retroAchievements": "Não aplicável.",
+          "timelineBranch": "Ramo E (NieR)"
+        },
+        {
+          "id": "ano-11945-nier-automata-ver1-1a",
+          "orderLabel": "Ano 11945",
+          "title": "NieR: Automata Ver1.1a",
+          "mediaKind": "anime",
+          "status": "Transmídia (Anime oficial tratando um ciclo/iteração alternativa com cenas da peça YoRHa).",
+          "platforms": "Crunchyroll / Streaming",
+          "emulators": "Não aplicável.",
+          "retroAchievements": "Não aplicável.",
+          "timelineBranch": "Ramo E (NieR)"
+        },
+        {
+          "id": "pos-automata-concerto-farewell-memory-of-puppets",
+          "orderLabel": "Pós-Automata",
+          "title": "Concerto: Farewell (Memory of Puppets)",
+          "mediaKind": "other",
+          "status": "Transmídia Canônica (Roteiro encenado que revela o destino final de 2B e 9S após o Final E).",
+          "platforms": "Show / YouTube",
+          "emulators": "Não aplicável.",
+          "retroAchievements": "Não aplicável.",
+          "timelineBranch": "Ramo E (NieR)"
+        },
+        {
+          "id": "futuro-remoto-nier-re-in-carnation-conexao-sinoalice",
+          "orderLabel": "Futuro Remoto",
+          "title": "NieR Re[in]carnation (+ conexão SINoALICE)",
+          "mediaKind": "game",
+          "status": "Jogo Canônico (servidores encerrados em 2024; une todos os ramos dentro da Gaiola, incluindo a Biblioteca de SINoALICE).",
+          "platforms": "Mobile (Encerrado - acompanhar via YouTube)",
+          "emulators": "Injogável (servidores encerrados).",
+          "retroAchievements": "Não aplicável.",
+          "timelineBranch": "Ramo E (NieR)"
+        }
+      ]
+    },
+    {
+      "id": "final-fantasy-vii",
+      "name": "Final Fantasy VII (Compilation)",
+      "summary": "Todo o cânone do universo de Final Fantasy VII: jogos, livros obrigatórios (Traces of Two Pasts, On the Way to a Smile, The Kids Are Alright) e o filme Advent Children Complete.",
+      "mediaTypes": [
+        "book",
+        "game",
+        "movie"
+      ],
+      "entries": [
+        {
+          "id": "30-anos-antes-final-fantasy-vii-the-first-soldier",
+          "orderLabel": "30 Anos Antes",
+          "title": "Final Fantasy VII: The First Soldier",
+          "mediaKind": "game",
+          "status": "Jogo Canônico (lore da fundação da SOLDIER; encerrado/incorporado em Ever Crisis).",
+          "platforms": "Mobile / PC (Ever Crisis)",
+          "emulators": "Port nativo PC (Ever Crisis no Steam).",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "7-anos-antes-crisis-core-final-fantasy-vii-reunion",
+          "orderLabel": "7 Anos Antes",
+          "title": "Crisis Core: Final Fantasy VII Reunion",
+          "mediaKind": "game",
+          "status": "Remaster/Remake (2022). Substitui o original Crisis Core: Final Fantasy VII (2007) de PSP.",
+          "platforms": "PC, PS4, PS5, Xbox One, Xbox Series X|S, Switch",
+          "emulators": "Port nativo de PC (Steam). Clássico: PPSSPP (PSP).",
+          "retroAchievements": "Original PSP suportado nativamente no PPSSPP e via RetroArch."
+        },
+        {
+          "id": "6-anos-antes-before-crisis-final-fantasy-vii",
+          "orderLabel": "6 Anos Antes",
+          "title": "Before Crisis: Final Fantasy VII",
+          "mediaKind": "game",
+          "status": "Jogo Canônico (focado nos Turks).",
+          "platforms": "Celulares antigos (Japão) / Remake de fã no PC",
+          "emulators": "Acompanhar via resumo/vídeo ou remake de fã.",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "infancia-final-fantasy-vii-remake-traces-of-two-pasts",
+          "orderLabel": "Infância",
+          "title": "Final Fantasy VII Remake: Traces of Two Pasts",
+          "mediaKind": "book",
+          "status": "Transmídia Canônica (Livro oficial focado no passado de Tifa e Aerith).",
+          "platforms": "Livro Físico / eBook",
+          "emulators": "Não aplicável.",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "ano-0-final-fantasy-vii-original-remake-rebirth",
+          "orderLabel": "Ano 0",
+          "title": "Final Fantasy VII (Original) / Remake & Rebirth",
+          "mediaKind": "game",
+          "status": "Jogo Original (1997) + Trilogia Remake (2020/2024) que funciona como releitura/continuação de linha do tempo.",
+          "platforms": "PC, PS1, PS4, PS5, Xbox, Switch",
+          "emulators": "Port nativo de PC (Steam). Clássico PS1: DuckStation.",
+          "retroAchievements": "Original PS1 suportado nativamente no DuckStation e via RetroArch."
+        },
+        {
+          "id": "pos-jogo-on-the-way-to-a-smile",
+          "orderLabel": "Pós-Jogo",
+          "title": "On the Way to a Smile",
+          "mediaKind": "book",
+          "status": "Transmídia Obrigatória (Livro/OVA canônico explicando a Geostigma entre FF7 e o filme).",
+          "platforms": "Livro / OVA",
+          "emulators": "Não aplicável.",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "pos-jogo-the-kids-are-alright-a-turks-side-story",
+          "orderLabel": "Pós-Jogo",
+          "title": "The Kids Are Alright: A Turks Side Story",
+          "mediaKind": "book",
+          "status": "Transmídia Canônica (Livro focado nos Turks e personagens que voltam no Remake).",
+          "platforms": "Livro Físico / eBook",
+          "emulators": "Não aplicável.",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "2-anos-depois-final-fantasy-vii-advent-children-complete",
+          "orderLabel": "2 Anos Depois",
+          "title": "Final Fantasy VII: Advent Children Complete",
+          "mediaKind": "movie",
+          "status": "Transmídia Canônica (assista sempre à edição Complete).",
+          "platforms": "Blu-ray / Digital",
+          "emulators": "Não aplicável.",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "3-anos-depois-dirge-of-cerberus-final-fantasy-vii",
+          "orderLabel": "3 Anos Depois",
+          "title": "Dirge of Cerberus: Final Fantasy VII",
+          "mediaKind": "game",
+          "status": "Jogo Original (sequência focada em Vincent Valentine).",
+          "platforms": "PS2",
+          "emulators": "PCSX2 (PS2).",
+          "retroAchievements": "Suportado nativamente no PCSX2 e via RetroArch."
+        }
+      ]
+    },
+    {
+      "id": "final-fantasy-xv",
+      "name": "Final Fantasy XV",
+      "summary": "Universo multimídia completo de FFXV: livro prólogo, filme Kingsglaive, anime Brotherhood, curta Episode Ardyn, jogo principal e livro The Dawn of the Future.",
+      "mediaTypes": [
+        "anime",
+        "book",
+        "game",
+        "movie"
+      ],
+      "entries": [
+        {
+          "id": "2000-anos-antes-episode-ardyn-prologue-dlc-episode-ardyn",
+          "orderLabel": "2000 Anos Antes",
+          "title": "Episode Ardyn Prologue + DLC Episode Ardyn",
+          "mediaKind": "anime",
+          "status": "Transmídia + DLC Canônico (curta animado + capítulo jogável sobre o passado de Ardyn).",
+          "platforms": "YouTube (Curta) + PC/PS4/Xbox One (DLC)",
+          "emulators": "Port nativo de PC (Steam).",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "30-anos-antes-a-king-s-tale-final-fantasy-xv",
+          "orderLabel": "30 Anos Antes",
+          "title": "A King's Tale: Final Fantasy XV",
+          "mediaKind": "game",
+          "status": "Spin-off Canônico (história contada pelo Rei Regis ao jovem Noctis).",
+          "platforms": "PS4, Xbox One",
+          "emulators": "Console nativo.",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "infancia-brotherhood-final-fantasy-xv",
+          "orderLabel": "Infância",
+          "title": "Brotherhood: Final Fantasy XV",
+          "mediaKind": "anime",
+          "status": "Transmídia Obrigatória (Anime oficial de 5 episódios no YouTube).",
+          "platforms": "YouTube / Crunchyroll",
+          "emulators": "Não aplicável.",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "vespera-final-fantasy-xv-prologue-parting-ways",
+          "orderLabel": "Véspera",
+          "title": "Final Fantasy XV: Prologue Parting Ways",
+          "mediaKind": "book",
+          "status": "Transmídia Canônica (Novella oficial sobre o dia anterior à viagem).",
+          "platforms": "Digital / PDF Oficial",
+          "emulators": "Não aplicável.",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "capitulo-1-kingsglaive-final-fantasy-xv",
+          "orderLabel": "Capítulo 1",
+          "title": "Kingsglaive: Final Fantasy XV",
+          "mediaKind": "movie",
+          "status": "Transmídia Obrigatória (Filme CGI que ocorre em paralelo ao Capítulo 1).",
+          "platforms": "Digital / Blu-ray / Streaming",
+          "emulators": "Não aplicável.",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "ano-0-final-fantasy-xv-royal-windows-edition-dlcs",
+          "orderLabel": "Ano 0",
+          "title": "Final Fantasy XV (Royal / Windows Edition + DLCs)",
+          "mediaKind": "game",
+          "status": "Jogo Original (inclui DLCs Episode Gladiolus, Prompto e Ignis).",
+          "platforms": "PC, PS4, Xbox One",
+          "emulators": "Port nativo de PC (Steam).",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "final-alternativo-final-fantasy-xv-the-dawn-of-the-future",
+          "orderLabel": "Final Alternativo",
+          "title": "Final Fantasy XV: The Dawn of the Future",
+          "mediaKind": "book",
+          "status": "Transmídia (Livro oficial com os roteiros dos DLCs cancelados e o 'Final Verdadeiro').",
+          "platforms": "Livro Físico / eBook",
+          "emulators": "Não aplicável.",
+          "retroAchievements": "Não aplicável."
+        }
+      ]
+    },
+    {
+      "id": "devil-may-cry",
+      "name": "Devil May Cry",
+      "summary": "Linha do tempo oficial atualizada pela Capcom (Sons of Sparda Timeline), com livros, mangás canônicos, anime de 2007 e todos os jogos principais.",
+      "mediaTypes": [
+        "anime",
+        "book",
+        "game",
+        "manga"
+      ],
+      "entries": [
+        {
+          "id": "ordem-1-devil-may-cry-volume-1-1999",
+          "orderLabel": "Ordem 1",
+          "title": "Devil May Cry Volume 1 (1999)",
+          "mediaKind": "book",
+          "status": "Transmídia Canônica (com ressalvas; introduz Tony Redgrave e Nell Goldstein).",
+          "platforms": "Livro Físico / Digital",
+          "emulators": "Não aplicável.",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "ordem-2-devil-may-cry-3-code-dante-code-vergil",
+          "orderLabel": "Ordem 2",
+          "title": "Devil May Cry 3 (Code: Dante / Code: Vergil)",
+          "mediaKind": "manga",
+          "status": "Transmídia Canônica (Mangá prequela de 2 volumes, 1 ano antes de DMC3).",
+          "platforms": "Mangá",
+          "emulators": "Não aplicável.",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "ordem-3-devil-may-cry-3-dante-s-awakening",
+          "orderLabel": "Ordem 3",
+          "title": "Devil May Cry 3: Dante's Awakening",
+          "mediaKind": "game",
+          "status": "Jogo Original (versão definitiva oficial: Switch com Style Switching nativo, ou PC HD Collection com mod DDMK).",
+          "platforms": "PS2, PC, PS3, PS4, Xbox 360, Xbox One, Switch",
+          "emulators": "Port nativo de PC (HD Collection) ou Ryujinx (Switch). Clássico: PCSX2.",
+          "retroAchievements": "PS2 suportado nativamente no PCSX2 e via RetroArch."
+        },
+        {
+          "id": "ordem-4-devil-may-cry-1",
+          "orderLabel": "Ordem 4",
+          "title": "Devil May Cry (1)",
+          "mediaKind": "game",
+          "status": "Jogo Original (versão definitiva: HD Collection).",
+          "platforms": "PS2, PC, PS3, PS4, Xbox 360, Xbox One, Switch",
+          "emulators": "Port nativo de PC (HD Collection). Clássico: PCSX2.",
+          "retroAchievements": "PS2 suportado nativamente no PCSX2 e via RetroArch."
+        },
+        {
+          "id": "ordem-5-devil-may-cry-the-animated-series-2007",
+          "orderLabel": "Ordem 5",
+          "title": "Devil May Cry: The Animated Series (2007)",
+          "mediaKind": "anime",
+          "status": "Transmídia 100% Canônica (12 episódios; introduz Morrison e Patty Lowell).",
+          "platforms": "Streaming / Blu-ray",
+          "emulators": "Não aplicável.",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "ordem-6-devil-may-cry-2",
+          "orderLabel": "Ordem 6",
+          "title": "Devil May Cry 2",
+          "mediaKind": "game",
+          "status": "Jogo Original (movido por retcon oficial para acontecer antes de DMC4).",
+          "platforms": "PS2, PC, PS3, PS4, Xbox 360, Xbox One, Switch",
+          "emulators": "Port nativo de PC (HD Collection). Clássico: PCSX2.",
+          "retroAchievements": "PS2 suportado nativamente no PCSX2 e via RetroArch."
+        },
+        {
+          "id": "ordem-7-devil-may-cry-4-deadly-fortune",
+          "orderLabel": "Ordem 7",
+          "title": "Devil May Cry 4: Deadly Fortune",
+          "mediaKind": "book",
+          "status": "Transmídia Essencial (Livro em 2 volumes que confirma a origem de Nero).",
+          "platforms": "Livro",
+          "emulators": "Não aplicável.",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "ordem-8-devil-may-cry-4-special-edition",
+          "orderLabel": "Ordem 8",
+          "title": "Devil May Cry 4: Special Edition",
+          "mediaKind": "game",
+          "status": "Remaster/Edição Expandida (2015). Substitui o original Devil May Cry 4 (2008).",
+          "platforms": "PC, PS4, Xbox One",
+          "emulators": "Port nativo de PC (Steam).",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "ordem-9-devil-may-cry-5-before-the-nightmare",
+          "orderLabel": "Ordem 9",
+          "title": "Devil May Cry 5: Before the Nightmare",
+          "mediaKind": "book",
+          "status": "Transmídia 100% Canônica (Livro prequela obrigatória entre DMC4 e DMC5).",
+          "platforms": "Livro",
+          "emulators": "Não aplicável.",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "ordem-10-devil-may-cry-5-visions-of-v",
+          "orderLabel": "Ordem 10",
+          "title": "Devil May Cry 5: Visions of V",
+          "mediaKind": "manga",
+          "status": "Transmídia Canônica (Mangá de 36 capítulos pela perspectiva de V).",
+          "platforms": "Mangá",
+          "emulators": "Não aplicável.",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "ordem-11-devil-may-cry-5-special-edition",
+          "orderLabel": "Ordem 11",
+          "title": "Devil May Cry 5 (+ Special Edition)",
+          "mediaKind": "game",
+          "status": "Jogo Original (Special Edition no PS5/Xbox Series X|S; DLC Vergil no PC).",
+          "platforms": "PC, PS4, PS5, Xbox One, Xbox Series X|S",
+          "emulators": "Port nativo de PC (Steam).",
+          "retroAchievements": "Não aplicável."
+        }
+      ]
+    },
+    {
+      "id": "batman-arkham",
+      "name": "Batman: Arkham (Arkhamverse)",
+      "summary": "Cronologia completa do Arkhamverse incluindo HQs oficiais, livro canônico, DLCs de história, Arkham Shadow (VR) e Suicide Squad.",
+      "mediaTypes": [
+        "book",
+        "comic",
+        "dlc",
+        "game"
+      ],
+      "entries": [
+        {
+          "id": "ano-2-batman-arkham-origins-dlc-cold-cold-heart",
+          "orderLabel": "Ano 2",
+          "title": "Batman: Arkham Origins (+ DLC Cold, Cold Heart)",
+          "mediaKind": "game",
+          "status": "Jogo Original.",
+          "platforms": "PC, PS3, Xbox 360, Wii U",
+          "emulators": "Port nativo de PC (Steam).",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "3-meses-depois-batman-arkham-origins-blackgate",
+          "orderLabel": "3 Meses Depois",
+          "title": "Batman: Arkham Origins Blackgate",
+          "mediaKind": "game",
+          "status": "Jogo Original (Deluxe Edition).",
+          "platforms": "PC, PS3, Xbox 360, PS Vita, 3DS",
+          "emulators": "Port nativo de PC (Steam).",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "pre-asylum-batman-arkham-shadow",
+          "orderLabel": "Pré-Asylum",
+          "title": "Batman: Arkham Shadow",
+          "mediaKind": "game",
+          "status": "Jogo Original Canônico (2024).",
+          "platforms": "Meta Quest 3 (VR)",
+          "emulators": "Exclusivo Meta Quest 3.",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "pre-asylum-dlc-batgirl-a-matter-of-family",
+          "orderLabel": "Pré-Asylum",
+          "title": "DLC Batgirl: A Matter of Family",
+          "mediaKind": "dlc",
+          "status": "DLC Canônico (jogado dentro de Batman: Arkham Knight).",
+          "platforms": "PC, PS4, Xbox One",
+          "emulators": "Port nativo de PC (Steam).",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "pre-asylum-batman-the-road-to-arkham-asylum",
+          "orderLabel": "Pré-Asylum",
+          "title": "Batman: The Road to Arkham Asylum",
+          "mediaKind": "comic",
+          "status": "Transmídia Canônica (HQ prequela direta).",
+          "platforms": "HQ Digital / Física",
+          "emulators": "Não aplicável.",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "ano-10-batman-arkham-asylum",
+          "orderLabel": "Ano ~10",
+          "title": "Batman: Arkham Asylum",
+          "mediaKind": "game",
+          "status": "Jogo Original (Remaster Return to Arkham no PS4/Xbox One).",
+          "platforms": "PC, PS3, PS4, Xbox 360, Xbox One, Switch",
+          "emulators": "Port nativo de PC (Steam).",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "entre-asylum-e-city-batman-arkham-city-minisserie-de-paul-dini",
+          "orderLabel": "Entre Asylum e City",
+          "title": "Batman: Arkham City (Minissérie de Paul Dini)",
+          "mediaKind": "comic",
+          "status": "Transmídia Obrigatória (HQ escrita pelo roteirista dos jogos).",
+          "platforms": "HQ Física / Digital",
+          "emulators": "Não aplicável.",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "18-meses-depois-batman-arkham-city-dlc-harley-quinn-s-revenge",
+          "orderLabel": "18 Meses Depois",
+          "title": "Batman: Arkham City (+ DLC Harley Quinn's Revenge)",
+          "mediaKind": "game",
+          "status": "Jogo Original (Remaster Return to Arkham no PS4/Xbox One).",
+          "platforms": "PC, PS3, PS4, Xbox 360, Xbox One, Wii U, Switch",
+          "emulators": "Port nativo de PC (Steam).",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "pos-city-batman-arkham-city-end-game",
+          "orderLabel": "Pós-City",
+          "title": "Batman: Arkham City - End Game",
+          "mediaKind": "comic",
+          "status": "Transmídia Canônica (HQ digital).",
+          "platforms": "HQ Digital",
+          "emulators": "Não aplicável.",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "pre-knight-batman-arkham-knight-genesis",
+          "orderLabel": "Pré-Knight",
+          "title": "Batman: Arkham Knight - Genesis",
+          "mediaKind": "comic",
+          "status": "Transmídia Canônica (HQ que conta a origem do Arkham Knight).",
+          "platforms": "HQ Física / Digital",
+          "emulators": "Não aplicável.",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "pre-knight-batman-arkham-knight-the-riddler-s-gambit",
+          "orderLabel": "Pré-Knight",
+          "title": "Batman: Arkham Knight - The Riddler's Gambit",
+          "mediaKind": "book",
+          "status": "Transmídia Canônica (Romance oficial).",
+          "platforms": "Livro",
+          "emulators": "Não aplicável.",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "9-meses-apos-city-batman-arkham-vr",
+          "orderLabel": "9 Meses Após City",
+          "title": "Batman: Arkham VR",
+          "mediaKind": "game",
+          "status": "Jogo Original Canônico (VR).",
+          "platforms": "PC VR, PSVR",
+          "emulators": "Port nativo de PC VR (Steam).",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "halloween-1-ano-apos-city-batman-arkham-knight-dlcs-de-epilogo",
+          "orderLabel": "Halloween (1 Ano Após City)",
+          "title": "Batman: Arkham Knight (+ DLCs de Epílogo)",
+          "mediaKind": "game",
+          "status": "Jogo Original (inclui GCPD Lockdown, Catwoman's Revenge e Red Hood Story Pack).",
+          "platforms": "PC, PS4, Xbox One, Switch",
+          "emulators": "Port nativo de PC (Steam).",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "pre-esquadrao-suicide-squad-kill-arkham-asylum",
+          "orderLabel": "Pré-Esquadrão",
+          "title": "Suicide Squad: Kill Arkham Asylum",
+          "mediaKind": "comic",
+          "status": "Transmídia Canônica (HQ prequela do jogo).",
+          "platforms": "HQ Física / Digital",
+          "emulators": "Não aplicável.",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "5-anos-depois-suicide-squad-kill-the-justice-league",
+          "orderLabel": "5 Anos Depois",
+          "title": "Suicide Squad: Kill the Justice League",
+          "mediaKind": "game",
+          "status": "Jogo Original (conclusão polêmica do Arkhamverse).",
+          "platforms": "PC, PS5, Xbox Series X|S",
+          "emulators": "Port nativo de PC (Steam).",
+          "retroAchievements": "Não aplicável."
+        }
+      ]
+    },
+    {
+      "id": "half-life-portal",
+      "name": "Half-Life / Portal",
+      "summary": "Universo unificado da Valve (Black Mesa e Aperture Science), destacando os remakes modernos Black Mesa e Black Mesa: Blue Shift.",
+      "mediaTypes": [
+        "dlc",
+        "game"
+      ],
+      "entries": [
+        {
+          "id": "anos-2000-half-life-remake-black-mesa",
+          "orderLabel": "Anos 2000",
+          "title": "Half-Life (Remake: Black Mesa)",
+          "mediaKind": "game",
+          "status": "Jogo Original (1998). O remake Black Mesa (2020), oficializado pela Valve, moderniza visualmente a campanha.",
+          "platforms": "PC, PS2 (Original); PC (Black Mesa)",
+          "emulators": "Port nativo de PC (Steam). Clássico PS2: PCSX2.",
+          "retroAchievements": "Original PS2 suportado nativamente no PCSX2 e via RetroArch. Não aplicável ao PC."
+        },
+        {
+          "id": "anos-2000-half-life-opposing-force",
+          "orderLabel": "Anos 2000",
+          "title": "Half-Life: Opposing Force",
+          "mediaKind": "dlc",
+          "status": "Expansão Canônica (paralela a Half-Life 1).",
+          "platforms": "PC",
+          "emulators": "Port nativo de PC (Steam).",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "anos-2000-half-life-blue-shift-mod-remake-black-mesa-blue-shift",
+          "orderLabel": "Anos 2000",
+          "title": "Half-Life: Blue Shift (Mod Remake: Black Mesa: Blue Shift)",
+          "mediaKind": "dlc",
+          "status": "Expansão Canônica (possui remake moderno em desenvolvimento dentro do Black Mesa).",
+          "platforms": "PC",
+          "emulators": "Port nativo de PC (Steam).",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "anos-2000-half-life-decay",
+          "orderLabel": "Anos 2000",
+          "title": "Half-Life: Decay",
+          "mediaKind": "dlc",
+          "status": "Expansão Canônica Co-op.",
+          "platforms": "PS2 (e port de fãs no PC)",
+          "emulators": "PCSX2 (PS2).",
+          "retroAchievements": "Suportado nativamente no PCSX2 e via RetroArch."
+        },
+        {
+          "id": "anos-2000-portal",
+          "orderLabel": "Anos 2000",
+          "title": "Portal",
+          "mediaKind": "game",
+          "status": "Jogo Original.",
+          "platforms": "PC, PS3, Xbox 360, Switch",
+          "emulators": "Port nativo de PC (Steam).",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "anos-2010-half-life-alyx",
+          "orderLabel": "Anos 2010",
+          "title": "Half-Life: Alyx",
+          "mediaKind": "game",
+          "status": "Jogo Original VR (5 anos antes de Half-Life 2).",
+          "platforms": "PC (VR)",
+          "emulators": "Port nativo de PC VR (Steam).",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "anos-2020-half-life-2",
+          "orderLabel": "Anos 2020",
+          "title": "Half-Life 2",
+          "mediaKind": "game",
+          "status": "Jogo Original.",
+          "platforms": "PC, Xbox, Xbox 360, PS3",
+          "emulators": "Port nativo de PC (Steam).",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "anos-2020-half-life-2-episode-one",
+          "orderLabel": "Anos 2020",
+          "title": "Half-Life 2: Episode One",
+          "mediaKind": "game",
+          "status": "Jogo Original.",
+          "platforms": "PC, Xbox 360, PS3",
+          "emulators": "Port nativo de PC (Steam).",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "anos-2020-half-life-2-episode-two",
+          "orderLabel": "Anos 2020",
+          "title": "Half-Life 2: Episode Two",
+          "mediaKind": "game",
+          "status": "Jogo Original.",
+          "platforms": "PC, Xbox 360, PS3",
+          "emulators": "Port nativo de PC (Steam).",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "decadas-atuais-aperture-desk-job",
+          "orderLabel": "Décadas Atuais",
+          "title": "Aperture Desk Job",
+          "mediaKind": "game",
+          "status": "Spin-off Canônico gratuito.",
+          "platforms": "PC / Steam Deck",
+          "emulators": "Port nativo de PC (Steam).",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "futuro-distante-portal-2",
+          "orderLabel": "Futuro Distante",
+          "title": "Portal 2",
+          "mediaKind": "game",
+          "status": "Jogo Original.",
+          "platforms": "PC, PS3, Xbox 360, Switch",
+          "emulators": "Port nativo de PC (Steam).",
+          "retroAchievements": "Não aplicável."
+        }
+      ]
+    },
+    {
+      "id": "gta-rdr",
+      "name": "Grand Theft Auto & Red Dead",
+      "summary": "Cronologias oficiais da Rockstar separadas por universo (Red Dead, GTA Universo 2D, Universo 3D com curta The Introduction e Universo HD até GTA VI).",
+      "mediaTypes": [
+        "game",
+        "movie"
+      ],
+      "entries": [
+        {
+          "id": "1880s-red-dead-revolver",
+          "orderLabel": "1880s",
+          "title": "Red Dead Revolver",
+          "mediaKind": "game",
+          "status": "Jogo Original (tratado como lenda dentro do universo Redemption).",
+          "platforms": "PS2, Xbox",
+          "emulators": "PCSX2 (PS2).",
+          "retroAchievements": "Suportado nativamente no PCSX2 e via RetroArch.",
+          "timelineBranch": "Red Dead"
+        },
+        {
+          "id": "1898-red-dead-online",
+          "orderLabel": "1898",
+          "title": "Red Dead Online",
+          "mediaKind": "game",
+          "status": "Jogo Original Multiplayer (prequela de RDR2).",
+          "platforms": "PC, PS4, Xbox One",
+          "emulators": "Port nativo de PC (Steam).",
+          "retroAchievements": "Não aplicável.",
+          "timelineBranch": "Red Dead"
+        },
+        {
+          "id": "1899-red-dead-redemption-2",
+          "orderLabel": "1899",
+          "title": "Red Dead Redemption 2",
+          "mediaKind": "game",
+          "status": "Jogo Original.",
+          "platforms": "PC, PS4, Xbox One",
+          "emulators": "Port nativo de PC (Steam).",
+          "retroAchievements": "Não aplicável.",
+          "timelineBranch": "Red Dead"
+        },
+        {
+          "id": "1911-red-dead-redemption",
+          "orderLabel": "1911",
+          "title": "Red Dead Redemption",
+          "mediaKind": "game",
+          "status": "Jogo Original (Port moderno PC/PS4/Switch em 2023/2024).",
+          "platforms": "PC, PS4, Switch, PS3, Xbox 360",
+          "emulators": "Port nativo de PC (Steam).",
+          "retroAchievements": "Não aplicável.",
+          "timelineBranch": "Red Dead"
+        },
+        {
+          "id": "1984-grand-theft-auto-vice-city-stories",
+          "orderLabel": "1984",
+          "title": "Grand Theft Auto: Vice City Stories",
+          "mediaKind": "game",
+          "status": "Jogo Original.",
+          "platforms": "PSP, PS2",
+          "emulators": "PCSX2 (PS2) ou PPSSPP (PSP).",
+          "retroAchievements": "Suportado nativamente no PCSX2, PPSSPP e via RetroArch.",
+          "timelineBranch": "GTA Universo 3D"
+        },
+        {
+          "id": "1986-grand-theft-auto-vice-city",
+          "orderLabel": "1986",
+          "title": "Grand Theft Auto: Vice City",
+          "mediaKind": "game",
+          "status": "Remaster (2021): The Definitive Edition substitui oficialmente o original de 2002 nas lojas.",
+          "platforms": "PC, PS4, PS5, Xbox One, Xbox Series X|S, Switch, Mobile (PS2 original)",
+          "emulators": "Port nativo de PC (Steam). Clássico: PCSX2 (PS2).",
+          "retroAchievements": "Original PS2 suportado no PCSX2 e RetroArch.",
+          "timelineBranch": "GTA Universo 3D"
+        },
+        {
+          "id": "1992-dias-antes-gta-san-andreas-the-introduction",
+          "orderLabel": "1992 (Dias Antes)",
+          "title": "GTA San Andreas: The Introduction",
+          "mediaKind": "movie",
+          "status": "Transmídia 100% Canônica (Curta-metragem oficial de prólogo do DVD da trilha).",
+          "platforms": "DVD / YouTube",
+          "emulators": "Não aplicável.",
+          "retroAchievements": "Não aplicável.",
+          "timelineBranch": "GTA Universo 3D"
+        },
+        {
+          "id": "1992-grand-theft-auto-san-andreas",
+          "orderLabel": "1992",
+          "title": "Grand Theft Auto: San Andreas",
+          "mediaKind": "game",
+          "status": "Remaster (2021): The Definitive Edition substitui o original de 2004 nas lojas.",
+          "platforms": "PC, PS4, PS5, Xbox One, Xbox Series X|S, Switch, Mobile (PS2 original)",
+          "emulators": "Port nativo de PC (Steam). Clássico: PCSX2 (PS2).",
+          "retroAchievements": "Original PS2 suportado no PCSX2 e RetroArch.",
+          "timelineBranch": "GTA Universo 3D"
+        },
+        {
+          "id": "1998-grand-theft-auto-liberty-city-stories",
+          "orderLabel": "1998",
+          "title": "Grand Theft Auto: Liberty City Stories",
+          "mediaKind": "game",
+          "status": "Jogo Original.",
+          "platforms": "PSP, PS2, Mobile",
+          "emulators": "PPSSPP (PSP) ou PCSX2 (PS2).",
+          "retroAchievements": "Suportado nativamente no PPSSPP, PCSX2 e via RetroArch.",
+          "timelineBranch": "GTA Universo 3D"
+        },
+        {
+          "id": "2000-grand-theft-auto-advance",
+          "orderLabel": "2000",
+          "title": "Grand Theft Auto Advance",
+          "mediaKind": "game",
+          "status": "Jogo Original.",
+          "platforms": "Game Boy Advance",
+          "emulators": "mGBA.",
+          "retroAchievements": "Suportado nativamente no mGBA e via RetroArch.",
+          "timelineBranch": "GTA Universo 3D"
+        },
+        {
+          "id": "2001-grand-theft-auto-iii",
+          "orderLabel": "2001",
+          "title": "Grand Theft Auto III",
+          "mediaKind": "game",
+          "status": "Remaster (2021): The Definitive Edition substitui o original de 2001 nas lojas.",
+          "platforms": "PC, PS4, PS5, Xbox One, Xbox Series X|S, Switch, Mobile (PS2 original)",
+          "emulators": "Port nativo de PC (Steam). Clássico: PCSX2 (PS2).",
+          "retroAchievements": "Original PS2 suportado no PCSX2 e RetroArch.",
+          "timelineBranch": "GTA Universo 3D"
+        },
+        {
+          "id": "2008-grand-theft-auto-iv-the-lost-and-damned-ballad-of-gay-tony",
+          "orderLabel": "2008",
+          "title": "Grand Theft Auto IV (+ The Lost and Damned & Ballad of Gay Tony)",
+          "mediaKind": "game",
+          "status": "Jogo Original + 2 Expansões Canônicas simultâneas.",
+          "platforms": "PC, PS3, Xbox 360",
+          "emulators": "Port nativo de PC (Steam).",
+          "retroAchievements": "Não aplicável.",
+          "timelineBranch": "GTA Universo HD"
+        },
+        {
+          "id": "2009-grand-theft-auto-chinatown-wars",
+          "orderLabel": "2009",
+          "title": "Grand Theft Auto: Chinatown Wars",
+          "mediaKind": "game",
+          "status": "Jogo Original (mesma Liberty City de GTA IV).",
+          "platforms": "Nintendo DS, PSP, Mobile",
+          "emulators": "melonDS (DS) ou PPSSPP (PSP).",
+          "retroAchievements": "Suportado nativamente no melonDS, PPSSPP e via RetroArch.",
+          "timelineBranch": "GTA Universo HD"
+        },
+        {
+          "id": "2013-grand-theft-auto-v-gta-online",
+          "orderLabel": "2013",
+          "title": "Grand Theft Auto V (+ GTA Online)",
+          "mediaKind": "game",
+          "status": "Jogo Original (versão definitiva: Expanded and Enhanced no PS5/Xbox Series/PC).",
+          "platforms": "PC, PS5, Xbox Series X|S, PS4, Xbox One, PS3, Xbox 360",
+          "emulators": "Port nativo de PC (Steam).",
+          "retroAchievements": "Não aplicável.",
+          "timelineBranch": "GTA Universo HD"
+        },
+        {
+          "id": "2026-grand-theft-auto-vi",
+          "orderLabel": "2026",
+          "title": "Grand Theft Auto VI",
+          "mediaKind": "game",
+          "status": "Jogo Original (lançado em novembro de 2026 em Leonida).",
+          "platforms": "PS5, Xbox Series X|S",
+          "emulators": "Consoles atuais.",
+          "retroAchievements": "Não aplicável.",
+          "timelineBranch": "GTA Universo HD"
+        }
+      ]
+    },
+    {
+      "id": "remedy-universe",
+      "name": "Universo Remedy (Alan Wake / Control / Max Payne)",
+      "summary": "Universo conectado da Remedy Entertainment incluindo a série web canônica Bright Falls, Max Payne, Quantum Break, Control e Alan Wake 2.",
+      "mediaTypes": [
+        "game",
+        "series"
+      ],
+      "entries": [
+        {
+          "id": "2001-max-payne",
+          "orderLabel": "2001",
+          "title": "Max Payne",
+          "mediaKind": "game",
+          "status": "Jogo Original (Remakes de Max Payne 1 e 2 em desenvolvimento pela Remedy).",
+          "platforms": "PC, PS2, Xbox, GBA, Mobile",
+          "emulators": "Port nativo de PC (Steam). Clássico: PCSX2 (PS2) / mGBA.",
+          "retroAchievements": "PS2 (PCSX2) e GBA (mGBA) suportados nativamente e via RetroArch."
+        },
+        {
+          "id": "2003-max-payne-2-the-fall-of-max-payne",
+          "orderLabel": "2003",
+          "title": "Max Payne 2: The Fall of Max Payne",
+          "mediaKind": "game",
+          "status": "Jogo Original.",
+          "platforms": "PC, PS2, Xbox",
+          "emulators": "Port nativo de PC (Steam). Clássico: PCSX2 (PS2).",
+          "retroAchievements": "PS2 suportado nativamente no PCSX2 e via RetroArch."
+        },
+        {
+          "id": "2010-semanas-antes-bright-falls-serie-web",
+          "orderLabel": "2010 (Semanas Antes)",
+          "title": "Bright Falls (Série Web)",
+          "mediaKind": "series",
+          "status": "Transmídia Canônica (Minissérie live-action prequela oficial de Alan Wake).",
+          "platforms": "YouTube / Digital",
+          "emulators": "Não aplicável.",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "2010-alan-wake-dlcs-the-signal-e-the-writer",
+          "orderLabel": "2010",
+          "title": "Alan Wake (+ DLCs The Signal e The Writer)",
+          "mediaKind": "game",
+          "status": "Remaster (2021): Alan Wake Remastered substitui visualmente o original de 2010.",
+          "platforms": "PC, PS4, PS5, Xbox One, Xbox Series X|S, Switch",
+          "emulators": "Port nativo de PC (Epic / Steam).",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "2012-alan-wake-s-american-nightmare",
+          "orderLabel": "2012",
+          "title": "Alan Wake's American Nightmare",
+          "mediaKind": "game",
+          "status": "Spin-off Canônico.",
+          "platforms": "PC, Xbox 360",
+          "emulators": "Port nativo de PC (Steam).",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "2012-max-payne-3",
+          "orderLabel": "2012",
+          "title": "Max Payne 3",
+          "mediaKind": "game",
+          "status": "Jogo Original (encerra a trajetória clássica de Max Payne).",
+          "platforms": "PC, PS3, Xbox 360",
+          "emulators": "Port nativo de PC (Steam).",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "2016-quantum-break",
+          "orderLabel": "2016",
+          "title": "Quantum Break",
+          "mediaKind": "game",
+          "status": "Jogo Original (conectado via ecos/multiverso em Alan Wake 2).",
+          "platforms": "PC, Xbox One",
+          "emulators": "Port nativo de PC (Steam).",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "2019-control-dlcs-the-foundation-e-awe",
+          "orderLabel": "2019",
+          "title": "Control (+ DLCs The Foundation e AWE)",
+          "mediaKind": "game",
+          "status": "Jogo Original (expansão AWE oficializa o crossover com Alan Wake).",
+          "platforms": "PC, PS4, PS5, Xbox One, Xbox Series X|S, Switch (Cloud)",
+          "emulators": "Port nativo de PC (Steam / Epic).",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "2023-alan-wake-2-dlcs-night-springs-e-the-lake-house",
+          "orderLabel": "2023",
+          "title": "Alan Wake 2 (+ DLCs Night Springs e The Lake House)",
+          "mediaKind": "game",
+          "status": "Jogo Original.",
+          "platforms": "PC, PS5, Xbox Series X|S",
+          "emulators": "Port nativo de PC (Epic Games Store).",
+          "retroAchievements": "Não aplicável."
+        }
+      ]
+    },
+    {
+      "id": "doom",
+      "name": "DOOM",
+      "summary": "Saga contínua do Doomguy / Doom Slayer unindo a Era Clássica (Doom 1, 2, 64 e a HQ de 1996) à Era Moderna (The Dark Ages, 2016 e Eternal).",
+      "mediaTypes": [
+        "comic",
+        "game"
+      ],
+      "entries": [
+        {
+          "id": "1993-doom-ultimate-doom-sigil-i-ii",
+          "orderLabel": "1993",
+          "title": "DOOM (Ultimate Doom + Sigil I & II)",
+          "mediaKind": "game",
+          "status": "Jogo Original.",
+          "platforms": "PC, PS4, PS5, Xbox One, Xbox Series X|S, Switch",
+          "emulators": "Port nativo de PC (Steam / GZDoom).",
+          "retroAchievements": "Port clássico suportado via RetroArch."
+        },
+        {
+          "id": "1994-doom-ii-hell-on-earth",
+          "orderLabel": "1994",
+          "title": "DOOM II: Hell on Earth",
+          "mediaKind": "game",
+          "status": "Jogo Original.",
+          "platforms": "PC, Consoles Modernos",
+          "emulators": "Port nativo de PC (Steam / GZDoom).",
+          "retroAchievements": "Não aplicável ao PC."
+        },
+        {
+          "id": "1996-doom-comic-hq-de-1996",
+          "orderLabel": "1996",
+          "title": "Doom Comic (HQ de 1996)",
+          "mediaKind": "comic",
+          "status": "Transmídia Canônica (origem da frase 'Rip and Tear', referenciada em Doom Eternal).",
+          "platforms": "HQ Digital",
+          "emulators": "Não aplicável.",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "1996-final-doom-tnt-evilution-the-plutonia-experiment",
+          "orderLabel": "1996",
+          "title": "Final DOOM (TNT: Evilution & The Plutonia Experiment)",
+          "mediaKind": "game",
+          "status": "Jogo Original.",
+          "platforms": "PC, PS1",
+          "emulators": "Port nativo de PC (Steam). PS1: DuckStation.",
+          "retroAchievements": "PS1 suportado no DuckStation e RetroArch."
+        },
+        {
+          "id": "1997-doom-64-the-lost-levels",
+          "orderLabel": "1997",
+          "title": "DOOM 64 (+ The Lost Levels)",
+          "mediaKind": "game",
+          "status": "Jogo Original (peça-chave canônica que liga a era clássica ao Slayer moderno).",
+          "platforms": "Nintendo 64, PC, PS4, Xbox One, Switch",
+          "emulators": "Port nativo de PC (Steam).",
+          "retroAchievements": "N64 suportado via RetroArch."
+        },
+        {
+          "id": "era-medieval-doom-the-dark-ages",
+          "orderLabel": "Era Medieval",
+          "title": "DOOM: The Dark Ages",
+          "mediaKind": "game",
+          "status": "Jogo Original (2025, prequela direta entre Doom 64 e Doom 2016).",
+          "platforms": "PC, PS5, Xbox Series X|S",
+          "emulators": "Port nativo de PC (Steam).",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "2149-doom-2016",
+          "orderLabel": "2149",
+          "title": "DOOM (2016)",
+          "mediaKind": "game",
+          "status": "Jogo Original.",
+          "platforms": "PC, PS4, Xbox One, Switch",
+          "emulators": "Port nativo de PC (Steam).",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "2151-doom-vfr",
+          "orderLabel": "2151",
+          "title": "DOOM VFR",
+          "mediaKind": "game",
+          "status": "Spin-off Canônico VR.",
+          "platforms": "PC VR, PSVR",
+          "emulators": "Port nativo de PC VR (Steam).",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "2163-doom-eternal-dlcs-the-ancient-gods-part-1-2",
+          "orderLabel": "2163",
+          "title": "DOOM Eternal (+ DLCs The Ancient Gods Part 1 & 2)",
+          "mediaKind": "game",
+          "status": "Jogo Original (conclusão da saga do Slayer).",
+          "platforms": "PC, PS4, PS5, Xbox One, Xbox Series X|S, Switch",
+          "emulators": "Port nativo de PC (Steam).",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "2145-paralelo-doom-3-resurrection-of-evil-the-lost-mission",
+          "orderLabel": "2145 (Paralelo)",
+          "title": "DOOM 3 (+ Resurrection of Evil & The Lost Mission)",
+          "mediaKind": "game",
+          "status": "Linha do Tempo Alternativa (foco em terror).",
+          "platforms": "PC, PS3, PS4, Xbox, Switch",
+          "emulators": "Port nativo de PC (Steam).",
+          "retroAchievements": "Não aplicável.",
+          "timelineBranch": "Universo Doom 3"
+        }
+      ]
+    },
+    {
+      "id": "metroid",
+      "name": "Metroid",
+      "summary": "Cronologia completa de Samus Aran com Remakes oficiais substituindo os clássicos de NES e Game Boy, mais suporte a PrimeHack e RetroAchievements.",
+      "mediaTypes": [
+        "game"
+      ],
+      "entries": [
+        {
+          "id": "ordem-1-metroid-zero-mission",
+          "orderLabel": "Ordem 1",
+          "title": "Metroid: Zero Mission",
+          "mediaKind": "game",
+          "status": "Remake (2004). Substitui o original Metroid (1986) de NES.",
+          "platforms": "GBA, Wii U, Switch (Nintendo Classics)",
+          "emulators": "mGBA.",
+          "retroAchievements": "Suportado nativamente no mGBA e via RetroArch."
+        },
+        {
+          "id": "ordem-2-metroid-prime",
+          "orderLabel": "Ordem 2",
+          "title": "Metroid Prime",
+          "mediaKind": "game",
+          "status": "Remaster (2023): Metroid Prime Remastered (Switch) atualiza visualmente o original de 2002.",
+          "platforms": "GameCube, Wii, Switch",
+          "emulators": "Ryujinx (Switch) ou PrimeHack/Dolphin (PC com teclado e mouse).",
+          "retroAchievements": "Clássico GameCube suportado nativamente no PrimeHack/Dolphin e via RetroArch."
+        },
+        {
+          "id": "ordem-3-metroid-prime-hunters",
+          "orderLabel": "Ordem 3",
+          "title": "Metroid Prime Hunters",
+          "mediaKind": "game",
+          "status": "Jogo Original Canônico.",
+          "platforms": "Nintendo DS",
+          "emulators": "melonDS.",
+          "retroAchievements": "Suportado nativamente no melonDS e via RetroArch."
+        },
+        {
+          "id": "ordem-4-metroid-prime-2-echoes",
+          "orderLabel": "Ordem 4",
+          "title": "Metroid Prime 2: Echoes",
+          "mediaKind": "game",
+          "status": "Jogo Original.",
+          "platforms": "GameCube, Wii",
+          "emulators": "PrimeHack / Dolphin.",
+          "retroAchievements": "Suportado nativamente no Dolphin e via RetroArch."
+        },
+        {
+          "id": "ordem-5-metroid-prime-3-corruption",
+          "orderLabel": "Ordem 5",
+          "title": "Metroid Prime 3: Corruption",
+          "mediaKind": "game",
+          "status": "Jogo Original.",
+          "platforms": "Wii",
+          "emulators": "PrimeHack / Dolphin.",
+          "retroAchievements": "Suportado nativamente no Dolphin e via RetroArch."
+        },
+        {
+          "id": "ordem-6-metroid-samus-returns",
+          "orderLabel": "Ordem 6",
+          "title": "Metroid: Samus Returns",
+          "mediaKind": "game",
+          "status": "Remake (2017). Substitui o original Metroid II: Return of Samus (1991) de Game Boy.",
+          "platforms": "3DS",
+          "emulators": "Azahar / Citra (3DS). Original GB: mGBA.",
+          "retroAchievements": "Sem suporte no 3DS; original GB suportado via RetroArch."
+        },
+        {
+          "id": "ordem-7-super-metroid",
+          "orderLabel": "Ordem 7",
+          "title": "Super Metroid",
+          "mediaKind": "game",
+          "status": "Jogo Original.",
+          "platforms": "SNES, Switch (Nintendo Classics)",
+          "emulators": "Snes9x / bsnes.",
+          "retroAchievements": "Suportado nativamente no Snes9x e via RetroArch."
+        },
+        {
+          "id": "ordem-8-metroid-other-m",
+          "orderLabel": "Ordem 8",
+          "title": "Metroid: Other M",
+          "mediaKind": "game",
+          "status": "Jogo Original.",
+          "platforms": "Wii",
+          "emulators": "Dolphin (Wii).",
+          "retroAchievements": "Suportado nativamente no Dolphin e via RetroArch."
+        },
+        {
+          "id": "ordem-9-metroid-fusion",
+          "orderLabel": "Ordem 9",
+          "title": "Metroid Fusion",
+          "mediaKind": "game",
+          "status": "Jogo Original.",
+          "platforms": "GBA, Switch (Nintendo Classics)",
+          "emulators": "mGBA.",
+          "retroAchievements": "Suportado nativamente no mGBA e via RetroArch."
+        },
+        {
+          "id": "ordem-10-metroid-dread",
+          "orderLabel": "Ordem 10",
+          "title": "Metroid Dread",
+          "mediaKind": "game",
+          "status": "Jogo Original.",
+          "platforms": "Switch",
+          "emulators": "Ryujinx (Switch).",
+          "retroAchievements": "Não aplicável."
+        }
+      ]
+    },
+    {
+      "id": "bayonetta",
+      "name": "Bayonetta",
+      "summary": "Saga das Bruxas de Umbra e seu multiverso, incluindo o filme em anime Bloody Fate.",
+      "mediaTypes": [
+        "anime",
+        "game"
+      ],
+      "entries": [
+        {
+          "id": "seculo-xv-bayonetta-origins-cereza-and-the-lost-demon",
+          "orderLabel": "Século XV",
+          "title": "Bayonetta Origins: Cereza and the Lost Demon",
+          "mediaKind": "game",
+          "status": "Spin-off Prequel Canônico.",
+          "platforms": "Switch",
+          "emulators": "Ryujinx (Switch).",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "2009-bayonetta",
+          "orderLabel": "2009",
+          "title": "Bayonetta",
+          "mediaKind": "game",
+          "status": "Jogo Original (versão definitiva em 60 FPS no PC/PS4/Xbox One/Switch).",
+          "platforms": "PC, PS3, PS4, Xbox 360, Xbox One, Wii U, Switch",
+          "emulators": "Port nativo de PC (Steam).",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "2009-bayonetta-bloody-fate",
+          "orderLabel": "2009",
+          "title": "Bayonetta: Bloody Fate",
+          "mediaKind": "anime",
+          "status": "Transmídia Semi-Canônica (Filme em anime que reconta o 1º jogo e introduz designs incorporados ao cânone).",
+          "platforms": "Blu-ray / Digital",
+          "emulators": "Não aplicável.",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "2010-bayonetta-2",
+          "orderLabel": "2010",
+          "title": "Bayonetta 2",
+          "mediaKind": "game",
+          "status": "Jogo Original.",
+          "platforms": "Wii U, Switch",
+          "emulators": "Cemu (Wii U) ou Ryujinx (Switch).",
+          "retroAchievements": "Sem suporte atual."
+        },
+        {
+          "id": "dias-atuais-bayonetta-3",
+          "orderLabel": "Dias Atuais",
+          "title": "Bayonetta 3",
+          "mediaKind": "game",
+          "status": "Jogo Original (multiverso Alphaverse).",
+          "platforms": "Switch",
+          "emulators": "Ryujinx (Switch).",
+          "retroAchievements": "Não aplicável."
+        }
+      ]
+    },
+    {
+      "id": "gravity-rush",
+      "name": "Gravity Rush",
+      "summary": "Saga completa de Kat e Raven integrando o DLC Raven's Choice e o anime obrigatório Overture entre o 1 e o 2.",
+      "mediaTypes": [
+        "anime",
+        "dlc",
+        "game"
+      ],
+      "entries": [
+        {
+          "id": "ordem-1-gravity-rush-remastered",
+          "orderLabel": "Ordem 1",
+          "title": "Gravity Rush Remastered",
+          "mediaKind": "game",
+          "status": "Remaster (2015). Substitui o original Gravity Rush (2012) de PS Vita em 60 FPS e inclui os 3 DLCs.",
+          "platforms": "PS4 (compatível com PS5); PS Vita original",
+          "emulators": "Console PlayStation (Vita3K para o original).",
+          "retroAchievements": "Sem suporte atual."
+        },
+        {
+          "id": "ordem-2-dlc-the-ark-of-time-raven-s-choice",
+          "orderLabel": "Ordem 2",
+          "title": "DLC: The Ark of Time - Raven's Choice",
+          "mediaKind": "dlc",
+          "status": "DLC Gratuito Canônico (jogado pelo menu de Gravity Rush 2, mas ocorre logo após o 1).",
+          "platforms": "PS4 / PS5",
+          "emulators": "Console PlayStation.",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "ordem-3-gravity-rush-overture-the-animation",
+          "orderLabel": "Ordem 3",
+          "title": "Gravity Rush: Overture (The Animation)",
+          "mediaKind": "anime",
+          "status": "Transmídia Obrigatória (Curta em 3D pelo Studio Khara que liga diretamente o 1 ao 2).",
+          "platforms": "YouTube (Canal PlayStation)",
+          "emulators": "Não aplicável.",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "ordem-4-gravity-rush-2",
+          "orderLabel": "Ordem 4",
+          "title": "Gravity Rush 2",
+          "mediaKind": "game",
+          "status": "Jogo Original (conclusão da saga).",
+          "platforms": "PS4 (compatível com PS5)",
+          "emulators": "Console PlayStation.",
+          "retroAchievements": "Não aplicável."
+        }
+      ]
+    },
+    {
+      "id": "fatal-frame",
+      "name": "Fatal Frame (Project Zero)",
+      "summary": "Cronologia canônica dos rituais e da família Hinasaki, incluindo o mangá Shadow Priestess e o filme/livro Gekijōban Zero.",
+      "mediaTypes": [
+        "game",
+        "manga",
+        "movie"
+      ],
+      "entries": [
+        {
+          "id": "1980-fatal-frame-iv-mask-of-the-lunar-eclipse",
+          "orderLabel": "1980",
+          "title": "Fatal Frame IV: Mask of the Lunar Eclipse",
+          "mediaKind": "game",
+          "status": "Remaster (2023). Atualiza globalmente o original de Wii (2008).",
+          "platforms": "PC, PS4, PS5, Xbox One, Xbox Series X|S, Switch, Wii",
+          "emulators": "Port nativo de PC (Steam).",
+          "retroAchievements": "Não aplicável ao PC."
+        },
+        {
+          "id": "set-1986-fatal-frame-zero",
+          "orderLabel": "Set/1986",
+          "title": "Fatal Frame (Zero)",
+          "mediaKind": "game",
+          "status": "Jogo Original.",
+          "platforms": "PS2, Xbox, PS3",
+          "emulators": "PCSX2 (PS2).",
+          "retroAchievements": "Suportado nativamente no PCSX2 e via RetroArch."
+        },
+        {
+          "id": "1986-1988-fatal-frame-shadow-priestess-zero-kage-miko",
+          "orderLabel": "1986-1988",
+          "title": "Fatal Frame: Shadow Priestess (Zero: Kage Miko)",
+          "mediaKind": "manga",
+          "status": "Transmídia Canônica (Mangá oficial ligado aos rituais da série).",
+          "platforms": "Mangá",
+          "emulators": "Não aplicável.",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "ago-1988-fatal-frame-ii-crimson-butterfly",
+          "orderLabel": "Ago/1988",
+          "title": "Fatal Frame II: Crimson Butterfly",
+          "mediaKind": "game",
+          "status": "Jogo Original (Remake Project Zero 2: Wii Edition no Wii).",
+          "platforms": "PS2, Xbox, Wii",
+          "emulators": "PCSX2 (PS2) ou Dolphin (Wii).",
+          "retroAchievements": "PS2 e Wii suportados nativamente no PCSX2/Dolphin e via RetroArch."
+        },
+        {
+          "id": "out-1988-fatal-frame-iii-the-tormented",
+          "orderLabel": "Out/1988",
+          "title": "Fatal Frame III: The Tormented",
+          "mediaKind": "game",
+          "status": "Jogo Original (fecha a trilogia original).",
+          "platforms": "PS2, PS3",
+          "emulators": "PCSX2 (PS2).",
+          "retroAchievements": "Suportado nativamente no PCSX2 e via RetroArch."
+        },
+        {
+          "id": "2012-spirit-camera-the-cursed-memoir",
+          "orderLabel": "2012",
+          "title": "Spirit Camera: The Cursed Memoir",
+          "mediaKind": "game",
+          "status": "Spin-off Canônico AR.",
+          "platforms": "3DS",
+          "emulators": "Azahar / Citra (3DS).",
+          "retroAchievements": "Sem suporte atual."
+        },
+        {
+          "id": "2014-gekijoban-zero-fatal-frame-the-movie",
+          "orderLabel": "2014",
+          "title": "Gekijōban Zero (Fatal Frame: The Movie)",
+          "mediaKind": "movie",
+          "status": "Transmídia Soft Canon (Livro/Filme no mesmo universo).",
+          "platforms": "Livro / Filme",
+          "emulators": "Não aplicável.",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "2014-fatal-frame-maiden-of-black-water-project-zero-5",
+          "orderLabel": "~2014",
+          "title": "Fatal Frame: Maiden of Black Water (Project Zero 5)",
+          "mediaKind": "game",
+          "status": "Remaster (2021). Atualiza o original de Wii U (2014).",
+          "platforms": "PC, PS4, PS5, Xbox One, Xbox Series X|S, Switch, Wii U",
+          "emulators": "Port nativo de PC (Steam).",
+          "retroAchievements": "Não aplicável ao PC."
+        }
+      ]
+    },
+    {
+      "id": "call-of-duty",
+      "name": "Call of Duty",
+      "summary": "Separado pelas linhas do tempo oficiais da Activision: Linha Unificada (Vanguard + Black Ops + Reboot MW) e Trilogia Clássica Modern Warfare (com curta Operation Kingfish e HQ Ghost).",
+      "mediaTypes": [
+        "comic",
+        "game",
+        "movie"
+      ],
+      "entries": [
+        {
+          "id": "1941-1945-call-of-duty-vanguard-hq-vanguard",
+          "orderLabel": "1941-1945",
+          "title": "Call of Duty: Vanguard (+ HQ Vanguard)",
+          "mediaKind": "game",
+          "status": "Jogo Original + HQ Canônica.",
+          "platforms": "PC, PS4, PS5, Xbox One, Xbox Series X|S",
+          "emulators": "Port nativo de PC.",
+          "retroAchievements": "Não aplicável.",
+          "timelineBranch": "Linha Unificada"
+        },
+        {
+          "id": "1942-1945-call-of-duty-world-at-war",
+          "orderLabel": "1942-1945",
+          "title": "Call of Duty: World at War",
+          "mediaKind": "game",
+          "status": "Jogo Original (a versão de PS2 Final Fronts não é canônica).",
+          "platforms": "PC, PS3, Xbox 360",
+          "emulators": "Port nativo de PC (Steam).",
+          "retroAchievements": "Não aplicável.",
+          "timelineBranch": "Linha Unificada"
+        },
+        {
+          "id": "1944-1945-call-of-duty-wwii",
+          "orderLabel": "1944-1945",
+          "title": "Call of Duty: WWII",
+          "mediaKind": "game",
+          "status": "Jogo Original.",
+          "platforms": "PC, PS4, Xbox One",
+          "emulators": "Port nativo de PC (Steam).",
+          "retroAchievements": "Não aplicável.",
+          "timelineBranch": "Linha Unificada"
+        },
+        {
+          "id": "1961-1968-call-of-duty-black-ops",
+          "orderLabel": "1961-1968",
+          "title": "Call of Duty: Black Ops",
+          "mediaKind": "game",
+          "status": "Jogo Original.",
+          "platforms": "PC, PS3, Xbox 360",
+          "emulators": "Port nativo de PC (Steam).",
+          "retroAchievements": "Não aplicável.",
+          "timelineBranch": "Linha Unificada"
+        },
+        {
+          "id": "1981-call-of-duty-black-ops-cold-war",
+          "orderLabel": "1981",
+          "title": "Call of Duty: Black Ops Cold War",
+          "mediaKind": "game",
+          "status": "Jogo Original.",
+          "platforms": "PC, PS4, PS5, Xbox One, Xbox Series X|S",
+          "emulators": "Port nativo de PC (Steam / Battle.net).",
+          "retroAchievements": "Não aplicável.",
+          "timelineBranch": "Linha Unificada"
+        },
+        {
+          "id": "1986-1989-call-of-duty-black-ops-ii-passado",
+          "orderLabel": "1986-1989",
+          "title": "Call of Duty: Black Ops II (Passado)",
+          "mediaKind": "game",
+          "status": "Jogo Original.",
+          "platforms": "PC, PS3, Xbox 360, Wii U",
+          "emulators": "Port nativo de PC (Steam).",
+          "retroAchievements": "Não aplicável.",
+          "timelineBranch": "Linha Unificada"
+        },
+        {
+          "id": "1991-call-of-duty-black-ops-6",
+          "orderLabel": "1991",
+          "title": "Call of Duty: Black Ops 6",
+          "mediaKind": "game",
+          "status": "Jogo Original.",
+          "platforms": "PC, PS4, PS5, Xbox One, Xbox Series X|S",
+          "emulators": "Port nativo de PC (Steam / Game Pass).",
+          "retroAchievements": "Não aplicável.",
+          "timelineBranch": "Linha Unificada"
+        },
+        {
+          "id": "2019-2023-call-of-duty-modern-warfare-i-ii-e-iii-reboot",
+          "orderLabel": "2019-2023",
+          "title": "Call of Duty: Modern Warfare I, II e III (Reboot)",
+          "mediaKind": "game",
+          "status": "Trilogia Reboot Canônica (inclui modo Zombies Dark Aether).",
+          "platforms": "PC, PS4, PS5, Xbox One, Xbox Series X|S",
+          "emulators": "Port nativo de PC.",
+          "retroAchievements": "Não aplicável.",
+          "timelineBranch": "Linha Unificada"
+        },
+        {
+          "id": "2025-call-of-duty-black-ops-ii-futuro",
+          "orderLabel": "2025",
+          "title": "Call of Duty: Black Ops II (Futuro)",
+          "mediaKind": "game",
+          "status": "Jogo Original.",
+          "platforms": "PC, PS3, Xbox 360, Wii U",
+          "emulators": "Port nativo de PC (Steam).",
+          "retroAchievements": "Não aplicável.",
+          "timelineBranch": "Linha Unificada"
+        },
+        {
+          "id": "2043-call-of-duty-black-ops-4-hqs-dos-especialistas",
+          "orderLabel": "2043",
+          "title": "Call of Duty: Black Ops 4 (+ HQs dos Especialistas)",
+          "mediaKind": "game",
+          "status": "Jogo + HQs Canônicas.",
+          "platforms": "PC, PS4, Xbox One",
+          "emulators": "Port nativo de PC (Battle.net).",
+          "retroAchievements": "Não aplicável.",
+          "timelineBranch": "Linha Unificada"
+        },
+        {
+          "id": "2065-call-of-duty-black-ops-iii-hq-prequela",
+          "orderLabel": "2065",
+          "title": "Call of Duty: Black Ops III (+ HQ Prequela)",
+          "mediaKind": "game",
+          "status": "Jogo Original + HQ Dark Horse (campanha apenas em PC/PS4/Xbox One).",
+          "platforms": "PC, PS4, Xbox One",
+          "emulators": "Port nativo de PC (Steam).",
+          "retroAchievements": "Não aplicável.",
+          "timelineBranch": "Linha Unificada"
+        },
+        {
+          "id": "2011-call-of-duty-4-modern-warfare",
+          "orderLabel": "2011",
+          "title": "Call of Duty 4: Modern Warfare",
+          "mediaKind": "game",
+          "status": "Remaster (2016): Modern Warfare Remastered substitui visualmente o original de 2007.",
+          "platforms": "PC, PS4, Xbox One (Remaster)",
+          "emulators": "Port nativo de PC (Steam).",
+          "retroAchievements": "Não aplicável.",
+          "timelineBranch": "Modern Warfare Clássica"
+        },
+        {
+          "id": "2013-find-makarov-operation-kingfish",
+          "orderLabel": "2013",
+          "title": "Find Makarov: Operation Kingfish",
+          "mediaKind": "movie",
+          "status": "Transmídia Canônica (Curta-metragem live-action oficial entre MW1 e MW2).",
+          "platforms": "YouTube / Activision",
+          "emulators": "Não aplicável.",
+          "retroAchievements": "Não aplicável.",
+          "timelineBranch": "Modern Warfare Clássica"
+        },
+        {
+          "id": "2016-modern-warfare-2-ghost-hq",
+          "orderLabel": "2016",
+          "title": "Modern Warfare 2: Ghost (HQ)",
+          "mediaKind": "comic",
+          "status": "Transmídia Canônica (HQ de 6 edições com a origem de Simon 'Ghost' Riley).",
+          "platforms": "HQ Física / Digital",
+          "emulators": "Não aplicável.",
+          "retroAchievements": "Não aplicável.",
+          "timelineBranch": "Modern Warfare Clássica"
+        },
+        {
+          "id": "2016-call-of-duty-modern-warfare-2",
+          "orderLabel": "2016",
+          "title": "Call of Duty: Modern Warfare 2",
+          "mediaKind": "game",
+          "status": "Remaster (2020): Modern Warfare 2 Campaign Remastered substitui visualmente o original de 2009.",
+          "platforms": "PC, PS4, Xbox One",
+          "emulators": "Port nativo de PC (Battle.net).",
+          "retroAchievements": "Não aplicável.",
+          "timelineBranch": "Modern Warfare Clássica"
+        },
+        {
+          "id": "2016-2017-call-of-duty-modern-warfare-3-2011",
+          "orderLabel": "2016/2017",
+          "title": "Call of Duty: Modern Warfare 3 (2011)",
+          "mediaKind": "game",
+          "status": "Jogo Original (encerra a trilogia clássica).",
+          "platforms": "PC, PS3, Xbox 360",
+          "emulators": "Port nativo de PC (Steam).",
+          "retroAchievements": "Não aplicável.",
+          "timelineBranch": "Modern Warfare Clássica"
+        }
+      ]
+    },
+    {
+      "id": "far-cry",
+      "name": "Far Cry",
+      "summary": "Da Pré-História (Primal) até a bifurcação pós-Far Cry 5 (New Dawn vs. Far Cry 6), incluindo minissérie live-action, livro Absolution, curta Inside Eden's Gate e HQ Rite of Passage.",
+      "mediaTypes": [
+        "book",
+        "comic",
+        "game",
+        "movie",
+        "series"
+      ],
+      "entries": [
+        {
+          "id": "10-000-ac-far-cry-primal",
+          "orderLabel": "10.000 AC",
+          "title": "Far Cry Primal",
+          "mediaKind": "game",
+          "status": "Jogo Original.",
+          "platforms": "PC, PS4, Xbox One",
+          "emulators": "Port nativo de PC (Steam).",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "2008-far-cry-2",
+          "orderLabel": "2008",
+          "title": "Far Cry 2",
+          "mediaKind": "game",
+          "status": "Jogo Original (conecta Jack Carver como The Jackal).",
+          "platforms": "PC, PS3, Xbox 360",
+          "emulators": "Port nativo de PC (Steam / GOG).",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "2012-pre-fc3-the-far-cry-experience",
+          "orderLabel": "2012 (Pré-FC3)",
+          "title": "The Far Cry Experience",
+          "mediaKind": "series",
+          "status": "Transmídia Canônica (Minissérie live-action oficial com Michael Mando como Vaas).",
+          "platforms": "YouTube",
+          "emulators": "Não aplicável.",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "2012-far-cry-3",
+          "orderLabel": "2012",
+          "title": "Far Cry 3",
+          "mediaKind": "game",
+          "status": "Jogo Original (Classic Edition no PS4/Xbox One).",
+          "platforms": "PC, PS3, PS4, Xbox 360, Xbox One",
+          "emulators": "Port nativo de PC (Steam).",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "2014-far-cry-4-dlc-valley-of-the-yetis",
+          "orderLabel": "2014",
+          "title": "Far Cry 4 (+ DLC Valley of the Yetis)",
+          "mediaKind": "game",
+          "status": "Jogo Original.",
+          "platforms": "PC, PS3, PS4, Xbox 360, Xbox One",
+          "emulators": "Port nativo de PC (Steam).",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "2018-pre-fc5-far-cry-absolution",
+          "orderLabel": "2018 (Pré-FC5)",
+          "title": "Far Cry Absolution",
+          "mediaKind": "book",
+          "status": "Transmídia Canônica (Romance oficial sobre a ascensão do culto de Joseph Seed).",
+          "platforms": "Livro Físico / eBook",
+          "emulators": "Não aplicável.",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "2018-pre-fc5-inside-eden-s-gate",
+          "orderLabel": "2018 (Pré-FC5)",
+          "title": "Inside Eden's Gate",
+          "mediaKind": "movie",
+          "status": "Transmídia Canônica (Curta live-action oficial prequela de FC5).",
+          "platforms": "Prime Video / YouTube",
+          "emulators": "Não aplicável.",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "2018-far-cry-5",
+          "orderLabel": "2018",
+          "title": "Far Cry 5",
+          "mediaKind": "game",
+          "status": "Jogo Original (ponto de divergência entre New Dawn e Far Cry 6).",
+          "platforms": "PC, PS4, Xbox One",
+          "emulators": "Port nativo de PC (Steam).",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "2035-far-cry-new-dawn",
+          "orderLabel": "2035",
+          "title": "Far Cry New Dawn",
+          "mediaKind": "game",
+          "status": "Jogo Original (segue o final nuclear de Far Cry 5).",
+          "platforms": "PC, PS4, Xbox One",
+          "emulators": "Port nativo de PC (Steam).",
+          "retroAchievements": "Não aplicável.",
+          "timelineBranch": "Linha Pós-Apocalipse"
+        },
+        {
+          "id": "2021-pre-fc6-far-cry-rite-of-passage",
+          "orderLabel": "2021 (Pré-FC6)",
+          "title": "Far Cry: Rite of Passage",
+          "mediaKind": "comic",
+          "status": "Transmídia Canônica (HQ Dark Horse com Antón Castillo narrando vilões anteriores).",
+          "platforms": "HQ Física / Digital",
+          "emulators": "Não aplicável.",
+          "retroAchievements": "Não aplicável.",
+          "timelineBranch": "Linha Sem Explosão"
+        },
+        {
+          "id": "2021-far-cry-6-dlcs-dos-viloes",
+          "orderLabel": "2021",
+          "title": "Far Cry 6 (+ DLCs dos Vilões)",
+          "mediaKind": "game",
+          "status": "Jogo Original.",
+          "platforms": "PC, PS4, PS5, Xbox One, Xbox Series X|S",
+          "emulators": "Port nativo de PC (Steam / Ubisoft).",
+          "retroAchievements": "Não aplicável.",
+          "timelineBranch": "Linha Sem Explosão"
+        }
+      ]
+    },
+    {
+      "id": "super-mario",
+      "name": "Super Mario & Paper Mario",
+      "summary": "Evolução cronológica da Era da Infância (Yoshi's Island) aos clássicos 2D, 3D, RPGs Mario & Luigi e o universo paralelo canônico dentro do livro de Paper Mario.",
+      "mediaTypes": [
+        "game"
+      ],
+      "entries": [
+        {
+          "id": "ordem-1-super-mario-world-2-yoshi-s-island",
+          "orderLabel": "Ordem 1",
+          "title": "Super Mario World 2: Yoshi's Island",
+          "mediaKind": "game",
+          "status": "Jogo Original (ponto de partida cronológico com Bebê Mario e Bebê Luigi).",
+          "platforms": "SNES, GBA (Advance 3), Switch (Nintendo Classics)",
+          "emulators": "Snes9x (SNES) ou mGBA.",
+          "retroAchievements": "Suportado nativamente no Snes9x, mGBA e via RetroArch.",
+          "timelineBranch": "Universo Principal"
+        },
+        {
+          "id": "ordem-2-donkey-kong-1981-mario-bros-1983",
+          "orderLabel": "Ordem 2",
+          "title": "Donkey Kong (1981) & Mario Bros. (1983)",
+          "mediaKind": "game",
+          "status": "Jogos Originais (Era do Fliperama).",
+          "platforms": "Arcade, NES, Switch (Nintendo Classics)",
+          "emulators": "MAME / Mesen.",
+          "retroAchievements": "Suportado via RetroArch e Mesen.",
+          "timelineBranch": "Universo Principal"
+        },
+        {
+          "id": "ordem-3-super-mario-bros-lost-levels-smb2-smb3-super-mario-world",
+          "orderLabel": "Ordem 3",
+          "title": "Super Mario Bros. / Lost Levels / SMB2 / SMB3 / Super Mario World",
+          "mediaKind": "game",
+          "status": "Jogos Originais (All-Stars no SNES atualiza graficamente os títulos de NES).",
+          "platforms": "NES, SNES, Switch (Nintendo Classics)",
+          "emulators": "Snes9x / Mesen.",
+          "retroAchievements": "Suportado nativamente e via RetroArch.",
+          "timelineBranch": "Universo Principal"
+        },
+        {
+          "id": "ordem-4-super-mario-64",
+          "orderLabel": "Ordem 4",
+          "title": "Super Mario 64",
+          "mediaKind": "game",
+          "status": "Remake (2004): Super Mario 64 DS expande a história adicionando Luigi, Wario e Yoshi.",
+          "platforms": "N64, DS, Switch (3D All-Stars / Nintendo Classics)",
+          "emulators": "Port nativo PC (sm64coopdx) ou melonDS (DS).",
+          "retroAchievements": "N64 e DS suportados via RetroArch / melonDS.",
+          "timelineBranch": "Universo Principal"
+        },
+        {
+          "id": "ordem-5-super-mario-sunshine",
+          "orderLabel": "Ordem 5",
+          "title": "Super Mario Sunshine",
+          "mediaKind": "game",
+          "status": "Jogo Original.",
+          "platforms": "GameCube, Switch (3D All-Stars)",
+          "emulators": "Dolphin (GameCube).",
+          "retroAchievements": "Suportado nativamente no Dolphin e via RetroArch.",
+          "timelineBranch": "Universo Principal"
+        },
+        {
+          "id": "ordem-6-super-mario-galaxy-super-mario-galaxy-2",
+          "orderLabel": "Ordem 6",
+          "title": "Super Mario Galaxy & Super Mario Galaxy 2",
+          "mediaKind": "game",
+          "status": "Jogos Originais (Galaxy 1 culmina no reset universal).",
+          "platforms": "Wii, Switch (3D All-Stars no 1)",
+          "emulators": "Dolphin (Wii).",
+          "retroAchievements": "Suportado nativamente no Dolphin e via RetroArch.",
+          "timelineBranch": "Universo Principal"
+        },
+        {
+          "id": "ordem-7-super-mario-3d-world-bowser-s-fury",
+          "orderLabel": "Ordem 7",
+          "title": "Super Mario 3D World + Bowser's Fury",
+          "mediaKind": "game",
+          "status": "Jogo Original + Expansão Canônica.",
+          "platforms": "Wii U, Switch",
+          "emulators": "Cemu (Wii U) ou Ryujinx (Switch).",
+          "retroAchievements": "Não aplicável.",
+          "timelineBranch": "Universo Principal"
+        },
+        {
+          "id": "ordem-8-super-mario-odyssey",
+          "orderLabel": "Ordem 8",
+          "title": "Super Mario Odyssey",
+          "mediaKind": "game",
+          "status": "Jogo Original.",
+          "platforms": "Switch",
+          "emulators": "Ryujinx (Switch).",
+          "retroAchievements": "Não aplicável.",
+          "timelineBranch": "Universo Principal"
+        },
+        {
+          "id": "ordem-9-super-mario-bros-wonder",
+          "orderLabel": "Ordem 9",
+          "title": "Super Mario Bros. Wonder",
+          "mediaKind": "game",
+          "status": "Jogo Original.",
+          "platforms": "Switch",
+          "emulators": "Ryujinx (Switch).",
+          "retroAchievements": "Não aplicável.",
+          "timelineBranch": "Universo Principal"
+        },
+        {
+          "id": "rpgs-super-mario-rpg-saga-mario-luigi",
+          "orderLabel": "RPGs",
+          "title": "Super Mario RPG + Saga Mario & Luigi",
+          "mediaKind": "game",
+          "status": "Super Mario RPG Remake (2023) substitui o de SNES; Mario & Luigi: Superstar Saga -> Partners in Time -> Bowser's Inside Story -> Dream Team -> Paper Jam -> Brothership.",
+          "platforms": "Switch, 3DS, DS",
+          "emulators": "Ryujinx (Switch) / Azahar (3DS) / melonDS (DS).",
+          "retroAchievements": "Versões de GBA/DS suportadas no mGBA/melonDS e RetroArch.",
+          "timelineBranch": "Linha dos RPGs"
+        },
+        {
+          "id": "livro-magico-paper-mario-the-thousand-year-door-remake-2024-super-paper-mario-sticker-star-paper-jam-color-splash-origami-king",
+          "orderLabel": "Livro Mágico",
+          "title": "Paper Mario -> The Thousand-Year Door (Remake 2024) -> Super Paper Mario -> Sticker Star -> Paper Jam -> Color Splash -> Origami King",
+          "mediaKind": "game",
+          "status": "Universo paralelo canônico dentro do livro mágico (Paper Mario TTYD Remake 2024 substitui o original de 2004 de GameCube).",
+          "platforms": "N64, GameCube, Wii, 3DS, Wii U, Switch",
+          "emulators": "Dolphin / Cemu / Ryujinx / Azahar.",
+          "retroAchievements": "N64 e GameCube suportados via RetroArch / Dolphin.",
+          "timelineBranch": "Universo Paper Mario"
+        }
+      ]
+    },
+    {
+      "id": "alice-american-mcgee",
+      "name": "Alice (American McGee)",
+      "summary": "Da origem literária de Lewis Carroll ao Diário de Wilson, o roteiro canônico de Alice: Asylum, os dois jogos clássicos e as animações oficiais Otherlands.",
+      "mediaTypes": [
+        "anime",
+        "book",
+        "game"
+      ],
+      "entries": [
+        {
+          "id": "1862-alice-no-pais-das-maravilhas-atraves-do-espelho",
+          "orderLabel": "~1862",
+          "title": "Alice no País das Maravilhas & Através do Espelho",
+          "mediaKind": "book",
+          "status": "Transmídia Canônica (livros originais de Lewis Carroll considerados o passado oficial desta versão).",
+          "platforms": "Livros (Domínio Público)",
+          "emulators": "Não aplicável.",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "1864-1874-wilson-s-casebook-o-diario-de-wilson",
+          "orderLabel": "1864-1874",
+          "title": "Wilson's Casebook (O Diário de Wilson)",
+          "mediaKind": "book",
+          "status": "Transmídia Essencial (Livreto oficial com os relatórios médicos do asilo).",
+          "platforms": "PDF / Livreto do jogo",
+          "emulators": "Não aplicável.",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "1864-1874-alice-asylum-design-bible",
+          "orderLabel": "1864-1874",
+          "title": "Alice: Asylum Design Bible",
+          "mediaKind": "book",
+          "status": "Cânone do Autor (Bíblia de design oficial liberada por American McGee narrando os anos de coma).",
+          "platforms": "PDF Oficial",
+          "emulators": "Não aplicável.",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "1874-american-mcgee-s-alice",
+          "orderLabel": "1874",
+          "title": "American McGee's Alice",
+          "mediaKind": "game",
+          "status": "Jogo Original.",
+          "platforms": "PC, PS3/Xbox 360 (via DLC de Madness Returns)",
+          "emulators": "Port nativo de PC.",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "1875-alice-madness-returns",
+          "orderLabel": "1875",
+          "title": "Alice: Madness Returns",
+          "mediaKind": "game",
+          "status": "Jogo Original.",
+          "platforms": "PC, PS3, Xbox 360",
+          "emulators": "Port nativo de PC (Steam / EA).",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "1876-alice-otherlands",
+          "orderLabel": "1876+",
+          "title": "Alice: Otherlands",
+          "mediaKind": "anime",
+          "status": "Transmídia Canônica (Curtas animados oficiais que concluem a saga).",
+          "platforms": "YouTube (Canal American McGee)",
+          "emulators": "Não aplicável.",
+          "retroAchievements": "Não aplicável."
+        }
+      ]
+    },
+    {
+      "id": "zone-of-the-enders",
+      "name": "Zone of the Enders",
+      "summary": "Saga produzida por Hideo Kojima (dirigida por Noriaki Okamura e Shuyo Murata), unindo o OVA 2167 Idolo, a série Dolores, i e os jogos.",
+      "mediaTypes": [
+        "anime",
+        "game"
+      ],
+      "entries": [
+        {
+          "id": "2167-zone-of-the-enders-2167-idolo",
+          "orderLabel": "2167",
+          "title": "Zone of the Enders: 2167 Idolo",
+          "mediaKind": "anime",
+          "status": "Transmídia Essencial (OVA de 55 min sobre a origem dos Orbital Frames e dos vilões).",
+          "platforms": "DVD / Streaming",
+          "emulators": "Não aplicável.",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "2172-parte-1-zone-of-the-enders-dolores-i-eps-1-a-12",
+          "orderLabel": "2172 (Parte 1)",
+          "title": "Zone of the Enders: Dolores, i (Eps. 1 a 12)",
+          "mediaKind": "anime",
+          "status": "Transmídia Canônica (Série de TV de 26 episódios).",
+          "platforms": "DVD / Streaming",
+          "emulators": "Não aplicável.",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "2172-zone-of-the-enders",
+          "orderLabel": "2172",
+          "title": "Zone of the Enders",
+          "mediaKind": "game",
+          "status": "Jogo Original (Dir.: Noriaki Okamura; Prod.: Hideo Kojima).",
+          "platforms": "PS2, PS3, Xbox 360 (HD Collection)",
+          "emulators": "PCSX2 (PS2) ou RPCS3 (PS3).",
+          "retroAchievements": "PS2 suportado nativamente no PCSX2 e via RetroArch."
+        },
+        {
+          "id": "2172-parte-2-zone-of-the-enders-dolores-i-eps-13-a-26",
+          "orderLabel": "2172 (Parte 2)",
+          "title": "Zone of the Enders: Dolores, i (Eps. 13 a 26)",
+          "mediaKind": "anime",
+          "status": "Transmídia Canônica (conclusão pós-jogo 1).",
+          "platforms": "DVD / Streaming",
+          "emulators": "Não aplicável.",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "2173-zone-of-the-enders-the-fist-of-mars",
+          "orderLabel": "2173",
+          "title": "Zone of the Enders: The Fist of Mars",
+          "mediaKind": "game",
+          "status": "Jogo Original Canônico (RPG tático 2D).",
+          "platforms": "GBA",
+          "emulators": "mGBA.",
+          "retroAchievements": "Suportado nativamente no mGBA e via RetroArch."
+        },
+        {
+          "id": "2174-zone-of-the-enders-the-2nd-runner-mars",
+          "orderLabel": "2174",
+          "title": "Zone of the Enders: The 2nd Runner (MARS)",
+          "mediaKind": "game",
+          "status": "Remaster (2018): The 2nd Runner MARS (4K/VR) substitui visualmente o original de 2003 (Dir.: Shuyo Murata).",
+          "platforms": "PC, PS4, PS2, PS3, Xbox 360",
+          "emulators": "Port nativo de PC (Steam). Clássico: PCSX2.",
+          "retroAchievements": "PS2 suportado nativamente no PCSX2 e via RetroArch."
+        }
+      ]
+    },
+    {
+      "id": "ninja-gaiden",
+      "name": "Ninja Gaiden / Nioh / Dead or Alive",
+      "summary": "Universo compartilhado da Team Ninja unindo Nioh (ancestral Jin Hayabusa), a trilogia moderna 3D de Ryu Hayabusa, Dead or Alive e a trilogia clássica de NES (com OVA de 1991).",
+      "mediaTypes": [
+        "anime",
+        "game"
+      ],
+      "entries": [
+        {
+          "id": "ano-1600-nioh-nioh-2",
+          "orderLabel": "Ano 1600",
+          "title": "Nioh & Nioh 2",
+          "mediaKind": "game",
+          "status": "Jogos Originais (Jin Hayabusa confirma o mesmo universo).",
+          "platforms": "PC, PS4, PS5",
+          "emulators": "Port nativo de PC (Steam).",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "era-moderna-1-ninja-gaiden-black-sigma",
+          "orderLabel": "Era Moderna 1",
+          "title": "Ninja Gaiden / Black / Sigma",
+          "mediaKind": "game",
+          "status": "Jogo Original (Master Collection inclui Sigma; Black é a edição definitiva do Xbox).",
+          "platforms": "Xbox, PS3, PS Vita, PC, PS4, Xbox One, Switch (Master Collection)",
+          "emulators": "Port nativo de PC (Steam) ou xemu (Black).",
+          "retroAchievements": "Não aplicável ao PC."
+        },
+        {
+          "id": "era-moderna-2-ninja-gaiden-dragon-sword",
+          "orderLabel": "Era Moderna 2",
+          "title": "Ninja Gaiden: Dragon Sword",
+          "mediaKind": "game",
+          "status": "Jogo Original 100% Canônico (6 meses após o 1º).",
+          "platforms": "Nintendo DS",
+          "emulators": "melonDS.",
+          "retroAchievements": "Suportado nativamente no melonDS e via RetroArch."
+        },
+        {
+          "id": "era-moderna-3-ninja-gaiden-ii-sigma-2-dead-or-alive-1-4",
+          "orderLabel": "Era Moderna 3",
+          "title": "Ninja Gaiden II / Sigma 2 (+ Dead or Alive 1-4)",
+          "mediaKind": "game",
+          "status": "Jogo Original (Ninja Gaiden 2 Black em 2025 moderniza o clássico em UE5).",
+          "platforms": "PC, PS5, Xbox Series X|S, Xbox 360, PS3, Switch",
+          "emulators": "Port nativo de PC (Steam).",
+          "retroAchievements": "Não aplicável ao PC."
+        },
+        {
+          "id": "era-moderna-4-ninja-gaiden-3-razor-s-edge-dead-or-alive-5-6",
+          "orderLabel": "Era Moderna 4",
+          "title": "Ninja Gaiden 3: Razor's Edge (+ Dead or Alive 5-6)",
+          "mediaKind": "game",
+          "status": "Edição Definitiva (substitui o Ninja Gaiden 3 original incompleto).",
+          "platforms": "PC, PS3, PS4, Xbox 360, Xbox One, Wii U, Switch",
+          "emulators": "Port nativo de PC (Steam).",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "era-classica-ninja-gaiden-ova-1991-trilogia-nes-i-ii-e-iii",
+          "orderLabel": "Era Clássica",
+          "title": "Ninja Gaiden (OVA 1991) + Trilogia NES (I, II e III)",
+          "mediaKind": "anime",
+          "status": "Anime OVA + Jogos Clássicos de 8 bits.",
+          "platforms": "NES, Switch (Nintendo Classics)",
+          "emulators": "Mesen (NES).",
+          "retroAchievements": "Suportado nativamente no Mesen e via RetroArch."
+        }
+      ]
+    },
+    {
+      "id": "armored-core",
+      "name": "Armored Core",
+      "summary": "Todas as 6 continuidades oficiais da FromSoftware, do PS1 ao Armored Core VI: Fires of Rubicon, com suporte a emuladores e RetroAchievements.",
+      "mediaTypes": [
+        "game"
+      ],
+      "entries": [
+        {
+          "id": "ordem-1-armored-core-project-phantasma",
+          "orderLabel": "Ordem 1",
+          "title": "Armored Core: Project Phantasma",
+          "mediaKind": "game",
+          "status": "Expansão Standalone Canônica (prequela do 1º jogo).",
+          "platforms": "PS1, PS4, PS5",
+          "emulators": "DuckStation (PS1).",
+          "retroAchievements": "Suportado nativamente no DuckStation e via RetroArch.",
+          "timelineBranch": "Continuidade 1-2"
+        },
+        {
+          "id": "ordem-2-armored-core-1997",
+          "orderLabel": "Ordem 2",
+          "title": "Armored Core (1997)",
+          "mediaKind": "game",
+          "status": "Jogo Original.",
+          "platforms": "PS1, PS4, PS5",
+          "emulators": "DuckStation (PS1).",
+          "retroAchievements": "Suportado nativamente no DuckStation e via RetroArch.",
+          "timelineBranch": "Continuidade 1-2"
+        },
+        {
+          "id": "ordem-3-armored-core-master-of-arena",
+          "orderLabel": "Ordem 3",
+          "title": "Armored Core: Master of Arena",
+          "mediaKind": "game",
+          "status": "Expansão Standalone Canônica.",
+          "platforms": "PS1, PS4, PS5",
+          "emulators": "DuckStation (PS1).",
+          "retroAchievements": "Suportado nativamente no DuckStation e via RetroArch.",
+          "timelineBranch": "Continuidade 1-2"
+        },
+        {
+          "id": "ordem-4-armored-core-2-another-age",
+          "orderLabel": "Ordem 4",
+          "title": "Armored Core 2 & Another Age",
+          "mediaKind": "game",
+          "status": "Jogo Original + Expansão Canônica.",
+          "platforms": "PS2",
+          "emulators": "PCSX2 (PS2).",
+          "retroAchievements": "Suportado nativamente no PCSX2 e via RetroArch.",
+          "timelineBranch": "Continuidade 1-2"
+        },
+        {
+          "id": "ordem-5-armored-core-3-silent-line-nexus-last-raven",
+          "orderLabel": "Ordem 5",
+          "title": "Armored Core 3 -> Silent Line -> Nexus -> Last Raven",
+          "mediaKind": "game",
+          "status": "Reboot de continuidade (com ports Portable no PSP).",
+          "platforms": "PS2, PSP",
+          "emulators": "PCSX2 (PS2) ou PPSSPP (PSP).",
+          "retroAchievements": "Suportados nativamente no PCSX2, PPSSPP e via RetroArch.",
+          "timelineBranch": "Continuidade 3"
+        },
+        {
+          "id": "ordem-6-armored-core-4-for-answer-v-verdict-day",
+          "orderLabel": "Ordem 6",
+          "title": "Armored Core 4 -> For Answer -> V -> Verdict Day",
+          "mediaKind": "game",
+          "status": "Reboot de continuidade (era PS3/Xbox 360).",
+          "platforms": "PS3, Xbox 360",
+          "emulators": "RPCS3 (PS3) ou Xenia Canary (Xbox 360).",
+          "retroAchievements": "Sem suporte atual.",
+          "timelineBranch": "Continuidade 4-5"
+        },
+        {
+          "id": "ordem-7-armored-core-vi-fires-of-rubicon",
+          "orderLabel": "Ordem 7",
+          "title": "Armored Core VI: Fires of Rubicon",
+          "mediaKind": "game",
+          "status": "Jogo Original (novo reboot completo).",
+          "platforms": "PC, PS4, PS5, Xbox One, Xbox Series X|S",
+          "emulators": "Port nativo de PC (Steam).",
+          "retroAchievements": "Não aplicável.",
+          "timelineBranch": "Continuidade 6"
+        }
+      ]
+    },
+    {
+      "id": "donkey-kong",
+      "name": "Donkey Kong",
+      "summary": "Da era Arcade (Cranky Kong) à trilogia Country de SNES, DK64, Returns HD e Tropical Freeze.",
+      "mediaTypes": [
+        "game"
+      ],
+      "entries": [
+        {
+          "id": "ordem-1-donkey-kong-arcade-donkey-kong-1994-gb",
+          "orderLabel": "Ordem 1",
+          "title": "Donkey Kong (Arcade) + Donkey Kong (1994 GB)",
+          "mediaKind": "game",
+          "status": "Jogo Original + Expansão Canônica de Game Boy.",
+          "platforms": "Arcade, NES, GB, Switch (NSO)",
+          "emulators": "MAME / Mesen / mGBA.",
+          "retroAchievements": "Suportado nativamente e via RetroArch."
+        },
+        {
+          "id": "ordem-2-donkey-kong-jr-donkey-kong-3",
+          "orderLabel": "Ordem 2",
+          "title": "Donkey Kong Jr. & Donkey Kong 3",
+          "mediaKind": "game",
+          "status": "Jogos Originais.",
+          "platforms": "Arcade, NES, Switch (NSO)",
+          "emulators": "MAME / Mesen.",
+          "retroAchievements": "Suportado nativamente e via RetroArch."
+        },
+        {
+          "id": "ordem-3-donkey-kong-country-1-2-e-3",
+          "orderLabel": "Ordem 3",
+          "title": "Donkey Kong Country 1, 2 e 3",
+          "mediaKind": "game",
+          "status": "Trilogia Original (SNES).",
+          "platforms": "SNES, GBA, Switch (NSO)",
+          "emulators": "Snes9x / bsnes.",
+          "retroAchievements": "Suportado nativamente no Snes9x e via RetroArch."
+        },
+        {
+          "id": "ordem-4-diddy-kong-racing-donkey-kong-64",
+          "orderLabel": "Ordem 4",
+          "title": "Diddy Kong Racing & Donkey Kong 64",
+          "mediaKind": "game",
+          "status": "Spin-off Canônico + Jogo Original 3D.",
+          "platforms": "Nintendo 64",
+          "emulators": "simple64 / RMG (N64).",
+          "retroAchievements": "Suportado via núcleos de N64 do RetroArch."
+        },
+        {
+          "id": "ordem-5-donkey-kong-jungle-beat",
+          "orderLabel": "Ordem 5",
+          "title": "Donkey Kong Jungle Beat",
+          "mediaKind": "game",
+          "status": "Jogo Original.",
+          "platforms": "GameCube, Wii",
+          "emulators": "Dolphin.",
+          "retroAchievements": "Suportado nativamente no Dolphin e via RetroArch."
+        },
+        {
+          "id": "ordem-6-donkey-kong-country-returns-hd",
+          "orderLabel": "Ordem 6",
+          "title": "Donkey Kong Country Returns HD",
+          "mediaKind": "game",
+          "status": "Remaster (2025). Substitui o original Donkey Kong Country Returns (2010) de Wii/3DS.",
+          "platforms": "Switch, Wii, 3DS",
+          "emulators": "Ryujinx (Switch) ou Dolphin (Wii).",
+          "retroAchievements": "Original de Wii suportado no Dolphin e via RetroArch."
+        },
+        {
+          "id": "ordem-7-donkey-kong-country-tropical-freeze",
+          "orderLabel": "Ordem 7",
+          "title": "Donkey Kong Country: Tropical Freeze",
+          "mediaKind": "game",
+          "status": "Jogo Original.",
+          "platforms": "Wii U, Switch",
+          "emulators": "Cemu (Wii U) ou Ryujinx (Switch).",
+          "retroAchievements": "Sem suporte atual."
+        },
+        {
+          "id": "ordem-8-mario-vs-donkey-kong",
+          "orderLabel": "Ordem 8",
+          "title": "Mario vs. Donkey Kong",
+          "mediaKind": "game",
+          "status": "Remake (2024). Substitui o original de GBA (2004).",
+          "platforms": "Switch, GBA",
+          "emulators": "Ryujinx (Switch) ou mGBA (original).",
+          "retroAchievements": "Original GBA suportado no mGBA e via RetroArch."
+        }
+      ]
+    },
+    {
+      "id": "kirby",
+      "name": "Kirby",
+      "summary": "Linha principal de Kirby com os Remakes oficiais substituindo os originais por adicionarem epílogos e campanhas essenciais à lore cósmica.",
+      "mediaTypes": [
+        "game"
+      ],
+      "entries": [
+        {
+          "id": "ordem-1-kirby-s-dream-land",
+          "orderLabel": "Ordem 1",
+          "title": "Kirby's Dream Land",
+          "mediaKind": "game",
+          "status": "Jogo Original.",
+          "platforms": "Game Boy, Switch (NSO)",
+          "emulators": "mGBA / SameBoy.",
+          "retroAchievements": "Suportado nativamente no mGBA e via RetroArch."
+        },
+        {
+          "id": "ordem-2-kirby-nightmare-in-dream-land",
+          "orderLabel": "Ordem 2",
+          "title": "Kirby: Nightmare in Dream Land",
+          "mediaKind": "game",
+          "status": "Remake (2002). Substitui o original Kirby's Adventure (1993) de NES.",
+          "platforms": "GBA, Switch (NSO)",
+          "emulators": "mGBA.",
+          "retroAchievements": "Suportado nativamente no mGBA e via RetroArch."
+        },
+        {
+          "id": "ordem-3-kirby-s-dream-land-2",
+          "orderLabel": "Ordem 3",
+          "title": "Kirby's Dream Land 2",
+          "mediaKind": "game",
+          "status": "Jogo Original.",
+          "platforms": "Game Boy, Switch (NSO)",
+          "emulators": "mGBA / SameBoy.",
+          "retroAchievements": "Suportado nativamente no mGBA e via RetroArch."
+        },
+        {
+          "id": "ordem-4-kirby-super-star-ultra",
+          "orderLabel": "Ordem 4",
+          "title": "Kirby Super Star Ultra",
+          "mediaKind": "game",
+          "status": "Remake (2008). Substitui o original Kirby Super Star (1996) de SNES.",
+          "platforms": "Nintendo DS",
+          "emulators": "melonDS.",
+          "retroAchievements": "Suportado nativamente no melonDS e via RetroArch."
+        },
+        {
+          "id": "ordem-5-kirby-s-dream-land-3-kirby-64-the-crystal-shards",
+          "orderLabel": "Ordem 5",
+          "title": "Kirby's Dream Land 3 & Kirby 64: The Crystal Shards",
+          "mediaKind": "game",
+          "status": "Jogos Originais (trilogia Dark Matter).",
+          "platforms": "SNES, N64, Switch (NSO)",
+          "emulators": "Snes9x (SNES) / simple64 (N64).",
+          "retroAchievements": "Suportado via Snes9x e núcleos N64 do RetroArch."
+        },
+        {
+          "id": "ordem-6-kirby-the-amazing-mirror-squeak-squad",
+          "orderLabel": "Ordem 6",
+          "title": "Kirby & The Amazing Mirror -> Squeak Squad",
+          "mediaKind": "game",
+          "status": "Jogos Originais.",
+          "platforms": "GBA, DS, Switch (NSO)",
+          "emulators": "mGBA / melonDS.",
+          "retroAchievements": "Suportado nativamente e via RetroArch."
+        },
+        {
+          "id": "ordem-7-kirby-s-return-to-dream-land-deluxe",
+          "orderLabel": "Ordem 7",
+          "title": "Kirby's Return to Dream Land Deluxe",
+          "mediaKind": "game",
+          "status": "Remake (2023). Substitui o original de Wii (2011) adicionando o epílogo canônico de Magolor.",
+          "platforms": "Switch (Wii original)",
+          "emulators": "Ryujinx (Switch) ou Dolphin (Wii).",
+          "retroAchievements": "Original Wii suportado no Dolphin e via RetroArch."
+        },
+        {
+          "id": "ordem-8-kirby-triple-deluxe-planet-robobot",
+          "orderLabel": "Ordem 8",
+          "title": "Kirby: Triple Deluxe -> Planet Robobot",
+          "mediaKind": "game",
+          "status": "Jogos Originais.",
+          "platforms": "3DS",
+          "emulators": "Azahar / Citra (3DS).",
+          "retroAchievements": "Sem suporte atual."
+        },
+        {
+          "id": "ordem-9-kirby-star-allies-kirby-and-the-forgotten-land",
+          "orderLabel": "Ordem 9",
+          "title": "Kirby Star Allies -> Kirby and the Forgotten Land",
+          "mediaKind": "game",
+          "status": "Jogos Originais.",
+          "platforms": "Switch",
+          "emulators": "Ryujinx (Switch).",
+          "retroAchievements": "Não aplicável."
+        }
+      ]
+    },
+    {
+      "id": "killzone-ratchet-sly",
+      "name": "Clássicos PlayStation (Killzone, Ratchet & Clank, Sly Cooper)",
+      "summary": "Três grandes sagas da Sony em ordem cronológica com suas mídias extras canônicas (livro Killzone: Ascendancy, HQs de Ratchet & Clank e Sly Cooper, e curta Timing is Everything).",
+      "mediaTypes": [
+        "comic",
+        "game",
+        "movie"
+      ],
+      "entries": [
+        {
+          "id": "2357-2360-killzone-1-liberation-mercenary-killzone-2-killzone-3-livro-ascendancy-shadow-fall-2390",
+          "orderLabel": "2357-2360",
+          "title": "Killzone 1 -> Liberation -> Mercenary -> Killzone 2 -> Killzone 3 (+ Livro Ascendancy) -> Shadow Fall (2390)",
+          "mediaKind": "game",
+          "status": "Saga Killzone Canônica + Novelização Killzone: Ascendancy.",
+          "platforms": "PS2, PSP, PS Vita, PS3, PS4",
+          "emulators": "PCSX2, PPSSPP, Vita3K, RPCS3.",
+          "retroAchievements": "PS2 e PSP suportados nativamente e via RetroArch.",
+          "timelineBranch": "Killzone"
+        },
+        {
+          "id": "2002-2009-ratchet-clank-2002-going-commando-up-your-arsenal-deadlocked-size-matters-tools-of-destruction-quest-for-booty-a-crack-in-time",
+          "orderLabel": "2002-2009",
+          "title": "Ratchet & Clank (2002) -> Going Commando -> Up Your Arsenal -> Deadlocked -> Size Matters -> Tools of Destruction -> Quest for Booty -> A Crack in Time",
+          "mediaKind": "game",
+          "status": "Linha Principal Original + Saga Future (o jogo/filme de 2016 é universo alternativo).",
+          "platforms": "PS2, PSP, PS3, PS Vita",
+          "emulators": "PCSX2, PPSSPP, RPCS3.",
+          "retroAchievements": "PS2 e PSP suportados nativamente e via RetroArch.",
+          "timelineBranch": "Ratchet & Clank"
+        },
+        {
+          "id": "2010-hq-ratchet-clank-dc-comics",
+          "orderLabel": "2010",
+          "title": "HQ: Ratchet & Clank (DC Comics)",
+          "mediaKind": "comic",
+          "status": "Transmídia Canônica (6 edições pós-A Crack in Time).",
+          "platforms": "HQ Física / Digital",
+          "emulators": "Não aplicável.",
+          "retroAchievements": "Não aplicável.",
+          "timelineBranch": "Ratchet & Clank"
+        },
+        {
+          "id": "2011-2021-all-4-one-full-frontal-assault-into-the-nexus-ratchet-clank-rift-apart",
+          "orderLabel": "2011-2021",
+          "title": "All 4 One -> Full Frontal Assault -> Into the Nexus -> Ratchet & Clank: Rift Apart",
+          "mediaKind": "game",
+          "status": "Continuação canônica até o PS5/PC.",
+          "platforms": "PS3, PS5, PC",
+          "emulators": "Port nativo de PC (Rift Apart no Steam) / RPCS3 (PS3).",
+          "retroAchievements": "Não aplicável.",
+          "timelineBranch": "Ratchet & Clank"
+        },
+        {
+          "id": "2002-2005-sly-cooper-1-hq-adventures-of-sly-cooper-1-2-sly-2-sly-3",
+          "orderLabel": "2002-2005",
+          "title": "Sly Cooper 1 -> HQ Adventures of Sly Cooper (#1 & #2) -> Sly 2 -> Sly 3",
+          "mediaKind": "game",
+          "status": "Trilogia Original + HQs promocionais canônicas entre Sly 1 e 2.",
+          "platforms": "PS2, PS3 (The Sly Collection), PS Vita",
+          "emulators": "PCSX2 (PS2) ou RPCS3 (PS3).",
+          "retroAchievements": "PS2 suportado nativamente no PCSX2 e via RetroArch.",
+          "timelineBranch": "Sly Cooper"
+        },
+        {
+          "id": "2013-curta-animado-timing-is-everything-sly-cooper-thieves-in-time-sly-4",
+          "orderLabel": "2013",
+          "title": "Curta Animado: Timing is Everything -> Sly Cooper: Thieves in Time (Sly 4)",
+          "mediaKind": "movie",
+          "status": "Transmídia Canônica (Prólogo animado) + Jogo Original.",
+          "platforms": "YouTube + PS3 / PS Vita",
+          "emulators": "RPCS3 (PS3) / Vita3K.",
+          "retroAchievements": "Sem suporte atual.",
+          "timelineBranch": "Sly Cooper"
+        }
+      ]
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Calendar, Trophy, X } from 'lucide-react';
+import { Calendar, Clock, Trophy, X } from 'lucide-react';
 import { FeedbackModal } from './components/FeedbackModal';
 import { FilterBar } from './components/FilterBar';
 import { GameCard } from './components/GameCard';
@@ -10,6 +10,7 @@ import { RandomRouletteModal } from './components/RandomRouletteModal';
 import { ReleasesView, type ReleasesData } from './components/ReleasesView';
 import { ShareCardModal } from './components/ShareCardModal';
 import { SyncModal } from './components/SyncModal';
+import { TimelinesView, type TimelinesData } from './components/TimelinesView';
 import { readSyncPayloadFromHash } from './lib/bookmarklet';
 import { getTranslations, type Language } from './lib/i18n';
 import { matchExternalTitles, normalizeTitle } from './lib/matching';
@@ -79,8 +80,17 @@ export function App() {
   const [viewMode, setViewMode] = useState<'list' | 'grid'>(() => {
     return (localStorage.getItem('mustplay_view_mode') as 'list' | 'grid') || 'list';
   });
-  const [activeSection, setActiveSection] = useState<'ranking' | 'releases'>('ranking');
+  const [activeSection, setActiveSection] = useState<'ranking' | 'releases' | 'timelines'>('ranking');
   const [releasesData, setReleasesData] = useState<ReleasesData | null>(null);
+  const [timelinesData, setTimelinesData] = useState<TimelinesData | null>(null);
+  const [timelineDoneIds, setTimelineDoneIds] = useState<string[]>(() => {
+    try {
+      const raw = localStorage.getItem('mustplay_timeline_done_v1');
+      return raw ? (JSON.parse(raw) as string[]) : [];
+    } catch {
+      return [];
+    }
+  });
   const [watchlist, setWatchlist] = useState<string[]>(() => {
     try {
       const raw = localStorage.getItem('mustplay_watchlist_v1');
@@ -120,6 +130,14 @@ export function App() {
     }
   }, [completedReleaseIds]);
 
+  useEffect(() => {
+    try {
+      localStorage.setItem('mustplay_timeline_done_v1', JSON.stringify(timelineDoneIds));
+    } catch {
+      // Ignore storage errors
+    }
+  }, [timelineDoneIds]);
+
   const completedTitleKeys = useMemo(() => {
     const keys = new Set<string>();
     if (!catalog) return keys;
@@ -142,6 +160,21 @@ export function App() {
       })
       .catch(() => {
         // Optional radar data
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+    fetch(`/data/timelines.json?v=${Date.now()}`, { cache: 'no-store' })
+      .then((r) => (r.ok ? (r.json() as Promise<TimelinesData>) : null))
+      .then((data) => {
+        if (active && data) setTimelinesData(data);
+      })
+      .catch(() => {
+        // Optional timelines data
       });
     return () => {
       active = false;
@@ -450,9 +483,30 @@ export function App() {
           {lang === 'en' ? 'Big Releases' : 'Grandes Lançamentos'}
           {watchlist.length > 0 && <span className="nav-count-pill">{watchlist.length}</span>}
         </button>
+        <button
+          type="button"
+          className={`main-nav-tab ${activeSection === 'timelines' ? 'active' : ''}`}
+          onClick={() => setActiveSection('timelines')}
+        >
+          <Clock size={16} />
+          {lang === 'en' ? 'Chronological Order' : 'Ordem Cronológica'}
+          {timelinesData && <span className="nav-count-pill">{timelinesData.meta.totalFranchises}</span>}
+        </button>
       </nav>
 
-      {activeSection === 'releases' ? (
+      {activeSection === 'timelines' ? (
+        <TimelinesView
+          data={timelinesData}
+          lang={lang}
+          completedTitleKeys={completedTitleKeys}
+          doneEntryIds={timelineDoneIds}
+          onToggleEntryDone={(compositeKey) =>
+            setTimelineDoneIds((prev) =>
+              prev.includes(compositeKey) ? prev.filter((x) => x !== compositeKey) : [...prev, compositeKey],
+            )
+          }
+        />
+      ) : activeSection === 'releases' ? (
         <ReleasesView
           data={releasesData}
           lang={lang}
