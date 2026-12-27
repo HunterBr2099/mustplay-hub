@@ -9,6 +9,7 @@ import {
   Gamepad2,
   GitBranch,
   Layers,
+  Play,
   Sparkles,
   Trophy,
   Tv,
@@ -38,6 +39,8 @@ export interface TimelineEntry {
   retroAchievements: string;
   timelineBranch?: string;
   note?: string;
+  coverUrl?: string;
+  trailerUrl?: string;
 }
 
 export interface TimelineFranchise {
@@ -87,23 +90,56 @@ function matchesMediaGroup(kind: TimelineMediaKind, group: MediaGroupFilter): bo
   return kind === 'book' || kind === 'comic' || kind === 'manga' || kind === 'other';
 }
 
-function getMediaIcon(kind: TimelineMediaKind) {
+function getMediaIcon(kind: TimelineMediaKind, size = 12) {
   switch (kind) {
     case 'game':
     case 'dlc':
-      return <Gamepad2 size={12} />;
+      return <Gamepad2 size={size} />;
     case 'movie':
-      return <Clapperboard size={12} />;
+      return <Clapperboard size={size} />;
     case 'series':
     case 'anime':
-      return <Tv size={12} />;
+      return <Tv size={size} />;
     case 'book':
     case 'comic':
     case 'manga':
-      return <BookOpen size={12} />;
+      return <BookOpen size={size} />;
     default:
-      return <Sparkles size={12} />;
+      return <Sparkles size={size} />;
   }
+}
+
+function TimelineCover({ entry }: { entry: TimelineEntry }) {
+  const [failed, setFailed] = useState(false);
+
+  if (!entry.coverUrl || failed) {
+    return (
+      <div className="timeline-cover-frame timeline-cover-fallback" aria-hidden="true">
+        {getMediaIcon(entry.mediaKind, 28)}
+      </div>
+    );
+  }
+
+  return (
+    <div className="timeline-cover-frame">
+      <img
+        className="cover-backdrop"
+        aria-hidden="true"
+        loading="lazy"
+        referrerPolicy="no-referrer"
+        src={entry.coverUrl}
+        alt=""
+      />
+      <img
+        className="edition-cover"
+        loading="lazy"
+        referrerPolicy="no-referrer"
+        src={entry.coverUrl}
+        alt={entry.title}
+        onError={() => setFailed(true)}
+      />
+    </div>
+  );
 }
 
 export function TimelinesView({
@@ -371,79 +407,98 @@ export function TimelinesView({
                   </div>
 
                   <article className="timeline-card">
-                    <div className="timeline-card-head">
-                      <div className="timeline-card-title-group">
-                        <div className="timeline-badges-row">
-                          <span className="timeline-era-pill">{entry.orderLabel}</span>
-                          <span className={`media-pill media-${entry.mediaKind}`}>
-                            {getMediaIcon(entry.mediaKind)}
-                            {mediaLabel}
-                          </span>
-                          {entry.timelineBranch && (
-                            <span className="timeline-branch-pill">
-                              <GitBranch size={11} />
-                              {entry.timelineBranch}
-                            </span>
-                          )}
+                    <div className="timeline-card-layout">
+                      <TimelineCover entry={entry} />
+
+                      <div className="timeline-card-content">
+                        <div className="timeline-card-head">
+                          <div className="timeline-card-title-group">
+                            <div className="timeline-badges-row">
+                              <span className="timeline-era-pill">{entry.orderLabel}</span>
+                              <span className={`media-pill media-${entry.mediaKind}`}>
+                                {getMediaIcon(entry.mediaKind)}
+                                {mediaLabel}
+                              </span>
+                              {entry.timelineBranch && (
+                                <span className="timeline-branch-pill">
+                                  <GitBranch size={11} />
+                                  {entry.timelineBranch}
+                                </span>
+                              )}
+                            </div>
+                            <h3 className="timeline-entry-title">{entry.title}</h3>
+                          </div>
+
+                          <div className="timeline-card-actions">
+                            {entry.trailerUrl && (
+                              <a
+                                href={entry.trailerUrl}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="quick-link-pill kind-emulator"
+                              >
+                                <Play size={11} />
+                                {isEn ? 'Trailer' : 'Ver trailer'}
+                              </a>
+                            )}
+                            <button
+                              type="button"
+                              className={`btn btn-sm ${done ? 'btn-success-active' : ''}`}
+                              onClick={() => onToggleEntryDone(compositeKey)}
+                              title={
+                                autoMatched && !manuallyDone
+                                  ? isEn
+                                    ? 'Detected automatically from your synced backlog'
+                                    : 'Detectado automaticamente pelo seu backlog sincronizado'
+                                  : isEn
+                                    ? 'Toggle completed'
+                                    : 'Marcar ou desmarcar como concluído'
+                              }
+                            >
+                              <Check size={14} />
+                              {done
+                                ? autoMatched && !manuallyDone
+                                  ? isEn
+                                    ? 'Beaten (Sync)'
+                                    : 'Zerado (Sync)'
+                                  : isEn
+                                    ? 'Completed'
+                                    : 'Concluído'
+                                : isEn
+                                  ? 'Mark done'
+                                  : 'Marcar concluído'}
+                            </button>
+                          </div>
                         </div>
-                        <h3 className="timeline-entry-title">{entry.title}</h3>
+
+                        <dl className="timeline-meta-dl">
+                          <dt>Status</dt>
+                          <dd>{entry.status}</dd>
+
+                          <dt>
+                            <Layers size={12} /> {isEn ? 'Official Platforms' : 'Plataformas Oficiais'}
+                          </dt>
+                          <dd>{entry.platforms}</dd>
+
+                          <dt>
+                            <Cpu size={12} /> {isEn ? 'Emulators / PC Ports' : 'Emuladores / Ports PC'}
+                          </dt>
+                          <dd>{entry.emulators}</dd>
+
+                          <dt>
+                            <Trophy size={12} /> RetroAchievements
+                          </dt>
+                          <dd>{entry.retroAchievements}</dd>
+
+                          {entry.note && (
+                            <>
+                              <dt>{isEn ? 'Note' : 'Nota'}</dt>
+                              <dd>{entry.note}</dd>
+                            </>
+                          )}
+                        </dl>
                       </div>
-
-                      <button
-                        type="button"
-                        className={`btn btn-sm ${done ? 'btn-success-active' : ''}`}
-                        onClick={() => onToggleEntryDone(compositeKey)}
-                        title={
-                          autoMatched && !manuallyDone
-                            ? isEn
-                              ? 'Detected automatically from your synced backlog'
-                              : 'Detectado automaticamente pelo seu backlog sincronizado'
-                            : isEn
-                              ? 'Toggle completed'
-                              : 'Marcar ou desmarcar como concluído'
-                        }
-                      >
-                        <Check size={14} />
-                        {done
-                          ? autoMatched && !manuallyDone
-                            ? isEn
-                              ? 'Beaten (Sync)'
-                              : 'Zerado (Sync)'
-                            : isEn
-                              ? 'Completed'
-                              : 'Concluído'
-                          : isEn
-                            ? 'Mark done'
-                            : 'Marcar concluído'}
-                      </button>
                     </div>
-
-                    <dl className="timeline-meta-dl">
-                      <dt>Status</dt>
-                      <dd>{entry.status}</dd>
-
-                      <dt>
-                        <Layers size={12} /> {isEn ? 'Official Platforms' : 'Plataformas Oficiais'}
-                      </dt>
-                      <dd>{entry.platforms}</dd>
-
-                      <dt>
-                        <Cpu size={12} /> {isEn ? 'Emulators / PC Ports' : 'Emuladores / Ports PC'}
-                      </dt>
-                      <dd>{entry.emulators}</dd>
-
-                      <dt>
-                        <Trophy size={12} /> RetroAchievements
-                      </dt>
-                      <dd>{entry.retroAchievements}</dd>
-
-                      {entry.note && (
-                        <>
-                          <dt>{isEn ? 'Note' : 'Nota'}</dt>
-                          <dd>{entry.note}</dd>
-                        </>
-                      )}
-                    </dl>
                   </article>
                 </li>
               );
@@ -511,6 +566,10 @@ export function TimelinesView({
         <div className="timelines-franchise-grid">
           {filteredFranchises.map((franchise) => {
             const st = franchiseStats.get(franchise.id) ?? { done: 0, total: franchise.entries.length, pct: 0 };
+            const previewCovers = franchise.entries
+              .map((e) => e.coverUrl)
+              .filter((u): u is string => Boolean(u))
+              .slice(0, 4);
             return (
               <button
                 key={franchise.id}
@@ -518,6 +577,16 @@ export function TimelinesView({
                 className="franchise-card"
                 onClick={() => setSelectedFranchiseId(franchise.id)}
               >
+                {previewCovers.length > 0 && (
+                  <div className="franchise-cover-strip" aria-hidden="true">
+                    {previewCovers.map((url, i) => (
+                      <div key={`${franchise.id}-cov-${i}`} className="franchise-cover-thumb">
+                        <img src={url} alt="" loading="lazy" referrerPolicy="no-referrer" />
+                      </div>
+                    ))}
+                  </div>
+                )}
+
                 <div className="franchise-card-top">
                   <h3 className="franchise-card-title">{franchise.name}</h3>
                   <span className="badge badge-source">
