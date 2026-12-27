@@ -629,7 +629,13 @@ export function TimelinesView({
                                     className="quick-link-pill kind-emulator"
                                   >
                                     <Play size={11} />
-                                    {isEn ? 'Watch official trailer (YouTube)' : 'Buscar trailer oficial no YouTube'}
+                                    {entry.trailerUrl.includes('watch?v=')
+                                      ? isEn
+                                        ? 'Watch official trailer (YouTube)'
+                                        : 'Assistir trailer oficial (YouTube)'
+                                      : isEn
+                                        ? 'Search official trailer (YouTube)'
+                                        : 'Buscar trailer oficial no YouTube'}
                                     <ExternalLink size={11} />
                                   </a>
                                 </div>

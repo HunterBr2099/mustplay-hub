@@ -25,7 +25,7 @@
           "emulators": "Port nativo de PC (Steam). Clássico: PCSX2 (PS2), RPCS3 (PS3), Azahar (3DS).",
           "retroAchievements": "Versão de PS2 suportada nativamente no PCSX2 e via RetroArch. Não aplicável ao PC/Delta.",
           "coverUrl": "https://www.metacritic.com/a/img/catalog/provider/6/3/6-1-53441-13.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Metal+Gear+Solid+3:+Snake+Eater+2004+official+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=mdVhZvq-mKk"
         },
         {
           "id": "1970-metal-gear-solid-portable-ops",
@@ -37,7 +37,7 @@
           "emulators": "PPSSPP (PSP).",
           "retroAchievements": "Suportado nativamente no PPSSPP e via RetroArch.",
           "coverUrl": "https://upload.wikimedia.org/wikipedia/en/d/d2/Metal_Gear_Solid_Portable_Ops_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Metal+Gear+Solid%3A+Portable+Ops+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=16DQ3xyO3Hc"
         },
         {
           "id": "1974-metal-gear-solid-peace-walker",
@@ -49,7 +49,7 @@
           "emulators": "Port nativo de PC (Steam via Master Collection Vol. 2). Clássico: PPSSPP (PSP) ou RPCS3 (PS3).",
           "retroAchievements": "Versão de PSP suportada nativamente no PPSSPP e via RetroArch. Sem suporte no RPCS3/PC.",
           "coverUrl": "https://upload.wikimedia.org/wikipedia/en/8/86/Metal_Gear_Solid_Peace_Walker_Cover_Art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Metal+Gear+Solid%3A+Peace+Walker+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=0chmJjO8xT4"
         },
         {
           "id": "1974-metal-gear-solid-peace-walker-heiwa-to-kazuhira-no-blues",
@@ -70,8 +70,8 @@
           "platforms": "PC, PS3, PS4, Xbox 360, Xbox One",
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
-          "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/311340/header.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Metal+Gear+Solid+V%3A+Ground+Zeroes+official+game+trailer"
+          "coverUrl": "https://cdn2.steamgriddb.com/grid/078c1993dcaa199add4a1b83be1a0c04.jpg",
+          "trailerUrl": "https://www.youtube.com/watch?v=D-afMxILwxM"
         },
         {
           "id": "1984-metal-gear-solid-v-the-phantom-pain",
@@ -83,7 +83,7 @@
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
           "coverUrl": "https://www.metacritic.com/a/img/catalog/provider/6/12/6-1-584331-52.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Metal+Gear+Solid+V:+The+Phantom+Pain+2015+official+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=b2x4qz_rjts"
         },
         {
           "id": "1995-metal-gear-versao-msx2",
@@ -94,7 +94,7 @@
           "platforms": "MSX2, PS2 (Subsistence), PC, PS4, PS5, Xbox Series X|S, Switch (Master Collection Vol. 1)",
           "emulators": "Port nativo de PC (Master Collection Vol. 1). Clássico: openMSX / blueMSX.",
           "retroAchievements": "Suportado via RetroArch (núcleos blueMSX ou fmsx).",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Metal+Gear+official+game+trailer",
+          "trailerUrl": "https://www.youtube.com/watch?v=HvA-0JfbHOQ",
           "coverUrl": "https://upload.wikimedia.org/wikipedia/en/b/bd/Metal_Gear_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
         },
         {
@@ -154,7 +154,7 @@
           "emulators": "Port nativo de PC (Master Collection Vol. 1). Clássico: PCSX2 (PS2).",
           "retroAchievements": "Versão de PS2 suportada nativamente no PCSX2 e via RetroArch.",
           "coverUrl": "https://www.metacritic.com/a/img/catalog/provider/6/3/6-1-9662-13.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Metal+Gear+Solid+2:+Sons+of+Liberty+2001+official+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=cq6L1HV5gz4"
         },
         {
           "id": "2014-metal-gear-solid-4-guns-of-the-patriots",
@@ -166,7 +166,7 @@
           "emulators": "Port nativo de PC (Master Collection Vol. 2). Clássico: RPCS3 (PS3).",
           "retroAchievements": "Sem suporte atual no RPCS3 ou PC.",
           "coverUrl": "https://www.metacritic.com/a/img/catalog/provider/6/12/6-1-495767-52.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Metal+Gear+Solid+4:+Guns+of+the+Patriots+2008+official+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=RRDc68wpbIQ"
         },
         {
           "id": "2018-metal-gear-rising-revengeance",
@@ -178,7 +178,7 @@
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
           "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/235460/library_600x900.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Metal+Gear+Rising%3A+Revengeance+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=EMCkbDnaTDM"
         }
       ]
     },
@@ -205,7 +205,7 @@
           "emulators": "Port nativo de PC (Steam). Clássico: Dolphin (GameCube).",
           "retroAchievements": "GameCube suportado nativamente no Dolphin e via RetroArch.",
           "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/339340/library_600x900.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Resident+Evil+0+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=Sq_H2-DcbCQ"
         },
         {
           "id": "jul-1998-resident-evil-incidente-da-mansao",
@@ -229,7 +229,7 @@
           "emulators": "PCSX2 (PS2).",
           "retroAchievements": "Suportados nativamente no PCSX2 e via RetroArch.",
           "coverUrl": "https://upload.wikimedia.org/wikipedia/en/a/ad/Re_outbreak_a.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Resident+Evil+Outbreak+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=1fDJamOfm14"
         },
         {
           "id": "28-set-1998-resident-evil-3-nemesis-1a-metade",
@@ -241,7 +241,7 @@
           "emulators": "Port nativo de PC (Steam). Clássico PS1: DuckStation.",
           "retroAchievements": "Não aplicável ao Remake PC. Clássico PS1 suportado no DuckStation e RetroArch.",
           "coverUrl": "https://www.metacritic.com/a/img/catalog/provider/6/12/6-1-6666-52.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Resident+Evil+3:+Nemesis+1999+official+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=kcR3EvBA3p0"
         },
         {
           "id": "29-set-1998-resident-evil-2",
@@ -265,7 +265,7 @@
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável ao Remake PC.",
           "coverUrl": "https://www.metacritic.com/a/img/catalog/provider/6/12/6-1-6666-52.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Resident+Evil+3:+Nemesis+1999+official+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=kcR3EvBA3p0"
         },
         {
           "id": "nov-1998-resident-evil-survivor",
@@ -276,8 +276,8 @@
           "platforms": "PS1, PC",
           "emulators": "DuckStation (PS1).",
           "retroAchievements": "Suportado nativamente no DuckStation e via RetroArch.",
-          "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1295350/header.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Resident+Evil%3A+Survivor+official+game+trailer"
+          "coverUrl": "https://cdn2.steamgriddb.com/grid/325def1d9a6e9bddf0f89a23a5330e88.png",
+          "trailerUrl": "https://www.youtube.com/watch?v=yyfJGINGgVE"
         },
         {
           "id": "dez-1998-resident-evil-code-veronica-x",
@@ -289,7 +289,7 @@
           "emulators": "PCSX2 (PS2), Flycast (Dreamcast), Dolphin (GameCube).",
           "retroAchievements": "PS2 (PCSX2) e Dreamcast (Flycast) suportados nativamente e via RetroArch.",
           "coverUrl": "https://upload.wikimedia.org/wikipedia/en/4/44/RECV_boxart.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Resident+Evil+-+Code%3A+Veronica+X+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=xQkpj0b_Hg8"
         },
         {
           "id": "2002-resident-evil-the-darkside-chronicles-operation-javier",
@@ -301,7 +301,7 @@
           "emulators": "Dolphin (Wii), RPCS3 (PS3).",
           "retroAchievements": "Versão de Wii suportada nativamente no Dolphin e via RetroArch.",
           "coverUrl": "https://upload.wikimedia.org/wikipedia/en/9/91/REDC_Cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Resident+Evil%3A+The+Darkside+Chronicles+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=u0d3sTzfLg0"
         },
         {
           "id": "2002-resident-evil-dead-aim",
@@ -313,7 +313,7 @@
           "emulators": "PCSX2 (PS2).",
           "retroAchievements": "Suportado nativamente no PCSX2 e via RetroArch.",
           "coverUrl": "https://upload.wikimedia.org/wikipedia/en/a/a5/Residentevildeadaim.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Resident+Evil%3A+Dead+Aim+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=wt4d1lvbCpU"
         },
         {
           "id": "2003-resident-evil-the-umbrella-chronicles-umbrella-s-end-dark-legacy",
@@ -337,7 +337,7 @@
           "emulators": "Port nativo de PC (Steam). Clássico: PCSX2 (PS2) / Dolphin (GC/Wii).",
           "retroAchievements": "Não aplicável ao Remake PC. Clássico suportado no PCSX2 e Dolphin.",
           "coverUrl": "https://upload.wikimedia.org/wikipedia/en/d/d9/Resi4-gc-cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Resident+Evil+4+(2005)+2005+official+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=ojtLi74i1pU"
         },
         {
           "id": "2005-resident-evil-revelations",
@@ -349,7 +349,7 @@
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável ao PC.",
           "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/222480/library_600x900.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Resident+Evil%3A+Revelations+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=Zn-dhvYybYg"
         },
         {
           "id": "2005-resident-evil-degeneracao-degeneration",
@@ -383,8 +383,8 @@
           "platforms": "PC, PS3, PS4, Xbox 360, Xbox One, Switch",
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Resident+Evil+5%3A+Lost+in+Nightmares+official+dlc+trailer",
-          "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/352000/header.jpg"
+          "trailerUrl": "https://www.youtube.com/watch?v=8M4YZHCkjsQ",
+          "coverUrl": "https://cdn2.steamgriddb.com/grid/f44910410bd7cd5713c7dc2dc493ee64.png"
         },
         {
           "id": "2009-resident-evil-5-dlc-desperate-escape",
@@ -396,7 +396,7 @@
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
           "coverUrl": "https://upload.wikimedia.org/wikipedia/en/5/58/Resident_Evil_5_Box_Artwork.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Resident+Evil+5+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=KHyw3Z_6q9M"
         },
         {
           "id": "2010-biohazard-the-stage",
@@ -418,7 +418,7 @@
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
           "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/287290/library_600x900.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Resident+Evil%3A+Revelations+2+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=O7VpWghbDO8"
         },
         {
           "id": "2011-resident-evil-condenacao-damnation",
@@ -453,7 +453,7 @@
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
           "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/221040/library_600x900.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Resident+Evil+6+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=sS_bGpe9qE8"
         },
         {
           "id": "2012-2013-resident-evil-umbrella-corps-the-experiment",
@@ -512,7 +512,7 @@
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
           "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/418370/library_600x900.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Resident+Evil+7%3A+Biohazard+%28+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=h3hvpxSe4h8"
         },
         {
           "id": "2021-resident-evil-village-re8",
@@ -524,7 +524,7 @@
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
           "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1196590/library_600x900.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Resident+Evil+Village+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=26tay8lMZW4"
         },
         {
           "id": "2026-resident-evil-requiem-re9",
@@ -536,7 +536,7 @@
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
           "coverUrl": "https://www.metacritic.com/a/img/catalog/provider/7/2/7-1763427062.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Resident%20Evil%20Requiem%20official%20trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=POz1-EmLsTY"
         },
         {
           "id": "2037-resident-evil-village-shadows-of-rose",
@@ -548,7 +548,7 @@
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
           "coverUrl": "https://upload.wikimedia.org/wikipedia/en/2/2c/Resident_Evil_Village.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Resident+Evil+Village%3A+Shadows+of+Rose+official+dlc+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=2WtMjZkwdCE"
         }
       ]
     },
@@ -573,7 +573,7 @@
           "emulators": "Port nativo de PC (Steam / Epic).",
           "retroAchievements": "Não aplicável.",
           "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2947440/library_600x900.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Silent+Hill+f+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=_qFEyq8quhA"
         },
         {
           "id": "anos-1970-silent-hill-cage-of-cradle",
@@ -595,7 +595,7 @@
           "emulators": "PPSSPP (PSP) ou PCSX2 (PS2).",
           "retroAchievements": "Suportado nativamente no PPSSPP, PCSX2 e via RetroArch.",
           "coverUrl": "https://upload.wikimedia.org/wikipedia/en/8/86/Silent_Hill_Origins.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Silent+Hill%3A+Origins+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=NopBfzpi3L0"
         },
         {
           "id": "1983-silent-hill",
@@ -619,7 +619,7 @@
           "emulators": "Port nativo de PC (Steam). Clássico: PCSX2 (PS2) ou PC Enhanced Edition.",
           "retroAchievements": "Não aplicável ao Remake PC. Clássico PS2 suportado no PCSX2 e RetroArch.",
           "coverUrl": "https://www.metacritic.com/a/img/catalog/provider/6/3/6-1-11967-13.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Silent+Hill+2+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=8qPdInnvMzg"
         },
         {
           "id": "2000-silent-hill-3",
@@ -643,7 +643,7 @@
           "emulators": "Port nativo de PC (GOG). Clássico: PCSX2 (PS2).",
           "retroAchievements": "PS2 suportado nativamente no PCSX2 e via RetroArch.",
           "coverUrl": "https://upload.wikimedia.org/wikipedia/en/a/ab/Silent2002.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Silent+Hill+4%3A+The+Room+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=GW_is7yL6_U"
         },
         {
           "id": "2007-silent-hill-homecoming",
@@ -655,7 +655,7 @@
           "emulators": "Port nativo de PC (Steam) ou RPCS3 (PS3).",
           "retroAchievements": "Não aplicável.",
           "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/19000/library_600x900.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Silent+Hill%3A+Homecoming+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=za2iYFR-FhI"
         },
         {
           "id": "2011-silent-hill-anne-s-story",
@@ -678,7 +678,7 @@
           "emulators": "RPCS3 (PS3) ou Xenia (Xbox 360).",
           "retroAchievements": "Sem suporte atual.",
           "coverUrl": "https://upload.wikimedia.org/wikipedia/en/e/e2/Silent_Hill_Downpour_box_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Silent+Hill%3A+Downpour+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=zj1xwO6lBGY"
         },
         {
           "id": "atualidade-silent-hill-the-short-message",
@@ -690,7 +690,7 @@
           "emulators": "Exclusivo de PS5.",
           "retroAchievements": "Não aplicável.",
           "coverUrl": "https://upload.wikimedia.org/wikipedia/en/f/f9/Silent_Hill_The_Short_Message.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Silent+Hill%3A+The+Short+Message+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=RmEamyHS3c4"
         },
         {
           "id": "atualidade-silent-hill-ascension",
@@ -725,7 +725,7 @@
           "emulators": "RPCS3 (PS3).",
           "retroAchievements": "Sem suporte atual.",
           "coverUrl": "https://upload.wikimedia.org/wikipedia/en/b/ba/God_of_War_Ascension.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-          "trailerUrl": "https://www.youtube.com/results?search_query=God+of+War%3A+Ascension+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=owyXzeUbpZo"
         },
         {
           "id": "ordem-2-god-of-war-chains-of-olympus",
@@ -737,7 +737,7 @@
           "emulators": "PPSSPP (PSP) ou RPCS3 (PS3).",
           "retroAchievements": "PSP suportado nativamente no PPSSPP e via RetroArch.",
           "coverUrl": "https://www.metacritic.com/a/img/catalog/provider/6/12/6-1-84362-52.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=God+of+War:+Chains+of+Olympus+2008+official+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=qnivOk03e3A"
         },
         {
           "id": "ordem-3-god-of-war-2005",
@@ -748,7 +748,7 @@
           "platforms": "PS2, PS3 (Collection), PS Vita",
           "emulators": "PCSX2 (PS2), RPCS3 (PS3), Vita3K.",
           "retroAchievements": "PS2 suportado nativamente no PCSX2 e via RetroArch.",
-          "trailerUrl": "https://www.youtube.com/results?search_query=God+of+War+2018+official+trailer",
+          "trailerUrl": "https://www.youtube.com/watch?v=Q8-Si4M1b2U",
           "coverUrl": "https://upload.wikimedia.org/wikipedia/en/b/b5/God_of_War_%282005%29_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
         },
         {
@@ -772,7 +772,7 @@
           "emulators": "PPSSPP (PSP) ou RPCS3 (PS3).",
           "retroAchievements": "PSP suportado nativamente no PPSSPP e via RetroArch.",
           "coverUrl": "https://upload.wikimedia.org/wikipedia/en/2/26/GOW_Ghost_of_Sparta_boxart.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-          "trailerUrl": "https://www.youtube.com/results?search_query=God+of+War%3A+Ghost+of+Sparta+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=VMZqGjgLJXU"
         },
         {
           "id": "ordem-6-god-of-war-betrayal",
@@ -784,7 +784,7 @@
           "emulators": "KEmulator (PC) ou J2ME Loader (Android).",
           "retroAchievements": "Sem suporte.",
           "coverUrl": "https://upload.wikimedia.org/wikipedia/en/e/e5/God_of_War_Betrayal_-_promo_image.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-          "trailerUrl": "https://www.youtube.com/results?search_query=God+of+War%3A+Betrayal+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=hLbh7Da1SDU"
         },
         {
           "id": "ordem-7-god-of-war-ii",
@@ -796,7 +796,7 @@
           "emulators": "PCSX2 (PS2), RPCS3 (PS3), Vita3K.",
           "retroAchievements": "PS2 suportado nativamente no PCSX2 e via RetroArch.",
           "coverUrl": "https://www.metacritic.com/a/img/catalog/provider/6/3/6-1-74276-13.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=God+of+War+II+2007+official+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=HhpqvmKZDDM"
         },
         {
           "id": "ordem-8-god-of-war-iii",
@@ -808,7 +808,7 @@
           "emulators": "RPCS3 (PS3).",
           "retroAchievements": "Sem suporte atual.",
           "coverUrl": "https://www.metacritic.com/a/img/catalog/provider/6/3/6-1-92639-13.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=God+of+War+III+2010+official+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=MMUbcBbIXIA"
         },
         {
           "id": "ordem-9-god-of-war-fallen-god",
@@ -853,7 +853,7 @@
           "platforms": "PC, PS4, PS5",
           "emulators": "Port nativo de PC (Steam / Epic).",
           "retroAchievements": "Não aplicável.",
-          "trailerUrl": "https://www.youtube.com/results?search_query=God+of+War+2018+official+trailer",
+          "trailerUrl": "https://www.youtube.com/watch?v=Q8-Si4M1b2U",
           "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1593500/library_600x900.jpg"
         },
         {
@@ -866,7 +866,7 @@
           "emulators": "Port nativo de PC (Steam / Epic).",
           "retroAchievements": "Não aplicável.",
           "coverUrl": "https://upload.wikimedia.org/wikipedia/en/e/ee/God_of_War_Ragnar%C3%B6k_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-          "trailerUrl": "https://www.youtube.com/results?search_query=God+of+War:+Ragnarok+2022+official+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=EE-4GvjKcfs"
         }
       ]
     },
@@ -889,7 +889,7 @@
           "retroAchievements": "Versão de Wii suportada nativamente no Dolphin e via RetroArch.",
           "timelineBranch": "Linha Unificada",
           "coverUrl": "https://www.metacritic.com/a/img/resize/83003d1cc931a121b916b119b9c4d7042c4b8a94/catalog/provider/6/3/6-1-690276-13.jpg?auto=webp&fit=cover&height=288&quality=70&width=192",
-          "trailerUrl": "https://www.youtube.com/results?search_query=The+Legend+of+Zelda:+Skyward+Sword+2011+official+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=SMkvcKhVCEk"
         },
         {
           "id": "ordem-2-the-legend-of-zelda-the-minish-cap",
@@ -902,7 +902,7 @@
           "retroAchievements": "Suportado nativamente no mGBA e via RetroArch.",
           "timelineBranch": "Linha Unificada",
           "coverUrl": "https://www.metacritic.com/a/img/resize/08abd371b4153c513d649c992a80580bc52e1141/catalog/provider/6/12/6-1-398451-52.jpg?auto=webp&fit=cover&height=288&quality=70&width=192",
-          "trailerUrl": "https://www.youtube.com/results?search_query=The+Legend+of+Zelda:+The+Minish+Cap+2005+official+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=cSIDghMWVMA"
         },
         {
           "id": "ordem-3-the-legend-of-zelda-four-swords",
@@ -928,7 +928,7 @@
           "retroAchievements": "N64 suportado via RetroArch; Ship of Harkinian possui integração nativa com RA.",
           "timelineBranch": "Linha Unificada",
           "coverUrl": "https://www.metacritic.com/a/img/resize/b0d430b04993cd88e8cca96e8dabaa54348d3d6c/catalog/provider/6/3/6-1-4763-13.jpg?auto=webp&fit=cover&height=288&quality=70&width=192",
-          "trailerUrl": "https://www.youtube.com/results?search_query=The+Legend+of+Zelda:+Ocarina+of+Time+/+Master+Quest+2003+official+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=uUKZrH6R8oc"
         },
         {
           "id": "ordem-5-the-legend-of-zelda-a-link-to-the-past",
@@ -954,7 +954,7 @@
           "retroAchievements": "Original GB/GBC suportado nativamente no mGBA e via RetroArch.",
           "timelineBranch": "Linha do Herói Caído",
           "coverUrl": "https://upload.wikimedia.org/wikipedia/en/c/c1/Link%27s_Awakening.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-          "trailerUrl": "https://www.youtube.com/results?search_query=The+Legend+of+Zelda%3A+Link%27s+Awakening+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=_U-_XfDGgDw"
         },
         {
           "id": "ordem-7-the-legend-of-zelda-oracle-of-seasons-oracle-of-ages",
@@ -967,7 +967,7 @@
           "retroAchievements": "Suportado nativamente no mGBA e via RetroArch.",
           "timelineBranch": "Linha do Herói Caído",
           "coverUrl": "https://upload.wikimedia.org/wikipedia/en/4/47/The_Legend_of_Zelda_Oracle_of_Seasons_and_Oracle_of_Ages_Game_Cover.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-          "trailerUrl": "https://www.youtube.com/results?search_query=The+Legend+of+Zelda%3A+Oracle+of+Seasons+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=iqScK_AQDoY"
         },
         {
           "id": "ordem-8-the-legend-of-zelda-a-link-between-worlds",
@@ -980,7 +980,7 @@
           "retroAchievements": "Sem suporte atual no emulador 3DS.",
           "timelineBranch": "Linha do Herói Caído",
           "coverUrl": "https://www.metacritic.com/a/img/resize/5c9c0580764f858a68264224ae5f54e3d36f0b75/catalog/provider/6/3/6-1-330421-13.jpg?auto=webp&fit=cover&height=288&quality=70&width=192",
-          "trailerUrl": "https://www.youtube.com/results?search_query=The+Legend+of+Zelda:+A+Link+Between+Worlds+2013+official+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=qAluniNRibs"
         },
         {
           "id": "ordem-9-the-legend-of-zelda-tri-force-heroes",
@@ -993,7 +993,7 @@
           "retroAchievements": "Sem suporte atual.",
           "timelineBranch": "Linha do Herói Caído",
           "coverUrl": "https://upload.wikimedia.org/wikipedia/en/d/db/The_Legend_of_Zelda_Tri_Force_Heroes_Boxart.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-          "trailerUrl": "https://www.youtube.com/results?search_query=The+Legend+of+Zelda%3A+Tri+Force+Heroes+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=1mptQhqArcA"
         },
         {
           "id": "ordem-10-the-legend-of-zelda-1986",
@@ -1005,7 +1005,7 @@
           "emulators": "Mesen ou FCEUmm (RetroArch).",
           "retroAchievements": "Suportado via RetroArch e Mesen.",
           "timelineBranch": "Linha do Herói Caído",
-          "trailerUrl": "https://www.youtube.com/results?search_query=The+Legend+of+Zelda+official+game+trailer",
+          "trailerUrl": "https://www.youtube.com/watch?v=-ShryDiv2gc",
           "coverUrl": "https://upload.wikimedia.org/wikipedia/en/4/41/Legend_of_zelda_cover_%28with_cartridge%29_gold.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
         },
         {
@@ -1019,7 +1019,7 @@
           "retroAchievements": "Suportado via RetroArch e Mesen.",
           "timelineBranch": "Linha do Herói Caído",
           "coverUrl": "https://upload.wikimedia.org/wikipedia/en/f/fd/Zelda_II_The_Adventure_of_Link_box.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Zelda+II%3A+The+Adventure+of+Link+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=wxiCgBt-dPo"
         },
         {
           "id": "ordem-12-the-legend-of-zelda-majora-s-mask",
@@ -1057,7 +1057,7 @@
           "emulators": "Dolphin (GameCube).",
           "retroAchievements": "Suportado nativamente no Dolphin e via RetroArch.",
           "timelineBranch": "Linha da Criança",
-          "trailerUrl": "https://www.youtube.com/results?search_query=The+Legend+of+Zelda%3A+Four+Swords+Adventures+official+game+trailer",
+          "trailerUrl": "https://www.youtube.com/watch?v=1AZMO5iBeDg",
           "coverUrl": "https://upload.wikimedia.org/wikipedia/en/5/56/The_Legend_of_Zelda_Four_Swords_Adventures_Game_Cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
         },
         {
@@ -1071,7 +1071,7 @@
           "retroAchievements": "GameCube suportado nativamente no Dolphin e via RetroArch.",
           "timelineBranch": "Linha do Adulto",
           "coverUrl": "https://www.metacritic.com/a/img/resize/623ffba3c3a414c65217777029329768e9a0ed68/catalog/provider/6/3/6-1-12911-13.jpg?auto=webp&fit=cover&height=288&quality=70&width=192",
-          "trailerUrl": "https://www.youtube.com/results?search_query=The+Legend+of+Zelda:+The+Wind+Waker+2003+official+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=RxMos9muPYQ"
         },
         {
           "id": "ordem-16-the-legend-of-zelda-phantom-hourglass",
@@ -1084,7 +1084,7 @@
           "retroAchievements": "Suportado nativamente no melonDS e via RetroArch.",
           "timelineBranch": "Linha do Adulto",
           "coverUrl": "https://www.metacritic.com/a/img/resize/024d45018dc43a4e91042129cac2c49da096a73c/catalog/provider/6/12/6-1-589786-52.jpg?auto=webp&fit=cover&height=288&quality=70&width=192",
-          "trailerUrl": "https://www.youtube.com/results?search_query=The+Legend+of+Zelda%3A+Phantom+Hourglass+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=-gnZGtb8c7c"
         },
         {
           "id": "ordem-17-the-legend-of-zelda-spirit-tracks",
@@ -1097,7 +1097,7 @@
           "retroAchievements": "Suportado nativamente no melonDS e via RetroArch.",
           "timelineBranch": "Linha do Adulto",
           "coverUrl": "https://upload.wikimedia.org/wikipedia/en/9/91/The_Legend_of_Zelda_Spirit_Tracks_box_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-          "trailerUrl": "https://www.youtube.com/results?search_query=The+Legend+of+Zelda%3A+Spirit+Tracks+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=1-tJnmNP5ow"
         },
         {
           "id": "ordem-18-the-legend-of-zelda-breath-of-the-wild",
@@ -1136,7 +1136,7 @@
           "retroAchievements": "Não aplicável.",
           "timelineBranch": "Era da Selvagem",
           "coverUrl": "https://upload.wikimedia.org/wikipedia/en/1/1e/The_Legend_of_Zelda_%E2%80%93_Echoes_of_Wisdom.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-          "trailerUrl": "https://www.youtube.com/results?search_query=The+Legend+of+Zelda%3A+Echoes+of+Wisdom+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=Sh0l78KD7mA"
         }
       ]
     },
@@ -1181,7 +1181,7 @@
           "platforms": "PS3",
           "emulators": "RPCS3 (PS3).",
           "retroAchievements": "Sem suporte atual.",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Drakengard+3+%28+official+game+trailer",
+          "trailerUrl": "https://www.youtube.com/watch?v=tfRu7z_MDOM",
           "coverUrl": "https://upload.wikimedia.org/wikipedia/en/8/8a/Drakengard_3_boxart.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
         },
         {
@@ -1193,7 +1193,7 @@
           "platforms": "PS2",
           "emulators": "PCSX2 (PS2).",
           "retroAchievements": "Suportado nativamente no PCSX2 e via RetroArch.",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Drakengard+official+game+trailer",
+          "trailerUrl": "https://www.youtube.com/watch?v=rwAp54ZWu10",
           "coverUrl": "https://upload.wikimedia.org/wikipedia/en/f/fb/Drakengard_US_Cover_art.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
         },
         {
@@ -1207,7 +1207,7 @@
           "retroAchievements": "Sem suporte atual.",
           "timelineBranch": "Ramo A",
           "coverUrl": "https://upload.wikimedia.org/wikipedia/en/a/aa/Drakengard_2_Coverart.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Drakengard+2+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=CmTYAz_KF2g"
         },
         {
           "id": "2003-evento-grimoire-nier-the-space-war",
@@ -1231,8 +1231,8 @@
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
           "timelineBranch": "Ramo E (NieR)",
-          "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3514150/header.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=NieR+Replicant+ver.1.22474487139...+official+game+trailer"
+          "coverUrl": "https://cdn2.steamgriddb.com/grid/9dcecafda1dec7a08c0630b896ff82cc.png",
+          "trailerUrl": "https://www.youtube.com/watch?v=FfG_6qKBPsQ"
         },
         {
           "id": "ano-11939-cd-drama-the-space-war-emil-s-story",
@@ -1279,7 +1279,7 @@
           "retroAchievements": "Não aplicável.",
           "timelineBranch": "Ramo E (NieR)",
           "coverUrl": "https://www.metacritic.com/a/img/catalog/provider/6/12/6-1-704061-52.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=NieR:+Automata+-+Game+of+the+YoRHa+Edition+2019+official+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=brp-8Xq9tGw"
         },
         {
           "id": "ano-11945-nier-automata-ver1-1a",
@@ -1315,7 +1315,7 @@
           "emulators": "Injogável (servidores encerrados).",
           "retroAchievements": "Não aplicável.",
           "timelineBranch": "Ramo E (NieR)",
-          "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3514230/header.jpg",
+          "coverUrl": "https://cdn2.steamgriddb.com/grid/1f421f506b7fa4b8ecdf751f6abb8176.png",
           "trailerUrl": "https://www.youtube.com/results?search_query=NieR+Re%5Bin%5Dcarnation+%28+official+game+trailer"
         }
       ]
@@ -1339,7 +1339,8 @@
           "platforms": "Mobile / PC (Ever Crisis)",
           "emulators": "Port nativo PC (Ever Crisis no Steam).",
           "retroAchievements": "Não aplicável.",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Final+Fantasy+VII%3A+The+First+Soldier+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=Qe0f45gNhN4",
+          "coverUrl": "https://cdn2.steamgriddb.com/grid/6425925926d172ad8e660b885dd27402.png"
         },
         {
           "id": "7-anos-antes-crisis-core-final-fantasy-vii-reunion",
@@ -1351,7 +1352,7 @@
           "emulators": "Port nativo de PC (Steam). Clássico: PPSSPP (PSP).",
           "retroAchievements": "Original PSP suportado nativamente no PPSSPP e via RetroArch.",
           "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1608070/library_600x900.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Crisis+Core%3A+Final+Fantasy+VII+Reunion+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=RjXBCaZexK4"
         },
         {
           "id": "6-anos-antes-before-crisis-final-fantasy-vii",
@@ -1362,7 +1363,8 @@
           "platforms": "Celulares antigos (Japão) / Remake de fã no PC",
           "emulators": "Acompanhar via resumo/vídeo ou remake de fã.",
           "retroAchievements": "Não aplicável.",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Before+Crisis%3A+Final+Fantasy+VII+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=AdUBeTDKASQ",
+          "coverUrl": "https://cdn2.steamgriddb.com/grid/4d8bb121c305148c417a383070377063.png"
         },
         {
           "id": "infancia-final-fantasy-vii-remake-traces-of-two-pasts",
@@ -1385,7 +1387,7 @@
           "emulators": "Port nativo de PC (Steam). Clássico PS1: DuckStation.",
           "retroAchievements": "Original PS1 suportado nativamente no DuckStation e via RetroArch.",
           "coverUrl": "https://www.metacritic.com/a/img/catalog/provider/6/12/6-1-786-52.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Final+Fantasy+VII+1997+official+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=10Xdbr60wcg"
         },
         {
           "id": "pos-jogo-on-the-way-to-a-smile",
@@ -1431,7 +1433,7 @@
           "emulators": "PCSX2 (PS2).",
           "retroAchievements": "Suportado nativamente no PCSX2 e via RetroArch.",
           "coverUrl": "https://upload.wikimedia.org/wikipedia/en/1/11/Dirgeofcerberususbox.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Dirge+of+Cerberus%3A+Final+Fantasy+VII+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=vhWbHrUmzJg"
         }
       ]
     },
@@ -1468,7 +1470,7 @@
           "emulators": "Console nativo.",
           "retroAchievements": "Não aplicável.",
           "coverUrl": "https://upload.wikimedia.org/wikipedia/en/5/51/FinalFantasyXVDLC.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-          "trailerUrl": "https://www.youtube.com/results?search_query=A+King%27s+Tale%3A+Final+Fantasy+XV+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=tKJ_Ni4d5EE"
         },
         {
           "id": "infancia-brotherhood-final-fantasy-xv",
@@ -1514,7 +1516,7 @@
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
           "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/637650/library_600x900.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Final+Fantasy+XV+%28Royal+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=Pb6uAkGJz3M"
         },
         {
           "id": "final-alternativo-final-fantasy-xv-the-dawn-of-the-future",
@@ -1572,7 +1574,7 @@
           "emulators": "Port nativo de PC (HD Collection) ou Ryujinx (Switch). Clássico: PCSX2.",
           "retroAchievements": "PS2 suportado nativamente no PCSX2 e via RetroArch.",
           "coverUrl": "https://howlongtobeat.com/games/2498_Devil_May_Cry_3_Dantes_Awakening.png",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Devil+May+Cry+3:+Dante's+Awakening+2006+official+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=4TqMnjAXShw"
         },
         {
           "id": "ordem-4-devil-may-cry-1",
@@ -1584,7 +1586,7 @@
           "emulators": "Port nativo de PC (HD Collection). Clássico: PCSX2.",
           "retroAchievements": "PS2 suportado nativamente no PCSX2 e via RetroArch.",
           "coverUrl": "https://www.metacritic.com/a/img/resize/34e937e961c9faf4b1a50de5d3c7d788180bceaf/catalog/provider/6/3/6-1-12072-13.jpg?auto=webp&fit=cover&height=288&quality=70&width=192",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Devil+May+Cry+2001+official+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=PLBtO3oiYKg"
         },
         {
           "id": "ordem-5-devil-may-cry-the-animated-series-2007",
@@ -1607,8 +1609,8 @@
           "platforms": "PS2, PC, PS3, PS4, Xbox 360, Xbox One, Switch",
           "emulators": "Port nativo de PC (HD Collection). Clássico: PCSX2.",
           "retroAchievements": "PS2 suportado nativamente no PCSX2 e via RetroArch.",
-          "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1426670/header.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Devil+May+Cry+2+official+game+trailer"
+          "coverUrl": "https://cdn2.steamgriddb.com/grid/43606fb0ee4264097f44e53743208f04.png",
+          "trailerUrl": "https://www.youtube.com/watch?v=u3Q8wLyH2t0"
         },
         {
           "id": "ordem-7-devil-may-cry-4-deadly-fortune",
@@ -1631,7 +1633,7 @@
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
           "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/329050/library_600x900.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Devil+May+Cry+4%3A+Special+Edition+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=Uz58uS7FZ28"
         },
         {
           "id": "ordem-9-devil-may-cry-5-before-the-nightmare",
@@ -1665,7 +1667,7 @@
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
           "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/601150/library_600x900.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Devil+May+Cry+5+%28+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=NiC5aCJKifs"
         }
       ]
     },
@@ -1689,8 +1691,8 @@
           "platforms": "PC, PS3, Xbox 360, Wii U",
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
-          "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/237619/header.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Batman%3A+Arkham+Origins+%28+official+game+trailer"
+          "coverUrl": "https://cdn2.steamgriddb.com/grid/2a17dafef6f0b54770c97b59b51e28e2.png",
+          "trailerUrl": "https://www.youtube.com/watch?v=HP4gbMtSyNs"
         },
         {
           "id": "3-meses-depois-batman-arkham-origins-blackgate",
@@ -1701,8 +1703,8 @@
           "platforms": "PC, PS3, Xbox 360, PS Vita, 3DS",
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
-          "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/267490/header.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Batman%3A+Arkham+Origins+Blackgate+official+game+trailer"
+          "coverUrl": "https://cdn2.steamgriddb.com/grid/1a01d4765449d0ca43d17f33392014a4.png",
+          "trailerUrl": "https://www.youtube.com/watch?v=3cFiPcjRfS0"
         },
         {
           "id": "pre-asylum-batman-arkham-shadow",
@@ -1714,7 +1716,7 @@
           "emulators": "Exclusivo Meta Quest 3.",
           "retroAchievements": "Não aplicável.",
           "coverUrl": "https://upload.wikimedia.org/wikipedia/en/a/a7/Batman_Arkham_Shadow_cover_art.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Batman%3A+Arkham+Shadow+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=8yk3HKhe5mo"
         },
         {
           "id": "pre-asylum-dlc-batgirl-a-matter-of-family",
@@ -1726,7 +1728,7 @@
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
           "trailerUrl": "https://www.youtube.com/results?search_query=DLC+Batgirl%3A+A+Matter+of+Family+official+dlc+trailer",
-          "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/367480/header.jpg"
+          "coverUrl": "https://cdn2.steamgriddb.com/grid/357c89f62ec8ad848ec78881a3aea3e6.png"
         },
         {
           "id": "pre-asylum-batman-the-road-to-arkham-asylum",
@@ -1749,7 +1751,7 @@
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
           "coverUrl": "https://www.metacritic.com/a/img/catalog/provider/6/12/6-1-103011-52.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Batman:+Arkham+Asylum+2009+official+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=uPnTSvX86Dw"
         },
         {
           "id": "entre-asylum-e-city-batman-arkham-city-minisserie-de-paul-dini",
@@ -1772,7 +1774,7 @@
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
           "coverUrl": "https://www.metacritic.com/a/img/catalog/provider/6/12/6-1-136025-52.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Batman:+Arkham+City+2011+official+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=FCTdm8Nb7Ps"
         },
         {
           "id": "pos-city-batman-arkham-city-end-game",
@@ -1817,7 +1819,7 @@
           "emulators": "Port nativo de PC VR (Steam).",
           "retroAchievements": "Não aplicável.",
           "coverUrl": "https://upload.wikimedia.org/wikipedia/en/2/22/Batman-Arkham-VR-Cover-Art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Batman%3A+Arkham+VR+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=eSfxk2c31xY"
         },
         {
           "id": "halloween-1-ano-apos-city-batman-arkham-knight-dlcs-de-epilogo",
@@ -1828,8 +1830,8 @@
           "platforms": "PC, PS4, Xbox One, Switch",
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
-          "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/356470/header.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Batman%3A+Arkham+Knight+%28+official+game+trailer"
+          "coverUrl": "https://cdn2.steamgriddb.com/grid/f84188cb2659a5c8c875d7f0e9fc847c.jpg",
+          "trailerUrl": "https://www.youtube.com/watch?v=J6YykbX2PdA"
         },
         {
           "id": "pre-esquadrao-suicide-squad-kill-arkham-asylum",
@@ -1852,7 +1854,7 @@
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
           "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/315210/library_600x900.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Suicide+Squad%3A+Kill+the+Justice+League+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=FlwgE8YrDqg"
         }
       ]
     },
@@ -1875,7 +1877,7 @@
           "emulators": "Port nativo de PC (Steam). Clássico PS2: PCSX2.",
           "retroAchievements": "Original PS2 suportado nativamente no PCSX2 e via RetroArch. Não aplicável ao PC.",
           "coverUrl": "https://www.metacritic.com/a/img/catalog/provider/6/12/6-1-277-52.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Half-Life+1998+official+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=s2FL1G3s9q8"
         },
         {
           "id": "anos-2000-half-life-opposing-force",
@@ -1887,7 +1889,7 @@
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
           "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/50/library_600x900.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Half-Life%3A+Opposing+Force+official+dlc+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=ZNZsWm-Ulk4"
         },
         {
           "id": "anos-2000-half-life-blue-shift-mod-remake-black-mesa-blue-shift",
@@ -1935,7 +1937,7 @@
           "emulators": "Port nativo de PC VR (Steam).",
           "retroAchievements": "Não aplicável.",
           "coverUrl": "https://www.metacritic.com/a/img/resize/ff7ee6a1d6ece62e3619cadb2a3501d71785d63d/catalog/provider/6/12/6-1-733130-52.jpg?auto=webp&fit=cover&height=288&quality=70&width=192",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Half-Life%3A+Alyx+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=LTLotwKpLgk"
         },
         {
           "id": "anos-2020-half-life-2",
@@ -1947,7 +1949,7 @@
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
           "coverUrl": "https://www.metacritic.com/a/img/catalog/provider/6/12/6-1-43971-52.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Half-Life+2+2004+official+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=ID1dWN3n7q4"
         },
         {
           "id": "anos-2020-half-life-2-episode-one",
@@ -1958,8 +1960,8 @@
           "platforms": "PC, Xbox 360, PS3",
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
-          "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/323150/header.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Half-Life+2%3A+Episode+One+official+game+trailer"
+          "coverUrl": "https://cdn2.steamgriddb.com/grid/692db12cf85a73b210c1854ef3bd385b.png",
+          "trailerUrl": "https://www.youtube.com/watch?v=DL_mPw7KEU8"
         },
         {
           "id": "anos-2020-half-life-2-episode-two",
@@ -1971,7 +1973,7 @@
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
           "coverUrl": "https://www.metacritic.com/a/img/catalog/provider/6/12/6-1-89129-52.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Half-Life+2%3A+Episode+Two+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=n0l5N6Exjz0"
         },
         {
           "id": "decadas-atuais-aperture-desk-job",
@@ -1983,7 +1985,7 @@
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
           "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1902490/library_600x900.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Aperture+Desk+Job+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=mVDFJRM6F9k"
         },
         {
           "id": "futuro-distante-portal-2",
@@ -1995,7 +1997,7 @@
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
           "coverUrl": "https://www.metacritic.com/a/img/catalog/provider/6/12/6-1-146293-52.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Portal+2+2011+official+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=mC_u9ZwlIUc"
         }
       ]
     },
@@ -2019,7 +2021,7 @@
           "retroAchievements": "Suportado nativamente no PCSX2 e via RetroArch.",
           "timelineBranch": "Red Dead",
           "coverUrl": "https://upload.wikimedia.org/wikipedia/en/c/c1/Red_Dead_Revolver_Coverart.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Red+Dead+Revolver+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=N-exuahRl2g"
         },
         {
           "id": "1898-red-dead-online",
@@ -2032,7 +2034,7 @@
           "retroAchievements": "Não aplicável.",
           "timelineBranch": "Red Dead",
           "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1404210/library_600x900.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Red+Dead+Online+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=cWJzdDnrH_M"
         },
         {
           "id": "1899-red-dead-redemption-2",
@@ -2045,7 +2047,7 @@
           "retroAchievements": "Não aplicável.",
           "timelineBranch": "Red Dead",
           "coverUrl": "https://www.metacritic.com/a/img/catalog/provider/6/12/6-1-689098-52.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Red+Dead+Redemption+2+2018+official+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=94B-38sX5fs"
         },
         {
           "id": "1911-red-dead-redemption",
@@ -2058,7 +2060,7 @@
           "retroAchievements": "Não aplicável.",
           "timelineBranch": "Red Dead",
           "coverUrl": "https://www.metacritic.com/a/img/catalog/provider/6/12/6-1-109215-52.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Red+Dead+Redemption+2010+official+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=PD24MkbHQrc"
         },
         {
           "id": "1984-grand-theft-auto-vice-city-stories",
@@ -2071,7 +2073,7 @@
           "retroAchievements": "Suportado nativamente no PCSX2, PPSSPP e via RetroArch.",
           "timelineBranch": "GTA Universo 3D",
           "coverUrl": "https://upload.wikimedia.org/wikipedia/en/3/3e/GTA_Vice_City_Stories_PSP_boxart.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Grand+Theft+Auto%3A+Vice+City+Stories+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=vEZzUMjSl8E"
         },
         {
           "id": "1986-grand-theft-auto-vice-city",
@@ -2084,7 +2086,7 @@
           "retroAchievements": "Original PS2 suportado no PCSX2 e RetroArch.",
           "timelineBranch": "GTA Universo 3D",
           "coverUrl": "https://www.metacritic.com/a/img/catalog/provider/6/12/6-1-18299-52.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Grand+Theft+Auto:+Vice+City+2002+official+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=MpmDawqOfqs"
         },
         {
           "id": "1992-dias-antes-gta-san-andreas-the-introduction",
@@ -2110,7 +2112,7 @@
           "retroAchievements": "Original PS2 suportado no PCSX2 e RetroArch.",
           "timelineBranch": "GTA Universo 3D",
           "coverUrl": "https://www.metacritic.com/a/img/catalog/provider/6/12/6-1-584274-52.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Grand+Theft+Auto:+San+Andreas+2004+official+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=vdlpWZpwOq0"
         },
         {
           "id": "1998-grand-theft-auto-liberty-city-stories",
@@ -2123,7 +2125,7 @@
           "retroAchievements": "Suportado nativamente no PPSSPP, PCSX2 e via RetroArch.",
           "timelineBranch": "GTA Universo 3D",
           "coverUrl": "https://upload.wikimedia.org/wikipedia/en/e/ea/Grand_Theft_Auto_Liberty_City_Stories_box.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Grand+Theft+Auto%3A+Liberty+City+Stories+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=RZvrlXBT1OI"
         },
         {
           "id": "2000-grand-theft-auto-advance",
@@ -2135,7 +2137,7 @@
           "emulators": "mGBA.",
           "retroAchievements": "Suportado nativamente no mGBA e via RetroArch.",
           "timelineBranch": "GTA Universo 3D",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Grand+Theft+Auto+Advance+official+game+trailer",
+          "trailerUrl": "https://www.youtube.com/watch?v=EMfSxxZidF4",
           "coverUrl": "https://upload.wikimedia.org/wikipedia/commons/9/93/Grand_Theft_Auto_Advance_logo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
         },
         {
@@ -2149,7 +2151,7 @@
           "retroAchievements": "Original PS2 suportado no PCSX2 e RetroArch.",
           "timelineBranch": "GTA Universo 3D",
           "coverUrl": "https://www.metacritic.com/a/img/catalog/provider/6/12/6-1-12656-52.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Grand+Theft+Auto+III+2001+official+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=PtbUORusNvo"
         },
         {
           "id": "2008-grand-theft-auto-iv-the-lost-and-damned-ballad-of-gay-tony",
@@ -2162,7 +2164,7 @@
           "retroAchievements": "Não aplicável.",
           "timelineBranch": "GTA Universo HD",
           "coverUrl": "https://www.metacritic.com/a/img/catalog/provider/6/12/6-1-76228-52.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Grand+Theft+Auto+IV+2008+official+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=kOZ8bRAO7YQ"
         },
         {
           "id": "2009-grand-theft-auto-chinatown-wars",
@@ -2175,7 +2177,7 @@
           "retroAchievements": "Suportado nativamente no melonDS, PPSSPP e via RetroArch.",
           "timelineBranch": "GTA Universo HD",
           "coverUrl": "https://www.metacritic.com/a/img/resize/1824450ce4ca5adf51f6a1ed828f083eeee5d285/catalog/provider/6/3/6-1-101495-13.jpg?auto=webp&fit=cover&height=288&quality=70&width=192",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Grand+Theft+Auto%3A+Chinatown+Wars+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=ZI3pmr_FzBY"
         },
         {
           "id": "2013-grand-theft-auto-v-gta-online",
@@ -2188,7 +2190,7 @@
           "retroAchievements": "Não aplicável.",
           "timelineBranch": "GTA Universo HD",
           "coverUrl": "https://www.metacritic.com/a/img/catalog/provider/6/12/6-1-353605-52.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Grand+Theft+Auto+V+2013+official+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=hvoD7ehZPcM"
         },
         {
           "id": "2026-grand-theft-auto-vi",
@@ -2201,7 +2203,7 @@
           "retroAchievements": "Não aplicável.",
           "timelineBranch": "GTA Universo HD",
           "coverUrl": "https://www.metacritic.com/a/img/catalog/provider/7/2/7-1781822993.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Grand+Theft+Auto+VI+2026+official+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=QdBZY2fkU-0"
         }
       ]
     },
@@ -2236,7 +2238,7 @@
           "emulators": "Port nativo de PC (Steam). Clássico: PCSX2 (PS2).",
           "retroAchievements": "PS2 suportado nativamente no PCSX2 e via RetroArch.",
           "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/12150/library_600x900.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Max+Payne+2%3A+The+Fall+of+Max+Payne+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=bvHMIg4yCAY"
         },
         {
           "id": "2010-semanas-antes-bright-falls-serie-web",
@@ -2259,7 +2261,7 @@
           "emulators": "Port nativo de PC (Epic / Steam).",
           "retroAchievements": "Não aplicável.",
           "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/108710/library_600x900.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Alan+Wake+%28+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=qSGPU3FnD8Q"
         },
         {
           "id": "2012-alan-wake-s-american-nightmare",
@@ -2271,7 +2273,7 @@
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
           "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/202750/library_600x900.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Alan+Wake%27s+American+Nightmare+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=Dg02_suSIAQ"
         },
         {
           "id": "2012-max-payne-3",
@@ -2283,7 +2285,7 @@
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
           "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/204100/library_600x900.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Max+Payne+3+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=J2UYToJyZaU"
         },
         {
           "id": "2016-quantum-break",
@@ -2295,7 +2297,7 @@
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
           "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/474960/library_600x900.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Quantum+Break+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=_1CJL7c_9nk"
         },
         {
           "id": "2019-control-dlcs-the-foundation-e-awe",
@@ -2318,8 +2320,8 @@
           "platforms": "PC, PS5, Xbox Series X|S",
           "emulators": "Port nativo de PC (Epic Games Store).",
           "retroAchievements": "Não aplicável.",
-          "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3274290/header.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Alan+Wake+2+%28+official+game+trailer"
+          "coverUrl": "https://cdn2.steamgriddb.com/grid/a7147fd59ab64d16e49e819733ad2187.png",
+          "trailerUrl": "https://www.youtube.com/watch?v=zyJvCq4HvQ4"
         }
       ]
     },
@@ -2341,7 +2343,7 @@
           "platforms": "PC, PS4, PS5, Xbox One, Xbox Series X|S, Switch",
           "emulators": "Port nativo de PC (Steam / GZDoom).",
           "retroAchievements": "Port clássico suportado via RetroArch.",
-          "trailerUrl": "https://www.youtube.com/results?search_query=DOOM+%28Ultimate+Doom+official+game+trailer",
+          "trailerUrl": "https://www.youtube.com/watch?v=e5UD5QQH_as",
           "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2280/library_600x900.jpg"
         },
         {
@@ -2354,7 +2356,7 @@
           "emulators": "Port nativo de PC (Steam / GZDoom).",
           "retroAchievements": "Não aplicável ao PC.",
           "coverUrl": "https://upload.wikimedia.org/wikipedia/en/2/29/Doom_II_-_Hell_on_Earth_Coverart.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-          "trailerUrl": "https://www.youtube.com/results?search_query=DOOM+II%3A+Hell+on+Earth+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=BSKJ3NLhnug"
         },
         {
           "id": "1996-doom-comic-hq-de-1996",
@@ -2388,7 +2390,7 @@
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "N64 suportado via RetroArch.",
           "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1148590/library_600x900.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=DOOM+64+%28+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=mtvHGrPyJw8"
         },
         {
           "id": "era-medieval-doom-the-dark-ages",
@@ -2400,7 +2402,7 @@
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
           "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3017860/library_600x900.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=DOOM%3A+The+Dark+Ages+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=4tk8lkmYGWQ"
         },
         {
           "id": "2149-doom-2016",
@@ -2412,7 +2414,7 @@
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
           "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/379720/library_600x900.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=DOOM+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=ybo30QlSk64"
         },
         {
           "id": "2151-doom-vfr",
@@ -2424,7 +2426,7 @@
           "emulators": "Port nativo de PC VR (Steam).",
           "retroAchievements": "Não aplicável.",
           "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/650000/library_600x900.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=DOOM+VFR+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=IAOk0DhaKeY"
         },
         {
           "id": "2163-doom-eternal-dlcs-the-ancient-gods-part-1-2",
@@ -2436,7 +2438,7 @@
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
           "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/782330/library_600x900.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=DOOM+Eternal+%28+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=BbIBsrnkOf0"
         },
         {
           "id": "2145-paralelo-doom-3-resurrection-of-evil-the-lost-mission",
@@ -2449,7 +2451,7 @@
           "retroAchievements": "Não aplicável.",
           "timelineBranch": "Universo Doom 3",
           "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/208200/library_600x900.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=DOOM+3+%28+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=j8NaZZa54cs"
         }
       ]
     },
@@ -2471,7 +2473,7 @@
           "emulators": "mGBA.",
           "retroAchievements": "Suportado nativamente no mGBA e via RetroArch.",
           "coverUrl": "https://www.metacritic.com/a/img/catalog/provider/6/12/6-1-533766-52.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Metroid%3A+Zero+Mission+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=fDmy2evOpQ8"
         },
         {
           "id": "ordem-2-metroid-prime",
@@ -2483,7 +2485,7 @@
           "emulators": "Ryujinx (Switch) ou PrimeHack/Dolphin (PC com teclado e mouse).",
           "retroAchievements": "Clássico GameCube suportado nativamente no PrimeHack/Dolphin e via RetroArch.",
           "coverUrl": "https://www.metacritic.com/a/img/resize/d4e396665aa315ea1188298ea3ea5b51077da76b/catalog/provider/6/3/6-1-12131-13.jpg?auto=webp&fit=cover&height=288&quality=70&width=192",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Metroid+Prime+2002+official+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=e7Tn8dJvnAg"
         },
         {
           "id": "ordem-3-metroid-prime-hunters",
@@ -2495,7 +2497,7 @@
           "emulators": "melonDS.",
           "retroAchievements": "Suportado nativamente no melonDS e via RetroArch.",
           "coverUrl": "https://upload.wikimedia.org/wikipedia/en/b/b2/Mph_cover_updated.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Metroid+Prime+Hunters+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=_kOdXhAzHRo"
         },
         {
           "id": "ordem-4-metroid-prime-2-echoes",
@@ -2507,7 +2509,7 @@
           "emulators": "PrimeHack / Dolphin.",
           "retroAchievements": "Suportado nativamente no Dolphin e via RetroArch.",
           "coverUrl": "https://www.metacritic.com/a/img/resize/e6bf831f675cef3ec5c3eb43d6efe6bc635718d2/catalog/provider/6/3/6-1-52337-13.jpg?auto=webp&fit=cover&height=288&quality=70&width=192",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Metroid+Prime+2:+Echoes+2004+official+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=Gbl91ADbM9c"
         },
         {
           "id": "ordem-5-metroid-prime-3-corruption",
@@ -2519,7 +2521,7 @@
           "emulators": "PrimeHack / Dolphin.",
           "retroAchievements": "Suportado nativamente no Dolphin e via RetroArch.",
           "coverUrl": "https://www.metacritic.com/a/img/resize/48bb57c58fead0c2502c1a87009db816030e5128/catalog/provider/6/3/6-1-69098-13.jpg?auto=webp&fit=cover&height=288&quality=70&width=192",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Metroid+Prime+3%3A+Corruption+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=lQLIwauAVNU"
         },
         {
           "id": "ordem-6-metroid-samus-returns",
@@ -2531,7 +2533,7 @@
           "emulators": "Azahar / Citra (3DS). Original GB: mGBA.",
           "retroAchievements": "Sem suporte no 3DS; original GB suportado via RetroArch.",
           "coverUrl": "https://upload.wikimedia.org/wikipedia/en/1/16/Metroid_Samus_Returns.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Metroid%3A+Samus+Returns+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=UOrkRW2NPQ8"
         },
         {
           "id": "ordem-7-super-metroid",
@@ -2543,7 +2545,7 @@
           "emulators": "Snes9x / bsnes.",
           "retroAchievements": "Suportado nativamente no Snes9x e via RetroArch.",
           "coverUrl": "https://upload.wikimedia.org/wikipedia/en/e/e4/Smetroidbox.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Super+Metroid+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=ls5uo4xidwQ"
         },
         {
           "id": "ordem-8-metroid-other-m",
@@ -2555,7 +2557,7 @@
           "emulators": "Dolphin (Wii).",
           "retroAchievements": "Suportado nativamente no Dolphin e via RetroArch.",
           "coverUrl": "https://upload.wikimedia.org/wikipedia/en/6/6f/Metroid_Other_M_Cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Metroid%3A+Other+M+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=2jWXRB-d8IM"
         },
         {
           "id": "ordem-9-metroid-fusion",
@@ -2602,7 +2604,7 @@
           "emulators": "Ryujinx (Switch).",
           "retroAchievements": "Não aplicável.",
           "coverUrl": "https://upload.wikimedia.org/wikipedia/en/b/b5/Bayonetta_Origins_Cereza_and_the_Lost_Demon_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Bayonetta+Origins%3A+Cereza+and+the+Lost+Demon+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=-GAG8sGQ310"
         },
         {
           "id": "2009-bayonetta",
@@ -2614,7 +2616,7 @@
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
           "coverUrl": "https://www.metacritic.com/a/img/catalog/provider/6/12/6-1-97033-52.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Bayonetta+2010+official+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=h7PZ1i992kc"
         },
         {
           "id": "2009-bayonetta-bloody-fate",
@@ -2638,7 +2640,7 @@
           "emulators": "Cemu (Wii U) ou Ryujinx (Switch).",
           "retroAchievements": "Sem suporte atual.",
           "coverUrl": "https://www.metacritic.com/a/img/resize/c9c75d239bd9008e4188459f353a1bec67119741/catalog/provider/6/3/6-1-592699-13.jpg?auto=webp&fit=cover&height=288&quality=70&width=192",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Bayonetta+2+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=BQNWORoYZXI"
         },
         {
           "id": "dias-atuais-bayonetta-3",
@@ -2650,7 +2652,7 @@
           "emulators": "Ryujinx (Switch).",
           "retroAchievements": "Não aplicável.",
           "coverUrl": "https://upload.wikimedia.org/wikipedia/en/f/fe/Bayonetta_3_cover.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Bayonetta+3+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=XPU7HOmU8uU"
         }
       ]
     },
@@ -2674,7 +2676,7 @@
           "emulators": "Console PlayStation (Vita3K para o original).",
           "retroAchievements": "Sem suporte atual.",
           "coverUrl": "https://upload.wikimedia.org/wikipedia/en/0/0e/GravityRushPSVitaCover.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Gravity+Rush+Remastered+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=wMGaMOyr0GI"
         },
         {
           "id": "ordem-2-dlc-the-ark-of-time-raven-s-choice",
@@ -2685,7 +2687,8 @@
           "platforms": "PS4 / PS5",
           "emulators": "Console PlayStation.",
           "retroAchievements": "Não aplicável.",
-          "trailerUrl": "https://www.youtube.com/results?search_query=The+Ark+of+Time+-+Raven%27s+Choice+official+dlc+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=LLf8ZgiUPW4",
+          "coverUrl": "https://cdn2.steamgriddb.com/grid/5fd1a0ece08ea16ecdc124774e81e698.png"
         },
         {
           "id": "ordem-3-gravity-rush-overture-the-animation",
@@ -2708,7 +2711,7 @@
           "emulators": "Console PlayStation.",
           "retroAchievements": "Não aplicável.",
           "coverUrl": "https://upload.wikimedia.org/wikipedia/en/9/94/Gravity_Rush_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Gravity+Rush+2+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=fMwmaxZc8WE"
         }
       ]
     },
@@ -2732,7 +2735,7 @@
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável ao PC.",
           "coverUrl": "https://upload.wikimedia.org/wikipedia/en/8/8e/Fatal_Frame_IV.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Fatal+Frame+IV%3A+Mask+of+the+Lunar+Eclipse+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=XwxRTmO_lrY"
         },
         {
           "id": "set-1986-fatal-frame-zero",
@@ -2744,7 +2747,7 @@
           "emulators": "PCSX2 (PS2).",
           "retroAchievements": "Suportado nativamente no PCSX2 e via RetroArch.",
           "coverUrl": "https://upload.wikimedia.org/wikipedia/en/d/de/FatalFrame3Box.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Fatal+Frame+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=e3DeXfOuPoU"
         },
         {
           "id": "1986-1988-fatal-frame-shadow-priestess-zero-kage-miko",
@@ -2766,7 +2769,7 @@
           "emulators": "PCSX2 (PS2) ou Dolphin (Wii).",
           "retroAchievements": "PS2 e Wii suportados nativamente no PCSX2/Dolphin e via RetroArch.",
           "coverUrl": "https://upload.wikimedia.org/wikipedia/en/a/af/Fatal_Frame_II_-_Crimson_Butterfly.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Fatal+Frame+II%3A+Crimson+Butterfly+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=nFG5g-mZB1Q"
         },
         {
           "id": "out-1988-fatal-frame-iii-the-tormented",
@@ -2777,7 +2780,7 @@
           "platforms": "PS2, PS3",
           "emulators": "PCSX2 (PS2).",
           "retroAchievements": "Suportado nativamente no PCSX2 e via RetroArch.",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Fatal+Frame+III%3A+The+Tormented+official+game+trailer",
+          "trailerUrl": "https://www.youtube.com/watch?v=ECMAh7RJqh8",
           "coverUrl": "https://upload.wikimedia.org/wikipedia/en/d/de/FatalFrame3Box.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
         },
         {
@@ -2789,7 +2792,7 @@
           "platforms": "3DS",
           "emulators": "Azahar / Citra (3DS).",
           "retroAchievements": "Sem suporte atual.",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Spirit+Camera+official+game+trailer",
+          "trailerUrl": "https://www.youtube.com/watch?v=d6s4AXx0A7Q",
           "coverUrl": "https://upload.wikimedia.org/wikipedia/en/1/1c/SpiritCamera.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
         },
         {
@@ -2814,7 +2817,7 @@
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável ao PC.",
           "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1732190/library_600x900.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Fatal+Frame%3A+Maiden+of+Black+Water+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=4lDC5wC3OMw"
         }
       ]
     },
@@ -2839,7 +2842,7 @@
           "retroAchievements": "Não aplicável.",
           "timelineBranch": "Linha Unificada",
           "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1985820/library_600x900.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Call+of+Duty%3A+Vanguard+%28+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=OQ1CwPhE8KQ"
         },
         {
           "id": "1942-1945-call-of-duty-world-at-war",
@@ -2852,7 +2855,7 @@
           "retroAchievements": "Não aplicável.",
           "timelineBranch": "Linha Unificada",
           "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/10090/library_600x900.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Call+of+Duty%3A+World+at+War+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=ondfCsioE0E"
         },
         {
           "id": "1944-1945-call-of-duty-wwii",
@@ -2865,7 +2868,7 @@
           "retroAchievements": "Não aplicável.",
           "timelineBranch": "Linha Unificada",
           "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/476600/library_600x900.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Call+of+Duty%3A+WWII+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=xSB0WCruGgo"
         },
         {
           "id": "1961-1968-call-of-duty-black-ops",
@@ -2878,7 +2881,7 @@
           "retroAchievements": "Não aplicável.",
           "timelineBranch": "Linha Unificada",
           "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/42700/library_600x900.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Call+of+Duty%3A+Black+Ops+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=OPTOVQFRggI"
         },
         {
           "id": "1981-call-of-duty-black-ops-cold-war",
@@ -2891,7 +2894,7 @@
           "retroAchievements": "Não aplicável.",
           "timelineBranch": "Linha Unificada",
           "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1985810/library_600x900.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Call+of+Duty%3A+Black+Ops+Cold+War+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=3G2JektAKW8"
         },
         {
           "id": "1986-1989-call-of-duty-black-ops-ii-passado",
@@ -2904,7 +2907,7 @@
           "retroAchievements": "Não aplicável.",
           "timelineBranch": "Linha Unificada",
           "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/202970/library_600x900.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Call+of+Duty%3A+Black+Ops+II+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=x3tedlWs1XY"
         },
         {
           "id": "1991-call-of-duty-black-ops-6",
@@ -2917,7 +2920,7 @@
           "retroAchievements": "Não aplicável.",
           "timelineBranch": "Linha Unificada",
           "coverUrl": "https://upload.wikimedia.org/wikipedia/en/c/c9/Call_of_Duty_Black_Ops_6_Key_Art.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Call+of+Duty%3A+Black+Ops+6+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=dqEvH7TBSnA"
         },
         {
           "id": "2019-2023-call-of-duty-modern-warfare-i-ii-e-iii-reboot",
@@ -2929,7 +2932,7 @@
           "emulators": "Port nativo de PC.",
           "retroAchievements": "Não aplicável.",
           "timelineBranch": "Linha Unificada",
-          "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2775840/header.jpg",
+          "coverUrl": "https://cdn2.steamgriddb.com/grid/ef8d9c08f86fd780a5fb14e3cdd0abd3.jpg",
           "trailerUrl": "https://www.youtube.com/results?search_query=Call+of+Duty%3A+Modern+Warfare+I%2C+II+e+III+official+game+trailer"
         },
         {
@@ -2942,8 +2945,8 @@
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
           "timelineBranch": "Linha Unificada",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Call+of+Duty%3A+Black+Ops+II+official+game+trailer",
-          "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/202970/header.jpg"
+          "trailerUrl": "https://www.youtube.com/watch?v=x3tedlWs1XY",
+          "coverUrl": "https://cdn2.steamgriddb.com/grid/853695e4fd475d6b482d94895c6b595d.jpg"
         },
         {
           "id": "2043-call-of-duty-black-ops-4-hqs-dos-especialistas",
@@ -2956,7 +2959,7 @@
           "retroAchievements": "Não aplicável.",
           "timelineBranch": "Linha Unificada",
           "coverUrl": "https://upload.wikimedia.org/wikipedia/en/1/1c/Call_of_Duty_Black_Ops_4_official_box_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Call+of+Duty%3A+Black+Ops+4+%28+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=lNSL5IbA_4Y"
         },
         {
           "id": "2065-call-of-duty-black-ops-iii-hq-prequela",
@@ -2969,7 +2972,7 @@
           "retroAchievements": "Não aplicável.",
           "timelineBranch": "Linha Unificada",
           "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/311210/library_600x900.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Call+of+Duty%3A+Black+Ops+III+%28+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=2WUJbA3dSMw"
         },
         {
           "id": "2011-call-of-duty-4-modern-warfare",
@@ -2982,7 +2985,7 @@
           "retroAchievements": "Não aplicável.",
           "timelineBranch": "Modern Warfare Clássica",
           "coverUrl": "https://www.metacritic.com/a/img/resize/47f464083c6aba0e47e3c40aa026c046b38986c2/catalog/provider/6/12/6-1-85439-52.jpg?auto=webp&fit=cover&height=288&quality=70&width=192",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Call+of+Duty+4:+Modern+Warfare+2007+official+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=BcGoRzD1DOA"
         },
         {
           "id": "2013-find-makarov-operation-kingfish",
@@ -3020,7 +3023,7 @@
           "retroAchievements": "Não aplicável.",
           "timelineBranch": "Modern Warfare Clássica",
           "coverUrl": "https://www.metacritic.com/a/img/resize/6bb6eb2eafc6315c92df5934209ca2cf12abf5fd/catalog/provider/6/12/6-1-102587-52.jpg?auto=webp&fit=cover&height=288&quality=70&width=192",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Call+of+Duty%3A+Modern+Warfare+2+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=TiFSSpYdPuc"
         },
         {
           "id": "2016-2017-call-of-duty-modern-warfare-3-2011",
@@ -3033,7 +3036,7 @@
           "retroAchievements": "Não aplicável.",
           "timelineBranch": "Modern Warfare Clássica",
           "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/42680/library_600x900.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Call+of+Duty%3A+Modern+Warfare+3+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=1xjCdN_rWCE"
         }
       ]
     },
@@ -3059,7 +3062,7 @@
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
           "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/371660/library_600x900.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Far+Cry+Primal+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=4E6THsoiokA"
         },
         {
           "id": "2008-far-cry-2",
@@ -3071,7 +3074,7 @@
           "emulators": "Port nativo de PC (Steam / GOG).",
           "retroAchievements": "Não aplicável.",
           "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/19900/library_600x900.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Far+Cry+2+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=xBSzXfZYY-k"
         },
         {
           "id": "2012-pre-fc3-the-far-cry-experience",
@@ -3095,7 +3098,7 @@
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
           "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/220240/library_600x900.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Far+Cry+3+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=0yZI_hUCVZM"
         },
         {
           "id": "2014-far-cry-4-dlc-valley-of-the-yetis",
@@ -3107,7 +3110,7 @@
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
           "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/298110/library_600x900.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Far+Cry+4+%28+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=TGr79DZTymo"
         },
         {
           "id": "2018-pre-fc5-far-cry-absolution",
@@ -3142,7 +3145,7 @@
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
           "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/552520/library_600x900.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Far+Cry+5+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=DW6lQSwL8oA"
         },
         {
           "id": "2035-far-cry-new-dawn",
@@ -3155,7 +3158,7 @@
           "retroAchievements": "Não aplicável.",
           "timelineBranch": "Linha Pós-Apocalipse",
           "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/939960/library_600x900.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Far+Cry+New+Dawn+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=M3GtCFKw86o"
         },
         {
           "id": "2021-pre-fc6-far-cry-rite-of-passage",
@@ -3179,7 +3182,7 @@
           "retroAchievements": "Não aplicável.",
           "timelineBranch": "Linha Sem Explosão",
           "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2369390/library_600x900.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Far+Cry+6+%28+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=BtUq-XSv3w0"
         }
       ]
     },
@@ -3202,7 +3205,7 @@
           "retroAchievements": "Suportado nativamente no Snes9x, mGBA e via RetroArch.",
           "timelineBranch": "Universo Principal",
           "coverUrl": "https://howlongtobeat.com/games/9388_Super_Mario_World_2_Yoshis_Island.png",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Super+Mario+World+2:+Yoshi's+Island+1995+official+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=SbIWiq1pDuw"
         },
         {
           "id": "ordem-2-donkey-kong-1981-mario-bros-1983",
@@ -3214,7 +3217,7 @@
           "emulators": "MAME / Mesen.",
           "retroAchievements": "Suportado via RetroArch e Mesen.",
           "timelineBranch": "Universo Principal",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Donkey+Kong+official+game+trailer",
+          "trailerUrl": "https://www.youtube.com/watch?v=C_PrG8P5W8o",
           "coverUrl": "https://upload.wikimedia.org/wikipedia/en/1/14/Donkey_Kong_flier.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
         },
         {
@@ -3241,7 +3244,7 @@
           "retroAchievements": "N64 e DS suportados via RetroArch / melonDS.",
           "timelineBranch": "Universo Principal",
           "coverUrl": "https://www.metacritic.com/a/img/catalog/provider/6/12/6-1-542320-52.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Super+Mario+64+1996+official+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=UaY9QZrPvBc"
         },
         {
           "id": "ordem-5-super-mario-sunshine",
@@ -3254,7 +3257,7 @@
           "retroAchievements": "Suportado nativamente no Dolphin e via RetroArch.",
           "timelineBranch": "Universo Principal",
           "coverUrl": "https://www.metacritic.com/a/img/resize/4df039806ebbfa24b9ceb6d892b2df0b097197bf/catalog/provider/6/3/6-1-15327-13.jpg?auto=webp&fit=cover&height=288&quality=70&width=192",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Super+Mario+Sunshine+2002+official+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=raploQp8OKA"
         },
         {
           "id": "ordem-6-super-mario-galaxy-super-mario-galaxy-2",
@@ -3306,7 +3309,7 @@
           "retroAchievements": "Não aplicável.",
           "timelineBranch": "Universo Principal",
           "coverUrl": "https://www.metacritic.com/a/img/resize/ff664ccbf49c13d0b1fb54a0c0bffc3604d22977/catalog/provider/7/2/7-1695782940.jpg?auto=webp&fit=cover&height=288&quality=70&width=192",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Super+Mario+Bros.+Wonder+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=JStAYvbeSHc"
         },
         {
           "id": "rpgs-super-mario-rpg-saga-mario-luigi",
@@ -3319,7 +3322,7 @@
           "retroAchievements": "Versões de GBA/DS suportadas no mGBA/melonDS e RetroArch.",
           "timelineBranch": "Linha dos RPGs",
           "coverUrl": "https://upload.wikimedia.org/wikipedia/en/8/89/SuperMarioRPGSNESCoverArtUS.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Super+Mario+RPG+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=0r5PJx7rlds"
         },
         {
           "id": "livro-magico-paper-mario-the-thousand-year-door-remake-2024-super-paper-mario-sticker-star-paper-jam-color-splash-origami-king",
@@ -3331,7 +3334,7 @@
           "emulators": "Dolphin / Cemu / Ryujinx / Azahar.",
           "retroAchievements": "N64 e GameCube suportados via RetroArch / Dolphin.",
           "timelineBranch": "Universo Paper Mario",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Paper+Mario+2001+official+trailer",
+          "trailerUrl": "https://www.youtube.com/watch?v=mZU9sbtU0mc",
           "coverUrl": "https://upload.wikimedia.org/wikipedia/en/1/18/Paper_Mario_The_Thousand-Year_Door_%28artwork%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
         }
       ]
@@ -3387,7 +3390,7 @@
           "emulators": "Port nativo de PC.",
           "retroAchievements": "Não aplicável.",
           "coverUrl": "https://upload.wikimedia.org/wikipedia/en/a/a9/American_McGee_Alice_cover.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-          "trailerUrl": "https://www.youtube.com/results?search_query=American+McGee%27s+Alice+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=Fg4FG0kCMBU"
         },
         {
           "id": "1875-alice-madness-returns",
@@ -3399,7 +3402,7 @@
           "emulators": "Port nativo de PC (Steam / EA).",
           "retroAchievements": "Não aplicável.",
           "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/19680/library_600x900.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Alice%3A+Madness+Returns+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=cFrs5UGB-ns"
         },
         {
           "id": "1876-alice-otherlands",
@@ -3456,8 +3459,8 @@
           "platforms": "PS2, PS3, Xbox 360 (HD Collection)",
           "emulators": "PCSX2 (PS2) ou RPCS3 (PS3).",
           "retroAchievements": "PS2 suportado nativamente no PCSX2 e via RetroArch.",
-          "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/650510/header.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Zone+of+the+Enders+official+game+trailer"
+          "coverUrl": "https://cdn2.steamgriddb.com/grid/6bc44bf736056fecfd958fec6893cc83.png",
+          "trailerUrl": "https://www.youtube.com/watch?v=q6XYJugnJzc"
         },
         {
           "id": "2172-parte-2-zone-of-the-enders-dolores-i-eps-13-a-26",
@@ -3479,7 +3482,7 @@
           "platforms": "GBA",
           "emulators": "mGBA.",
           "retroAchievements": "Suportado nativamente no mGBA e via RetroArch.",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Zone+of+the+Enders%3A+The+Fist+of+Mars+official+game+trailer",
+          "trailerUrl": "https://www.youtube.com/watch?v=_WjuDp1sb40",
           "coverUrl": "https://upload.wikimedia.org/wikipedia/en/f/ff/Zone_of_the_Enders_-_The_Fist_of_Mars_Coverart.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
         },
         {
@@ -3491,7 +3494,7 @@
           "platforms": "PC, PS4, PS2, PS3, Xbox 360",
           "emulators": "Port nativo de PC (Steam). Clássico: PCSX2.",
           "retroAchievements": "PS2 suportado nativamente no PCSX2 e via RetroArch.",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Zone+of+the+Enders%3A+The+2nd+Runner+official+game+trailer",
+          "trailerUrl": "https://www.youtube.com/watch?v=ctlefthn6H8",
           "coverUrl": "https://upload.wikimedia.org/wikipedia/en/f/fe/Zone_of_the_enders_2nd_runner.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
         }
       ]
@@ -3514,7 +3517,7 @@
           "platforms": "PC, PS4, PS5",
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Nioh+official+game+trailer",
+          "trailerUrl": "https://www.youtube.com/watch?v=16_Obhy5OR0",
           "coverUrl": "https://upload.wikimedia.org/wikipedia/en/f/fd/Nioh_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
         },
         {
@@ -3563,7 +3566,7 @@
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
           "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1369760/library_600x900.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Ninja+Gaiden+3%3A+Razor%27s+Edge+%28+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=ZHCYAlWhMFQ"
         },
         {
           "id": "era-classica-ninja-gaiden-ova-1991-trilogia-nes-i-ii-e-iii",
@@ -3610,7 +3613,7 @@
           "emulators": "DuckStation (PS1).",
           "retroAchievements": "Suportado nativamente no DuckStation e via RetroArch.",
           "timelineBranch": "Continuidade 1-2",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Armored+Core+official+game+trailer",
+          "trailerUrl": "https://www.youtube.com/watch?v=YxglvimsDBg",
           "coverUrl": "https://upload.wikimedia.org/wikipedia/en/6/64/Armored_Core_V_cover.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
         },
         {
@@ -3636,7 +3639,7 @@
           "emulators": "PCSX2 (PS2).",
           "retroAchievements": "Suportado nativamente no PCSX2 e via RetroArch.",
           "timelineBranch": "Continuidade 1-2",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Armored+Core+2+official+game+trailer",
+          "trailerUrl": "https://www.youtube.com/watch?v=EkiNiZaj4T8",
           "coverUrl": "https://upload.wikimedia.org/wikipedia/en/4/4f/Armored_Core_2_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
         },
         {
@@ -3649,7 +3652,7 @@
           "emulators": "PCSX2 (PS2) ou PPSSPP (PSP).",
           "retroAchievements": "Suportados nativamente no PCSX2, PPSSPP e via RetroArch.",
           "timelineBranch": "Continuidade 3",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Armored+Core+3+official+game+trailer",
+          "trailerUrl": "https://www.youtube.com/watch?v=NLR7njNqw5I",
           "coverUrl": "https://upload.wikimedia.org/wikipedia/en/4/41/Armored_Core_3.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
         },
         {
@@ -3662,7 +3665,7 @@
           "emulators": "RPCS3 (PS3) ou Xenia Canary (Xbox 360).",
           "retroAchievements": "Sem suporte atual.",
           "timelineBranch": "Continuidade 4-5",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Armored+Core+4+official+game+trailer",
+          "trailerUrl": "https://www.youtube.com/watch?v=nSsGpopK1Q4",
           "coverUrl": "https://upload.wikimedia.org/wikipedia/en/6/69/Armored_Core_4.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
         },
         {
@@ -3675,7 +3678,7 @@
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
           "timelineBranch": "Continuidade 6",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Armored+Core+VI%3A+Fires+of+Rubicon+official+game+trailer",
+          "trailerUrl": "https://www.youtube.com/watch?v=_px40TUf6zQ",
           "coverUrl": "https://upload.wikimedia.org/wikipedia/en/8/89/Armored_Core_VI_Fires_of_Rubicon_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
         }
       ]
@@ -3697,7 +3700,7 @@
           "platforms": "Arcade, NES, GB, Switch (NSO)",
           "emulators": "MAME / Mesen / mGBA.",
           "retroAchievements": "Suportado nativamente e via RetroArch.",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Donkey+Kong+official+game+trailer",
+          "trailerUrl": "https://www.youtube.com/watch?v=C_PrG8P5W8o",
           "coverUrl": "https://upload.wikimedia.org/wikipedia/en/2/23/Donkey_Kong_94_box_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
         },
         {
@@ -3709,7 +3712,7 @@
           "platforms": "Arcade, NES, Switch (NSO)",
           "emulators": "MAME / Mesen.",
           "retroAchievements": "Suportado nativamente e via RetroArch.",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Donkey+Kong+Jr.+official+game+trailer",
+          "trailerUrl": "https://www.youtube.com/watch?v=gc2L4vxPJF0",
           "coverUrl": "https://upload.wikimedia.org/wikipedia/en/2/2c/Donkey_Kong_Jr._arcade_promotional_flier.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
         },
         {
@@ -3733,7 +3736,7 @@
           "platforms": "Nintendo 64",
           "emulators": "simple64 / RMG (N64).",
           "retroAchievements": "Suportado via núcleos de N64 do RetroArch.",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Diddy+Kong+Racing+official+game+trailer",
+          "trailerUrl": "https://www.youtube.com/watch?v=XXvzvNZYOjc",
           "coverUrl": "https://upload.wikimedia.org/wikipedia/en/7/72/Diddy_Kong_Racing_Cover_Art.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
         },
         {
@@ -3757,7 +3760,7 @@
           "platforms": "Switch, Wii, 3DS",
           "emulators": "Ryujinx (Switch) ou Dolphin (Wii).",
           "retroAchievements": "Original de Wii suportado no Dolphin e via RetroArch.",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Donkey+Kong+Country+Returns+HD+official+game+trailer",
+          "trailerUrl": "https://www.youtube.com/watch?v=qdjam3yHC-4",
           "coverUrl": "https://upload.wikimedia.org/wikipedia/en/1/1f/Donkeykongcountryreturns.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
         },
         {
@@ -3770,7 +3773,7 @@
           "emulators": "Cemu (Wii U) ou Ryujinx (Switch).",
           "retroAchievements": "Sem suporte atual.",
           "coverUrl": "https://howlongtobeat.com/games/2691_Donkey_Kong_Country_Tropical_Freeze.png",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Donkey+Kong+Country%3A+Tropical+Freeze+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/watch?v=UtPfTW7X-dw"
         },
         {
           "id": "ordem-8-mario-vs-donkey-kong",
@@ -3781,7 +3784,7 @@
           "platforms": "Switch, GBA",
           "emulators": "Ryujinx (Switch) ou mGBA (original).",
           "retroAchievements": "Original GBA suportado no mGBA e via RetroArch.",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Mario+vs.+Donkey+Kong+official+game+trailer",
+          "trailerUrl": "https://www.youtube.com/watch?v=5sPwqplxHXc",
           "coverUrl": "https://upload.wikimedia.org/wikipedia/en/7/71/Mario_vs._Donkey_Kong_Coverart.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
         }
       ]
@@ -3803,7 +3806,7 @@
           "platforms": "Game Boy, Switch (NSO)",
           "emulators": "mGBA / SameBoy.",
           "retroAchievements": "Suportado nativamente no mGBA e via RetroArch.",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Kirby%27s+Dream+Land+official+game+trailer",
+          "trailerUrl": "https://www.youtube.com/watch?v=paP177p1RVQ",
           "coverUrl": "https://upload.wikimedia.org/wikipedia/en/6/6a/Kirbys-dream-land-gameboy-boxart.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
         },
         {
@@ -3815,7 +3818,7 @@
           "platforms": "GBA, Switch (NSO)",
           "emulators": "mGBA.",
           "retroAchievements": "Suportado nativamente no mGBA e via RetroArch.",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Kirby%3A+Nightmare+in+Dream+Land+official+game+trailer",
+          "trailerUrl": "https://www.youtube.com/watch?v=JBSyUDcs6fs",
           "coverUrl": "https://upload.wikimedia.org/wikipedia/en/a/ae/Kirby%27s_Adventure_Coverart.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
         },
         {
@@ -3827,7 +3830,7 @@
           "platforms": "Game Boy, Switch (NSO)",
           "emulators": "mGBA / SameBoy.",
           "retroAchievements": "Suportado nativamente no mGBA e via RetroArch.",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Kirby%27s+Dream+Land+2+official+game+trailer",
+          "trailerUrl": "https://www.youtube.com/watch?v=Zstm37Clc5M",
           "coverUrl": "https://upload.wikimedia.org/wikipedia/en/1/1b/Kirbys-dream-land-2-gameboy-boxart.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
         },
         {
@@ -3839,7 +3842,7 @@
           "platforms": "Nintendo DS",
           "emulators": "melonDS.",
           "retroAchievements": "Suportado nativamente no melonDS e via RetroArch.",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Kirby+Super+Star+Ultra+official+game+trailer",
+          "trailerUrl": "https://www.youtube.com/watch?v=u4GzBAvKFII",
           "coverUrl": "https://upload.wikimedia.org/wikipedia/en/6/65/KirbySuperStarUltra.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
         },
         {
@@ -3851,7 +3854,7 @@
           "platforms": "SNES, N64, Switch (NSO)",
           "emulators": "Snes9x (SNES) / simple64 (N64).",
           "retroAchievements": "Suportado via Snes9x e núcleos N64 do RetroArch.",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Kirby%27s+Dream+Land+3+official+game+trailer",
+          "trailerUrl": "https://www.youtube.com/watch?v=-VOD73eAI2Y",
           "coverUrl": "https://upload.wikimedia.org/wikipedia/en/5/56/Kdl3.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
         },
         {
@@ -3863,7 +3866,7 @@
           "platforms": "GBA, DS, Switch (NSO)",
           "emulators": "mGBA / melonDS.",
           "retroAchievements": "Suportado nativamente e via RetroArch.",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Kirby+official+game+trailer",
+          "trailerUrl": "https://www.youtube.com/watch?v=Oo7e11_b_wA",
           "coverUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Jack-Kirby_art-of-jack-kirby_wyman-skaar.jpg/500px-Jack-Kirby_art-of-jack-kirby_wyman-skaar.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
         },
         {
@@ -3875,7 +3878,7 @@
           "platforms": "Switch (Wii original)",
           "emulators": "Ryujinx (Switch) ou Dolphin (Wii).",
           "retroAchievements": "Original Wii suportado no Dolphin e via RetroArch.",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Kirby%27s+Return+to+Dream+Land+Deluxe+official+game+trailer",
+          "trailerUrl": "https://www.youtube.com/watch?v=zAQZY2UVcoQ",
           "coverUrl": "https://upload.wikimedia.org/wikipedia/en/d/d4/Kirbys_return_to_dreamland_boxart.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
         },
         {
@@ -3887,7 +3890,7 @@
           "platforms": "3DS",
           "emulators": "Azahar / Citra (3DS).",
           "retroAchievements": "Sem suporte atual.",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Kirby%3A+Triple+Deluxe+official+game+trailer",
+          "trailerUrl": "https://www.youtube.com/watch?v=rG-FfvIS-kI",
           "coverUrl": "https://upload.wikimedia.org/wikipedia/en/1/1d/Kirbytstest.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
         },
         {
@@ -3899,7 +3902,7 @@
           "platforms": "Switch",
           "emulators": "Ryujinx (Switch).",
           "retroAchievements": "Não aplicável.",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Kirby+Star+Allies+official+game+trailer",
+          "trailerUrl": "https://www.youtube.com/watch?v=1vNmTih9IXI",
           "coverUrl": "https://upload.wikimedia.org/wikipedia/en/6/65/Kirby_Star_Allies.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
         }
       ]
@@ -3937,7 +3940,7 @@
           "emulators": "PCSX2, PPSSPP, RPCS3.",
           "retroAchievements": "PS2 e PSP suportados nativamente e via RetroArch.",
           "timelineBranch": "Ratchet & Clank",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Ratchet+official+game+trailer",
+          "trailerUrl": "https://www.youtube.com/watch?v=9s7IcPmUVDs",
           "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1895880/library_600x900.jpg"
         },
         {
@@ -3961,8 +3964,8 @@
           "emulators": "Port nativo de PC (Rift Apart no Steam) / RPCS3 (PS3).",
           "retroAchievements": "Não aplicável.",
           "timelineBranch": "Ratchet & Clank",
-          "trailerUrl": "https://www.youtube.com/results?search_query=All+4+One+official+game+trailer",
-          "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/966030/header.jpg"
+          "trailerUrl": "https://www.youtube.com/watch?v=D_7W4-9Rfsc",
+          "coverUrl": "https://cdn2.steamgriddb.com/grid/240a51f4b921c7f7f6be204a89e0f876.png"
         },
         {
           "id": "2002-2005-sly-cooper-1-hq-adventures-of-sly-cooper-1-2-sly-2-sly-3",
@@ -3974,7 +3977,7 @@
           "emulators": "PCSX2 (PS2) ou RPCS3 (PS3).",
           "retroAchievements": "PS2 suportado nativamente no PCSX2 e via RetroArch.",
           "timelineBranch": "Sly Cooper",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Sly+Cooper+1+official+game+trailer",
+          "trailerUrl": "https://www.youtube.com/watch?v=cLYwHr6tKx8",
           "coverUrl": "https://upload.wikimedia.org/wikipedia/en/8/87/Sly_Cooper_series.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
         },
         {
