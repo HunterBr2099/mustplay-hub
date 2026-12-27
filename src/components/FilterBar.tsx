@@ -131,6 +131,7 @@ export function FilterBar({ filters, genres, lang, viewMode, onChangeViewMode, o
           aria-label={lang === 'en' ? 'Sort order' : 'Ordenação'}
         >
           <option value="score">{lang === 'en' ? 'Sort: Highest score' : 'Ordem: Maior nota'}</option>
+          <option value="most_reviewed">{lang === 'en' ? 'Sort: Most reviewed' : 'Ordem: Mais avaliados'}</option>
           <option value="shortest">{lang === 'en' ? 'Sort: Shortest first (HLTB)' : 'Ordem: Mais curto (HLTB)'}</option>
           <option value="newest">{lang === 'en' ? 'Sort: Newest first' : 'Ordem: Mais novo'}</option>
           <option value="oldest">{lang === 'en' ? 'Sort: Chronological (oldest)' : 'Ordem: Cronológica (antigos)'}</option>

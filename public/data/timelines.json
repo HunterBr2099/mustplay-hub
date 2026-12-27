@@ -383,7 +383,8 @@
           "platforms": "PC, PS3, PS4, Xbox 360, Xbox One, Switch",
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Resident+Evil+5%3A+Lost+in+Nightmares+official+dlc+trailer"
+          "trailerUrl": "https://www.youtube.com/results?search_query=Resident+Evil+5%3A+Lost+in+Nightmares+official+dlc+trailer",
+          "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/352000/header.jpg"
         },
         {
           "id": "2009-resident-evil-5-dlc-desperate-escape",
@@ -664,7 +665,8 @@
           "status": "Transmídia Canônica (HQ oficial da IDW essencial para Downpour).",
           "platforms": "Físico / Digital",
           "emulators": "Não aplicável.",
-          "retroAchievements": "Não aplicável."
+          "retroAchievements": "Não aplicável.",
+          "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Publication5/v4/b0/86/34/b086340d-d3ba-bc34-837c-2cd8fcd5c459/9780345517463.jpg/600x600bb.jpg"
         },
         {
           "id": "2011-silent-hill-downpour",
@@ -816,7 +818,8 @@
           "status": "Transmídia Canônica (HQ Dark Horse que liga GoW III ao Egito e à jornada rumo ao Norte).",
           "platforms": "Físico / Digital (Dark Horse)",
           "emulators": "Não aplicável.",
-          "retroAchievements": "Não aplicável."
+          "retroAchievements": "Não aplicável.",
+          "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Publication114/v4/05/f5/87/05f5871c-2819-3d72-cd7a-bf769480ccd0/3006683.jpg/600x600bb.jpg"
         },
         {
           "id": "ordem-10-god-of-war-a-call-from-the-wilds",
@@ -838,7 +841,8 @@
           "status": "Transmídia Canônica (HQ prequela imediata do jogo de 2018).",
           "platforms": "Físico / Digital (Dark Horse)",
           "emulators": "Não aplicável.",
-          "retroAchievements": "Não aplicável."
+          "retroAchievements": "Não aplicável.",
+          "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Publication124/v4/68/ca/7d/68ca7d52-12fa-72c8-4d4d-afa301d58c6c/9781506707600.jpg/600x600bb.jpg"
         },
         {
           "id": "ordem-12-god-of-war-2018",
@@ -849,7 +853,8 @@
           "platforms": "PC, PS4, PS5",
           "emulators": "Port nativo de PC (Steam / Epic).",
           "retroAchievements": "Não aplicável.",
-          "trailerUrl": "https://www.youtube.com/results?search_query=God+of+War+2018+official+trailer"
+          "trailerUrl": "https://www.youtube.com/results?search_query=God+of+War+2018+official+trailer",
+          "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1593500/library_600x900.jpg"
         },
         {
           "id": "ordem-13-god-of-war-ragnarok-dlc-valhalla",
@@ -1000,8 +1005,8 @@
           "emulators": "Mesen ou FCEUmm (RetroArch).",
           "retroAchievements": "Suportado via RetroArch e Mesen.",
           "timelineBranch": "Linha do Herói Caído",
-          "coverUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Zelda_2017.svg/500px-Zelda_2017.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-          "trailerUrl": "https://www.youtube.com/results?search_query=The+Legend+of+Zelda+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/results?search_query=The+Legend+of+Zelda+official+game+trailer",
+          "coverUrl": "https://upload.wikimedia.org/wikipedia/en/4/41/Legend_of_zelda_cover_%28with_cartridge%29_gold.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
         },
         {
           "id": "ordem-11-zelda-ii-the-adventure-of-link",
@@ -1052,7 +1057,8 @@
           "emulators": "Dolphin (GameCube).",
           "retroAchievements": "Suportado nativamente no Dolphin e via RetroArch.",
           "timelineBranch": "Linha da Criança",
-          "trailerUrl": "https://www.youtube.com/results?search_query=The+Legend+of+Zelda%3A+Four+Swords+Adventures+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/results?search_query=The+Legend+of+Zelda%3A+Four+Swords+Adventures+official+game+trailer",
+          "coverUrl": "https://upload.wikimedia.org/wikipedia/en/5/56/The_Legend_of_Zelda_Four_Swords_Adventures_Game_Cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
         },
         {
           "id": "ordem-15-the-legend-of-zelda-the-wind-waker",
@@ -1187,7 +1193,8 @@
           "platforms": "PS2",
           "emulators": "PCSX2 (PS2).",
           "retroAchievements": "Suportado nativamente no PCSX2 e via RetroArch.",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Drakengard+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/results?search_query=Drakengard+official+game+trailer",
+          "coverUrl": "https://upload.wikimedia.org/wikipedia/en/f/fb/Drakengard_US_Cover_art.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
         },
         {
           "id": "ano-1117-drakengard-2",
@@ -1258,7 +1265,8 @@
           "platforms": "Livro / Peça",
           "emulators": "Não aplicável.",
           "retroAchievements": "Não aplicável.",
-          "timelineBranch": "Ramo E (NieR)"
+          "timelineBranch": "Ramo E (NieR)",
+          "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Publication124/v4/f4/27/c5/f427c5cd-33cd-4215-8251-e2d057740949/9781646095575.d.jpg/600x600bb.jpg"
         },
         {
           "id": "ano-11945-nier-automata",
@@ -1331,7 +1339,6 @@
           "platforms": "Mobile / PC (Ever Crisis)",
           "emulators": "Port nativo PC (Ever Crisis no Steam).",
           "retroAchievements": "Não aplicável.",
-          "coverUrl": "https://upload.wikimedia.org/wikipedia/en/1/1a/Final_Fantasy_VII_The_First_Soldier_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
           "trailerUrl": "https://www.youtube.com/results?search_query=Final+Fantasy+VII%3A+The+First+Soldier+official+game+trailer"
         },
         {
@@ -1355,7 +1362,6 @@
           "platforms": "Celulares antigos (Japão) / Remake de fã no PC",
           "emulators": "Acompanhar via resumo/vídeo ou remake de fã.",
           "retroAchievements": "Não aplicável.",
-          "coverUrl": "https://upload.wikimedia.org/wikipedia/en/c/c3/Final_fantasy_vii_before_crisis_logo.PNG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
           "trailerUrl": "https://www.youtube.com/results?search_query=Before+Crisis%3A+Final+Fantasy+VII+official+game+trailer"
         },
         {
@@ -1389,7 +1395,8 @@
           "status": "Transmídia Obrigatória (Livro/OVA canônico explicando a Geostigma entre FF7 e o filme).",
           "platforms": "Livro / OVA",
           "emulators": "Não aplicável.",
-          "retroAchievements": "Não aplicável."
+          "retroAchievements": "Não aplicável.",
+          "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Publication/v4/cb/46/21/cb46214e-7411-c13f-dd29-16061a0a1cc7/Cover_English_Language_the_way_to_do_it-1.jpg/600x600bb.jpg"
         },
         {
           "id": "pos-jogo-the-kids-are-alright-a-turks-side-story",
@@ -1399,7 +1406,8 @@
           "status": "Transmídia Canônica (Livro focado nos Turks e personagens que voltam no Remake).",
           "platforms": "Livro Físico / eBook",
           "emulators": "Não aplicável.",
-          "retroAchievements": "Não aplicável."
+          "retroAchievements": "Não aplicável.",
+          "coverUrl": "https://covers.openlibrary.org/b/id/9387326-L.jpg"
         },
         {
           "id": "2-anos-depois-final-fantasy-vii-advent-children-complete",
@@ -1633,7 +1641,8 @@
           "status": "Transmídia 100% Canônica (Livro prequela obrigatória entre DMC4 e DMC5).",
           "platforms": "Livro",
           "emulators": "Não aplicável.",
-          "retroAchievements": "Não aplicável."
+          "retroAchievements": "Não aplicável.",
+          "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Publication113/v4/aa/d0/0e/aad00e44-c9ab-f053-c676-85e50379948d/6610000240777.jpg/600x600bb.jpg"
         },
         {
           "id": "ordem-10-devil-may-cry-5-visions-of-v",
@@ -1716,7 +1725,8 @@
           "platforms": "PC, PS4, Xbox One",
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
-          "trailerUrl": "https://www.youtube.com/results?search_query=DLC+Batgirl%3A+A+Matter+of+Family+official+dlc+trailer"
+          "trailerUrl": "https://www.youtube.com/results?search_query=DLC+Batgirl%3A+A+Matter+of+Family+official+dlc+trailer",
+          "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/367480/header.jpg"
         },
         {
           "id": "pre-asylum-batman-the-road-to-arkham-asylum",
@@ -1727,7 +1737,7 @@
           "platforms": "HQ Digital / Física",
           "emulators": "Não aplicável.",
           "retroAchievements": "Não aplicável.",
-          "coverUrl": "https://upload.wikimedia.org/wikipedia/en/4/48/Batman_Arkham_series_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+          "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Publication/v4/84/80/83/84808325-a2a5-f38f-4aaa-a6c35755fe92/BMAA_cover.jpg/600x600bb.jpg"
         },
         {
           "id": "ano-10-batman-arkham-asylum",
@@ -1772,7 +1782,8 @@
           "status": "Transmídia Canônica (HQ digital).",
           "platforms": "HQ Digital",
           "emulators": "Não aplicável.",
-          "retroAchievements": "Não aplicável."
+          "retroAchievements": "Não aplicável.",
+          "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Publication2/v4/36/b4/da/36b4dac2-949f-f4ed-cb59-67537e1e3365/Batman_Arkham_City-End_Game_2_D_Storefront_Cover.jpg/600x600bb.jpg"
         },
         {
           "id": "pre-knight-batman-arkham-knight-genesis",
@@ -1793,7 +1804,8 @@
           "status": "Transmídia Canônica (Romance oficial).",
           "platforms": "Livro",
           "emulators": "Não aplicável.",
-          "retroAchievements": "Não aplicável."
+          "retroAchievements": "Não aplicável.",
+          "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Publication1/v4/da/92/d4/da92d440-a301-2435-75af-eb5381fae464/Batman.Arkham.Knight.Secrets.and.Riddles.GAME.GUIDE._gamepressure.com.jpg/600x600bb.jpg"
         },
         {
           "id": "9-meses-apos-city-batman-arkham-vr",
@@ -2123,8 +2135,8 @@
           "emulators": "mGBA.",
           "retroAchievements": "Suportado nativamente no mGBA e via RetroArch.",
           "timelineBranch": "GTA Universo 3D",
-          "coverUrl": "https://upload.wikimedia.org/wikipedia/commons/9/93/Grand_Theft_Auto_Advance_logo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Grand+Theft+Auto+Advance+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/results?search_query=Grand+Theft+Auto+Advance+official+game+trailer",
+          "coverUrl": "https://upload.wikimedia.org/wikipedia/commons/9/93/Grand_Theft_Auto_Advance_logo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
         },
         {
           "id": "2001-grand-theft-auto-iii",
@@ -2329,7 +2341,8 @@
           "platforms": "PC, PS4, PS5, Xbox One, Xbox Series X|S, Switch",
           "emulators": "Port nativo de PC (Steam / GZDoom).",
           "retroAchievements": "Port clássico suportado via RetroArch.",
-          "trailerUrl": "https://www.youtube.com/results?search_query=DOOM+%28Ultimate+Doom+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/results?search_query=DOOM+%28Ultimate+Doom+official+game+trailer",
+          "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2280/library_600x900.jpg"
         },
         {
           "id": "1994-doom-ii-hell-on-earth",
@@ -2351,8 +2364,7 @@
           "status": "Transmídia Canônica (origem da frase 'Rip and Tear', referenciada em Doom Eternal).",
           "platforms": "HQ Digital",
           "emulators": "Não aplicável.",
-          "retroAchievements": "Não aplicável.",
-          "coverUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Doom_%E2%80%93_Game%E2%80%99s_logo.svg/500px-Doom_%E2%80%93_Game%E2%80%99s_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+          "retroAchievements": "Não aplicável."
         },
         {
           "id": "1996-final-doom-tnt-evilution-the-plutonia-experiment",
@@ -2765,7 +2777,8 @@
           "platforms": "PS2, PS3",
           "emulators": "PCSX2 (PS2).",
           "retroAchievements": "Suportado nativamente no PCSX2 e via RetroArch.",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Fatal+Frame+III%3A+The+Tormented+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/results?search_query=Fatal+Frame+III%3A+The+Tormented+official+game+trailer",
+          "coverUrl": "https://upload.wikimedia.org/wikipedia/en/d/de/FatalFrame3Box.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
         },
         {
           "id": "2012-spirit-camera-the-cursed-memoir",
@@ -2929,7 +2942,8 @@
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
           "timelineBranch": "Linha Unificada",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Call+of+Duty%3A+Black+Ops+II+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/results?search_query=Call+of+Duty%3A+Black+Ops+II+official+game+trailer",
+          "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/202970/header.jpg"
         },
         {
           "id": "2043-call-of-duty-black-ops-4-hqs-dos-especialistas",
@@ -3115,7 +3129,8 @@
           "platforms": "Prime Video / YouTube",
           "emulators": "Não aplicável.",
           "retroAchievements": "Não aplicável.",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Inside+Eden%27s+Gate+official+movie+trailer"
+          "trailerUrl": "https://www.youtube.com/results?search_query=Inside+Eden%27s+Gate+official+movie+trailer",
+          "coverUrl": "https://upload.wikimedia.org/wikipedia/en/0/03/Far_Cry_5_boxshot.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
         },
         {
           "id": "2018-far-cry-5",
@@ -3200,7 +3215,7 @@
           "retroAchievements": "Suportado via RetroArch e Mesen.",
           "timelineBranch": "Universo Principal",
           "trailerUrl": "https://www.youtube.com/results?search_query=Donkey+Kong+official+game+trailer",
-          "coverUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Donkey_Kong_2024_logo.png/500px-Donkey_Kong_2024_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+          "coverUrl": "https://upload.wikimedia.org/wikipedia/en/1/14/Donkey_Kong_flier.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
         },
         {
           "id": "ordem-3-super-mario-bros-lost-levels-smb2-smb3-super-mario-world",
@@ -3683,7 +3698,7 @@
           "emulators": "MAME / Mesen / mGBA.",
           "retroAchievements": "Suportado nativamente e via RetroArch.",
           "trailerUrl": "https://www.youtube.com/results?search_query=Donkey+Kong+official+game+trailer",
-          "coverUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Donkey_Kong_2024_logo.png/500px-Donkey_Kong_2024_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+          "coverUrl": "https://upload.wikimedia.org/wikipedia/en/2/23/Donkey_Kong_94_box_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
         },
         {
           "id": "ordem-2-donkey-kong-jr-donkey-kong-3",
@@ -3800,7 +3815,8 @@
           "platforms": "GBA, Switch (NSO)",
           "emulators": "mGBA.",
           "retroAchievements": "Suportado nativamente no mGBA e via RetroArch.",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Kirby%3A+Nightmare+in+Dream+Land+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/results?search_query=Kirby%3A+Nightmare+in+Dream+Land+official+game+trailer",
+          "coverUrl": "https://upload.wikimedia.org/wikipedia/en/a/ae/Kirby%27s_Adventure_Coverart.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
         },
         {
           "id": "ordem-3-kirby-s-dream-land-2",
@@ -3933,8 +3949,7 @@
           "platforms": "HQ Física / Digital",
           "emulators": "Não aplicável.",
           "retroAchievements": "Não aplicável.",
-          "timelineBranch": "Ratchet & Clank",
-          "coverUrl": "https://upload.wikimedia.org/wikipedia/en/e/e4/Logo_of_the_Ratchet_%26_Clank_franchise.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+          "timelineBranch": "Ratchet & Clank"
         },
         {
           "id": "2011-2021-all-4-one-full-frontal-assault-into-the-nexus-ratchet-clank-rift-apart",

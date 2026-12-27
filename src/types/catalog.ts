@@ -133,7 +133,7 @@ export interface UserState {
   syncedTitles?: string[];
 }
 
-export type SortByOption = 'score' | 'shortest' | 'newest' | 'oldest';
+export type SortByOption = 'score' | 'most_reviewed' | 'shortest' | 'newest' | 'oldest';
 export type DecadeOption = 'all' | '1990s' | '2000s' | '2010s' | '2020s';
 
 export interface FilterState {

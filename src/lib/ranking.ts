@@ -125,20 +125,29 @@ export function sortGamesByMode(games: CatalogGame[], mode: RankingMode): Ranked
     const scoreB = b.score ?? -1;
     if (scoreB !== scoreA) return scoreB - scoreA;
 
-    // Desempate secundário
+    // Desempate secundário priorizando quantidade de avaliações
     if (mode === 'critics') {
-      const uA = a.game.scores.userScore ?? -1;
-      const uB = b.game.scores.userScore ?? -1;
-      if (uB !== uA) return uB - uA;
-      return (b.game.scores.criticCount ?? 0) - (a.game.scores.criticCount ?? 0);
+      const cA = a.game.scores.criticCount ?? 0;
+      const cB = b.game.scores.criticCount ?? 0;
+      if (cB !== cA) return cB - cA;
+      const uCountA = a.game.scores.userCount ?? 0;
+      const uCountB = b.game.scores.userCount ?? 0;
+      if (uCountB !== uCountA) return uCountB - uCountA;
+      return (b.game.scores.userScore ?? -1) - (a.game.scores.userScore ?? -1);
     }
     if (mode === 'users') {
-      const mA = a.game.scores.metascore ?? -1;
-      const mB = b.game.scores.metascore ?? -1;
-      if (mB !== mA) return mB - mA;
-      return (b.game.scores.userCount ?? 0) - (a.game.scores.userCount ?? 0);
+      const uCountA = a.game.scores.userCount ?? 0;
+      const uCountB = b.game.scores.userCount ?? 0;
+      if (uCountB !== uCountA) return uCountB - uCountA;
+      const cA = a.game.scores.criticCount ?? 0;
+      const cB = b.game.scores.criticCount ?? 0;
+      if (cB !== cA) return cB - cA;
+      return (b.game.scores.metascore ?? -1) - (a.game.scores.metascore ?? -1);
     }
-    // combined tie-break: metascore, then userScore, then title
+    // combined tie-break: total reviews (critics + users), then criticCount, then metascore, then title
+    const totalA = (a.game.scores.criticCount ?? 0) + (a.game.scores.userCount ?? 0);
+    const totalB = (b.game.scores.criticCount ?? 0) + (b.game.scores.userCount ?? 0);
+    if (totalB !== totalA) return totalB - totalA;
     const mA = a.game.scores.metascore ?? -1;
     const mB = b.game.scores.metascore ?? -1;
     if (mB !== mA) return mB - mA;
@@ -229,6 +238,19 @@ export function filterRankedGames(
   });
 
   const sortBy = filters.sortBy ?? 'score';
+  if (sortBy === 'most_reviewed') {
+    const getReviewCount = (g: CatalogGame) => {
+      if (filters.rankingMode === 'critics') return g.scores.criticCount ?? 0;
+      if (filters.rankingMode === 'users') return g.scores.userCount ?? 0;
+      return (g.scores.criticCount ?? 0) + (g.scores.userCount ?? 0);
+    };
+    return [...filtered].sort((a, b) => {
+      const cA = getReviewCount(a.game);
+      const cB = getReviewCount(b.game);
+      if (cB !== cA) return cB - cA;
+      return a.rank - b.rank;
+    });
+  }
   if (sortBy === 'shortest') {
     return [...filtered].sort((a, b) => {
       const hA = a.game.mainHours ?? Number.POSITIVE_INFINITY;
