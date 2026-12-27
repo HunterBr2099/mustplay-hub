@@ -6,16 +6,20 @@ import {
   Clapperboard,
   Clock,
   Cpu,
+  ExternalLink,
   Gamepad2,
   GitBranch,
   Layers,
   Play,
+  ShoppingCart,
   Sparkles,
   Trophy,
   Tv,
 } from 'lucide-react';
 import { normalizeTitle } from '../lib/matching';
+import { buildTimelineLinks } from '../lib/whereToPlay';
 import type { Language } from '../lib/i18n';
+import type { CatalogGame } from '../types/catalog';
 
 export type TimelineMediaKind =
   | 'game'
@@ -64,6 +68,7 @@ interface TimelinesViewProps {
   data: TimelinesData | null;
   lang: Language;
   completedTitleKeys: Set<string>;
+  catalogByNormTitle: Map<string, CatalogGame>;
   doneEntryIds: string[];
   onToggleEntryDone: (compositeKey: string) => void;
 }
@@ -82,6 +87,13 @@ const MEDIA_LABELS: Record<TimelineMediaKind, { pt: string; en: string }> = {
   manga: { pt: 'Mangá', en: 'Manga' },
   other: { pt: 'Áudio / Peça / Extra', en: 'Audio / Stage / Extra' },
 };
+
+function isNotApplicable(text?: string): boolean {
+  if (!text) return true;
+  const trimmed = text.trim();
+  if (!trimmed) return true;
+  return /^(n[aã]o aplic[aá]vel|sem suporte|n\/a|-)\.?\s*$/i.test(trimmed);
+}
 
 function matchesMediaGroup(kind: TimelineMediaKind, group: MediaGroupFilter): boolean {
   if (group === 'all') return true;
@@ -142,10 +154,18 @@ function TimelineCover({ entry }: { entry: TimelineEntry }) {
   );
 }
 
+function getStoreLabel(kind: TimelineMediaKind, isEn: boolean): string {
+  if (kind === 'game' || kind === 'dlc') return isEn ? 'Where to buy:' : 'Onde comprar:';
+  if (kind === 'movie' || kind === 'series' || kind === 'anime') return isEn ? 'Where to watch:' : 'Onde assistir / adquirir:';
+  if (kind === 'book' || kind === 'comic' || kind === 'manga') return isEn ? 'Where to buy / read:' : 'Onde adquirir / ler:';
+  return isEn ? 'Where to find:' : 'Onde encontrar:';
+}
+
 export function TimelinesView({
   data,
   lang,
   completedTitleKeys,
+  catalogByNormTitle,
   doneEntryIds,
   onToggleEntryDone,
 }: TimelinesViewProps) {
@@ -324,8 +344,8 @@ export function TimelinesView({
               </div>
               <span className="timeline-progress-hint">
                 {isEn
-                  ? 'Synced beaten games are auto-checked. Click any item to mark books, movies, manga, or games.'
-                  : 'Jogos zerados no seu backlog marcam sozinhos. Clique em qualquer obra para marcar livros, filmes, mangás ou jogos.'}
+                  ? 'Synced beaten games are auto-checked across all platforms. Click any item to mark books, movies, manga, or games.'
+                  : 'Jogos zerados no seu backlog sincronizado marcam sozinhos. Clique em qualquer obra para marcar livros, filmes, mangás ou jogos.'}
               </span>
             </div>
           </div>
@@ -398,6 +418,20 @@ export function TimelinesView({
               const done = manuallyDone || autoMatched;
               const mediaLabel = isEn ? MEDIA_LABELS[entry.mediaKind].en : MEDIA_LABELS[entry.mediaKind].pt;
 
+              const matchedCatalog =
+                entry.mediaKind === 'game' || entry.mediaKind === 'dlc'
+                  ? catalogByNormTitle.get(normalizeTitle(entry.title))
+                  : undefined;
+
+              const quickLinks = buildTimelineLinks(entry);
+              const storeLinks = quickLinks.filter((l) => l.kind === 'store');
+              const emuLinks = quickLinks.filter((l) => l.kind === 'emulator');
+              const recompLinks = quickLinks.filter((l) => l.kind === 'recomp');
+
+              const showPlatforms = !isNotApplicable(entry.platforms);
+              const showEmulators = !isNotApplicable(entry.emulators);
+              const showRa = !isNotApplicable(entry.retroAchievements);
+
               return (
                 <li key={entry.id} className={`timeline-item ${done ? 'is-done' : ''}`}>
                   <div className="timeline-rail" aria-hidden="true">
@@ -425,22 +459,26 @@ export function TimelinesView({
                                   {entry.timelineBranch}
                                 </span>
                               )}
+                              {matchedCatalog?.scores.metascore !== null && matchedCatalog?.scores.metascore !== undefined && (
+                                <span className="badge badge-meta">
+                                  {isEn ? 'Critics' : 'Críticos'} {matchedCatalog.scores.metascore}
+                                </span>
+                              )}
+                              {matchedCatalog?.scores.userScore !== null && matchedCatalog?.scores.userScore !== undefined && (
+                                <span className="badge badge-user">
+                                  {isEn ? 'Users' : 'Usuários'} {matchedCatalog.scores.userScore.toFixed(1)}
+                                </span>
+                              )}
+                              {matchedCatalog?.editions[0]?.hltb?.main && matchedCatalog.editions[0].hltb.main !== 'N/A' && (
+                                <span className="badge badge-source">
+                                  HLTB: {matchedCatalog.editions[0].hltb.main}
+                                </span>
+                              )}
                             </div>
                             <h3 className="timeline-entry-title">{entry.title}</h3>
                           </div>
 
                           <div className="timeline-card-actions">
-                            {entry.trailerUrl && (
-                              <a
-                                href={entry.trailerUrl}
-                                target="_blank"
-                                rel="noreferrer"
-                                className="quick-link-pill kind-emulator"
-                              >
-                                <Play size={11} />
-                                {isEn ? 'Trailer' : 'Ver trailer'}
-                              </a>
-                            )}
                             <button
                               type="button"
                               className={`btn btn-sm ${done ? 'btn-success-active' : ''}`}
@@ -475,20 +513,32 @@ export function TimelinesView({
                           <dt>Status</dt>
                           <dd>{entry.status}</dd>
 
-                          <dt>
-                            <Layers size={12} /> {isEn ? 'Official Platforms' : 'Plataformas Oficiais'}
-                          </dt>
-                          <dd>{entry.platforms}</dd>
+                          {showPlatforms && (
+                            <>
+                              <dt>
+                                <Layers size={12} /> {isEn ? 'Official Platforms' : 'Plataformas Oficiais'}
+                              </dt>
+                              <dd>{entry.platforms}</dd>
+                            </>
+                          )}
 
-                          <dt>
-                            <Cpu size={12} /> {isEn ? 'Emulators / PC Ports' : 'Emuladores / Ports PC'}
-                          </dt>
-                          <dd>{entry.emulators}</dd>
+                          {showEmulators && (
+                            <>
+                              <dt>
+                                <Cpu size={12} /> {isEn ? 'Emulators / PC Ports' : 'Emuladores / Ports PC'}
+                              </dt>
+                              <dd>{entry.emulators}</dd>
+                            </>
+                          )}
 
-                          <dt>
-                            <Trophy size={12} /> RetroAchievements
-                          </dt>
-                          <dd>{entry.retroAchievements}</dd>
+                          {showRa && (
+                            <>
+                              <dt>
+                                <Trophy size={12} /> RetroAchievements
+                              </dt>
+                              <dd>{entry.retroAchievements}</dd>
+                            </>
+                          )}
 
                           {entry.note && (
                             <>
@@ -497,6 +547,96 @@ export function TimelinesView({
                             </>
                           )}
                         </dl>
+
+                        {(storeLinks.length > 0 || emuLinks.length > 0 || recompLinks.length > 0 || entry.trailerUrl) && (
+                          <div className="quick-links-bar" style={{ marginTop: '4px' }}>
+                            {storeLinks.length > 0 && (
+                              <div className="quick-links-group">
+                                <span className="quick-links-label">
+                                  <ShoppingCart size={12} /> {getStoreLabel(entry.mediaKind, isEn)}
+                                </span>
+                                <div className="quick-links-list">
+                                  {storeLinks.map((lk) => (
+                                    <a
+                                      key={lk.url}
+                                      href={lk.url}
+                                      target="_blank"
+                                      rel="noreferrer"
+                                      className="quick-link-pill kind-store"
+                                    >
+                                      {lk.label} <ExternalLink size={11} />
+                                    </a>
+                                  ))}
+                                </div>
+                              </div>
+                            )}
+
+                            {emuLinks.length > 0 && (
+                              <div className="quick-links-group">
+                                <span className="quick-links-label">
+                                  {entry.mediaKind === 'game' || entry.mediaKind === 'dlc'
+                                    ? isEn
+                                      ? 'Emulators:'
+                                      : 'Emuladores:'
+                                    : isEn
+                                      ? 'Catalog / Info:'
+                                      : 'Referência:'}
+                                </span>
+                                <div className="quick-links-list">
+                                  {emuLinks.map((lk) => (
+                                    <a
+                                      key={lk.url}
+                                      href={lk.url}
+                                      target="_blank"
+                                      rel="noreferrer"
+                                      className="quick-link-pill kind-emulator"
+                                    >
+                                      {lk.label} <ExternalLink size={11} />
+                                    </a>
+                                  ))}
+                                </div>
+                              </div>
+                            )}
+
+                            {recompLinks.length > 0 && (
+                              <div className="quick-links-group">
+                                <span className="quick-links-label">
+                                  {isEn ? 'Recomp / RA:' : 'Recomp / RA:'}
+                                </span>
+                                <div className="quick-links-list">
+                                  {recompLinks.map((lk) => (
+                                    <a
+                                      key={lk.url}
+                                      href={lk.url}
+                                      target="_blank"
+                                      rel="noreferrer"
+                                      className="quick-link-pill kind-recomp"
+                                    >
+                                      {lk.label} <ExternalLink size={11} />
+                                    </a>
+                                  ))}
+                                </div>
+                              </div>
+                            )}
+
+                            {entry.trailerUrl && (
+                              <div className="quick-links-group">
+                                <div className="quick-links-list">
+                                  <a
+                                    href={entry.trailerUrl}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="quick-link-pill kind-emulator"
+                                  >
+                                    <Play size={11} />
+                                    {isEn ? 'Watch official trailer (YouTube)' : 'Buscar trailer oficial no YouTube'}
+                                    <ExternalLink size={11} />
+                                  </a>
+                                </div>
+                              </div>
+                            )}
+                          </div>
+                        )}
                       </div>
                     </div>
                   </article>
@@ -524,8 +664,8 @@ export function TimelinesView({
             </h2>
             <p style={{ margin: '4px 0 0', fontSize: '0.86rem', color: 'var(--muted)' }}>
               {isEn
-                ? 'Canonical lore order covering games, DLCs, movies, series, anime, books, comics, manga, and audio dramas, with official platforms, emulators/PC recomps, and RetroAchievements.'
-                : 'Ordem canônica da história (não de lançamento) reunindo jogos, DLCs, filmes, séries, animes, livros, HQs, mangás e áudio dramas, com plataformas oficiais, emuladores/recomps PC e RetroAchievements.'}
+                ? 'Canonical lore order covering games, DLCs, movies, series, anime, books, comics, manga, and audio dramas, with store links, emulators, PC recomps, and RetroAchievements.'
+                : 'Ordem canônica da história (não de lançamento) reunindo jogos, DLCs, filmes, séries, animes, livros, HQs, mangás e áudio dramas, com links para adquirir, emuladores, recomps PC e RetroAchievements.'}
             </p>
           </div>
           <div className="badge badge-meta" style={{ alignSelf: 'flex-start', whiteSpace: 'nowrap' }}>
@@ -566,10 +706,9 @@ export function TimelinesView({
         <div className="timelines-franchise-grid">
           {filteredFranchises.map((franchise) => {
             const st = franchiseStats.get(franchise.id) ?? { done: 0, total: franchise.entries.length, pct: 0 };
-            const previewCovers = franchise.entries
-              .map((e) => e.coverUrl)
-              .filter((u): u is string => Boolean(u))
-              .slice(0, 4);
+            const previewCovers = Array.from(
+              new Set(franchise.entries.map((e) => e.coverUrl).filter((u): u is string => Boolean(u))),
+            ).slice(0, 4);
             return (
               <button
                 key={franchise.id}

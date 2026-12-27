@@ -13,7 +13,7 @@ import { SyncModal } from './components/SyncModal';
 import { TimelinesView, type TimelinesData } from './components/TimelinesView';
 import { readSyncPayloadFromHash } from './lib/bookmarklet';
 import { getTranslations, type Language } from './lib/i18n';
-import { matchExternalTitles, normalizeTitle } from './lib/matching';
+import { isAmbiguousRebootTitle, isMultiGameCollectionTitle, matchExternalTitles, normalizeTitle } from './lib/matching';
 import { extractTopGenres, filterRankedGames, mergeGameVersions, sortGamesByMode } from './lib/ranking';
 import { loadUserState, saveUserState, setGameStatusInState } from './lib/storage';
 import type {
@@ -140,16 +140,36 @@ export function App() {
 
   const completedTitleKeys = useMemo(() => {
     const keys = new Set<string>();
-    if (!catalog) return keys;
-    for (const g of catalog.games) {
-      const entry = userState.entries[g.id];
-      if (entry?.status === 'completed') {
-        keys.add(normalizeTitle(g.title));
-        if (entry.matchedTitle) keys.add(normalizeTitle(entry.matchedTitle));
+    if (catalog) {
+      for (const g of catalog.games) {
+        const entry = userState.entries[g.id];
+        if (entry?.status === 'completed') {
+          keys.add(normalizeTitle(g.title));
+          if (entry.matchedTitle && !isMultiGameCollectionTitle(entry.matchedTitle)) {
+            keys.add(normalizeTitle(entry.matchedTitle));
+          }
+        }
       }
     }
+    // Sincronização unificada: títulos zerados vindos de YGP/Steam/Xbox/RA/Recomp valem também para
+    // Grandes Lançamentos e Ordem Cronológica mesmo quando o jogo não está no Top 437 do Ranking Must-Play.
+    for (const rawTitle of userState.syncedTitles ?? []) {
+      if (isMultiGameCollectionTitle(rawTitle) || isAmbiguousRebootTitle(rawTitle)) continue;
+      const n = normalizeTitle(rawTitle);
+      if (n) keys.add(n);
+    }
     return keys;
-  }, [catalog, userState.entries]);
+  }, [catalog, userState.entries, userState.syncedTitles]);
+
+  const catalogByNormTitle = useMemo(() => {
+    const map = new Map<string, CatalogGame>();
+    if (!catalog) return map;
+    for (const g of catalog.games) {
+      const k = normalizeTitle(g.title);
+      if (k && !map.has(k)) map.set(k, g);
+    }
+    return map;
+  }, [catalog]);
 
   useEffect(() => {
     let active = true;
@@ -250,8 +270,12 @@ export function App() {
           next = setGameStatusInState(next, m.gameId, 'completed', source, m.externalTitle);
         }
       }
+      const mergedSynced = Array.from(
+        new Set([...(next.syncedTitles ?? []), ...titles.map((t) => t.trim()).filter((t) => t.length >= 2)]),
+      );
       return {
         ...next,
+        syncedTitles: mergedSynced,
         lastSyncAt: { ...(next.lastSyncAt ?? {}), [source]: new Date().toISOString() },
       };
     });
@@ -499,6 +523,7 @@ export function App() {
           data={timelinesData}
           lang={lang}
           completedTitleKeys={completedTitleKeys}
+          catalogByNormTitle={catalogByNormTitle}
           doneEntryIds={timelineDoneIds}
           onToggleEntryDone={(compositeKey) =>
             setTimelineDoneIds((prev) =>

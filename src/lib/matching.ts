@@ -1,7 +1,19 @@
 import type { CatalogGame, SyncMatchCandidate, SyncMatchReport, SyncSource } from '../types/catalog';
 
 const EDITION_SUFFIX_REGEX =
-  /\b(master collection version|scholar of the first sin|remastered|remake|definitive edition|complete edition|goty|game of the year|edition|version|hd|hd collection|directors cut|director s cut|royal|golden|fes|reload|deluxe|ultimate|anniversary|special edition|switch 2 edition|dx|plus|ps5|ps4|pc|nintendo switch|xbox|steam|part i)\b/gi;
+  /\b(master collection version|scholar of the first sin|remastered|remake|definitive edition|complete edition|goty|game of the year|ultimate edition|edition|version|hd|directors cut|director s cut|royal|golden|fes|reload|deluxe|anniversary|special edition|switch 2 edition|dx|plus|ps5|ps4|pc|nintendo switch|xbox|steam|part i)\b/gi;
+
+// Títulos que tiveram reboots ou launchers modernos com exatamente o mesmo nome base
+// (ex.: Call of Duty HQ vs Call of Duty 2003, Tomb Raider 2013 vs 1996, God of War 2018 vs 2005).
+const AMBIGUOUS_REBOOT_TITLES = new Set([
+  'call of duty',
+  'tomb raider',
+  'god of war',
+  'doom',
+]);
+
+const COLLECTION_TITLE_REGEX =
+  /\b(collection|trilogy|all[- ]?stars|orange box|double pack|i[–-]iii|1[–-]3|anthology|legacy bundle)\b/i;
 
 // Remove "3d" apenas quando NÃO está em "3d world" ou "3d land"
 const STANDALONE_3D_REGEX = /\b3d\b(?!\s+(?:world|land))/gi;
@@ -72,6 +84,9 @@ const DISTINCT_GAME_WORDS = new Set([
   'force',
   'blue',
   'shift',
+  'ultimate',
+  'melee',
+  'brawl',
 ]);
 
 /**
@@ -158,7 +173,34 @@ const COLLECTION_EXPANSIONS: Array<{ pattern: RegExp; games: string[] }> = [
     pattern: /kingdom hearts.*(1\.5|2\.5|all-in-one)/i,
     games: ['Kingdom Hearts', 'Kingdom Hearts II', 'Kingdom Hearts: Birth by Sleep'],
   },
+  {
+    pattern: /devil may cry.*hd collection/i,
+    games: ['Devil May Cry', 'Devil May Cry 2', "Devil May Cry 3: Dante's Awakening"],
+  },
+  {
+    pattern: /tomb raider.*(i[–-]iii|1[–-]3).*remastered/i,
+    games: ['Tomb Raider', 'Tomb Raider II', 'Tomb Raider III'],
+  },
+  {
+    pattern: /silent hill.*hd collection/i,
+    games: ['Silent Hill 2', 'Silent Hill 3'],
+  },
 ];
+
+function extractYear(raw: string): number | null {
+  const m = raw.match(/\b(19[89]\d|20[0-2]\d)\b/);
+  return m ? Number(m[1]) : null;
+}
+
+export function isMultiGameCollectionTitle(raw: string): boolean {
+  return COLLECTION_TITLE_REGEX.test(raw) && !/master collection version/i.test(raw);
+}
+
+export function isAmbiguousRebootTitle(raw: string): boolean {
+  const norm = normalizeTitle(raw);
+  if (!AMBIGUOUS_REBOOT_TITLES.has(norm)) return false;
+  return extractYear(raw) === null;
+}
 
 export function normalizeTitle(raw: string): string {
   let s = raw
@@ -282,7 +324,10 @@ interface IndexedGame {
 
 function buildIndex(catalog: CatalogGame[]): IndexedGame[] {
   return catalog.map((game) => {
-    const rawNames = [game.title, ...(game.aliases ?? []), ...game.editions.map((e) => e.title)];
+    const editionNames = game.editions
+      .map((e) => e.title)
+      .filter((t) => !isMultiGameCollectionTitle(t));
+    const rawNames = [game.title, ...(game.aliases ?? []), ...editionNames];
     const exactLower = new Set(rawNames.map((n) => n.trim().toLowerCase()));
     const normalizedSet = new Set(rawNames.map(normalizeTitle).filter(Boolean));
     return { game, exactLower, normalizedKeys: Array.from(normalizedSet) };
@@ -313,9 +358,38 @@ export function matchExternalTitles(
     const extNorm = normalizeTitle(ext);
     if (!extNorm) continue;
 
+    // Ignora títulos de coletânea raiz para não marcar automaticamente o jogo #1
+    if (isCollectionRoot || isMultiGameCollectionTitle(ext)) {
+      continue;
+    }
+
+    const extYear = extractYear(ext);
+    const isTombRaider2013Definitive =
+      extNorm === 'tomb raider' && /definitive edition/i.test(ext);
+
     let best: SyncMatchCandidate | null = null;
 
     for (const item of index) {
+      // Proteção contra reboots de mesmo nome (ex.: Tomb Raider 2013 vs 1996, Call of Duty HQ vs 2003, God of War 2018 vs 2005)
+      if (AMBIGUOUS_REBOOT_TITLES.has(extNorm) && item.normalizedKeys.includes(extNorm)) {
+        if (isTombRaider2013Definitive && item.game.year && item.game.year < 2010) {
+          continue;
+        }
+        if (extYear !== null && item.game.year !== null && Math.abs(extYear - item.game.year) >= 4) {
+          continue;
+        }
+        if (extYear === null) {
+          best = {
+            externalTitle: originLabel,
+            gameId: item.game.id,
+            gameTitle: item.game.title,
+            confidence: 0.85,
+            reason: 'token',
+          };
+          continue;
+        }
+      }
+
       if (item.exactLower.has(extLower)) {
         best = {
           externalTitle: originLabel,

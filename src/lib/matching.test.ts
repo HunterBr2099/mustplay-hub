@@ -154,4 +154,52 @@ describe('matching', () => {
       expect(rep.autoMatched.map((m) => m.gameId)).toEqual(['demons-souls']);
     }
   });
+
+  it('evita falsos positivos em Super Smash Bros. Ultimate, Call of Duty (2003), Tomb Raider (1996) e DMC 1', () => {
+    const catalog: CatalogGame[] = [
+      { ...SAMPLE_CATALOG[0], id: 'smash-ultimate', title: 'Super Smash Bros. Ultimate', year: 2018 },
+      { ...SAMPLE_CATALOG[0], id: 'cod-2003', title: 'Call of Duty', year: 2003 },
+      { ...SAMPLE_CATALOG[0], id: 'tomb-raider-1996', title: 'Tomb Raider', year: 1996 },
+      {
+        ...SAMPLE_CATALOG[0],
+        id: 'dmc-1',
+        title: 'Devil May Cry',
+        year: 2001,
+        editions: [
+          {
+            type: 'Remaster',
+            title: 'Devil May Cry HD Collection (2012)',
+            year: 2012,
+            coverUrl: null,
+            coverAlt: '',
+            synopsis: '',
+            howToPlay: '',
+            sourceUrl: null,
+            communityProjects: [],
+            hltb: { main: '-', mainHours: null, mainSides: '-', mainSidesHours: null, completionist: '-', completionistHours: null, allPlayStyles: '-', allPlayStylesHours: null, url: null, note: null },
+            trailer: null,
+          },
+        ],
+      },
+    ];
+
+    const rep = matchExternalTitles(
+      [
+        'Super Smash Bros.',
+        'Call of Duty',
+        'Tomb Raider (2013)',
+        'Tomb Raider: Definitive Edition',
+        'Devil May Cry HD Collection',
+      ],
+      catalog,
+      'ygp',
+    );
+
+    expect(rep.autoMatched).toEqual([]);
+    // Call of Duty sem ano e DMC HD Collection vão para revisão manual, nunca auto-marcados
+    expect(rep.needsReview.map((m) => m.gameId)).toContain('cod-2003');
+    expect(rep.needsReview.map((m) => m.gameId)).toContain('dmc-1');
+    expect(rep.needsReview.map((m) => m.gameId)).not.toContain('smash-ultimate');
+    expect(rep.needsReview.map((m) => m.gameId)).not.toContain('tomb-raider-1996');
+  });
 });

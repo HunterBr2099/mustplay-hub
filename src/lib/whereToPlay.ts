@@ -265,3 +265,157 @@ export function getEmulatorNamesForGame(game: CatalogGame): string[] {
   }
   return Array.from(names);
 }
+
+/**
+ * Monta links de onde adquirir/assistir/ler, emuladores, recomps e RetroAchievements
+ * para uma obra da aba Ordem Cronológica (jogos, DLCs, filmes, séries, animes, livros, HQs, mangás).
+ */
+export function buildTimelineLinks(entry: {
+  title: string;
+  mediaKind: string;
+  platforms: string;
+  emulators: string;
+  retroAchievements: string;
+}): QuickLink[] {
+  const links: QuickLink[] = [];
+  const seenUrls = new Set<string>();
+  const seenLabels = new Set<string>();
+
+  const pushUnique = (item: QuickLink) => {
+    const labelKey = item.label.toLowerCase();
+    if (!item.url || seenUrls.has(item.url) || seenLabels.has(labelKey)) return;
+    seenUrls.add(item.url);
+    seenLabels.add(labelKey);
+    links.push(item);
+  };
+
+  const cleanTitle = entry.title
+    .replace(/^(?:HQ|DLC|Livro|Filme|S[eé]rie|Anime|Mang[aá]|Pe[cç]a|Audio Drama|Novela)\s*:\s*/i, '')
+    .split(/\s*(?:->|\+|&|\s+\/\s+)\s*/)[0]
+    .replace(/\([^)]*\)/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  const q = encodeURIComponent(cleanTitle);
+  const kind = entry.mediaKind;
+  const ctx = `${entry.platforms} ${entry.emulators}`;
+
+  if (kind === 'game' || kind === 'dlc') {
+    const hasPc = /\b(pc|steam|gog|epic|windows|battle\.net)\b/i.test(entry.platforms);
+    const hasPs = /\b(ps4|ps5|playstation 4|playstation 5)\b/i.test(entry.platforms);
+    const hasXbox = /\b(xbox one|xbox series)\b/i.test(entry.platforms);
+    const hasSwitch = /\bswitch\b/i.test(entry.platforms);
+
+    if (hasPc) {
+      pushUnique({ label: 'Steam', url: `https://store.steampowered.com/search/?term=${q}`, kind: 'store' });
+      pushUnique({ label: 'GOG', url: `https://www.gog.com/en/games?query=${q}`, kind: 'store' });
+      pushUnique({
+        label: 'IsThereAnyDeal',
+        url: `https://isthereanydeal.com/game/${slugifyItad(cleanTitle)}/info/`,
+        kind: 'store',
+      });
+      pushUnique({ label: 'GG.deals', url: `https://gg.deals/games/?title=${q}`, kind: 'store' });
+      pushUnique({ label: 'PCGamingWiki', url: `https://www.pcgamingwiki.com/w/index.php?search=${q}`, kind: 'store' });
+    }
+    if (hasPs) {
+      pushUnique({ label: 'PlayStation Store', url: `https://store.playstation.com/pt-br/search/${q}`, kind: 'store' });
+    }
+    if (hasXbox) {
+      pushUnique({ label: 'Xbox Store', url: `https://www.xbox.com/pt-br/Search/Results?q=${q}`, kind: 'store' });
+    }
+    if (hasSwitch) {
+      pushUnique({
+        label: 'Nintendo eShop',
+        url: `https://www.nintendo.com/us/search/#q=${q}&p=1&cat=gme&sort=df`,
+        kind: 'store',
+      });
+    }
+
+    if (/\b(recomp|decomp|ship of harkinian|2ship2harkinian|zelda64recomp|openmw|daggerfall unity|devilutionx|dhewm3|gzdoom|re3|revc|sm64pc)\b/i.test(ctx)) {
+      pushUnique({ label: 'RecompLauncher', url: 'https://recomplauncher.com/?lang=pt-BR', kind: 'recomp' });
+      pushUnique({ label: 'Gaming Emporium', url: `https://thegamingemporium.com/?s=${q}`, kind: 'recomp' });
+    }
+
+    if (entry.emulators && !/^n[aã]o aplic[aá]vel/i.test(entry.emulators.trim())) {
+      for (const rule of EMULATOR_RULES) {
+        if (rule.pattern.test(ctx)) {
+          pushUnique({ label: rule.label, url: rule.url, kind: 'emulator' });
+        }
+      }
+      if (/\bretroarch\b/i.test(ctx)) {
+        pushUnique({ label: 'RetroArch', url: 'https://www.retroarch.com/', kind: 'emulator' });
+      }
+      if (/\bscummvm\b/i.test(ctx)) {
+        pushUnique({ label: 'ScummVM', url: 'https://www.scummvm.org/', kind: 'emulator' });
+      }
+      if (/\b(ryujinx|yuzu|eden|suyu)\b/i.test(ctx)) {
+        pushUnique({ label: 'Ryujinx (Switch)', url: 'https://ryujinx.org/', kind: 'emulator' });
+      }
+    }
+
+    if (
+      entry.retroAchievements &&
+      !/^(n[aã]o aplic[aá]vel|sem suporte|n\/a)/i.test(entry.retroAchievements.trim())
+    ) {
+      pushUnique({
+        label: 'RetroAchievements',
+        url: `https://retroachievements.org/searchresults.php?s=${q}`,
+        kind: 'recomp',
+      });
+    }
+  } else if (kind === 'movie' || kind === 'series' || kind === 'anime') {
+    pushUnique({
+      label: 'Onde assistir (JustWatch)',
+      url: `https://www.justwatch.com/br/busca?q=${q}`,
+      kind: 'store',
+    });
+    pushUnique({
+      label: 'Prime Video / Amazon',
+      url: `https://www.amazon.com.br/s?k=${q}&i=instant-video`,
+      kind: 'store',
+    });
+    if (kind === 'anime') {
+      pushUnique({
+        label: 'Crunchyroll',
+        url: `https://www.crunchyroll.com/search?q=${q}`,
+        kind: 'store',
+      });
+      pushUnique({
+        label: 'MyAnimeList',
+        url: `https://myanimelist.net/anime.php?q=${q}`,
+        kind: 'emulator',
+      });
+    }
+  } else if (kind === 'book' || kind === 'comic' || kind === 'manga') {
+    pushUnique({
+      label: 'Amazon Brasil',
+      url: `https://www.amazon.com.br/s?k=${q}&i=stripbooks`,
+      kind: 'store',
+    });
+    pushUnique({
+      label: 'Goodreads',
+      url: `https://www.goodreads.com/search?q=${q}`,
+      kind: 'emulator',
+    });
+    if (kind === 'manga') {
+      pushUnique({
+        label: 'MyAnimeList',
+        url: `https://myanimelist.net/manga.php?q=${q}`,
+        kind: 'emulator',
+      });
+    }
+  } else {
+    pushUnique({
+      label: 'Buscar no YouTube',
+      url: `https://www.youtube.com/results?search_query=${q}`,
+      kind: 'emulator',
+    });
+    pushUnique({
+      label: 'Amazon',
+      url: `https://www.amazon.com.br/s?k=${q}`,
+      kind: 'store',
+    });
+  }
+
+  return links;
+}

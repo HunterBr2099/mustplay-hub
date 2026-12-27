@@ -130,6 +130,7 @@ export interface UserState {
   };
   lastSyncAt?: Record<string, string>;
   dismissedMatches?: string[];
+  syncedTitles?: string[];
 }
 
 export type SortByOption = 'score' | 'shortest' | 'newest' | 'oldest';
