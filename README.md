@@ -24,3 +24,8 @@ npm run dev
 - `RA_API_KEY` (grátis em https://retroachievements.org/controlpanel.php)
 - `OPENXBL_API_KEY` (grátis em https://xbl.io/)
 - `DISCORD_FEEDBACK_WEBHOOK_URL` (opcional, para receber envios da caixa de feedback)
+
+## Créditos e Contribuidores
+
+- **Criador:** [HunterBr2099](https://github.com/HunterBr2099)
+- **Contribuidor:** [gabrielrizzoo](https://github.com/gabrielrizzoo)

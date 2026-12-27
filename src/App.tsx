@@ -707,6 +707,10 @@ export function App() {
               <a href="https://github.com/HunterBr2099/mustplay-hub" target="_blank" rel="noreferrer">
                 HunterBr2099 (GitHub)
               </a>{' '}
+              · Contributor:{' '}
+              <a href="https://github.com/gabrielrizzoo" target="_blank" rel="noreferrer">
+                gabrielrizzoo
+              </a>{' '}
               · Combined score formula: <code>(Metascore + User Score × 10) / 2</code>.
             </p>
             <p>
@@ -729,6 +733,10 @@ export function App() {
               <strong>Must-Play Hub</strong> · Projeto open-source criado por{' '}
               <a href="https://github.com/HunterBr2099/mustplay-hub" target="_blank" rel="noreferrer">
                 HunterBr2099 (GitHub)
+              </a>{' '}
+              · Contribuidor:{' '}
+              <a href="https://github.com/gabrielrizzoo" target="_blank" rel="noreferrer">
+                gabrielrizzoo
               </a>{' '}
               · Fórmula da média combinada: <code>(Críticos + Usuários × 10) / 2</code>.
             </p>
