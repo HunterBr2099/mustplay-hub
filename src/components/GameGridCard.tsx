@@ -2,7 +2,7 @@ import { useState, type CSSProperties } from 'react';
 import { Check, Clock, EyeOff, Gamepad2, Info, Sparkles } from 'lucide-react';
 import { formatGenres } from '../lib/genres';
 import { getTranslations, type Language } from '../lib/i18n';
-import type { CatalogGame, GameStatus, RankingMode, UserGameEntry } from '../types/catalog';
+import type { CatalogGame, GameStatus, LibraryEntry, RankingMode, UserGameEntry } from '../types/catalog';
 
 interface GameGridCardProps {
   game: CatalogGame;
@@ -10,6 +10,7 @@ interface GameGridCardProps {
   rankingMode: RankingMode;
   lang: Language;
   entry?: UserGameEntry;
+  owned?: LibraryEntry;
   /** Cor própria do jogo; sem ela, vale o destaque do site. */
   tone?: string;
   onSetStatus: (gameId: string, status: GameStatus) => void;
@@ -22,6 +23,7 @@ export function GameGridCard({
   rankingMode,
   lang,
   entry,
+  owned,
   tone,
   onSetStatus,
   onOpenDetails,
@@ -134,6 +136,11 @@ export function GameGridCard({
               data-active={rankingMode === 'users'}
             >
               {game.scores.userScore.toFixed(1)}
+            </span>
+          )}
+          {owned && (
+            <span className="badge" title={t.ownedOnSteam(owned.hours)}>
+              {t.owned}
             </span>
           )}
           {game.ptBr && (

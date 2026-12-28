@@ -2,7 +2,7 @@ import { useState, type CSSProperties } from 'react';
 import { ChevronDown, EyeOff, Gamepad2 } from 'lucide-react';
 import type { GameArt } from '../lib/gameArt';
 import { getTranslations, type Language } from '../lib/i18n';
-import type { CatalogGame, GameStatus, UserGameEntry } from '../types/catalog';
+import type { CatalogGame, GameStatus, LibraryEntry, UserGameEntry } from '../types/catalog';
 import { GameDetails, GameFacts, StatusActions } from './GameCard';
 
 interface GameRowProps {
@@ -10,6 +10,7 @@ interface GameRowProps {
   rank: number;
   lang: Language;
   entry?: UserGameEntry;
+  owned?: LibraryEntry;
   art?: GameArt;
   /** Cor própria do jogo; sem ela, vale o destaque do site. */
   tone?: string;
@@ -21,7 +22,7 @@ interface GameRowProps {
  * Linha do ranking. A barra embaixo é o tempo para zerar: a largura toda vale 100 horas,
  * a mesma escala do controle de tempo dos filtros.
  */
-export function GameRow({ game, rank, lang, entry, art, tone, onSetStatus, onSetReview }: GameRowProps) {
+export function GameRow({ game, rank, lang, entry, owned, art, tone, onSetStatus, onSetReview }: GameRowProps) {
   const t = getTranslations(lang);
   const [open, setOpen] = useState(false);
   const [coverFailed, setCoverFailed] = useState(false);
@@ -60,6 +61,11 @@ export function GameRow({ game, rank, lang, entry, art, tone, onSetStatus, onSet
           </h3>
           <p>
             {[platform, game.year].filter(Boolean).join(', ')}
+            {owned && (
+              <span className="game-row-owned" title={t.ownedOnSteam(owned.hours)}>
+                {t.owned}
+              </span>
+            )}
             {status === 'playing' && <strong className="game-row-playing"> {t.btnPlaying}</strong>}
           </p>
         </div>
@@ -121,7 +127,7 @@ export function GameRow({ game, rank, lang, entry, art, tone, onSetStatus, onSet
           <div className="game-row-status">
             <StatusActions game={game} lang={lang} entry={entry} onSetStatus={onSetStatus} />
           </div>
-          <GameFacts game={game} lang={lang} entry={entry} />
+          <GameFacts game={game} lang={lang} entry={entry} owned={owned} />
           <GameDetails game={game} lang={lang} entry={entry} onSetReview={onSetReview} />
         </div>
       )}

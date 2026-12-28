@@ -9,6 +9,8 @@ export const DEFAULT_USER_STATE: UserState = {
   lastSyncAt: {},
   dismissedMatches: [],
   syncedTitles: [],
+  syncedBySource: {},
+  library: {},
 };
 
 function sanitizeEntries(entries: UserState['entries']): UserState['entries'] {
@@ -43,6 +45,8 @@ export function loadUserState(): UserState {
       lastSyncAt: parsed.lastSyncAt ?? {},
       dismissedMatches: Array.isArray(parsed.dismissedMatches) ? parsed.dismissedMatches : [],
       syncedTitles: Array.isArray(parsed.syncedTitles) ? parsed.syncedTitles : [],
+      syncedBySource: parsed.syncedBySource ?? {},
+      library: parsed.library ?? {},
     };
   } catch {
     return DEFAULT_USER_STATE;
@@ -145,6 +149,8 @@ export function parseImportedBackup(rawJson: string): ImportedBackup | null {
         lastSyncAt: parsed.lastSyncAt ?? {},
         dismissedMatches: toStringList(parsed.dismissedMatches) ?? [],
         syncedTitles: toStringList(parsed.syncedTitles) ?? [],
+        syncedBySource: parsed.syncedBySource ?? {},
+        library: parsed.library ?? {},
       },
       extras,
     };

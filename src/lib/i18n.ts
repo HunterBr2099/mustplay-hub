@@ -79,6 +79,9 @@ export interface Translations {
   timeRangeLabel: string;
   onlyPtBr: string;
   timeLineHint: string;
+  owned: string;
+  ownedOnSteam: (hours: number | null) => string;
+  onlyOwned: string;
 }
 
 const PT_BR: Translations = {
@@ -160,6 +163,12 @@ const PT_BR: Translations = {
   upToHours: (hours) => `Até ${hours} horas`,
   timeRangeLabel: 'Tempo máximo para zerar',
   onlyPtBr: 'Só com PT-BR oficial',
+  owned: 'Já tenho',
+  ownedOnSteam: (hours) => {
+    if (hours === null) return 'Na sua Steam, em uma coletânea';
+    return hours > 0 ? `Na sua Steam, ${Math.max(1, Math.round(hours))} h jogadas` : 'Na sua Steam, ainda não jogado';
+  },
+  onlyOwned: 'Só os que já tenho',
   timeLineHint: 'A barra embaixo de cada jogo é o tempo para zerar.',
 };
 
@@ -242,6 +251,12 @@ const EN: Translations = {
   upToHours: (hours) => `Up to ${hours} hours`,
   timeRangeLabel: 'Maximum time to beat',
   onlyPtBr: 'PT-BR official only',
+  owned: 'Owned',
+  ownedOnSteam: (hours) => {
+    if (hours === null) return 'In your Steam library, in a collection';
+    return hours > 0 ? `In your Steam library, ${Math.max(1, Math.round(hours))} h played` : 'In your Steam library, not played yet';
+  },
+  onlyOwned: 'Only games I own',
   timeLineHint: 'The bar under each game is its time to beat.',
 };
 

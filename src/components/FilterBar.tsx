@@ -62,6 +62,7 @@ export function FilterBar({
     filters.statusFilter !== 'all',
     filters.onlyRecomp,
     Boolean(filters.onlyPtBr),
+    Boolean(filters.onlyOwned),
     filters.onlyOfficialMustPlay,
     filters.topLimit === 'all',
   ].filter(Boolean).length;
@@ -69,6 +70,7 @@ export function FilterBar({
   const toggles: Array<{ label: string; checked: boolean; set: (checked: boolean) => void }> = [
     { label: t.hideCompleted, checked: filters.hideCompleted, set: (v) => update('hideCompleted', v) },
     { label: t.hideHidden, checked: filters.hideHidden, set: (v) => update('hideHidden', v) },
+    { label: t.onlyOwned, checked: Boolean(filters.onlyOwned), set: (v) => update('onlyOwned', v) },
     { label: t.onlyPtBr, checked: Boolean(filters.onlyPtBr), set: (v) => update('onlyPtBr', v) },
     { label: t.onlyRecomp, checked: filters.onlyRecomp, set: (v) => update('onlyRecomp', v) },
     { label: t.officialMustPlay, checked: filters.onlyOfficialMustPlay, set: (v) => update('onlyOfficialMustPlay', v) },

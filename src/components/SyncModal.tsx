@@ -12,6 +12,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import { exportUserStateJson, parseImportedBackup } from '../lib/storage';
+import type { SteamLibraryPayload } from '../lib/steamLibrary';
 import type { BackupExtras, ImportedBackup, SyncSource, UserState } from '../types/catalog';
 
 interface SyncModalProps {
@@ -20,6 +21,8 @@ interface SyncModalProps {
   backupExtras: BackupExtras;
   onClose: () => void;
   onImportTitles: (titles: string[], source: SyncSource) => void;
+  /** Devolve quantos jogos do ranking estão na biblioteca. */
+  onImportSteam: (payload: SteamLibraryPayload) => number;
   onSaveProfile: (platform: keyof UserState['profiles'], value: string) => void;
   onRestoreBackup: (backup: ImportedBackup) => void;
 }
@@ -42,6 +45,8 @@ const YGP_BRIDGED_PLATFORMS = [
 interface SyncApiResponse {
   ok?: boolean;
   titles?: string[];
+  owned?: SteamLibraryPayload['owned'];
+  beaten?: string[];
   total?: number;
   error?: string;
   profile?: {
@@ -65,6 +70,7 @@ export function SyncModal({
   backupExtras,
   onClose,
   onImportTitles,
+  onImportSteam,
   onSaveProfile,
   onRestoreBackup,
 }: SyncModalProps) {
@@ -73,7 +79,6 @@ export function SyncModal({
   const [exophaseLink, setExophaseLink] = useState(userState.profiles.exophase ?? '');
   const [recompUser, setRecompUser] = useState(userState.profiles.recompachievements ?? '');
   const [steamProfile, setSteamProfile] = useState(userState.profiles.steam ?? '');
-  const [steamMinHours, setSteamMinHours] = useState('2');
   const [raUser, setRaUser] = useState(userState.profiles.retroachievements ?? '');
   const [xboxUser, setXboxUser] = useState(userState.profiles.xbox ?? '');
   const [pastedText, setPastedText] = useState('');
@@ -82,7 +87,7 @@ export function SyncModal({
   const [apiStatus, setApiStatus] = useState<SyncStatusResponse | null>(null);
   const [feedback, setFeedback] = useState<{ kind: 'info' | 'error' | 'success'; text: string } | null>(null);
   const [syncResults, setSyncResults] = useState<
-    Array<{ label: string; ok: boolean; count: number; error?: string }> | null
+    Array<{ label: string; ok: boolean; count: number; owned?: boolean; error?: string }> | null
   >(null);
 
   useEffect(() => {
@@ -109,6 +114,16 @@ export function SyncModal({
 
   if (!open) return null;
 
+  /** Envia a resposta ao site e diz quantos jogos vieram, no formato do quadro de resultados. */
+  function importResponse(data: SyncApiResponse, source: SyncSource): { count: number; owned?: boolean } {
+    if (source === 'steam') {
+      return { count: onImportSteam({ owned: data.owned ?? [], beaten: data.beaten ?? [] }), owned: true };
+    }
+    const titles = data.titles ?? [];
+    if (titles.length > 0) onImportTitles(titles, source);
+    return { count: titles.length };
+  }
+
   async function runServerSync(key: string, endpoint: string, source: SyncSource) {
     setLoadingKey(key);
     setFeedback(null);
@@ -128,9 +143,7 @@ export function SyncModal({
         setSyncResults([{ label, ok: false, count: 0, error: data.error || 'Falha ao consultar a integração.' }]);
         return;
       }
-      const titles = data.titles ?? [];
-      if (titles.length > 0) onImportTitles(titles, source);
-      setSyncResults([{ label, ok: true, count: titles.length }]);
+      setSyncResults([{ label, ok: true, ...importResponse(data, source) }]);
     } catch {
       setSyncResults([
         { label, ok: false, count: 0, error: 'Erro de conexão com o servidor de sincronização. Tente novamente.' },
@@ -251,7 +264,7 @@ export function SyncModal({
     setFeedback(null);
     setSyncResults(null);
 
-    const tasks: Array<Promise<{ label: string; ok: boolean; count: number; error?: string }>> = [];
+    const tasks: Array<Promise<{ label: string; ok: boolean; count: number; owned?: boolean; error?: string }>> = [];
 
     const ygpClean = ygpLink.trim();
     if (ygpClean) {
@@ -306,9 +319,7 @@ export function SyncModal({
           if (!resp.ok) {
             return { label, ok: false, count: 0, error: data.error || `HTTP ${resp.status}` };
           }
-          const titles = data.titles ?? [];
-          if (titles.length > 0) onImportTitles(titles, source);
-          return { label, ok: true, count: titles.length };
+          return { label, ok: true, ...importResponse(data, source) };
         } catch {
           return { label, ok: false, count: 0, error: 'Erro de rede' };
         }
@@ -316,12 +327,11 @@ export function SyncModal({
 
     const steamClean = steamProfile.trim();
     if (steamClean) {
-      const mins = Math.max(0, Math.round(Number(steamMinHours || '0') * 60));
       onSaveProfile('steam', steamClean);
       tasks.push(
         runOne(
           'Steam',
-          `/api/sync/steam?profile=${encodeURIComponent(steamClean)}&minMinutes=${mins}`,
+          `/api/sync/steam?profile=${encodeURIComponent(steamClean)}`,
           'steam',
         ),
       );
@@ -606,7 +616,7 @@ export function SyncModal({
                   </a>
                 </div>
                 <div className="connection-sub">
-                  API oficial (perfil público). Informe o link do perfil e o mínimo de horas jogadas para contar como zerado.
+                  API oficial (perfil público). Mostra no ranking os jogos que você já tem e pergunta quais dos mais jogados você zerou.
                   {!apiStatus?.steam && (
                     <>
                       {' '}
@@ -625,29 +635,15 @@ export function SyncModal({
                     value={steamProfile}
                     onChange={(e) => setSteamProfile(e.target.value)}
                   />
-                  <label style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: 'var(--muted)' }}>
-                    Mín. horas:
-                    <input
-                      type="number"
-                      className="input"
-                      style={{ width: '72px' }}
-                      min={0}
-                      step={1}
-                      value={steamMinHours}
-                      onChange={(e) => setSteamMinHours(e.target.value)}
-                      title="Mínimo de horas jogadas na Steam para considerar o jogo"
-                    />
-                  </label>
                   <button
                     type="button"
                     className="btn btn-sm btn-primary"
                     disabled={loadingKey === 'steam' || !steamProfile.trim()}
                     onClick={() => {
-                      const mins = Math.max(0, Math.round(Number(steamMinHours || '0') * 60));
                       onSaveProfile('steam', steamProfile.trim());
                       void runServerSync(
                         'steam',
-                        `/api/sync/steam?profile=${encodeURIComponent(steamProfile.trim())}&minMinutes=${mins}`,
+                        `/api/sync/steam?profile=${encodeURIComponent(steamProfile.trim())}`,
                         'steam',
                       );
                     }}
@@ -1007,9 +1003,13 @@ export function SyncModal({
                     <strong className="sync-result-label">{res.label}</strong>
                     <span className="sync-result-detail">
                       {state === 'success'
-                        ? `${res.count} jogo${res.count === 1 ? '' : 's'} importado${res.count === 1 ? '' : 's'}`
+                        ? res.owned
+                          ? `${res.count} do ranking na sua biblioteca`
+                          : `${res.count} jogo${res.count === 1 ? '' : 's'} importado${res.count === 1 ? '' : 's'}`
                         : state === 'empty'
-                          ? 'Conectado, mas nenhum jogo zerado encontrado'
+                          ? res.owned
+                            ? 'Conectado, mas nenhum jogo do ranking na sua biblioteca'
+                            : 'Conectado, mas nenhum jogo zerado encontrado'
                           : res.error}
                     </span>
                   </li>

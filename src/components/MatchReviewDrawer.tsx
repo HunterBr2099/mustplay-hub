@@ -4,11 +4,12 @@ import type { SyncMatchCandidate, SyncMatchReport } from '../types/catalog';
 interface MatchReviewDrawerProps {
   report: SyncMatchReport | null;
   onApprove: (candidate: SyncMatchCandidate) => void;
+  onApproveAll: () => void;
   onDismiss: (gameId: string) => void;
   onClose: () => void;
 }
 
-export function MatchReviewDrawer({ report, onApprove, onDismiss, onClose }: MatchReviewDrawerProps) {
+export function MatchReviewDrawer({ report, onApprove, onApproveAll, onDismiss, onClose }: MatchReviewDrawerProps) {
   if (!report) return null;
 
   return (
@@ -23,12 +24,39 @@ export function MatchReviewDrawer({ report, onApprove, onDismiss, onClose }: Mat
 
         <div className="alert-box alert-success" style={{ marginTop: 0 }}>
           Recebemos <strong>{report.totalImported}</strong> títulos.{' '}
-          <strong>{report.autoMatched.length}</strong> jogos do catálogo foram marcados automaticamente como zerados!
+          <strong>{report.autoMatched.length}</strong>{' '}
+          {report.autoMatched.length === 1 ? 'jogo foi marcado' : 'jogos foram marcados'} automaticamente como{' '}
+          {report.autoMatched.length === 1 ? 'zerado' : 'zerados'}.
+          {report.ownedCount ? (
+            <>
+              {' '}
+              Do ranking, <strong>{report.ownedCount}</strong> {report.ownedCount === 1 ? 'está' : 'estão'} na sua Steam,
+              com a etiqueta "Já tenho".
+            </>
+          ) : null}
         </div>
+        {report.demotedCount ? (
+          <div className="alert-box">
+            {report.demotedCount === 1
+              ? 'Um jogo tinha sido marcado como zerado só pelo tempo de jogo e voltou'
+              : `${report.demotedCount} jogos tinham sido marcados como zerados só pelo tempo de jogo e voltaram`}{' '}
+            para "Já tenho". Confirme os que você realmente terminou.
+          </div>
+        ) : null}
 
         {report.needsReview.length > 0 && (
           <div style={{ marginTop: '14px' }}>
-            <h4 style={{ margin: '0 0 8px' }}>Confirmar correspondências parciais ({report.needsReview.length})</h4>
+            <div
+              style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '8px', marginBottom: '10px' }}
+            >
+              <h4 style={{ margin: 0 }}>Você zerou estes? ({report.needsReview.length})</h4>
+              {report.needsReview.length > 1 && (
+                <button type="button" className="btn btn-sm" onClick={onApproveAll}>
+                  <Check size={14} />
+                  Confirmar todos
+                </button>
+              )}
+            </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
               {report.needsReview.map((cand) => (
                 <div
@@ -68,7 +96,9 @@ export function MatchReviewDrawer({ report, onApprove, onDismiss, onClose }: Mat
                       </div>
                       <small style={{ color: 'var(--muted)', display: 'block', marginTop: '2px' }}>
                         {cand.gamePlatforms ? `${cand.gamePlatforms} · ` : ''}
-                        Confiança: {Math.round(cand.confidence * 100)}%
+                        {cand.playedHours !== undefined && cand.mainHours !== undefined
+                          ? `Você jogou ${Math.round(cand.playedHours)} h; a história leva ${Math.round(cand.mainHours)} h`
+                          : `Confiança: ${Math.round(cand.confidence * 100)}%`}
                       </small>
                     </div>
                   </div>

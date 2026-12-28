@@ -5,7 +5,7 @@ Ranking público e interativo de jogos Must-Play do Metacritic (Críticos, Usuá
 ## Recursos
 
 - **Rankings flexíveis:** Média combinada, Só Críticos (Metascore 90+) ou Só Usuários (User Score 8.5+), começando no Top 100 com opção de expandir todo o catálogo (377 jogos).
-- **Sincronização de backlog:** Your Gamer Profile (via extensão MV3 em `extension/`), Steam, RetroAchievements, Xbox (OpenXBL), RecompLauncher / RecompAchievements e backup JSON local.
+- **Sincronização de backlog:** Your Gamer Profile (via extensão MV3 em `extension/`), Steam, RetroAchievements, Xbox (OpenXBL), RecompLauncher / RecompAchievements e backup JSON local. A Steam informa os jogos que a pessoa tem; só conta como zerado o que as conquistas comprovam ou a pessoa confirma.
 - **Onde jogar por edição:** Steam, GOG, IsThereAnyDeal, GG.deals, PCGamingWiki, PS Store, Xbox Store, Nintendo Switch Online, emuladores por plataforma e projetos de Recomp/Decomp para PC.
 - **Roleta Must-Play:** sorteio animado filtrado por ranking e faixa, com marcação direta de status.
 - **Visual que vem dos jogos:** as cores do site saem da arte do jogo em destaque. Depois de adicionar jogos ao catálogo, rode `npm run catalog:art` para gerar as cores deles.

@@ -121,8 +121,16 @@ export interface UserGameEntry {
   personalNote?: string;
 }
 
+/** Jogo que a pessoa tem. É independente do status: dá para ter sem ter zerado, e vice-versa. */
+export interface LibraryEntry {
+  source: 'steam';
+  /** Horas jogadas; null quando o jogo vem dentro de uma coletânea, que só tem o tempo total. */
+  hours: number | null;
+}
+
 export interface UserState {
   entries: Record<string, UserGameEntry>;
+  library?: Record<string, LibraryEntry>;
   profiles: {
     ygp?: string;
     exophase?: string;
@@ -134,7 +142,10 @@ export interface UserState {
   };
   lastSyncAt?: Record<string, string>;
   dismissedMatches?: string[];
+  /** Títulos zerados de antes de syncedBySource existir; só diminui. */
   syncedTitles?: string[];
+  /** Títulos zerados informados por cada plataforma, inclusive os que não estão no ranking. */
+  syncedBySource?: Partial<Record<SyncSource, string[]>>;
 }
 
 /** Progresso salvo fora do UserState (abas Grandes Lançamentos e Ordem Cronológica). */
@@ -165,6 +176,7 @@ export interface FilterState {
   maxHours: number | null;
   onlyRecomp: boolean;
   onlyPtBr?: boolean;
+  onlyOwned?: boolean;
   onlyOfficialMustPlay: boolean;
   hideCompleted: boolean;
   hideHidden: boolean;
@@ -180,6 +192,9 @@ export interface SyncMatchCandidate {
   gameCoverUrl?: string | null;
   confidence: number;
   reason: 'exact' | 'normalized' | 'token';
+  /** Preenchidos quando a pergunta é "você zerou?", com base no tempo jogado. */
+  playedHours?: number;
+  mainHours?: number;
 }
 
 export interface SyncMatchReport {
@@ -190,4 +205,8 @@ export interface SyncMatchReport {
   autoMatched: SyncMatchCandidate[];
   needsReview: SyncMatchCandidate[];
   unmatched: string[];
+  /** Jogos do ranking encontrados na biblioteca da pessoa. */
+  ownedCount?: number;
+  /** Marcações antigas por tempo de jogo que deixaram de contar como zeradas. */
+  demotedCount?: number;
 }

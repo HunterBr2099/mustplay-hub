@@ -23,6 +23,7 @@ export function Podium({ games, userState, lang, onOpenDetails }: PodiumProps) {
           game.scores.criticPlatform ?? game.scores.userPlatform,
           game.year,
           game.mainHours !== null ? `${Math.round(game.mainHours)} h` : null,
+          userState.library?.[game.id] ? t.owned.toLowerCase() : null,
         ].filter(Boolean);
         return (
           <li key={game.id} className="podium-place">

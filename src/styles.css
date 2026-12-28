@@ -1021,6 +1021,15 @@ input[type='checkbox'] {
   color: var(--on-tone);
 }
 
+.game-row-owned {
+  margin-left: 8px;
+  padding: 1px 7px;
+  background: var(--surface-3);
+  color: var(--text);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
 .game-row-playing {
   margin-left: 6px;
   color: var(--tone, var(--accent));

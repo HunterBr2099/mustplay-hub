@@ -36,7 +36,6 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
   if (!guardApiRequest(req, res, { bucket: 'steam', maxPerMinute: 20 })) return;
   const url = new URL(req.url || '/', 'http://localhost');
   const profileParam = url.searchParams.get('profile') || '';
-  const minMinutes = Number(url.searchParams.get('minMinutes') || '60');
   const apiKey = process.env.STEAM_API_KEY;
 
   if (!apiKey) {
@@ -70,14 +69,18 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
       `https://api.steampowered.com/IPlayerService/GetOwnedGames/v1/?key=${encodeURIComponent(apiKey)}&steamid=${encodeURIComponent(steamId)}&include_appinfo=1&include_played_free_games=1`,
     );
     const ownedData = (await ownedResp.json()) as { response?: { games?: SteamOwnedGame[] } };
-    const allOwned = ownedData.response?.games ?? [];
-    const games = allOwned
-      .filter((g) => g.name && (g.playtime_forever ?? 0) >= minMinutes)
-      .map((g) => ({
-        appid: g.appid,
-        name: g.name as string,
-        playtimeMinutes: g.playtime_forever ?? 0,
-      }));
+    const allOwned = ownedData.response?.games;
+    if (!allOwned) {
+      // A Steam responde 200 com o corpo vazio quando a pessoa esconde a biblioteca
+      sendJson(res, 403, {
+        error:
+          'Sua biblioteca da Steam está privada. Em Perfil › Editar perfil › Privacidade, deixe "Detalhes dos jogos" como público e tente de novo.',
+      });
+      return;
+    }
+    const owned = allOwned
+      .filter((g) => g.name)
+      .map((g) => ({ name: g.name as string, playtimeMinutes: g.playtime_forever ?? 0 }));
 
     // Inspeciona conquistas de hubs/coletâneas e jogos com DLCs canônicos na Steam em paralelo
     const detectedHubGames: string[] = [];
@@ -106,14 +109,16 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
       }),
     );
 
-    const titles = Array.from(new Set([...games.map((g) => g.name), ...detectedHubGames]));
+    // Ter o jogo não é zerar: só as conquistas comprovam o final
+    const beaten = Array.from(new Set(detectedHubGames));
 
     sendJson(res, 200, {
       source: 'steam',
       steamId,
-      total: titles.length,
-      titles,
-      games,
+      total: owned.length,
+      owned,
+      beaten,
+      titles: beaten,
     });
   } catch {
     sendJson(res, 502, { error: 'Erro ao consultar a Steam Web API. Tente novamente em instantes.' });

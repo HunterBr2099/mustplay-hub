@@ -30,6 +30,7 @@ import {
   normalizeTitle,
 } from './lib/matching';
 import { filterRankedGames, mergeGameVersions, sortGamesByMode, type RankedGame } from './lib/ranking';
+import { applySteamLibrary, type SteamLibraryPayload } from './lib/steamLibrary';
 import { buildSpotlight, pickAnother, type SpotlightSlotId } from './lib/spotlight';
 import { loadUserState, saveUserState, setGameReviewInState, setGameStatusInState } from './lib/storage';
 import type {
@@ -77,6 +78,7 @@ function isBrowsing(f: FilterState): boolean {
     f.statusFilter === 'all' &&
     !f.onlyRecomp &&
     !f.onlyPtBr &&
+    !f.onlyOwned &&
     !f.onlyOfficialMustPlay
   );
 }
@@ -232,12 +234,13 @@ export function App() {
     }
     // Sincronização unificada: títulos zerados vindos de YGP/Steam/Xbox/RA/Recomp valem também para
     // Grandes Lançamentos e Ordem Cronológica mesmo quando o jogo não está no Top 437 do Ranking Must-Play.
-    for (const rawTitle of userState.syncedTitles ?? []) {
+    const syncedTitles = [...(userState.syncedTitles ?? []), ...Object.values(userState.syncedBySource ?? {}).flat()];
+    for (const rawTitle of syncedTitles) {
       if (isMultiGameCollectionTitle(rawTitle) || isAmbiguousRebootTitle(rawTitle)) continue;
       addKey(rawTitle);
     }
     return keys;
-  }, [catalog, userState.entries, userState.syncedTitles]);
+  }, [catalog, userState.entries, userState.syncedTitles, userState.syncedBySource]);
 
   const catalogByNormTitle = useMemo(() => {
     const map = new Map<string, CatalogGame>();
@@ -361,26 +364,48 @@ export function App() {
         }
       }
       const mergedSynced = Array.from(
-        new Set([...(next.syncedTitles ?? []), ...titles.map((t) => t.trim()).filter((t) => t.length >= 2)]),
+        new Set([...(next.syncedBySource?.[source] ?? []), ...titles.map((t) => t.trim()).filter((t) => t.length >= 2)]),
       );
       return {
         ...next,
-        syncedTitles: mergedSynced,
+        syncedBySource: { ...next.syncedBySource, [source]: mergedSynced },
         lastSyncAt: { ...(next.lastSyncAt ?? {}), [source]: new Date().toISOString() },
       };
     });
 
+    openReport(filteredReport);
+  }
+
+  function handleImportSteam(payload: SteamLibraryPayload): number {
+    if (!catalog) return 0;
+    const { report } = applySteamLibrary(payload, catalog.games, userStateRef.current);
+    setUserState((prev) => ({
+      ...applySteamLibrary(payload, catalog.games, prev).state,
+      lastSyncAt: { ...(prev.lastSyncAt ?? {}), steam: new Date().toISOString() },
+    }));
+    openReport(report);
+    return report.ownedCount ?? 0;
+  }
+
+  function openReport(filteredReport: SyncMatchReport) {
+    const { source } = filteredReport;
     // Soma às confirmações pendentes de outra plataforma em vez de substituí-las
     const hasReview = filteredReport.needsReview.length > 0;
     setSyncReport((prev) => (prev || hasReview ? mergeSyncReports(prev, filteredReport) : null));
 
     if (hasReview) {
       setSyncOpen(false);
+    } else if (filteredReport.ownedCount !== undefined) {
+      showToast(
+        lang === 'en'
+          ? `Steam: you own ${filteredReport.ownedCount} games from the ranking.`
+          : `Steam: você já tem ${filteredReport.ownedCount} jogos do ranking.`,
+      );
     } else {
       showToast(
         lang === 'en'
-          ? `Sync complete (${source.toUpperCase()}): ${report.autoMatched.length} games matched!`
-          : `Sincronização (${source.toUpperCase()}): ${report.autoMatched.length} jogos reconhecidos!`,
+          ? `Sync complete (${source.toUpperCase()}): ${filteredReport.autoMatched.length} games matched!`
+          : `Sincronização (${source.toUpperCase()}): ${filteredReport.autoMatched.length} jogos reconhecidos!`,
       );
     }
   }
@@ -496,6 +521,18 @@ export function App() {
     setSyncReport((prev) =>
       prev ? { ...prev, needsReview: prev.needsReview.filter((item) => item.gameId !== cand.gameId) } : null,
     );
+  }
+
+  function handleApproveAllReviews() {
+    if (!syncReport) return;
+    const { needsReview } = syncReport;
+    setUserState((prev) =>
+      needsReview.reduce(
+        (state, cand) => setGameStatusInState(state, cand.gameId, 'completed', 'manual', cand.externalTitle),
+        prev,
+      ),
+    );
+    setSyncReport((prev) => (prev ? { ...prev, needsReview: [] } : null));
   }
 
   function handleDismissReview(gameId: string) {
@@ -718,6 +755,7 @@ export function App() {
                   rankingMode={filters.rankingMode}
                   lang={lang}
                   entry={userState.entries[game.id]}
+                  owned={userState.library?.[game.id]}
                   onSetStatus={handleSetStatus}
                   tone={tones.get(game.id)}
                   onOpenDetails={openDetails}
@@ -735,6 +773,7 @@ export function App() {
                   art={art[game.id]}
                   tone={tones.get(game.id)}
                   entry={userState.entries[game.id]}
+                  owned={userState.library?.[game.id]}
                   onSetStatus={handleSetStatus}
                   onSetReview={handleSetReview}
                 />
@@ -771,6 +810,7 @@ export function App() {
         backupExtras={backupExtras}
         onClose={() => setSyncOpen(false)}
         onImportTitles={handleImportTitles}
+        onImportSteam={handleImportSteam}
         onSaveProfile={handleSaveProfile}
         onRestoreBackup={handleRestoreBackup}
       />
@@ -843,6 +883,7 @@ export function App() {
               rankingMode={filters.rankingMode}
               lang={lang}
               entry={userState.entries[detailGame.game.id]}
+              owned={userState.library?.[detailGame.game.id]}
               onSetStatus={handleSetStatus}
               onSetReview={handleSetReview}
             />
@@ -853,6 +894,7 @@ export function App() {
       <MatchReviewDrawer
         report={syncReport}
         onApprove={handleApproveReview}
+        onApproveAll={handleApproveAllReviews}
         onDismiss={handleDismissReview}
         onClose={() => setSyncReport(null)}
       />

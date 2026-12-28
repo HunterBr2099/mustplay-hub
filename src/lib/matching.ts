@@ -92,6 +92,9 @@ const DISTINCT_GAME_WORDS = new Set([
   'brawl',
 ]);
 
+/** Prefixo dos jogos que vieram de dentro de uma coletânea. */
+export const COLLECTION_LABEL = 'Coletânea: ';
+
 /**
  * Quando o usuário zera uma coletânea/pacote (ex.: Halo: The Master Chief Collection),
  * expandimos automaticamente para os jogos individuais incluídos nela.
@@ -343,7 +346,7 @@ function expandCollections(
       for (const innerGame of rule.games) {
         expanded.push({
           title: innerGame,
-          originLabel: `Coletânea: ${clean}`,
+          originLabel: `${COLLECTION_LABEL}${clean}`,
           fromCollection: true,
         });
       }
@@ -619,5 +622,7 @@ export function mergeSyncReports(prev: SyncMatchReport | null, next: SyncMatchRe
       (cand) => !autoIds.has(cand.gameId),
     ),
     unmatched: Array.from(new Set([...(prev?.unmatched ?? []), ...next.unmatched])),
+    ownedCount: (prev?.ownedCount ?? 0) + (next.ownedCount ?? 0),
+    demotedCount: (prev?.demotedCount ?? 0) + (next.demotedCount ?? 0),
   };
 }

@@ -8,6 +8,8 @@ const state: UserState = {
   lastSyncAt: { steam: '2026-01-01' },
   dismissedMatches: ['halo-2'],
   syncedTitles: ['Hades II'],
+  syncedBySource: { ygp: ['Hades'] },
+  library: { 'elden-ring': { source: 'steam', hours: 80 } },
 };
 const extras: BackupExtras = {
   watchlist: ['gta-vi'],

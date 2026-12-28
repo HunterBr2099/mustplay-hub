@@ -3,7 +3,7 @@ import { Check, ExternalLink, EyeOff, Gamepad2, Play, ShoppingCart, Sparkles, St
 import { formatGenres } from '../lib/genres';
 import { getTranslations, type Language } from '../lib/i18n';
 import { buildEditionLinks } from '../lib/whereToPlay';
-import type { CatalogGame, GameEdition, GameStatus, RankingMode, UserGameEntry } from '../types/catalog';
+import type { CatalogGame, GameEdition, GameStatus, LibraryEntry, RankingMode, UserGameEntry } from '../types/catalog';
 
 interface GameCardProps {
   game: CatalogGame;
@@ -11,6 +11,7 @@ interface GameCardProps {
   rankingMode: RankingMode;
   lang: Language;
   entry?: UserGameEntry;
+  owned?: LibraryEntry;
   onSetStatus: (gameId: string, status: GameStatus) => void;
   onSetReview?: (gameId: string, rating: number | null, note: string) => void;
 }
@@ -319,6 +320,7 @@ interface GameSheetProps {
   game: CatalogGame;
   lang: Language;
   entry?: UserGameEntry;
+  owned?: LibraryEntry;
 }
 
 /** Botões Zerei, Jogando e Ocultar. */
@@ -366,7 +368,7 @@ export function StatusActions({
 }
 
 /** Selos e dados rápidos do jogo. */
-export function GameFacts({ game, lang, entry, rankingMode }: GameSheetProps & { rankingMode?: RankingMode }) {
+export function GameFacts({ game, lang, entry, owned, rankingMode }: GameSheetProps & { rankingMode?: RankingMode }) {
   const t = getTranslations(lang);
   return (
     <div className="game-facts">
@@ -405,6 +407,7 @@ export function GameFacts({ game, lang, entry, rankingMode }: GameSheetProps & {
                 : 'PT-BR Legendas'}
           </span>
         )}
+        {owned && <span className="badge">{t.ownedOnSteam(owned.hours)}</span>}
         {entry && (
           <span className="badge badge-source">
             {t.markedVia(SOURCE_LABELS[entry.source] ?? entry.source)}
@@ -533,7 +536,7 @@ export function GameDetails({
   );
 }
 
-export function GameCard({ game, rank, rankingMode, lang, entry, onSetStatus, onSetReview }: GameCardProps) {
+export function GameCard({ game, rank, rankingMode, lang, entry, owned, onSetStatus, onSetReview }: GameCardProps) {
   return (
     <article className="game-card">
       <div className="game-header">
@@ -544,7 +547,7 @@ export function GameCard({ game, rank, rankingMode, lang, entry, onSetStatus, on
         <StatusActions game={game} lang={lang} entry={entry} onSetStatus={onSetStatus} />
       </div>
 
-      <GameFacts game={game} lang={lang} entry={entry} rankingMode={rankingMode} />
+      <GameFacts game={game} lang={lang} entry={entry} owned={owned} rankingMode={rankingMode} />
       <GameDetails game={game} lang={lang} entry={entry} onSetReview={onSetReview} />
     </article>
   );

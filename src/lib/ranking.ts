@@ -204,6 +204,7 @@ export function filterRankedGames(
 
     if (filters.onlyRecomp && !game.hasRecomp) return false;
     if (filters.onlyPtBr && !game.ptBr) return false;
+    if (filters.onlyOwned && !userState.library?.[game.id]) return false;
 
     if (filters.decade && filters.decade !== 'all') {
       const y = game.year;
