@@ -1,7 +1,7 @@
 // Sinaliza para a página do Must-Play Hub que a extensão está instalada e ativa
 const TARGET_ORIGIN = window.location.origin;
 
-window.postMessage({ type: 'MUSTPLAY_EXT_READY', version: '0.1.3' }, TARGET_ORIGIN);
+window.postMessage({ type: 'MUSTPLAY_EXT_READY', version: '0.1.4' }, TARGET_ORIGIN);
 
 window.addEventListener('message', (event) => {
   if (event.source !== window || event.origin !== TARGET_ORIGIN) return;
@@ -9,7 +9,7 @@ window.addEventListener('message', (event) => {
   if (!data || typeof data !== 'object') return;
 
   if (data.type === 'MUSTPLAY_EXT_PING') {
-    window.postMessage({ type: 'MUSTPLAY_EXT_READY', version: '0.1.3' }, TARGET_ORIGIN);
+    window.postMessage({ type: 'MUSTPLAY_EXT_READY', version: '0.1.4' }, TARGET_ORIGIN);
     return;
   }
 

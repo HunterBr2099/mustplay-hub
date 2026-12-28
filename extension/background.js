@@ -124,82 +124,84 @@ function decodeHtmlEntities(str) {
     .trim();
 }
 
+function waitForTabLoad(tabId, timeoutMs = 20000) {
+  return new Promise((resolve) => {
+    const timer = setTimeout(() => {
+      chrome.tabs.onUpdated.removeListener(listener);
+      resolve();
+    }, timeoutMs);
+
+    function listener(updatedId, info) {
+      if (updatedId === tabId && info.status === 'complete') {
+        clearTimeout(timer);
+        chrome.tabs.onUpdated.removeListener(listener);
+        setTimeout(resolve, 600);
+      }
+    }
+    chrome.tabs.onUpdated.addListener(listener);
+  });
+}
+
+function sendTabMessage(tabId, payload) {
+  return new Promise((resolve) => {
+    chrome.tabs.sendMessage(tabId, payload, (resp) => {
+      if (chrome.runtime.lastError) {
+        resolve({ ok: false, error: chrome.runtime.lastError.message });
+      } else {
+        resolve(resp || { ok: false, error: 'Sem resposta da aba do Exophase.' });
+      }
+    });
+  });
+}
+
 async function syncExophaseProfile(profileUrl) {
   const username = extractExophaseUsername(profileUrl);
   if (!username) {
     throw new Error('Link do perfil Exophase inválido. Ex.: https://www.exophase.com/user/HunterBr2099/');
   }
 
-  const pageResp = await fetch(`https://www.exophase.com/user/${encodeURIComponent(username)}/`, {
-    credentials: 'include',
-    headers: { Accept: 'text/html,application/xhtml+xml' },
-  });
-  if (!pageResp.ok) {
-    throw new Error(
-      `Não foi possível abrir o perfil no Exophase (HTTP ${pageResp.status}). Abra exophase.com/user/${username}/ em uma aba primeiro se houver verificação Cloudflare.`,
-    );
+  const targetUrl = `https://www.exophase.com/user/${encodeURIComponent(username)}/`;
+
+  // 1. Procura uma aba já aberta do perfil do usuário no Exophase (evita 100% o 403 do Cloudflare!)
+  const existingTabs = await chrome.tabs.query({ url: 'https://www.exophase.com/user/*' });
+  let tab = existingTabs.find((t) => (t.url || '').toLowerCase().includes(`/user/${username.toLowerCase()}`));
+  let createdTempTab = false;
+
+  if (!tab) {
+    tab = await chrome.tabs.create({ url: targetUrl, active: false });
+    createdTempTab = true;
+    await waitForTabLoad(tab.id, 20000);
   }
-  const html = await pageResp.text();
-  const titlesSet = new Set();
 
-  // 1. Tenta descobrir player_id interno do Exophase para consultar API paginada JSON
-  const playerIdMatch =
-    html.match(/player_id["']?\s*[:=]\s*["']?(\d+)/i) ||
-    html.match(/data-playerid=["'](\d+)["']/i) ||
-    html.match(/\/public\/player\/(\d+)\/games/i);
+  try {
+    let resp = await sendTabMessage(tab.id, { type: 'MUSTPLAY_READ_EXOPHASE_DOM' });
 
-  if (playerIdMatch?.[1]) {
-    const pid = playerIdMatch[1];
-    for (let page = 1; page <= 12; page++) {
-      try {
-        const apiResp = await fetch(
-          `https://api.exophase.com/public/player/${pid}/games?page=${page}&environment=all&sort=added`,
-          { credentials: 'include', headers: { Accept: 'application/json' } },
-        );
-        if (!apiResp.ok) break;
-        const json = await apiResp.json();
-        const list = json?.games || json?.list || json?.data || [];
-        if (!Array.isArray(list) || list.length === 0) break;
-        for (const item of list) {
-          const title = item?.meta?.title || item?.title || item?.name;
-          const pct = Number(item?.percent ?? item?.progress ?? 0);
-          const earned = Number(item?.earned_awards ?? item?.earned ?? 0);
-          const completed = Boolean(item?.completed || item?.mastered || pct >= 35 || earned >= 10);
-          if (title && completed) {
-            titlesSet.add(decodeHtmlEntities(title));
-          }
-        }
-        if (list.length < 25) break;
-      } catch {
-        break;
-      }
+    // Se a aba já estava aberta antes de atualizar a extensão, recarrega uma vez para injetar exophase.js
+    if (!resp?.ok && !createdTempTab) {
+      await chrome.tabs.reload(tab.id);
+      await waitForTabLoad(tab.id, 20000);
+      resp = await sendTabMessage(tab.id, { type: 'MUSTPLAY_READ_EXOPHASE_DOM' });
+    }
+
+    if (!resp?.ok) {
+      throw new Error(
+        `Não foi possível ler a aba do Exophase. Abra ${targetUrl} no navegador, aguarde carregar e clique em Sincronizar novamente.`,
+      );
+    }
+
+    const titles = Array.isArray(resp.titles) ? resp.titles : [];
+    return {
+      ok: true,
+      source: 'exophase',
+      profile: { username, name: username, image: null },
+      total: titles.length,
+      titles,
+    };
+  } finally {
+    if (createdTempTab && tab?.id) {
+      chrome.tabs.remove(tab.id).catch(() => {});
     }
   }
-
-  // 2. Fallback: parseia os cards de jogos direto do HTML da página do perfil
-  if (titlesSet.size === 0) {
-    const itemBlocks = html.split(/<li[^>]*class="[^"]*\bgame\b[^"]*"[^>]*>/i).slice(1);
-    for (const block of itemBlocks) {
-      const titleMatch =
-        block.match(/<h3[^>]*class="[^"]*title[^"]*"[^>]*>[\s\S]*?<a[^>]*>([^<]+)<\/a>/i) ||
-        block.match(/<a[^>]*class="[^"]*title[^"]*"[^>]*>([^<]+)<\/a>/i) ||
-        block.match(/data-title="([^"]+)"/i);
-      const pctMatch = block.match(/(\d{1,3})\s*%/);
-      const isCompleted = /class="[^"]*\b(completed|mastered|platinum)\b/i.test(block);
-      const pct = pctMatch ? Number(pctMatch[1]) : 0;
-      if (titleMatch?.[1] && (isCompleted || pct >= 35)) {
-        titlesSet.add(decodeHtmlEntities(titleMatch[1]));
-      }
-    }
-  }
-
-  return {
-    ok: true,
-    source: 'exophase',
-    profile: { username, name: username, image: null },
-    total: titlesSet.size,
-    titles: Array.from(titlesSet),
-  };
 }
 
 chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
