@@ -238,4 +238,18 @@ describe('matching', () => {
     ]);
     expect(haloDetected).toEqual(['Halo: Combat Evolved', 'Halo 3']);
   });
+
+  it('não confunde Silent Hill f com Silent Hill (1999) nem Modern Warfare II (2022) com MW2 (2009)', () => {
+    const catalog: CatalogGame[] = [
+      { ...SAMPLE_CATALOG[0], id: 'silent-hill', title: 'Silent Hill', year: 1999 },
+      { ...SAMPLE_CATALOG[0], id: 'cod-mw2-2009', title: 'Call of Duty: Modern Warfare 2', year: 2009 },
+    ];
+    const rep = matchExternalTitles(
+      ['Silent Hill f', 'Call of Duty: Modern Warfare II', 'Call of Duty: Modern Warfare II (2022)'],
+      catalog,
+      'ygp',
+    );
+    expect(rep.autoMatched).toEqual([]);
+    expect(rep.needsReview).toEqual([]);
+  });
 });

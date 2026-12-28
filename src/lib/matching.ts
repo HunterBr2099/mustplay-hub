@@ -7,6 +7,9 @@ const EDITION_SUFFIX_REGEX =
 // (ex.: Call of Duty HQ vs Call of Duty 2003, Tomb Raider 2013 vs 1996, God of War 2018 vs 2005).
 const AMBIGUOUS_REBOOT_TITLES = new Set([
   'call of duty',
+  'call of duty modern warfare',
+  'call of duty modern warfare 2',
+  'call of duty modern warfare 3',
   'tomb raider',
   'god of war',
   'doom',
@@ -338,7 +341,8 @@ function expandCollections(
 }
 
 function tokenList(norm: string): string[] {
-  return norm.split(' ').filter((w) => w.length > 1 || /^\d+$/.test(w));
+  // Mantém letras isoladas (ex.: "f" em "Silent Hill f", "x" em "Mega Man X") para não colidir com o jogo original
+  return norm.split(' ').filter((w) => w.length >= 1 && w !== 'a');
 }
 
 function diceCoefficient(a: Set<string>, b: Set<string>): number {
@@ -461,13 +465,19 @@ export function matchExternalTitles(
     const extYear = extractYear(ext);
     const isTombRaider2013Definitive =
       extNorm === 'tomb raider' && /definitive edition/i.test(ext);
+    const isCodMwRebootRoman =
+      /modern warfare\s+(ii|iii)\b/i.test(ext) && !/campaign remastered/i.test(ext);
 
     let best: SyncMatchCandidate | null = null;
 
     for (const item of index) {
-      // Proteção contra reboots de mesmo nome (ex.: Tomb Raider 2013 vs 1996, Call of Duty HQ vs 2003, God of War 2018 vs 2005)
+      // Proteção contra reboots de mesmo nome (ex.: Tomb Raider 2013 vs 1996, Call of Duty HQ vs 2003,
+      // Modern Warfare II 2022 vs Modern Warfare 2 2009, God of War 2018 vs 2005)
       if (AMBIGUOUS_REBOOT_TITLES.has(extNorm) && item.normalizedKeys.includes(extNorm)) {
         if (isTombRaider2013Definitive && item.game.year && item.game.year < 2010) {
+          continue;
+        }
+        if (isCodMwRebootRoman && item.game.year && item.game.year < 2018) {
           continue;
         }
         if (extYear !== null && item.game.year !== null && Math.abs(extYear - item.game.year) >= 4) {

@@ -20,7 +20,9 @@ function sanitizeEntries(entries: UserState['entries']): UserState['entries'] {
       if (
         isMultiGameCollectionTitle(entry.matchedTitle) ||
         isAmbiguousRebootTitle(entry.matchedTitle) ||
-        (gameId === 'tomb-raider' && /definitive edition/i.test(entry.matchedTitle))
+        (gameId === 'tomb-raider' && /definitive edition/i.test(entry.matchedTitle)) ||
+        (gameId === 'silent-hill' && /\bsilent hill\s+f\b/i.test(entry.matchedTitle)) ||
+        (gameId === 'call-of-duty-modern-warfare-2' && /modern warfare\s+ii\b/i.test(entry.matchedTitle))
       ) {
         continue;
       }
