@@ -12,11 +12,11 @@ const DATA_DIR = new URL('../public/data/', import.meta.url);
 const GAMES_DIR = fileURLToPath(new URL('games/', DATA_DIR));
 const { meta, games } = JSON.parse(readFileSync(new URL('catalog.json', DATA_DIR), 'utf8'));
 
-const summarize = (edition) => ({
+const summarize = (game) => (edition) => ({
   type: edition.type,
   title: edition.title,
   year: edition.year,
-  coverUrl: edition.coverUrl,
+  coverUrl: edition.coverUrl === game.coverUrl ? null : edition.coverUrl, // quem usa cai na capa do jogo
   howToPlay: edition.howToPlay,
   sourceUrl: edition.sourceUrl,
   communityProjects: edition.communityProjects.map(({ name, url }) => ({ name, url })),
@@ -29,7 +29,7 @@ for (const game of games) writeFileSync(`${GAMES_DIR}${game.id}.json`, JSON.stri
 // statusNote e legacyOrder só interessam a quem edita o catálogo
 const list = games.map(({ editions, statusNote, legacyOrder, ...game }) => ({
   ...game,
-  editions: editions.map(summarize),
+  editions: editions.map(summarize(game)),
 }));
 const text = JSON.stringify({ meta, games: list });
 writeFileSync(new URL('catalog-list.json', DATA_DIR), text);

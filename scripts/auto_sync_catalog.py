@@ -1,20 +1,26 @@
 """Pipeline automatizado e multiplataforma (Windows/Linux) para manter public/data/catalog.json 100% atualizado.
 
 1. Consulta a API publica do Metacritic para:
-   - Top Criticos (sortBy=-metaScore, Metascore >= 90)
+   - Top Criticos (sortBy=-metaScore, Metascore >= 85; de 85 a 89 exige 15+ criticas e 50+ votos)
    - Top Usuarios (sortBy=-userScore, User Score >= 8.5)
 2. Ignora DLCs, expansoes, pacotes/coletaneas, episodios isolados e duplicatas ja presentes.
 3. Atualiza metascore, criticCount, userScore, userCount e combinedScore de TODOS os jogos existentes.
-4. Para jogos novos (Criticos 90+ ou Usuarios 8.5+), busca capa, developer/publisher, notas,
+4. Para jogos novos (Criticos 85+ ou Usuarios 8.8+), busca capa (IGDB), developer/publisher, notas,
    tempos do HowLongToBeat e traducao da sinopse para PT-BR (mantendo synopsisEn).
+   O HowLongToBeat tambem diz o que e DLC, expansao ou coletanea, que ficam de fora.
 5. Atualiza catalog.meta (updatedAt, metacriticSyncedAt, totalGames, withHltb, withRecomp).
+
+Com --only-new, so inclui jogos novos: nao mexe nas notas existentes nem em releases.json.
 """
 from __future__ import annotations
 
 import json
 import re
+import sys
+import threading
 import time
 import unicodedata
+import urllib.error
 import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -29,6 +35,16 @@ HEADERS = {
     "Accept": "application/json",
     "Referer": "https://www.metacritic.com/",
 }
+
+MIN_METASCORE = 85
+# De 90 para cima entra sempre; abaixo disso, a mesma exigencia do selo Must-Play do Metacritic
+MIN_REVIEWS_BELOW_90 = 15
+# Com poucos votos, a nota de usuarios sobe ou desce demais e distorce a media do ranking
+MIN_USER_VOTES_BELOW_90 = 50
+FINDER_PAGE_SIZE = 48
+
+# Tipos do HowLongToBeat que nao sao um jogo proprio
+HLTB_NOT_A_GAME = {"dlc", "expansion", "mod", "compil", "hack"}
 
 SKIP_TITLE_PATTERNS = re.compile(
     r"(\b("
@@ -45,6 +61,8 @@ SKIP_TITLE_PATTERNS = re.compile(
     r"twilight of the arnor|dark avatar|revelations|repentance|sea of sorrow|echoes of the eye|"
     r"the frozen throne|the shadow of death|armageddon's blade|the titans|beyond the sword|"
     r"restless dreams|integral|cory in the house|crap attack|"
+    r"thrones & patriots|bad company 2 vietnam|yuri's revenge|total war kingdoms|winter assault|"
+    r"secret armory of general knoxx|20 year celebration|"
     r"nintendo switch 2 edition|remastered|definitive edition|director's cut|royal|golden|"
     r"complete edition|goty|game of the year"
     r")\b|-\s*act\s+[ivx0-9]+\b|\bepisode\s+\d+\b|\s\+\s|^calculator$|^drowning\b)",
@@ -58,6 +76,23 @@ def norm_title(raw: str) -> str:
     s = re.sub(r"[^a-z0-9]+", " ", s).strip()
     s = re.sub(r"^the\s+", "", s)
     return s
+
+
+EDITION_WORDS = re.compile(
+    r"\b(?:version|remastered|remaster|definitive edition|special edition|deluxe(?: edition)?|enhanced(?: edition)?|"
+    r"complete edition|game of the year(?: edition)?|goty|plus|reload|hd)\b"
+)
+
+
+def card_key(raw: str) -> str:
+    """Mesmo jogo em edicoes diferentes: "Devil May Cry 5: Special Edition" e "Devil May Cry 5"."""
+    return re.sub(r"\s+", " ", EDITION_WORDS.sub(" ", norm_title(raw))).strip()
+
+
+def is_named_edition(title: str, known: set[str]) -> bool:
+    """"Batman: Arkham City - Armored Edition" quando "Batman: Arkham City" ja esta na lista."""
+    words = norm_title(title).split()
+    return words[-1:] == ["edition"] and any(" ".join(words[:n]) in known for n in range(1, len(words)))
 
 
 def slugify(raw: str) -> str:
@@ -170,15 +205,92 @@ def get_hltb_token() -> str | None:
     return (data or {}).get("token")
 
 
-def fetch_hltb(title: str, token: str | None) -> dict[str, Any] | None:
-    if not token:
+ROMAN_NUMERALS = {"ii": "2", "iii": "3", "iv": "4", "v": "5", "vi": "6", "vii": "7", "viii": "8", "ix": "9"}
+
+
+def comparable(title: str) -> str:
+    """O IGDB escreve "Dragon's Dogma II" onde o Metacritic escreve "Dragon's Dogma 2"."""
+    return " ".join(ROMAN_NUMERALS.get(word, word) for word in norm_title(title.replace("\u2019", "'")).split())
+
+
+def pick_exact(title: str, year: int | None, options: list[tuple[str, int | None, Any]]) -> tuple[int | None, Any] | None:
+    """Escolhe entre (nome, ano, dado) o que tem o mesmo nome; com homonimos, o de ano mais proximo."""
+    wanted = comparable(title)
+    same = [(y, data) for name, y, data in options if comparable(name) == wanted]
+    if not same:
         return None
+    if len(same) == 1:
+        return same[0]
+    best = min(same, key=lambda item: abs((item[0] or 0) - (year or 0)))
+    return best if year and best[0] and abs(best[0] - year) <= 2 else None
+
+
+_igdb_lock = threading.Lock()
+_hltb_lock = threading.Lock()
+_hltb_down = threading.Event()
+
+
+class HltbUnavailable(RuntimeError):
+    pass
+
+
+def fetch_igdb_cover(title: str, year: int | None) -> tuple[str | None, int | None]:
+    """Capa e ano de lancamento original pela busca publica do IGDB (nao precisa de chave)."""
+    with _igdb_lock:
+        time.sleep(0.35)  # poucas consultas por segundo
+    data = fetch_json(f"https://www.igdb.com/search_autocomplete_all?q={urllib.parse.quote(title)}")
+    options = []
+    for item in (data or {}).get("game_suggest") or []:
+        found_year = re.search(r"\((\d{4})\)$", item.get("value") or "")
+        options.append((item.get("name") or "", int(found_year.group(1)) if found_year else None, item.get("cloudinary")))
+    match = pick_exact(title, year, options)
+    if not match:
+        return None, None
+    igdb_year, image_id = match
+    cover = f"https://images.igdb.com/igdb/image/upload/t_cover_big_2x/{image_id}.jpg" if image_id else None
+    return cover, igdb_year
+
+
+def post_hltb(payload: bytes) -> dict[str, Any]:
+    """Uma consulta por vez: o HowLongToBeat bloqueia por excesso depois de umas 60 seguidas."""
+    with _hltb_lock:
+        for attempt in range(6):
+            if _hltb_down.is_set():
+                break
+            time.sleep(1.5 if attempt == 0 else 60)
+            token = get_hltb_token()
+            if not token:
+                continue
+            req = urllib.request.Request(
+                "https://howlongtobeat.com/api/search/site",
+                data=payload,
+                headers={
+                    "User-Agent": HEADERS["User-Agent"],
+                    "Content-Type": "application/json",
+                    "Referer": "https://howlongtobeat.com/",
+                    "Origin": "https://howlongtobeat.com",
+                    "x-auth-token": token,
+                },
+            )
+            try:
+                with urllib.request.urlopen(req, timeout=15) as resp:
+                    return json.loads(resp.read().decode("utf-8", "ignore"))
+            except urllib.error.HTTPError as exc:
+                if exc.code not in (401, 403, 429):
+                    raise
+                print(f"    HowLongToBeat pediu para esperar ({exc.code})", flush=True)
+    # Parar e melhor do que gravar centenas de jogos sem tempo e com expansoes no meio
+    _hltb_down.set()
+    raise HltbUnavailable("HowLongToBeat nao respondeu depois de varias tentativas.")
+
+
+def fetch_hltb(title: str, year: int | None = None) -> dict[str, Any] | None:
     clean = re.sub(r"[^a-zA-Z0-9\s]", " ", title).strip()
     payload = json.dumps({
         "searchType": "games",
         "searchTerms": clean.split(),
         "searchPage": 1,
-        "size": 5,
+        "size": 20,
         "searchOptions": {
             "games": {
                 "userId": 0,
@@ -192,24 +304,18 @@ def fetch_hltb(title: str, token: str | None) -> dict[str, Any] | None:
             }
         },
     }).encode("utf-8")
+    data = post_hltb(payload)
     try:
-        req = urllib.request.Request(
-            "https://howlongtobeat.com/api/search/site",
-            data=payload,
-            headers={
-                "User-Agent": HEADERS["User-Agent"],
-                "Content-Type": "application/json",
-                "Referer": "https://howlongtobeat.com/",
-                "Origin": "https://howlongtobeat.com",
-                "x-auth-token": token,
-            },
-        )
-        with urllib.request.urlopen(req, timeout=12) as resp:
-            data = json.loads(resp.read().decode("utf-8", "ignore"))
         rows = data.get("data") or []
-        if not rows:
-            return None
-        best = rows[0]
+        options = []
+        for row in rows:
+            row_year = int(row.get("release_world") or 0) or None
+            names = [row.get("game_name") or "", *(row.get("game_alias") or "").split(",")]
+            options += [(name, row_year, row) for name in dict.fromkeys(n.strip() for n in names) if name]
+        match = pick_exact(title, year, options)
+        if not match:
+            return None  # sem nome igual e melhor ficar sem tempo do que mostrar o de outro jogo
+        best = match[1]
         m_lbl, m_h = fmt_hours(best.get("comp_main"))
         ms_lbl, ms_h = fmt_hours(best.get("comp_plus"))
         c_lbl, c_h = fmt_hours(best.get("comp_100"))
@@ -226,6 +332,7 @@ def fetch_hltb(title: str, token: str | None) -> dict[str, Any] | None:
             "allPlayStylesHours": a_h,
             "url": f"https://howlongtobeat.com/game/{gid}" if gid else None,
             "note": None,
+            "gameType": (best.get("game_type") or "").lower(),
         }
     except Exception:
         return None
@@ -293,14 +400,14 @@ def discover_new_games(
     candidates: list[tuple[str, dict[str, Any]]] = []
     seen_norms: set[str] = set()
 
-    # 1) Top Criticos (Metascore >= 90)
+    # 1) Top Criticos
     crit_api = (
         "https://backend.metacritic.com/finder/metacritic/web"
         "?sortBy=-metaScore&productType=games&page={page}&releaseYearMin=1958"
         f"&releaseYearMax={max_year}&offset={{offset}}&limit={{limit}}&apiKey={MC_API_KEY}"
     )
-    for page in range(1, 12):
-        data = fetch_json(crit_api.format(page=page, offset=(page - 1) * 48, limit=48))
+    for page in range(1, 60):
+        data = fetch_json(crit_api.format(page=page, offset=(page - 1) * FINDER_PAGE_SIZE, limit=FINDER_PAGE_SIZE))
         items = ((data or {}).get("data") or {}).get("items") or []
         if not items:
             break
@@ -313,14 +420,16 @@ def discover_new_games(
                 continue
             ms = int(ms)
             lowest = min(lowest, ms)
-            if ms < 90 or item.get("type") == "dlc" or SKIP_TITLE_PATTERNS.search(title):
+            if ms < MIN_METASCORE or item.get("type") == "dlc" or SKIP_TITLE_PATTERNS.search(title):
+                continue
+            if ms < 90 and int(cs.get("reviewCount") or 0) < MIN_REVIEWS_BELOW_90:
                 continue
             nt = norm_title(title)
             if not nt or nt in existing_by_norm or nt in seen_norms:
                 continue
             seen_norms.add(nt)
             candidates.append(("critics", item))
-        if lowest < 90:
+        if lowest < MIN_METASCORE:
             break
 
     # 2) Top Usuarios (User Score >= 8.8 com >= 50 avaliacoes de usuarios para manter alta relevancia)
@@ -330,7 +439,7 @@ def discover_new_games(
         f"&releaseYearMax={max_year}&offset={{offset}}&limit={{limit}}&apiKey={MC_API_KEY}"
     )
     for page in range(1, 6):
-        data = fetch_json(user_api.format(page=page, offset=(page - 1) * 48, limit=48))
+        data = fetch_json(user_api.format(page=page, offset=(page - 1) * FINDER_PAGE_SIZE, limit=FINDER_PAGE_SIZE))
         items = ((data or {}).get("data") or {}).get("items") or []
         if not items:
             break
@@ -344,11 +453,26 @@ def discover_new_games(
             seen_norms.add(nt)
             candidates.append(("users", item))
 
-    hltb_token: str | None = None
-    added_titles: list[str] = []
+    # Entre edicoes do mesmo jogo fica a de nome mais curto; as que ja estao no catalogo saem
+    known = {card_key(name) for name in existing_by_norm}
+    shortest: dict[str, tuple[str, dict[str, Any]]] = {}
+    for candidate in candidates:
+        key = card_key(candidate[1]["title"])
+        if key in known:
+            continue
+        if key not in shortest or len(candidate[1]["title"]) < len(shortest[key][1]["title"]):
+            shortest[key] = candidate
+    every_key = known | set(shortest)
+    candidates = [c for c in shortest.values() if not is_named_edition(c[1]["title"], every_key)]
+    print(f"    {len(candidates)} candidatos", flush=True)
 
-    for origin_kind, item in candidates:
-        title = (item.get("title") or "").strip()
+    skipped: list[str] = []
+
+    def build(candidate: tuple[str, dict[str, Any]]) -> tuple[str, dict[str, Any]] | None:
+        origin_kind, item = candidate
+        full_title = (item.get("title") or "").strip()
+        # O Metacritic poe o ano no nome para separar homonimos: "Sacrifice (2000)"
+        title = re.sub(r"\s*\((?:19|20)\d{2}\)$", "", full_title)
         slug = item.get("slug") or slugify(title)
         details = fetch_mc_details(slug)
         user_score, user_count = fetch_mc_user_score(slug)
@@ -360,15 +484,29 @@ def discover_new_games(
         # Se veio do Top Usuarios, exige User Score >= 8.8 e pelo menos 100 avaliacoes de usuarios (evita jogos obscuros com 4 votos)
         if origin_kind == "users":
             if user_score is None or user_score < 8.8 or (user_count or 0) < 100:
-                continue
+                return None
+
+        if origin_kind == "critics" and (metascore or 0) < 90 and (user_count or 0) < MIN_USER_VOTES_BELOW_90:
+            return None
 
         rel = str(item.get("releaseDate") or "")
         ym = re.match(r"(\d{4})", rel)
         year = int(ym.group(1)) if ym else None
+        if title != full_title:
+            year = int(full_title[-5:-1])
 
-        if hltb_token is None:
-            hltb_token = get_hltb_token() or ""
-        hltb = fetch_hltb(title, hltb_token) or {
+        igdb_cover, igdb_year = fetch_igdb_cover(title, year)
+        # O Metacritic costuma dar o ano do relancamento; o IGDB, o do original
+        year = igdb_year or year
+
+        found = fetch_hltb(title, year)
+        if found and found.pop("gameType", "") in HLTB_NOT_A_GAME:
+            skipped.append(title)
+            return None
+        if not found and not igdb_cover:
+            skipped.append(title)  # ninguem conhece pelo nome: costuma ser pacote ou edicao
+            return None
+        hltb = found or {
             "main": "sem dado",
             "mainHours": None,
             "mainSides": "sem dado",
@@ -387,7 +525,7 @@ def discover_new_games(
         genres = [g.get("name") for g in (item.get("genres") or []) if g.get("name")]
         genre_str = ", ".join(genres[:2]) if genres else "Ação e aventura"
 
-        cover_url = details["cover"]
+        cover_url = igdb_cover or details["cover"]
         if not cover_url:
             for im in item.get("images") or []:
                 if im.get("bucketPath"):
@@ -407,18 +545,16 @@ def discover_new_games(
             "combinedScore": None,
             "criticRankOrigin": None,
             "userRankOrigin": None,
-            "originLabel": f"Metacritic {'90+' if origin_kind == 'critics' else 'Top Usuários'} ({platform_main})",
+            "originLabel": f"Metacritic {f'{MIN_METASCORE}+' if origin_kind == 'critics' else 'Top Usuários'} ({platform_main})",
             "criticUrl": f"https://www.metacritic.com/game/{slug}/critic-reviews/",
             "userUrl": f"https://www.metacritic.com/game/{slug}/user-reviews/",
         }
         recompute_combined(scores)
 
-        game_id = slug if slug not in existing_ids else f"{slug}-{year or len(added_titles)}"
-        existing_ids.add(game_id)
         mc_url = f"https://www.metacritic.com/game/{slug}/"
 
         new_game: dict[str, Any] = {
-            "id": game_id,
+            "id": slug,
             "legacyOrder": None,
             "title": title,
             "year": year,
@@ -460,8 +596,32 @@ def discover_new_games(
         if details["publisher"]:
             new_game["publisher"] = details["publisher"]
 
-        games.append(new_game)
-        added_titles.append(f"[{origin_kind}] {title} ({year}) | Meta={metascore} User={user_score} ({user_count})")
+        return f"[{origin_kind}] {title} ({year}) | Meta={metascore} User={user_score} ({user_count})", new_game
+
+    added_titles: list[str] = []
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        results = pool.map(build, candidates)  # map preserva a ordem do ranking
+        while True:
+            try:
+                built = next(results)
+            except StopIteration:
+                break
+            except HltbUnavailable as exc:
+                # Os ja adicionados estao completos; o resto entra na proxima execucao
+                print(f"    Parei de incluir jogos: {exc}", flush=True)
+                break
+            if not built:
+                continue
+            line, new_game = built
+            if new_game["id"] in existing_ids:
+                new_game["id"] = f"{new_game['id']}-{new_game['year'] or len(added_titles)}"
+            existing_ids.add(new_game["id"])
+            games.append(new_game)
+            added_titles.append(line)
+            if len(added_titles) % 50 == 0:
+                print(f"    {len(added_titles)} jogos novos...", flush=True)
+
+    print(f"    -> Fora por serem DLC, expansao ou coletanea: {len(skipped)} ({', '.join(skipped[:8])}...)" if skipped else "    -> Nenhuma DLC entre os candidatos")
 
     return added_titles
 
@@ -470,6 +630,7 @@ def main() -> None:
     if not CATALOG_PATH.exists():
         raise FileNotFoundError(f"Catalogo nao encontrado: {CATALOG_PATH}")
 
+    only_new = "--only-new" in sys.argv
     t0 = time.time()
     catalog = json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
     games: list[dict[str, Any]] = catalog["games"]
@@ -484,11 +645,12 @@ def main() -> None:
         for ed in g.get("editions") or []:
             existing_by_norm.setdefault(norm_title(ed["title"]), g)
 
-    print(f"1/2 Atualizando notas de Criticos e Usuarios dos {len(games)} jogos existentes...")
-    crit_upd, user_upd = refresh_existing_scores(games)
-    print(f"    -> Criticos atualizados: {crit_upd} | Usuarios atualizados: {user_upd}")
+    if not only_new:
+        print(f"1/2 Atualizando notas de Criticos e Usuarios dos {len(games)} jogos existentes...")
+        crit_upd, user_upd = refresh_existing_scores(games)
+        print(f"    -> Criticos atualizados: {crit_upd} | Usuarios atualizados: {user_upd}")
 
-    print("2/2 Buscando novos jogos em Top Criticos (90+) e Top Usuarios (8.8+, 100+ votos)...")
+    print(f"2/2 Buscando novos jogos em Top Criticos ({MIN_METASCORE}+) e Top Usuarios (8.8+, 100+ votos)...", flush=True)
     added = discover_new_games(games, existing_by_norm, existing_ids)
 
     now_iso = datetime.now(timezone.utc).isoformat()
@@ -502,6 +664,9 @@ def main() -> None:
     print(f"Concluido em {time.time() - t0:.1f}s! +{len(added)} novos jogos, total={len(games)}.")
     for line in added:
         print("  +", line)
+
+    if only_new:
+        return
 
     # Também atualiza public/data/releases.json (Radar de Grandes Lançamentos)
     try:

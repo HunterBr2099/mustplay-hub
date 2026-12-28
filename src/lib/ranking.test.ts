@@ -85,6 +85,35 @@ describe('ranking', () => {
   });
 });
 
+describe('corte do Top 100', () => {
+  const many = Array.from({ length: 120 }, (_, i) => makeGame(`g${i}`, `Jogo Numero ${i}`, 99, 9.9 - i * 0.01));
+  const base: FilterState = {
+    rankingMode: 'combined',
+    topLimit: 100,
+    search: '',
+    genre: 'all',
+    platform: 'all',
+    maxHours: null,
+    onlyRecomp: false,
+    onlyOfficialMustPlay: false,
+    hideCompleted: true,
+    hideHidden: true,
+    statusFilter: 'all',
+  };
+  const state: UserState = { entries: {}, profiles: {}, library: { g110: { source: 'steam', hours: 1 } } };
+  const run = (over: Partial<FilterState>) =>
+    filterRankedGames(sortGamesByMode(many, 'combined'), { ...base, ...over }, state).map((r) => r.game.id);
+
+  it('vale ao navegar', () => {
+    expect(run({})).toHaveLength(100);
+  });
+
+  it('não esconde o que a pessoa busca nem o que ela já tem', () => {
+    expect(run({ search: 'numero 115' })).toEqual(['g115']);
+    expect(run({ onlyOwned: true })).toEqual(['g110']);
+  });
+});
+
 describe('buildRoulettePool', () => {
   const games = [
     makeGame('first', 'First', 99, 9.9),

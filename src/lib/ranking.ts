@@ -179,6 +179,11 @@ export function sortGamesByMode(games: CatalogGame[], mode: RankingMode): Ranked
   }));
 }
 
+/** O corte do Top 100 vale para navegar; quem busca um jogo ou olha a própria biblioteca quer o catálogo todo. */
+export function isLimitedToTop100(filters: FilterState): boolean {
+  return filters.topLimit === 100 && !filters.search.trim() && !filters.onlyOwned;
+}
+
 /**
  * Aplica filtros interativos ao catálogo já ranqueado, preservando a posição global no modo atual.
  */
@@ -189,8 +194,10 @@ export function filterRankedGames(
 ): RankedGame[] {
   const q = filters.search.trim().toLowerCase();
 
+  const onlyTop100 = isLimitedToTop100(filters);
+
   const filtered = ranked.filter(({ game, rank }) => {
-    if (filters.topLimit === 100 && rank > 100) return false;
+    if (onlyTop100 && rank > 100) return false;
     const entry = userState.entries[game.id];
     const status = entry?.status ?? 'unplayed';
 

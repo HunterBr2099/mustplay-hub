@@ -29,7 +29,7 @@ import {
   mergeSyncReports,
   normalizeTitle,
 } from './lib/matching';
-import { filterRankedGames, mergeGameVersions, sortGamesByMode, type RankedGame } from './lib/ranking';
+import { filterRankedGames, isLimitedToTop100, mergeGameVersions, sortGamesByMode, type RankedGame } from './lib/ranking';
 import { applySteamLibrary, type SteamLibraryPayload } from './lib/steamLibrary';
 import { buildSpotlight, pickAnother, type SpotlightSlotId } from './lib/spotlight';
 import { loadUserState, saveUserState, setGameReviewInState, setGameStatusInState } from './lib/storage';
@@ -787,7 +787,7 @@ export function App() {
             </div>
           )}
 
-          {visibleLimit >= listedGames.length && filters.topLimit === 100 && rankedAll.length > 100 && (
+          {visibleLimit >= listedGames.length && isLimitedToTop100(filters) && rankedAll.length > 100 && (
             <div className="load-more-wrap">
               <button
                 type="button"

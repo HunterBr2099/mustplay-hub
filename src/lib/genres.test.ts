@@ -17,6 +17,9 @@ describe('gêneros', () => {
     ['Ação e aventura', 'Linear Action Adventure'],
     ['Aventura point-and-click', 'Point-and-Click'],
     ['Visual novel gótica', 'Visual Novel'],
+    ['Estratégia', 'Real-Time Tactics'],
+    ['Luta', 'Combat Sport'],
+    ['Aventura gráfica', 'Third-Person Adventure'],
   ])('"%s" e "%s" são o mesmo gênero', (pt, en) => {
     expect(getGenreIds(pt)).toEqual(getGenreIds(en));
   });
@@ -33,6 +36,7 @@ describe('gêneros', () => {
     expect(getGenreIds('JRPG por turnos e simulação social')).toEqual(['jrpg', 'rpg']);
     expect(getGenreIds('Football Sim')).toEqual(['sports']);
     expect(getGenreIds('Action Puzzle')).toEqual(['puzzle']);
+    expect(getGenreIds("2D Beat-'Em-Up")).toEqual(['hackAndSlash']);
   });
 
   it('escreve no idioma do site, sem repetir o gênero mais amplo', () => {
@@ -48,13 +52,13 @@ describe('gêneros', () => {
 
   it('o filtro tem poucas opções, em ordem alfabética, com "Outros" no fim', () => {
     const labels = listGenres(games, 'pt-BR').map((g) => g.label);
-    expect(labels.length).toBeLessThanOrEqual(23);
+    expect(labels.length).toBeLessThanOrEqual(24);
     expect(labels.at(-1)).toBe('Outros');
     expect(labels.slice(0, 3)).toEqual(['Ação e aventura', 'Aventura', 'Corrida']);
   });
 
   it('quase nada fica sem gênero', () => {
     const lost = [...games, ...items].map((g) => g.genre).filter((genre) => getGenreIds(genre)[0] === 'other');
-    expect(new Set(lost)).toEqual(new Set(['Arcade', 'Application', 'Compilation', 'Coletânea autoral de jogos retrô']));
+    expect(new Set(lost)).toEqual(new Set(['Arcade', 'Application', 'Compilation', 'Coletânea autoral de jogos retrô', 'Pinball', 'Artillery']));
   });
 });
