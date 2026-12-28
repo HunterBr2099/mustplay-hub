@@ -1,0 +1,33 @@
+<!doctype html>
+<!--
+  Fonte da imagem de link (public/og-card-v3.jpg). Para gerar de novo, abra este arquivo em uma
+  janela de 1200x630 e capture a tela, ou use o Chrome/Edge:
+  chrome --headless=new --window-size=1200,630 --hide-scrollbars --screenshot=og.png scripts/og-card.html
+-->
+<html lang="pt-BR">
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&family=Familjen+Grotesk:wght@600&display=block" />
+  <style>
+    body { margin: 0; width: 1200px; height: 630px; overflow: hidden; display: flex; background: #1c0a0b; color: #f6f3ef; }
+    .big { font: 800 100px/0.92 Archivo; font-stretch: 125%; letter-spacing: -0.045em; margin: 0; }
+    .text { width: 560px; box-sizing: border-box; padding: 62px 50px 0 60px; }
+    p { font: 600 33px/1.28 'Familjen Grotesk'; margin: 34px 0 0; }
+    .url { color: #ffb52e; margin-top: 58px; font-size: 27px; }
+    .games { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+    .game { position: relative; background: var(--art) var(--x) 0 / auto 100%; }
+    .game::before { content: ''; position: absolute; inset: 50% 0 0; background: linear-gradient(0deg, var(--g) 22%, transparent); }
+    .game b { position: absolute; left: 13px; bottom: 26px; color: var(--a); font: 800 50px/1 Archivo; font-stretch: 125%; letter-spacing: -0.05em; }
+    .game i { position: absolute; left: 0; bottom: 0; height: 11px; width: var(--w); background: var(--a); }
+  </style>
+  <div class="text">
+    <h1 class="big">Must-<br />Play<br />Hub</h1>
+    <p>Os melhores jogos, pelo tempo que você tem.</p>
+    <p class="url">mustplay-hub.vercel.app</p>
+  </div>
+  <div class="games">
+    <div class="game" style="--art:url(https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/220/library_hero.jpg);--x:-1352px;--g:#161c20;--a:#ff9d3d;--w:13%"><b>13h</b><i></i></div>
+    <div class="game" style="--art:url(https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1903340/library_hero.jpg);--x:-1128px;--g:#15150f;--a:#ead28c;--w:29%"><b>29h</b><i></i></div>
+    <div class="game" style="--art:url(https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/library_hero.jpg);--x:-1328px;--g:#1d0a0c;--a:#ffb52e;--w:51%"><b>51h</b><i></i></div>
+    <div class="game" style="--art:url(https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1086940/library_hero.jpg);--x:-352px;--g:#081824;--a:#ff9a6b;--w:73%"><b>73h</b><i></i></div>
+  </div>
+</html>

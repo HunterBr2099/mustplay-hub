@@ -23,8 +23,13 @@ export function ShareCardModal({ open, stats, defaultName, onClose }: ShareCardM
 
   useEffect(() => {
     if (!open) return;
-    const url = renderProgressCardDataUrl({ ...stats, playerName });
-    setPreviewUrl(url);
+    let active = true;
+    void renderProgressCardDataUrl({ ...stats, playerName }).then((url) => {
+      if (active) setPreviewUrl(url);
+    });
+    return () => {
+      active = false;
+    };
   }, [open, stats, playerName]);
 
   if (!open) return null;

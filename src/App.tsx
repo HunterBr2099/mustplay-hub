@@ -28,7 +28,7 @@ import {
   mergeSyncReports,
   normalizeTitle,
 } from './lib/matching';
-import { extractTopGenres, filterRankedGames, mergeGameVersions, sortGamesByMode } from './lib/ranking';
+import { extractTopGenres, filterRankedGames, mergeGameVersions, sortGamesByMode, type RankedGame } from './lib/ranking';
 import { buildSpotlight, pickAnother, type SpotlightSlotId } from './lib/spotlight';
 import { loadUserState, saveUserState, setGameReviewInState, setGameStatusInState } from './lib/storage';
 import type {
@@ -461,9 +461,8 @@ export function App() {
   }, [visibleLimit, filteredGames.length]);
 
   const stats = useMemo(() => {
-    if (!catalog) return { completed: 0, playing: 0, completedHours: 0 };
+    if (!catalog) return { completed: 0, completedHours: 0 };
     let completed = 0;
-    let playing = 0;
     let completedHours = 0;
     for (const g of catalog.games) {
       const st = userState.entries[g.id]?.status;
@@ -471,9 +470,8 @@ export function App() {
         completed++;
         completedHours += g.mainHours ?? 0;
       }
-      if (st === 'playing') playing++;
     }
-    return { completed, playing, completedHours };
+    return { completed, completedHours };
   }, [catalog, userState]);
 
   function handleSetStatus(gameId: string, status: GameStatus) {
@@ -550,16 +548,21 @@ export function App() {
   const shareCardStats = useMemo(() => {
     const top100 = rankedAll.slice(0, 100);
     const completedTop100Items = top100.filter((r) => userState.entries[r.game.id]?.status === 'completed');
+    const toCardGame = ({ game, rank }: RankedGame) => ({
+      title: game.title,
+      rank,
+      coverUrl: game.coverUrl,
+      art: art?.[game.id],
+    });
     return {
       completedTotal: stats.completed,
-      catalogTotal: catalog?.games.length ?? 0,
       completedTop100: completedTop100Items.length,
-      playingCount: stats.playing,
       completedHours: stats.completedHours,
-      topCompletedTitles: completedTop100Items.slice(0, 5).map((r) => r.game.title),
+      highlights: completedTop100Items.slice(0, 5).map(toCardGame),
+      fallbackGame: activeSpotlight && toCardGame(activeSpotlight.item),
       lang,
     };
-  }, [rankedAll, userState.entries, stats, catalog, lang]);
+  }, [rankedAll, userState.entries, stats, art, activeSpotlight, lang]);
 
   const defaultPlayerName = useMemo(() => {
     const ygp = userState.profiles.ygp || '';
