@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import { BarChart3, Clock, Gamepad2, Star, Trophy, X } from 'lucide-react';
+import { genreLabel, getGenreIds } from '../lib/genres';
 import type { Language } from '../lib/i18n';
 import type { CatalogGame, UserState } from '../types/catalog';
 
@@ -71,10 +72,8 @@ export function PersonalStatsModal({
         totalHours += g.mainHours ?? 0;
         if (decKey) decadeTotals[decKey].done++;
 
-        const primaryGenre = (g.genre || '').split(/[,/]/)[0]?.trim();
-        if (primaryGenre) {
-          genreCounts.set(primaryGenre, (genreCounts.get(primaryGenre) ?? 0) + 1);
-        }
+        const primaryGenre = genreLabel(getGenreIds(g.genre)[0], lang);
+        genreCounts.set(primaryGenre, (genreCounts.get(primaryGenre) ?? 0) + 1);
         const src = entry.source || 'manual';
         sourceCounts.set(src, (sourceCounts.get(src) ?? 0) + 1);
       }
@@ -106,7 +105,7 @@ export function PersonalStatsModal({
       ratedCount: ratedGames.length,
       topRated: ratedGames.slice(0, 5),
     };
-  }, [games, top100Ids, userState.entries, isEn]);
+  }, [games, top100Ids, userState.entries, isEn, lang]);
 
   if (!open) return null;
 

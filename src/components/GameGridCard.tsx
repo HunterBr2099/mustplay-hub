@@ -1,5 +1,6 @@
 import { useState, type CSSProperties } from 'react';
 import { Check, Clock, EyeOff, Gamepad2, Info, Sparkles } from 'lucide-react';
+import { formatGenres } from '../lib/genres';
 import { getTranslations, type Language } from '../lib/i18n';
 import type { CatalogGame, GameStatus, RankingMode, UserGameEntry } from '../types/catalog';
 
@@ -102,7 +103,7 @@ export function GameGridCard({
         </button>
 
         <div className="grid-meta">
-          <span>{game.developer || game.genre}</span>
+          <span>{game.developer || formatGenres(game.genre, lang)}</span>
           {mainTime && (
             <span className="grid-time">
               <Clock size={11} /> {mainTime}

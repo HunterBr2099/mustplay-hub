@@ -19,6 +19,7 @@ import { SyncModal } from './components/SyncModal';
 import { TimelinesView, type TimelinesData } from './components/TimelinesView';
 import { readSyncPayloadFromHash } from './lib/bookmarklet';
 import { buildSiteTheme, gameTone, onTone, type GameArtMap } from './lib/gameArt';
+import { getGenreIds, isGenreId, listGenres } from './lib/genres';
 import { getTranslations, type Language } from './lib/i18n';
 import {
   expandCanonicalAliases,
@@ -28,7 +29,7 @@ import {
   mergeSyncReports,
   normalizeTitle,
 } from './lib/matching';
-import { extractTopGenres, filterRankedGames, mergeGameVersions, sortGamesByMode, type RankedGame } from './lib/ranking';
+import { filterRankedGames, mergeGameVersions, sortGamesByMode, type RankedGame } from './lib/ranking';
 import { buildSpotlight, pickAnother, type SpotlightSlotId } from './lib/spotlight';
 import { loadUserState, saveUserState, setGameReviewInState, setGameStatusInState } from './lib/storage';
 import type {
@@ -86,7 +87,10 @@ function loadSavedFilters(): FilterState {
   try {
     const raw = localStorage.getItem(FILTERS_STORAGE_KEY);
     if (!raw) return DEFAULT_FILTERS;
-    return { ...DEFAULT_FILTERS, ...(JSON.parse(raw) as Partial<FilterState>) };
+    const saved = { ...DEFAULT_FILTERS, ...(JSON.parse(raw) as Partial<FilterState>) };
+    // Filtros salvos antes da lista única guardavam o texto original (ex.: "FPS")
+    if (saved.genre !== 'all' && !isGenreId(saved.genre)) saved.genre = getGenreIds(saved.genre)[0];
+    return saved;
   } catch {
     return DEFAULT_FILTERS;
   }
@@ -390,7 +394,7 @@ export function App() {
     window.history.replaceState(null, '', window.location.pathname + window.location.search);
   }, [catalog]);
 
-  const genres = useMemo(() => (catalog ? extractTopGenres(catalog.games) : []), [catalog]);
+  const genres = useMemo(() => (catalog ? listGenres(catalog.games, lang) : []), [catalog, lang]);
 
   const rankedAll = useMemo(() => {
     if (!catalog) return [];

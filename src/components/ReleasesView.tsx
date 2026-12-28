@@ -13,6 +13,7 @@ import {
   X,
 } from 'lucide-react';
 import { normalizeTitle } from '../lib/matching';
+import { formatGenres, genreSearchText } from '../lib/genres';
 import type { Language } from '../lib/i18n';
 
 export interface ReleaseItem {
@@ -186,7 +187,7 @@ export function ReleasesView({
       }
 
       if (q) {
-        const hay = `${item.title} ${item.genre} ${item.developer ?? ''} ${item.publisher ?? ''} ${item.platforms.join(' ')}`.toLowerCase();
+        const hay = `${item.title} ${genreSearchText(item.genre)} ${item.developer ?? ''} ${item.publisher ?? ''} ${item.platforms.join(' ')}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -328,7 +329,7 @@ export function ReleasesView({
                   </button>
 
                   <div className="grid-meta">
-                    <span>{item.developer || item.genre}</span>
+                    <span>{item.developer || formatGenres(item.genre, lang)}</span>
                   </div>
 
                   <div className="grid-scores">
@@ -403,7 +404,7 @@ export function ReleasesView({
                         <h3 className="release-title">{item.title}</h3>
                       </button>
                       <div className="game-meta-line">
-                        <span>{item.genre}</span>
+                        <span>{formatGenres(item.genre, lang)}</span>
                         {(item.developer || item.publisher) && (
                           <span>· {item.developer || item.publisher}</span>
                         )}
@@ -557,7 +558,7 @@ export function ReleasesView({
                   <dt>{isEn ? 'Platforms' : 'Plataformas'}</dt>
                   <dd>{selectedItem.platforms.join(', ')}</dd>
                   <dt>{isEn ? 'Genre' : 'Gênero'}</dt>
-                  <dd>{selectedItem.genre}</dd>
+                  <dd>{formatGenres(selectedItem.genre, lang)}</dd>
                   {(selectedItem.developer || selectedItem.publisher) && (
                     <>
                       <dt>{isEn ? 'Studio' : 'Estúdio'}</dt>

@@ -1,11 +1,12 @@
 import { useState } from 'react';
 import { Dices, RotateCcw, Search, SlidersHorizontal } from 'lucide-react';
+import type { GenreId } from '../lib/genres';
 import { getTranslations, type Language } from '../lib/i18n';
 import type { DecadeOption, FilterState, SortByOption } from '../types/catalog';
 
 interface FilterBarProps {
   filters: FilterState;
-  genres: string[];
+  genres: Array<{ id: GenreId; label: string }>;
   lang: Language;
   viewMode: 'list' | 'grid';
   onChangeViewMode: (mode: 'list' | 'grid') => void;
@@ -135,8 +136,8 @@ export function FilterBar({
             >
               <option value="all">{t.allGenres}</option>
               {genres.map((g) => (
-                <option key={g} value={g}>
-                  {g}
+                <option key={g.id} value={g.id}>
+                  {g.label}
                 </option>
               ))}
             </select>

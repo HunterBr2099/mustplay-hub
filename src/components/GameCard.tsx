@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Check, ExternalLink, EyeOff, Gamepad2, Play, ShoppingCart, Sparkles, Star } from 'lucide-react';
+import { formatGenres } from '../lib/genres';
 import { getTranslations, type Language } from '../lib/i18n';
 import { buildEditionLinks } from '../lib/whereToPlay';
 import type { CatalogGame, GameEdition, GameStatus, RankingMode, UserGameEntry } from '../types/catalog';
@@ -412,7 +413,7 @@ export function GameFacts({ game, lang, entry, rankingMode }: GameSheetProps & {
       </div>
 
       <div className="game-meta-line">
-        <span>{game.genre}</span>
+        <span>{formatGenres(game.genre, lang)}</span>
         {(game.developer || game.publisher) && (
           <span>
             ·{' '}

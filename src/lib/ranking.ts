@@ -1,4 +1,5 @@
 import type { CatalogGame, FilterState, RankingMode, UserState } from '../types/catalog';
+import { genreSearchText, getGenreIds } from './genres';
 import { normalizeTitle } from './matching';
 import { getEmulatorNamesForGame } from './whereToPlay';
 
@@ -220,7 +221,7 @@ export function filterRankedGames(
     }
 
     if (filters.genre !== 'all') {
-      if (!game.genre.toLowerCase().includes(filters.genre.toLowerCase())) return false;
+      if (!getGenreIds(game.genre).some((id) => id === filters.genre)) return false;
     }
 
     if (filters.platform !== 'all') {
@@ -234,7 +235,7 @@ export function filterRankedGames(
 
     if (q) {
       const inTitle = game.title.toLowerCase().includes(q);
-      const inGenre = game.genre.toLowerCase().includes(q);
+      const inGenre = genreSearchText(game.genre).includes(q);
       const inDev = `${game.developer ?? ''} ${game.publisher ?? ''}`.toLowerCase().includes(q);
       const inPlat = game.officialPlatforms.toLowerCase().includes(q);
       const inEmulators = getEmulatorNamesForGame(game).some((e) => e.toLowerCase().includes(q));
@@ -310,16 +311,4 @@ export function buildRoulettePool(
     const status = userState.entries[game.id]?.status;
     return status !== 'completed' && status !== 'hidden';
   });
-}
-
-export function extractTopGenres(games: CatalogGame[]): string[] {
-  const counts = new Map<string, number>();
-  for (const g of games) {
-    const raw = g.genre.trim();
-    if (!raw) continue;
-    counts.set(raw, (counts.get(raw) ?? 0) + 1);
-  }
-  return Array.from(counts.entries())
-    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
-    .map(([genre]) => genre);
 }

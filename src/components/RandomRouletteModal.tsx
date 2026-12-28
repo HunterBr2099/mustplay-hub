@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Check, Dices, ExternalLink, EyeOff, Gamepad2, ShoppingCart, Sparkles, X } from 'lucide-react';
+import { formatGenres } from '../lib/genres';
 import { buildRoulettePool, type RankedGame } from '../lib/ranking';
 import { buildWhereToPlayLinks } from '../lib/whereToPlay';
 import type { CatalogGame, GameStatus, RankingMode, UserState } from '../types/catalog';
@@ -185,7 +186,7 @@ export function RandomRouletteModal({
                       {activeItem.game.title} {activeItem.game.year ? `(${activeItem.game.year})` : ''}
                     </h2>
                     <p style={{ margin: '4px 0 10px', color: 'var(--muted)' }}>
-                      {activeItem.game.genre}
+                      {formatGenres(activeItem.game.genre, 'pt-BR')}
                       {activeItem.game.scores.criticPlatform ? ` · ${activeItem.game.scores.criticPlatform}` : ''}
                     </p>
 
