@@ -70,7 +70,8 @@ interface TimelinesViewProps {
   completedTitleKeys: Set<string>;
   catalogByNormTitle: Map<string, CatalogGame>;
   doneEntryIds: string[];
-  onToggleEntryDone: (compositeKey: string) => void;
+  dismissedEntryIds: string[];
+  onToggleEntryDone: (compositeKey: string, currentlyDone: boolean) => void;
 }
 
 type MediaGroupFilter = 'all' | 'games' | 'screen' | 'reading';
@@ -167,6 +168,7 @@ export function TimelinesView({
   completedTitleKeys,
   catalogByNormTitle,
   doneEntryIds,
+  dismissedEntryIds,
   onToggleEntryDone,
 }: TimelinesViewProps) {
   const isEn = lang === 'en';
@@ -178,6 +180,7 @@ export function TimelinesView({
   const [hideDone, setHideDone] = useState(false);
 
   const doneSet = useMemo(() => new Set(doneEntryIds), [doneEntryIds]);
+  const dismissedSet = useMemo(() => new Set(dismissedEntryIds), [dismissedEntryIds]);
 
   const isEntryAutoMatched = (entry: TimelineEntry): boolean => {
     if (entry.mediaKind !== 'game' && entry.mediaKind !== 'dlc') return false;
@@ -186,6 +189,7 @@ export function TimelinesView({
 
   const isEntryDone = (franchiseId: string, entry: TimelineEntry): boolean => {
     const compositeKey = `${franchiseId}::${entry.id}`;
+    if (dismissedSet.has(compositeKey)) return false;
     if (doneSet.has(compositeKey)) return true;
     return isEntryAutoMatched(entry);
   };
@@ -203,7 +207,7 @@ export function TimelinesView({
       map.set(f.id, { done, total, pct });
     }
     return map;
-  }, [data, doneSet, completedTitleKeys]);
+  }, [data, doneSet, dismissedSet, completedTitleKeys]);
 
   const globalProgress = useMemo(() => {
     if (!data) return { done: 0, total: 0 };
@@ -266,7 +270,7 @@ export function TimelinesView({
       }
       return true;
     });
-  }, [activeFranchise, entrySearch, mediaGroup, hideDone, doneSet, completedTitleKeys]);
+  }, [activeFranchise, entrySearch, mediaGroup, hideDone, doneSet, dismissedSet, completedTitleKeys]);
 
   if (!data) {
     return (
@@ -412,8 +416,9 @@ export function TimelinesView({
           <ol className="timeline-list">
             {filteredEntries.map((entry, idx) => {
               const compositeKey = `${activeFranchise.id}::${entry.id}`;
-              const autoMatched = isEntryAutoMatched(entry);
-              const manuallyDone = doneSet.has(compositeKey);
+              const dismissed = dismissedSet.has(compositeKey);
+              const autoMatched = !dismissed && isEntryAutoMatched(entry);
+              const manuallyDone = !dismissed && doneSet.has(compositeKey);
               const done = manuallyDone || autoMatched;
               const mediaLabel = isEn ? MEDIA_LABELS[entry.mediaKind].en : MEDIA_LABELS[entry.mediaKind].pt;
 
@@ -483,23 +488,23 @@ export function TimelinesView({
                             <button
                               type="button"
                               className={`btn btn-sm ${done ? 'btn-success-active' : ''}`}
-                              onClick={() => onToggleEntryDone(compositeKey)}
+                              onClick={() => onToggleEntryDone(compositeKey, done)}
                               title={
-                                autoMatched && !manuallyDone
+                                done
                                   ? isEn
-                                    ? 'Detected automatically from your synced backlog'
-                                    : 'Detectado automaticamente pelo seu backlog sincronizado'
+                                    ? 'Click to unmark as completed'
+                                    : 'Clique para remover de concluídos'
                                   : isEn
-                                    ? 'Toggle completed'
-                                    : 'Marcar ou desmarcar como concluído'
+                                    ? 'Mark as completed'
+                                    : 'Marcar como concluído'
                               }
                             >
                               <Check size={14} />
                               {done
                                 ? autoMatched && !manuallyDone
                                   ? isEn
-                                    ? 'Beaten (Sync)'
-                                    : 'Zerado (Sync)'
+                                    ? 'Beaten (Sync) · Remove'
+                                    : 'Zerado (Sync) · Remover'
                                   : isEn
                                     ? 'Completed'
                                     : 'Concluído'

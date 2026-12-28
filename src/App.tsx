@@ -97,6 +97,14 @@ export function App() {
       return [];
     }
   });
+  const [timelineDismissedIds, setTimelineDismissedIds] = useState<string[]>(() => {
+    try {
+      const raw = localStorage.getItem('mustplay_timeline_dismissed_v1');
+      return raw ? (JSON.parse(raw) as string[]) : [];
+    } catch {
+      return [];
+    }
+  });
   const [watchlist, setWatchlist] = useState<string[]>(() => {
     try {
       const raw = localStorage.getItem('mustplay_watchlist_v1');
@@ -151,6 +159,14 @@ export function App() {
       // Ignore storage errors
     }
   }, [timelineDoneIds]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('mustplay_timeline_dismissed_v1', JSON.stringify(timelineDismissedIds));
+    } catch {
+      // Ignore storage errors
+    }
+  }, [timelineDismissedIds]);
 
   const completedTitleKeys = useMemo(() => {
     const keys = new Set<string>();
@@ -546,11 +562,16 @@ export function App() {
           completedTitleKeys={completedTitleKeys}
           catalogByNormTitle={catalogByNormTitle}
           doneEntryIds={timelineDoneIds}
-          onToggleEntryDone={(compositeKey) =>
-            setTimelineDoneIds((prev) =>
-              prev.includes(compositeKey) ? prev.filter((x) => x !== compositeKey) : [...prev, compositeKey],
-            )
-          }
+          dismissedEntryIds={timelineDismissedIds}
+          onToggleEntryDone={(compositeKey, currentlyDone) => {
+            if (currentlyDone) {
+              setTimelineDoneIds((prev) => prev.filter((x) => x !== compositeKey));
+              setTimelineDismissedIds((prev) => (prev.includes(compositeKey) ? prev : [...prev, compositeKey]));
+            } else {
+              setTimelineDismissedIds((prev) => prev.filter((x) => x !== compositeKey));
+              setTimelineDoneIds((prev) => (prev.includes(compositeKey) ? prev : [...prev, compositeKey]));
+            }
+          }}
         />
       ) : activeSection === 'releases' ? (
         <ReleasesView

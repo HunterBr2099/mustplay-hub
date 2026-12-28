@@ -2,7 +2,7 @@
   "meta": {
     "updatedAt": "2026-12-27T20:30:08.699037+00:00",
     "totalFranchises": 28,
-    "totalEntries": 303
+    "totalEntries": 305
   },
   "franchises": [
     {
@@ -2923,17 +2923,43 @@
           "trailerUrl": "https://www.youtube.com/watch?v=dqEvH7TBSnA"
         },
         {
-          "id": "2019-2023-call-of-duty-modern-warfare-i-ii-e-iii-reboot",
-          "orderLabel": "2019-2023",
-          "title": "Call of Duty: Modern Warfare I, II e III (Reboot)",
+          "id": "2019-call-of-duty-modern-warfare-2019",
+          "orderLabel": "2019",
+          "title": "Call of Duty: Modern Warfare (2019)",
           "mediaKind": "game",
-          "status": "Trilogia Reboot Canônica (inclui modo Zombies Dark Aether).",
-          "platforms": "PC, PS4, PS5, Xbox One, Xbox Series X|S",
+          "status": "Reboot Canônico da Linha Unificada (início da nova trilogia Modern Warfare).",
+          "platforms": "PC (Battle.net / Steam), PS4, Xbox One",
           "emulators": "Port nativo de PC.",
           "retroAchievements": "Não aplicável.",
           "timelineBranch": "Linha Unificada",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/ef8d9c08f86fd780a5fb14e3cdd0abd3.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Call+of+Duty%3A+Modern+Warfare+I%2C+II+e+III+official+game+trailer"
+          "coverUrl": "https://cdn2.steamgriddb.com/grid/0bc22e1c47f26addd1907b4931e507b1.png",
+          "trailerUrl": "https://www.youtube.com/watch?v=X8Do_zXNc_E"
+        },
+        {
+          "id": "2022-call-of-duty-modern-warfare-ii-2022",
+          "orderLabel": "2022",
+          "title": "Call of Duty: Modern Warfare II (2022)",
+          "mediaKind": "game",
+          "status": "Sequência Canônica da Linha Unificada (integrado ao Call of Duty HQ).",
+          "platforms": "PC (Steam / Battle.net), PS4, PS5, Xbox One, Xbox Series X|S",
+          "emulators": "Port nativo de PC.",
+          "retroAchievements": "Não aplicável.",
+          "timelineBranch": "Linha Unificada",
+          "coverUrl": "https://cdn2.steamgriddb.com/grid/5cef43602bc7486da26ba5fbf4483f43.png",
+          "trailerUrl": "https://www.youtube.com/watch?v=ISc1orDBziY"
+        },
+        {
+          "id": "2023-call-of-duty-modern-warfare-iii-2023",
+          "orderLabel": "2023",
+          "title": "Call of Duty: Modern Warfare III (2023)",
+          "mediaKind": "game",
+          "status": "Terceiro jogo da Trilogia Reboot Canônica (inclui modo Zombies Dark Aether).",
+          "platforms": "PC (Steam / Battle.net), PS4, PS5, Xbox One, Xbox Series X|S",
+          "emulators": "Port nativo de PC.",
+          "retroAchievements": "Não aplicável.",
+          "timelineBranch": "Linha Unificada",
+          "coverUrl": "https://cdn2.steamgriddb.com/grid/05ed1987620e03be7b15b9322ed05cfa.png",
+          "trailerUrl": "https://www.youtube.com/watch?v=ITIcmA4Zwa8"
         },
         {
           "id": "2025-call-of-duty-black-ops-ii-futuro",
