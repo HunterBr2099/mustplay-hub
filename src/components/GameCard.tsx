@@ -17,6 +17,7 @@ interface GameCardProps {
 const SOURCE_LABELS: Record<string, string> = {
   manual: 'Manual',
   ygp: 'YGP',
+  exophase: 'Exophase',
   recompachievements: 'RecompLauncher',
   steam: 'Steam',
   retroachievements: 'RetroAchievements',

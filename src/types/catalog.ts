@@ -5,6 +5,7 @@ export type GameStatus = 'unplayed' | 'completed' | 'playing' | 'hidden';
 export type SyncSource =
   | 'manual'
   | 'ygp'
+  | 'exophase'
   | 'recompachievements'
   | 'steam'
   | 'retroachievements'
@@ -124,6 +125,7 @@ export interface UserState {
   entries: Record<string, UserGameEntry>;
   profiles: {
     ygp?: string;
+    exophase?: string;
     recompachievements?: string;
     steam?: string;
     retroachievements?: string;

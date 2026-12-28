@@ -1,11 +1,13 @@
 {
   "manifest_version": 3,
-  "name": "Must-Play Hub Sync (YGP & RecompAchievements)",
-  "version": "0.1.2",
-  "description": "Sincroniza automaticamente seus jogos zerados do Your Gamer Profile (YGP) com o Must-Play Hub.",
+  "name": "Must-Play Hub Sync (YGP & Exophase)",
+  "version": "0.1.3",
+  "description": "Sincroniza automaticamente seus jogos zerados do Your Gamer Profile (YGP) e Exophase com o Must-Play Hub.",
   "permissions": [],
   "host_permissions": [
-    "https://yourgamerprofile.com/*"
+    "https://yourgamerprofile.com/*",
+    "https://www.exophase.com/*",
+    "https://api.exophase.com/*"
   ],
   "background": {
     "service_worker": "background.js"

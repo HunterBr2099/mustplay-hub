@@ -14,6 +14,7 @@ interface PersonalStatsModalProps {
 
 const SOURCE_DISPLAY: Record<string, string> = {
   ygp: 'Your Gamer Profile (YGP)',
+  exophase: 'Exophase',
   steam: 'Steam',
   xbox: 'Xbox',
   retroachievements: 'RetroAchievements',

@@ -68,6 +68,7 @@ export function SyncModal({
 }: SyncModalProps) {
   const [tab, setTab] = useState<SyncTab>('connections');
   const [ygpLink, setYgpLink] = useState(userState.profiles.ygp ?? '');
+  const [exophaseLink, setExophaseLink] = useState(userState.profiles.exophase ?? '');
   const [recompUser, setRecompUser] = useState(userState.profiles.recompachievements ?? '');
   const [steamProfile, setSteamProfile] = useState(userState.profiles.steam ?? '');
   const [steamMinHours, setSteamMinHours] = useState('2');
@@ -156,6 +157,59 @@ export function SyncModal({
     });
   }
 
+  function syncExophaseViaExtension(profileUrl: string): Promise<SyncApiResponse> {
+    return new Promise((resolve) => {
+      const timeout = window.setTimeout(() => {
+        window.removeEventListener('message', handler);
+        resolve({ ok: false, error: 'Tempo esgotado ao aguardar resposta da extensão para o Exophase.' });
+      }, 60_000);
+
+      function handler(event: MessageEvent) {
+        if (event.source !== window || event.data?.type !== 'MUSTPLAY_EXOPHASE_SYNC_RESPONSE') return;
+        window.clearTimeout(timeout);
+        window.removeEventListener('message', handler);
+        resolve(event.data as SyncApiResponse);
+      }
+
+      window.addEventListener('message', handler);
+      window.postMessage({ type: 'MUSTPLAY_EXOPHASE_SYNC_REQUEST', profileUrl }, '*');
+    });
+  }
+
+  async function handleSyncExophase() {
+    const clean = exophaseLink.trim();
+    if (!clean) return;
+    onSaveProfile('exophase', clean);
+
+    if (!extReady) {
+      setSyncResults([
+        {
+          label: 'Exophase',
+          ok: false,
+          count: 0,
+          error: 'Instale ou atualize a extensão do navegador (v0.1.3) na aba YGP para sincronizar o Exophase sem bloqueio do Cloudflare.',
+        },
+      ]);
+      return;
+    }
+
+    setLoadingKey('exophase');
+    setFeedback(null);
+    setSyncResults(null);
+    const data = await syncExophaseViaExtension(clean);
+    setLoadingKey(null);
+
+    if (!data.ok) {
+      setSyncResults([
+        { label: 'Exophase', ok: false, count: 0, error: data.error || 'Não foi possível ler o perfil do Exophase pela extensão.' },
+      ]);
+      return;
+    }
+    const titles = data.titles ?? [];
+    if (titles.length > 0) onImportTitles(titles, 'exophase');
+    setSyncResults([{ label: 'Exophase', ok: true, count: titles.length }]);
+  }
+
   async function handleSyncYgp() {
     const clean = ygpLink.trim();
     if (!clean) return;
@@ -184,7 +238,7 @@ export function SyncModal({
     await runServerSync('ygp', `/api/sync/ygp?profile=${encodeURIComponent(clean)}`, 'ygp');
   }
 
-  const filledCount = [ygpLink, steamProfile, raUser, recompUser, xboxUser].filter((v) => v.trim().length > 0).length;
+  const filledCount = [ygpLink, exophaseLink, steamProfile, raUser, recompUser, xboxUser].filter((v) => v.trim().length > 0).length;
 
   async function handleSyncAll() {
     if (filledCount === 0) {
@@ -214,6 +268,29 @@ export function SyncModal({
             return { label: 'YGP', ok: true, count: titles.length };
           } catch {
             return { label: 'YGP', ok: false, count: 0, error: 'Erro de rede' };
+          }
+        })(),
+      );
+    }
+
+    const exophaseClean = exophaseLink.trim();
+    if (exophaseClean) {
+      onSaveProfile('exophase', exophaseClean);
+      tasks.push(
+        (async () => {
+          if (!extReady) {
+            return { label: 'Exophase', ok: false, count: 0, error: 'Ative/atualize a extensão (v0.1.3)' };
+          }
+          try {
+            const data = await syncExophaseViaExtension(exophaseClean);
+            const titles = data.titles ?? [];
+            if (!data.ok) {
+              return { label: 'Exophase', ok: false, count: 0, error: data.error || 'Falha no Exophase' };
+            }
+            if (titles.length > 0) onImportTitles(titles, 'exophase');
+            return { label: 'Exophase', ok: true, count: titles.length };
+          } catch {
+            return { label: 'Exophase', ok: false, count: 0, error: 'Erro de rede' };
           }
         })(),
       );
@@ -461,6 +538,50 @@ export function SyncModal({
                   .
                 </div>
               )}
+            </div>
+
+            {/* Exophase */}
+            <div className="connection-row">
+              <div style={{ flex: 1 }}>
+                <div className="connection-title">
+                  Exophase
+                  {extReady ? (
+                    <span className="badge badge-meta">Extensão v0.1.3 · Automático</span>
+                  ) : (
+                    <span className="badge badge-combined">Requer extensão v0.1.3</span>
+                  )}
+                  <a
+                    href="https://www.exophase.com/"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="connection-open-link"
+                  >
+                    Abrir site <ExternalLink size={12} />
+                  </a>
+                </div>
+                <div className="connection-sub">
+                  Lê seus jogos concluídos (35%+ ou platinados) no perfil público do Exophase (PSN, Xbox, Steam, RetroAchievements, Nintendo, GOG, Epic, Ubisoft e EA).
+                </div>
+                <div style={{ display: 'flex', gap: '8px', marginTop: '8px', flexWrap: 'wrap' }}>
+                  <input
+                    type="url"
+                    className="input"
+                    style={{ flex: 1, minWidth: '220px' }}
+                    placeholder="https://www.exophase.com/user/HunterBr2099/"
+                    value={exophaseLink}
+                    onChange={(e) => setExophaseLink(e.target.value)}
+                  />
+                  <button
+                    type="button"
+                    className="btn btn-primary btn-sm"
+                    disabled={loadingKey === 'exophase' || !exophaseLink.trim()}
+                    onClick={() => void handleSyncExophase()}
+                  >
+                    <RefreshCw size={14} className={loadingKey === 'exophase' ? 'dice-spin' : ''} />
+                    {loadingKey === 'exophase' ? 'Sincronizando...' : 'Sincronizar'}
+                  </button>
+                </div>
+              </div>
             </div>
 
             {/* Steam */}
