@@ -15,8 +15,8 @@ function sanitizeEntries(entries: UserState['entries']): UserState['entries'] {
   const clean: UserState['entries'] = {};
   for (const [gameId, entry] of Object.entries(entries)) {
     if (!entry) continue;
-    // Remove falsos positivos antigos salvos antes das regras de coletâneas/reboots (preserva marcações manuais)
-    if (entry.source !== 'manual' && entry.matchedTitle) {
+    // Remove falsos positivos antigos salvos antes das regras de coletâneas/reboots (preserva marcações manuais e confirmadas)
+    if (entry.source !== 'manual' && entry.matchedTitle && !entry.matchedTitle.startsWith('Coletânea:')) {
       if (
         isMultiGameCollectionTitle(entry.matchedTitle) ||
         isAmbiguousRebootTitle(entry.matchedTitle) ||

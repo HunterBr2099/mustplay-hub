@@ -404,7 +404,8 @@ export function App() {
 
   function handleApproveReview(cand: SyncMatchCandidate) {
     if (!syncReport) return;
-    setUserState((prev) => setGameStatusInState(prev, cand.gameId, 'completed', syncReport.source, cand.externalTitle));
+    // Marca como 'manual' pois foi confirmado explicitamente pelo usuário na revisão
+    setUserState((prev) => setGameStatusInState(prev, cand.gameId, 'completed', 'manual', cand.externalTitle));
     setSyncReport((prev) =>
       prev ? { ...prev, needsReview: prev.needsReview.filter((item) => item.gameId !== cand.gameId) } : null,
     );
