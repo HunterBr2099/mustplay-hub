@@ -79,30 +79,32 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
         playtimeMinutes: g.playtime_forever ?? 0,
       }));
 
-    // Inspeciona conquistas de hubs/coletâneas na Steam (Call of Duty HQ 1938090, Halo MCC 976730, Mass Effect LE, Uncharted LoT)
+    // Inspeciona conquistas de hubs/coletâneas e jogos com DLCs canônicos na Steam em paralelo
     const detectedHubGames: string[] = [];
     const hubGames = allOwned.filter(
       (g) => g.name && isKnownAchievementHubTitle(g.name) && (g.playtime_forever ?? 0) >= 30,
     );
-    for (const hub of hubGames.slice(0, 4)) {
-      try {
-        const achResp = await fetch(
-          `https://api.steampowered.com/ISteamUserStats/GetPlayerAchievements/v1/?appid=${hub.appid}&key=${encodeURIComponent(apiKey)}&steamid=${encodeURIComponent(steamId)}&l=english`,
-        );
-        if (!achResp.ok) continue;
-        const achData = (await achResp.json()) as {
-          playerstats?: {
-            achievements?: Array<{ apiname?: string; name?: string; description?: string; achieved?: number }>;
+    await Promise.all(
+      hubGames.slice(0, 12).map(async (hub) => {
+        try {
+          const achResp = await fetch(
+            `https://api.steampowered.com/ISteamUserStats/GetPlayerAchievements/v1/?appid=${hub.appid}&key=${encodeURIComponent(apiKey)}&steamid=${encodeURIComponent(steamId)}&l=english`,
+          );
+          if (!achResp.ok) return;
+          const achData = (await achResp.json()) as {
+            playerstats?: {
+              achievements?: Array<{ apiname?: string; name?: string; description?: string; achieved?: number }>;
+            };
           };
-        };
-        const unlocked: UnlockedAchievement[] = (achData.playerstats?.achievements ?? [])
-          .filter((a) => a.achieved === 1)
-          .map((a) => ({ apiName: a.apiname, name: a.name, description: a.description }));
-        detectedHubGames.push(...detectHubGamesFromAchievements(hub.name as string, unlocked));
-      } catch {
-        // Ignora se conquistas do app forem privadas ou indisponíveis
-      }
-    }
+          const unlocked: UnlockedAchievement[] = (achData.playerstats?.achievements ?? [])
+            .filter((a) => a.achieved === 1)
+            .map((a) => ({ apiName: a.apiname, name: a.name, description: a.description }));
+          detectedHubGames.push(...detectHubGamesFromAchievements(hub.name as string, unlocked));
+        } catch {
+          // Ignora se conquistas do app forem privadas ou indisponíveis
+        }
+      }),
+    );
 
     const titles = Array.from(new Set([...games.map((g) => g.name), ...detectedHubGames]));
 

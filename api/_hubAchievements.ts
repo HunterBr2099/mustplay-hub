@@ -164,6 +164,68 @@ const UNCHARTED_LOT_RULES: SubGameRule[] = [
   },
 ];
 
+const RE_VILLAGE_DLC_RULES: SubGameRule[] = [
+  {
+    title: 'Resident Evil Village: Shadows of Rose',
+    completionPatterns: [
+      /\bshadows of rose\b/i,
+      /\bteenage angst\b/i,
+      /\bthe whole story\b/i,
+      /\bcomplete.*shadows of rose\b/i,
+      /\bconclua.*sombras de rose\b/i,
+    ],
+    campaignPatterns: [
+      /\bshadows of rose\b/i,
+      /\bsombras de rose\b/i,
+      /\bmutamycete\b/i,
+      /\beveline\b/i,
+      /\bpower of the megamycete\b/i,
+    ],
+    minMatches: 2,
+  },
+];
+
+const RE5_DLC_RULES: SubGameRule[] = [
+  {
+    title: 'Resident Evil 5: Lost in Nightmares',
+    completionPatterns: [
+      /\bmust'?ve got lost\b/i,
+      /\bit'?s just a flesh wound\b/i,
+      /\blost in nightmares\b/i,
+      /\bperdido em pesadelos\b/i,
+    ],
+    campaignPatterns: [/\bkung fu fighting\b/i, /\bwish upon a star\b/i, /\blost in nightmares\b/i],
+    minMatches: 2,
+  },
+];
+
+const ARKHAM_KNIGHT_DLC_RULES: SubGameRule[] = [
+  {
+    title: 'DLC Batgirl: A Matter of Family',
+    completionPatterns: [
+      /\ba blade of memory\b/i,
+      /\ba heart broken in two\b/i,
+      /\ba matter of family\b/i,
+      /\bquest[aã]o de fam[ií]lia\b/i,
+    ],
+    campaignPatterns: [/\ball snug in their beds\b/i, /\bweird war tales\b/i, /\bambush\b/i, /\bseagate\b/i],
+    minMatches: 2,
+  },
+];
+
+const FFXV_DLC_RULES: SubGameRule[] = [
+  {
+    title: 'Episode Ardyn Prologue + DLC Episode Ardyn',
+    completionPatterns: [
+      /\breturn of the founder king\b/i,
+      /\bepisode ardyn\b/i,
+      /\bdarkness over insomnia\b/i,
+    ],
+    campaignPatterns: [/\bfounder king\b/i, /\bardyn\b/i, /\bdaem?onification\b/i],
+    minMatches: 2,
+  },
+];
+
 function evaluateRules(achievements: UnlockedAchievement[], rules: SubGameRule[]): string[] {
   const texts = achievements.map((a) => `${a.apiName ?? ''} ${a.name ?? ''} ${a.description ?? ''}`);
   const detected: string[] = [];
@@ -208,6 +270,18 @@ export function detectHubGamesFromAchievements(
   if (low.includes('uncharted') && (low.includes('legacy of thieves') || low.includes('legado dos ladr'))) {
     return evaluateRules(achievements, UNCHARTED_LOT_RULES);
   }
+  if (low.includes('resident evil village') || low.includes('biohazard village')) {
+    return evaluateRules(achievements, RE_VILLAGE_DLC_RULES);
+  }
+  if (/resident evil 5\b|biohazard 5\b/i.test(low)) {
+    return evaluateRules(achievements, RE5_DLC_RULES);
+  }
+  if (low.includes('arkham knight')) {
+    return evaluateRules(achievements, ARKHAM_KNIGHT_DLC_RULES);
+  }
+  if (low.includes('final fantasy xv')) {
+    return evaluateRules(achievements, FFXV_DLC_RULES);
+  }
   return [];
 }
 
@@ -218,6 +292,11 @@ export function isKnownAchievementHubTitle(title: string): boolean {
     low.includes('call of duty hq') ||
     low.includes('master chief collection') ||
     (low.includes('mass effect') && low.includes('legendary edition')) ||
-    (low.includes('uncharted') && (low.includes('legacy of thieves') || low.includes('legado dos ladr')))
+    (low.includes('uncharted') && (low.includes('legacy of thieves') || low.includes('legado dos ladr'))) ||
+    low.includes('resident evil village') ||
+    low.includes('biohazard village') ||
+    /resident evil 5\b|biohazard 5\b/i.test(low) ||
+    low.includes('arkham knight') ||
+    low.includes('final fantasy xv')
   );
 }

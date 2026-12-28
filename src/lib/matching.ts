@@ -268,6 +268,11 @@ export function getTimelineMatchKeys(entryTitle: string): string[] {
 
   add(entryTitle);
 
+  // Remove prefixo "DLC " ou "DLC: " para casar com títulos vindos de conquistas/lojas
+  if (/^dlc[\s:]+/i.test(entryTitle)) {
+    add(entryTitle.replace(/^dlc[\s:]+/i, ''));
+  }
+
   // Parte principal antes de "+ DLC ..." ou "+ ..."
   if (entryTitle.includes('+')) {
     add(entryTitle.split(/\s*\+\s*/)[0]);

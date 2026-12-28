@@ -237,6 +237,16 @@ describe('matching', () => {
       { name: 'Finish the Fight', description: 'Halo 3: Complete the Campaign' },
     ]);
     expect(haloDetected).toEqual(['Halo: Combat Evolved', 'Halo 3']);
+
+    const reVillageDlc = detectHubGamesFromAchievements('Resident Evil Village', [
+      { name: 'Teenage Angst', description: 'Complete Shadows of Rose on Standard difficulty.' },
+    ]);
+    expect(reVillageDlc).toEqual(['Resident Evil Village: Shadows of Rose']);
+
+    const arkhamDlc = detectHubGamesFromAchievements('Batman: Arkham Knight', [
+      { name: 'A Heart Broken in Two', description: 'Complete A Matter of Family.' },
+    ]);
+    expect(arkhamDlc).toEqual(['DLC Batgirl: A Matter of Family']);
   });
 
   it('não confunde Silent Hill f com Silent Hill (1999) nem Modern Warfare II (2022) com MW2 (2009)', () => {
