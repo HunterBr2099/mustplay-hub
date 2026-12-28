@@ -1,4 +1,5 @@
 import type { GameStatus, SyncSource, UserState } from '../types/catalog';
+import { isAmbiguousRebootTitle, isMultiGameCollectionTitle } from './matching';
 
 const STORAGE_KEY = 'mustplay_hub_user_v1';
 
@@ -7,7 +8,27 @@ export const DEFAULT_USER_STATE: UserState = {
   profiles: {},
   lastSyncAt: {},
   dismissedMatches: [],
+  syncedTitles: [],
 };
+
+function sanitizeEntries(entries: UserState['entries']): UserState['entries'] {
+  const clean: UserState['entries'] = {};
+  for (const [gameId, entry] of Object.entries(entries)) {
+    if (!entry) continue;
+    // Remove falsos positivos antigos salvos antes das regras de coletâneas/reboots (preserva marcações manuais)
+    if (entry.source !== 'manual' && entry.matchedTitle) {
+      if (
+        isMultiGameCollectionTitle(entry.matchedTitle) ||
+        isAmbiguousRebootTitle(entry.matchedTitle) ||
+        (gameId === 'tomb-raider' && /definitive edition/i.test(entry.matchedTitle))
+      ) {
+        continue;
+      }
+    }
+    clean[gameId] = entry;
+  }
+  return clean;
+}
 
 export function loadUserState(): UserState {
   try {
@@ -15,10 +36,11 @@ export function loadUserState(): UserState {
     if (!raw) return DEFAULT_USER_STATE;
     const parsed = JSON.parse(raw) as Partial<UserState>;
     return {
-      entries: parsed.entries ?? {},
+      entries: sanitizeEntries(parsed.entries ?? {}),
       profiles: parsed.profiles ?? {},
       lastSyncAt: parsed.lastSyncAt ?? {},
       dismissedMatches: Array.isArray(parsed.dismissedMatches) ? parsed.dismissedMatches : [],
+      syncedTitles: Array.isArray(parsed.syncedTitles) ? parsed.syncedTitles : [],
     };
   } catch {
     return DEFAULT_USER_STATE;

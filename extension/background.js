@@ -57,8 +57,7 @@ async function syncYgpProfile(profileUrl) {
     }
   }
 
-  // Também detecta coletâneas com conquistas/progresso na aba 'all' (ex.: Halo: Master Chief Collection)
-  // para que o usuário possa confirmar individualmente quais jogos dentro do pacote já zerou.
+  // Também detecta coletâneas com conquistas/progresso na aba 'all' em paralelo
   const collectionKeywords = [
     'Master Chief Collection',
     'Orange Box',
@@ -69,24 +68,29 @@ async function syncYgpProfile(profileUrl) {
     'Requiem',
     'Return to Arkham',
   ];
-  for (const kw of collectionKeywords) {
-    try {
-      const colResp = await fetchTrpc('profile.getGames', {
-        username: prof.username,
-        tab: 'all',
-        search: kw,
-        limit: 20,
-      });
-      for (const item of colResp?.result?.data?.items || []) {
-        const hasProgress = (item?.achievementsEarned || 0) > 0 || (item?.progress || 0) > 0 || (item?.playtimeMinutes || 0) >= 60;
-        if (item?.title && hasProgress) {
-          titlesSet.add(String(item.title).trim());
+  await Promise.all(
+    collectionKeywords.map(async (kw) => {
+      try {
+        const colResp = await fetchTrpc('profile.getGames', {
+          username: prof.username,
+          tab: 'all',
+          search: kw,
+          limit: 20,
+        });
+        for (const item of colResp?.result?.data?.items || []) {
+          const hasProgress =
+            (item?.achievementsEarned || 0) > 0 ||
+            (item?.progress || 0) > 0 ||
+            (item?.playtimeMinutes || 0) >= 60;
+          if (item?.title && hasProgress) {
+            titlesSet.add(String(item.title).trim());
+          }
         }
+      } catch {
+        // Ignora erro pontual de busca de coletânea
       }
-    } catch {
-      // Ignora erro pontual de busca de coletânea
-    }
-  }
+    }),
+  );
 
   return {
     ok: true,

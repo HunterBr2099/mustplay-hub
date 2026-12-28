@@ -142,7 +142,7 @@ export function SyncModal({
       const timeout = window.setTimeout(() => {
         window.removeEventListener('message', handler);
         resolve({ ok: false, error: 'Tempo esgotado ao aguardar resposta da extensão.' });
-      }, 20_000);
+      }, 60_000);
 
       function handler(event: MessageEvent) {
         if (event.source !== window || event.data?.type !== 'MUSTPLAY_YGP_SYNC_RESPONSE') return;

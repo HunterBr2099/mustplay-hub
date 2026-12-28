@@ -34,16 +34,21 @@ interface OpenXblProfileResponse {
 }
 
 interface OpenXblTitlesResponse {
+  code?: number;
   content?: {
     titles?: OpenXblTitle[];
+    limitType?: string;
   };
   titles?: OpenXblTitle[];
 }
 
-function sendJson(res: ServerResponse, status: number, body: unknown): void {
+function sendJson(res: ServerResponse, status: number, body: unknown, cacheable = false): void {
   res.statusCode = status;
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
-  res.setHeader('Cache-Control', 's-maxage=300, stale-while-revalidate=600');
+  res.setHeader(
+    'Cache-Control',
+    cacheable ? 's-maxage=300, stale-while-revalidate=600' : 'no-store',
+  );
   res.end(JSON.stringify(body));
 }
 
@@ -145,6 +150,13 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
     }
 
     const titlesData = (await titlesResp.json()) as OpenXblTitlesResponse;
+    if (titlesData.code === 429 || titlesData.content?.limitType === 'Rate') {
+      sendJson(res, 429, {
+        error: 'Limite temporário da API Xbox (OpenXBL) atingido. Aguarde 1 a 2 minutos e tente novamente.',
+      });
+      return;
+    }
+
     const allTitles = titlesData.content?.titles ?? titlesData.titles ?? [];
     const baseTitles = allTitles
       .filter((t) => t.name && ((t.achievement?.progressPercentage ?? 0) >= 35 || (t.achievement?.currentAchievements ?? 0) >= 10))
@@ -162,7 +174,7 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
       'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
     };
 
-    for (const hub of hubTitles.slice(0, 4)) {
+    for (const hub of hubTitles.slice(0, 2)) {
       try {
         const achResp = await fetch(
           `https://xbl.io/api/v2/achievements/player/${encodeURIComponent(xuid)}/${encodeURIComponent(hub.titleId as string)}`,
@@ -182,13 +194,18 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
 
     const titles = Array.from(new Set([...baseTitles, ...detectedHubGames]));
 
-    sendJson(res, 200, {
-      source: 'xbox',
-      user: gamertag,
-      xuid,
-      total: titles.length,
-      titles,
-    });
+    sendJson(
+      res,
+      200,
+      {
+        source: 'xbox',
+        user: gamertag,
+        xuid,
+        total: titles.length,
+        titles,
+      },
+      titles.length > 0,
+    );
   } catch {
     sendJson(res, 502, { error: 'Erro ao consultar a API do Xbox (OpenXBL).' });
   }
