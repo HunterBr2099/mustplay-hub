@@ -470,7 +470,7 @@ export function SyncModal({
                 marginBottom: '4px',
               }}
             >
-              <p style={{ margin: 0, color: 'var(--muted)', fontSize: '0.86rem', flex: 1, minWidth: '220px' }}>
+              <p style={{ margin: 0, color: 'var(--muted)', flex: 1, minWidth: '220px' }}>
                 Seus perfis e jogos marcados ficam <strong>salvos automaticamente neste navegador</strong> para você não precisar preencher toda hora.
               </p>
               <button
@@ -527,7 +527,7 @@ export function SyncModal({
                 </button>
               </div>
               {!extReady && (
-                <div style={{ fontSize: '0.78rem', color: 'var(--muted)', marginTop: '6px' }}>
+                <div style={{ color: 'var(--muted)', marginTop: '6px' }}>
                   <Puzzle size={13} style={{ verticalAlign: 'middle', marginRight: '4px' }} />
                   Para leitura automática sem bloqueio do Cloudflare no YGP, ative a extensão na aba{' '}
                   <button
@@ -625,7 +625,7 @@ export function SyncModal({
                     value={steamProfile}
                     onChange={(e) => setSteamProfile(e.target.value)}
                   />
-                  <label style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '0.82rem', color: 'var(--muted)' }}>
+                  <label style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: 'var(--muted)' }}>
                     Mín. horas:
                     <input
                       type="number"
@@ -883,7 +883,7 @@ export function SyncModal({
                     Baixar extensão (.zip)
                   </a>
                 </div>
-                <ol style={{ margin: 0, paddingLeft: '1.25rem', fontSize: '0.86rem', color: 'var(--muted)' }}>
+                <ol style={{ margin: 0, paddingLeft: '1.25rem', color: 'var(--muted)' }}>
                   <li>
                     Baixe o arquivo <code>mustplay-hub-extension.zip</code> acima e extraia em uma pasta.
                   </li>

@@ -65,7 +65,7 @@ export function ShareCardModal({ open, stats, defaultName, onClose }: ShareCardM
         </div>
 
         <div style={{ display: 'flex', gap: '8px', alignItems: 'center', marginBottom: '12px', flexWrap: 'wrap' }}>
-          <label style={{ fontSize: '0.84rem', color: 'var(--muted)', fontWeight: 600 }}>
+          <label style={{ color: 'var(--muted)', fontWeight: 600 }}>
             {isEn ? 'Your name / nickname (optional):' : 'Seu nome / apelido no cartão (opcional):'}
           </label>
           <input

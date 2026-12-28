@@ -171,25 +171,25 @@ function EditionBlock({ game, edition, lang }: { game: CatalogGame; edition: Gam
         <div className="playtime-box">
           <h4>HowLongToBeat</h4>
           <div className="playtime-grid">
-            <div className="playtime-cell">
-              <span>Main Story</span>
-              <strong>{edition.hltb.main}</strong>
-            </div>
-            <div className="playtime-cell">
-              <span>Main + Sides</span>
-              <strong>{edition.hltb.mainSides}</strong>
-            </div>
-            <div className="playtime-cell">
-              <span>Completionist</span>
-              <strong>{edition.hltb.completionist}</strong>
-            </div>
-            <div className="playtime-cell">
-              <span>All PlayStyles</span>
-              <strong>{edition.hltb.allPlayStyles}</strong>
-            </div>
+            {(
+              [
+                ['Main Story', edition.hltb.main, edition.hltb.mainHours],
+                ['Main + Sides', edition.hltb.mainSides, edition.hltb.mainSidesHours],
+                ['Completionist', edition.hltb.completionist, edition.hltb.completionistHours],
+                ['All PlayStyles', edition.hltb.allPlayStyles, edition.hltb.allPlayStylesHours],
+              ] as const
+            ).map(([label, time, hours]) => (
+              <div key={label} className="playtime-cell">
+                <span>{label}</span>
+                <strong>{time}</strong>
+                <span className="playtime-bar" aria-hidden="true">
+                  <span style={{ width: `${Math.min(100, hours ?? 0)}%` }} />
+                </span>
+              </div>
+            ))}
           </div>
           {edition.hltb.url && (
-            <p style={{ margin: '7px 0 0', fontSize: '0.78rem', color: 'var(--muted)' }}>
+            <p style={{ margin: '7px 0 0', color: 'var(--muted)' }}>
               {edition.hltb.note ? `${edition.hltb.note} · ` : ''}
               <a href={edition.hltb.url} target="_blank" rel="noreferrer">
                 Abrir no HowLongToBeat
@@ -221,7 +221,7 @@ function EditionBlock({ game, edition, lang }: { game: CatalogGame; edition: Gam
                   {(edition.trailer.mode === 'file' || edition.trailer.mode === 'video') && (
                     <video controls preload="metadata" src={edition.trailer.src} />
                   )}
-                  <p style={{ margin: '6px 0 0', fontSize: '0.8rem', color: 'var(--muted)' }}>
+                  <p style={{ margin: '6px 0 0', color: 'var(--muted)' }}>
                     {lang === 'en' ? 'If the player fails to load, ' : 'Se o player não carregar, '}
                     <a href={edition.trailer.sourceUrl || edition.trailer.src} target="_blank" rel="noreferrer">
                       {lang === 'en' ? 'open directly on YouTube' : 'abra direto na fonte'}
@@ -286,7 +286,7 @@ function CompactPortsBox({ game, ports, lang }: { game: CatalogGame; ports: Game
               <div className="compact-port-title">
                 <strong>{port.title}</strong>
                 {port.sourceUrl && (
-                  <a href={port.sourceUrl} target="_blank" rel="noreferrer" style={{ fontSize: '0.8rem' }}>
+                  <a href={port.sourceUrl} target="_blank" rel="noreferrer">
                     {lang === 'en' ? 'Source' : 'Ficha'}
                   </a>
                 )}
@@ -314,134 +314,145 @@ function CompactPortsBox({ game, ports, lang }: { game: CatalogGame; ports: Game
   );
 }
 
-export function GameCard({ game, rank, rankingMode, lang, entry, onSetStatus, onSetReview }: GameCardProps) {
+interface GameSheetProps {
+  game: CatalogGame;
+  lang: Language;
+  entry?: UserGameEntry;
+}
+
+/** Botões Zerei, Jogando e Ocultar. */
+export function StatusActions({
+  game,
+  lang,
+  entry,
+  onSetStatus,
+}: GameSheetProps & { onSetStatus: GameCardProps['onSetStatus'] }) {
   const t = getTranslations(lang);
   const status: GameStatus = entry?.status ?? 'unplayed';
-  const primaryEdition = game.editions[0];
-  const extraEditions = game.editions.slice(1);
-  const simplePorts = extraEditions.filter((ed) => isSimplePort(ed, primaryEdition));
-  const richEditions = extraEditions.filter((ed) => !isSimplePort(ed, primaryEdition));
-  const extraKinds = Array.from(new Set(extraEditions.map(classifyEditionKind)));
 
   const toggleStatus = (target: GameStatus) => {
     onSetStatus(game.id, status === target ? 'unplayed' : target);
   };
 
   return (
-    <article
-      id={`game-${game.id}`}
-      className={`game-card ${status === 'completed' ? 'is-completed' : ''} ${status === 'playing' ? 'is-playing' : ''}`}
-    >
-      <div className="game-header">
-        <div className="game-title-block">
-          <h2>
-            <span className="rank-num">#{rank}</span>
-            {game.title} {game.year ? `(${game.year})` : ''}
-          </h2>
+    <div className="status-actions">
+      <button
+        type="button"
+        className={`btn btn-sm ${status === 'completed' ? 'btn-success-active' : ''}`}
+        onClick={() => toggleStatus('completed')}
+      >
+        <Check size={14} />
+        {status === 'completed' ? t.btnCompleted : t.btnMarkCompleted}
+      </button>
+      <button
+        type="button"
+        className={`btn btn-sm ${status === 'playing' ? 'btn-blue-active' : ''}`}
+        onClick={() => toggleStatus('playing')}
+      >
+        <Gamepad2 size={14} />
+        {t.btnPlaying}
+      </button>
+      <button
+        type="button"
+        className={`btn btn-sm ${status === 'hidden' ? 'btn-danger-active' : ''}`}
+        onClick={() => toggleStatus('hidden')}
+      >
+        <EyeOff size={14} />
+        {status === 'hidden' ? t.btnHidden : t.btnHide}
+      </button>
+    </div>
+  );
+}
 
-          <div className="score-badges">
-            {game.scores.combinedScore !== null && (
-              <span
-                className="badge badge-combined"
-                style={{ outline: rankingMode === 'combined' ? '2px solid var(--gold)' : undefined }}
-              >
-                {t.scoreAverage} {game.scores.combinedScore.toFixed(1)}
-              </span>
-            )}
-            {game.scores.metascore !== null && (
-              <span
-                className="badge badge-meta"
-                style={{ outline: rankingMode === 'critics' ? '2px solid var(--green)' : undefined }}
-              >
-                {t.scoreCritics} {game.scores.metascore}
-                {game.scores.criticCount ? ` (${game.scores.criticCount})` : ''}
-              </span>
-            )}
-            {game.scores.userScore !== null && (
-              <span
-                className="badge badge-user"
-                style={{ outline: rankingMode === 'users' ? '2px solid var(--blue)' : undefined }}
-              >
-                {t.scoreUsers} {game.scores.userScore.toFixed(1)}
-                {game.scores.userCount ? ` (${game.scores.userCount.toLocaleString(lang === 'en' ? 'en-US' : 'pt-BR')})` : ''}
-              </span>
-            )}
-            {game.hasRecomp && (
-              <span className="badge badge-recomp">
-                <Sparkles size={13} />
-                {game.recompCount} Recomp/Decomp PC
-              </span>
-            )}
-            {game.ptBr && (
-              <span className="badge badge-ptbr">
-                {game.ptBr === 'dubbed'
-                  ? lang === 'en'
-                    ? 'PT-BR Audio & Sub'
-                    : 'PT-BR Dublado'
-                  : lang === 'en'
-                    ? 'PT-BR Subtitles'
-                    : 'PT-BR Legendas'}
-              </span>
-            )}
-            {entry && (
-              <span className="badge badge-source">
-                {t.markedVia(SOURCE_LABELS[entry.source] ?? entry.source)}
-              </span>
-            )}
-          </div>
-
-          <div className="game-meta-line">
-            <span>{game.genre}</span>
-            {(game.developer || game.publisher) && (
-              <span>
-                ·{' '}
-                {game.developer && game.publisher && game.developer !== game.publisher
-                  ? `${game.developer} / ${game.publisher}`
-                  : game.developer || game.publisher}
-              </span>
-            )}
-            {game.scores.criticPlatform && <span>· {game.scores.criticPlatform}</span>}
-            {game.scores.criticUrl && (
-              <a href={game.scores.criticUrl} target="_blank" rel="noreferrer">
-                {t.scoreCritics}
-              </a>
-            )}
-            {game.scores.userUrl && (
-              <a href={game.scores.userUrl} target="_blank" rel="noreferrer">
-                {t.scoreUsers}
-              </a>
-            )}
-          </div>
-        </div>
-
-        <div className="status-actions">
-          <button
-            type="button"
-            className={`btn btn-sm ${status === 'completed' ? 'btn-success-active' : ''}`}
-            onClick={() => toggleStatus('completed')}
-          >
-            <Check size={14} />
-            {status === 'completed' ? t.btnCompleted : t.btnMarkCompleted}
-          </button>
-          <button
-            type="button"
-            className={`btn btn-sm ${status === 'playing' ? 'btn-blue-active' : ''}`}
-            onClick={() => toggleStatus('playing')}
-          >
-            <Gamepad2 size={14} />
-            {t.btnPlaying}
-          </button>
-          <button
-            type="button"
-            className={`btn btn-sm ${status === 'hidden' ? 'btn-danger-active' : ''}`}
-            onClick={() => toggleStatus('hidden')}
-          >
-            <EyeOff size={14} />
-            {status === 'hidden' ? t.btnHidden : t.btnHide}
-          </button>
-        </div>
+/** Selos e dados rápidos do jogo. */
+export function GameFacts({ game, lang, entry, rankingMode }: GameSheetProps & { rankingMode?: RankingMode }) {
+  const t = getTranslations(lang);
+  return (
+    <div className="game-facts">
+      <div className="score-badges">
+        {game.scores.combinedScore !== null && (
+          <span className="badge badge-combined" data-active={rankingMode === 'combined'}>
+            {t.scoreAverage} {game.scores.combinedScore.toFixed(1)}
+          </span>
+        )}
+        {game.scores.metascore !== null && (
+          <span className="badge badge-meta" data-active={rankingMode === 'critics'}>
+            {t.scoreCritics} {game.scores.metascore}
+            {game.scores.criticCount ? ` (${game.scores.criticCount})` : ''}
+          </span>
+        )}
+        {game.scores.userScore !== null && (
+          <span className="badge badge-user" data-active={rankingMode === 'users'}>
+            {t.scoreUsers} {game.scores.userScore.toFixed(1)}
+            {game.scores.userCount ? ` (${game.scores.userCount.toLocaleString(lang === 'en' ? 'en-US' : 'pt-BR')})` : ''}
+          </span>
+        )}
+        {game.hasRecomp && (
+          <span className="badge badge-recomp">
+            <Sparkles size={13} />
+            {game.recompCount} Recomp/Decomp PC
+          </span>
+        )}
+        {game.ptBr && (
+          <span className="badge badge-ptbr">
+            {game.ptBr === 'dubbed'
+              ? lang === 'en'
+                ? 'PT-BR Audio & Sub'
+                : 'PT-BR Dublado'
+              : lang === 'en'
+                ? 'PT-BR Subtitles'
+                : 'PT-BR Legendas'}
+          </span>
+        )}
+        {entry && (
+          <span className="badge badge-source">
+            {t.markedVia(SOURCE_LABELS[entry.source] ?? entry.source)}
+          </span>
+        )}
       </div>
 
+      <div className="game-meta-line">
+        <span>{game.genre}</span>
+        {(game.developer || game.publisher) && (
+          <span>
+            ·{' '}
+            {game.developer && game.publisher && game.developer !== game.publisher
+              ? `${game.developer} / ${game.publisher}`
+              : game.developer || game.publisher}
+          </span>
+        )}
+        {game.scores.criticPlatform && <span>· {game.scores.criticPlatform}</span>}
+        {game.scores.criticUrl && (
+          <a href={game.scores.criticUrl} target="_blank" rel="noreferrer">
+            {t.scoreCritics}
+          </a>
+        )}
+        {game.scores.userUrl && (
+          <a href={game.scores.userUrl} target="_blank" rel="noreferrer">
+            {t.scoreUsers}
+          </a>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/** Ficha completa: plataformas, edições, tempos, onde jogar e nota pessoal. */
+export function GameDetails({
+  game,
+  lang,
+  entry,
+  onSetReview,
+}: GameSheetProps & { onSetReview?: GameCardProps['onSetReview'] }) {
+  const t = getTranslations(lang);
+  const primaryEdition = game.editions[0];
+  const extraEditions = game.editions.slice(1);
+  const simplePorts = extraEditions.filter((ed) => isSimplePort(ed, primaryEdition));
+  const richEditions = extraEditions.filter((ed) => !isSimplePort(ed, primaryEdition));
+  const extraKinds = Array.from(new Set(extraEditions.map(classifyEditionKind)));
+
+  return (
+    <>
       {game.officialPlatforms && (
         <dl className="game-origin-dl">
           <dt>{t.platforms}</dt>
@@ -517,6 +528,23 @@ export function GameCard({ game, rank, rankingMode, lang, entry, onSetStatus, on
           />
         </div>
       )}
+    </>
+  );
+}
+
+export function GameCard({ game, rank, rankingMode, lang, entry, onSetStatus, onSetReview }: GameCardProps) {
+  return (
+    <article className="game-card">
+      <div className="game-header">
+        <h2 className="game-card-title">
+          <span className="rank-num display">{rank}</span>
+          {game.title} {game.year ? `(${game.year})` : ''}
+        </h2>
+        <StatusActions game={game} lang={lang} entry={entry} onSetStatus={onSetStatus} />
+      </div>
+
+      <GameFacts game={game} lang={lang} entry={entry} rankingMode={rankingMode} />
+      <GameDetails game={game} lang={lang} entry={entry} onSetReview={onSetReview} />
     </article>
   );
 }

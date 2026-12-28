@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type CSSProperties } from 'react';
 import { Check, Clock, EyeOff, Gamepad2, Info, Sparkles } from 'lucide-react';
 import { getTranslations, type Language } from '../lib/i18n';
 import type { CatalogGame, GameStatus, RankingMode, UserGameEntry } from '../types/catalog';
@@ -9,6 +9,8 @@ interface GameGridCardProps {
   rankingMode: RankingMode;
   lang: Language;
   entry?: UserGameEntry;
+  /** Cor própria do jogo; sem ela, vale o destaque do site. */
+  tone?: string;
   onSetStatus: (gameId: string, status: GameStatus) => void;
   onOpenDetails: (game: CatalogGame, rank: number) => void;
 }
@@ -19,6 +21,7 @@ export function GameGridCard({
   rankingMode,
   lang,
   entry,
+  tone,
   onSetStatus,
   onOpenDetails,
 }: GameGridCardProps) {
@@ -40,7 +43,8 @@ export function GameGridCard({
   return (
     <article
       id={`game-${game.id}`}
-      className={`grid-card ${status === 'completed' ? 'is-completed' : ''} ${status === 'playing' ? 'is-playing' : ''}`}
+      className={`grid-card is-${status}`}
+      style={tone ? ({ '--tone': tone } as CSSProperties) : undefined}
     >
       <button
         type="button"
@@ -78,7 +82,7 @@ export function GameGridCard({
             <div className="cover-placeholder">{lang === 'en' ? 'No cover' : 'Sem capa'}</div>
           )}
         </div>
-        <span className="grid-rank-badge">#{rank}</span>
+        <span className="grid-rank-badge display">{rank}</span>
         {game.hasRecomp && (
           <span className="grid-recomp-badge" title="Recomp/Decomp PC">
             <Sparkles size={11} /> PC
@@ -110,7 +114,7 @@ export function GameGridCard({
           {game.scores.combinedScore !== null && (
             <span
               className="badge badge-combined"
-              style={{ outline: rankingMode === 'combined' ? '2px solid var(--gold)' : undefined }}
+              data-active={rankingMode === 'combined'}
             >
               {game.scores.combinedScore.toFixed(1)}
             </span>
@@ -118,7 +122,7 @@ export function GameGridCard({
           {game.scores.metascore !== null && (
             <span
               className="badge badge-meta"
-              style={{ outline: rankingMode === 'critics' ? '2px solid var(--green)' : undefined }}
+              data-active={rankingMode === 'critics'}
             >
               {game.scores.metascore}
             </span>
@@ -126,7 +130,7 @@ export function GameGridCard({
           {game.scores.userScore !== null && (
             <span
               className="badge badge-user"
-              style={{ outline: rankingMode === 'users' ? '2px solid var(--blue)' : undefined }}
+              data-active={rankingMode === 'users'}
             >
               {game.scores.userScore.toFixed(1)}
             </span>
@@ -176,6 +180,11 @@ export function GameGridCard({
           </button>
         </div>
       </div>
+      <span
+        className="time-line"
+        style={{ '--hours': Math.min(100, game.mainHours ?? 0) } as CSSProperties}
+        aria-hidden="true"
+      />
     </article>
   );
 }

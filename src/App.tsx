@@ -1,18 +1,24 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowUp, Calendar, Clock, Trophy, X } from 'lucide-react';
+import { ArrowUp, X } from 'lucide-react';
 import { FeedbackModal } from './components/FeedbackModal';
 import { FilterBar } from './components/FilterBar';
 import { GameCard } from './components/GameCard';
 import { GameGridCard } from './components/GameGridCard';
-import { HeaderStats } from './components/HeaderStats';
+import { GameRow } from './components/GameRow';
+import { HowItWorks } from './components/HowItWorks';
 import { MatchReviewDrawer } from './components/MatchReviewDrawer';
 import { PersonalStatsModal } from './components/PersonalStatsModal';
+import { Podium } from './components/Podium';
 import { RandomRouletteModal } from './components/RandomRouletteModal';
+import { RankingHeading } from './components/RankingHeading';
 import { ReleasesView, type ReleasesData } from './components/ReleasesView';
 import { ShareCardModal } from './components/ShareCardModal';
+import { SiteHeader, type SiteSection } from './components/SiteHeader';
+import { Spotlight } from './components/Spotlight';
 import { SyncModal } from './components/SyncModal';
 import { TimelinesView, type TimelinesData } from './components/TimelinesView';
 import { readSyncPayloadFromHash } from './lib/bookmarklet';
+import { buildSiteTheme, gameTone, onTone, type GameArtMap } from './lib/gameArt';
 import { getTranslations, type Language } from './lib/i18n';
 import {
   expandCanonicalAliases,
@@ -23,6 +29,7 @@ import {
   normalizeTitle,
 } from './lib/matching';
 import { extractTopGenres, filterRankedGames, mergeGameVersions, sortGamesByMode } from './lib/ranking';
+import { buildSpotlight, pickAnother, type SpotlightSlotId } from './lib/spotlight';
 import { loadUserState, saveUserState, setGameReviewInState, setGameStatusInState } from './lib/storage';
 import type {
   BackupExtras,
@@ -55,6 +62,23 @@ const DEFAULT_FILTERS: FilterState = {
 };
 
 const PAGE_SIZE = 30;
+const PODIUM_SIZE = 3;
+
+/** Sem busca nem filtros: é quando o pódio do top 3 aparece. */
+function isBrowsing(f: FilterState): boolean {
+  return (
+    !f.search.trim() &&
+    f.genre === 'all' &&
+    f.platform === 'all' &&
+    f.maxHours === null &&
+    (f.decade ?? 'all') === 'all' &&
+    (f.sortBy ?? 'score') === 'score' &&
+    f.statusFilter === 'all' &&
+    !f.onlyRecomp &&
+    !f.onlyPtBr &&
+    !f.onlyOfficialMustPlay
+  );
+}
 
 const FILTERS_STORAGE_KEY = 'mustplay_hub_filters_v2';
 
@@ -76,6 +100,11 @@ export function App() {
   const userStateRef = useRef(userState);
   userStateRef.current = userState;
   const [filters, setFilters] = useState<FilterState>(() => loadSavedFilters());
+  const [art, setArt] = useState<GameArtMap | null>(null);
+  const [spotlightId, setSpotlightId] = useState<SpotlightSlotId>('now');
+  const [spotlightPicks, setSpotlightPicks] = useState<Partial<Record<SpotlightSlotId, string>>>({});
+  // Jogos zerados agora há pouco continuam na lista até o filtro mudar, em vez de sumir no clique
+  const [justBeaten, setJustBeaten] = useState<string[]>([]);
   const [visibleLimit, setVisibleLimit] = useState(PAGE_SIZE);
   const loadMoreRef = useRef<HTMLDivElement | null>(null);
   const [syncOpen, setSyncOpen] = useState(false);
@@ -94,7 +123,7 @@ export function App() {
   const [viewMode, setViewMode] = useState<'list' | 'grid'>(() => {
     return (localStorage.getItem('mustplay_view_mode') as 'list' | 'grid') || 'list';
   });
-  const [activeSection, setActiveSection] = useState<'ranking' | 'releases' | 'timelines'>('ranking');
+  const [activeSection, setActiveSection] = useState<SiteSection>('ranking');
   const [releasesData, setReleasesData] = useState<ReleasesData | null>(null);
   const [timelinesData, setTimelinesData] = useState<TimelinesData | null>(null);
   const [timelineDoneIds, setTimelineDoneIds] = useState<string[]>(() => {
@@ -215,6 +244,19 @@ export function App() {
     }
     return map;
   }, [catalog]);
+
+  useEffect(() => {
+    let active = true;
+    fetch('/data/game-art.json')
+      .then((r) => (r.ok ? (r.json() as Promise<GameArtMap>) : {}))
+      .catch(() => ({}))
+      .then((data) => {
+        if (active) setArt(data); // sem as cores, o site usa o tema padrão
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -357,12 +399,49 @@ export function App() {
   }, [catalog, filters.rankingMode]);
 
   const filteredGames = useMemo(() => {
-    return filterRankedGames(rankedAll, filters, userState);
-  }, [rankedAll, filters, userState]);
+    if (justBeaten.length === 0 || filters.statusFilter !== 'all') {
+      return filterRankedGames(rankedAll, filters, userState);
+    }
+    const entries = { ...userState.entries };
+    for (const id of justBeaten) delete entries[id];
+    return filterRankedGames(rankedAll, filters, { ...userState, entries });
+  }, [rankedAll, filters, userState, justBeaten]);
+
+  const spotlight = useMemo(
+    () => buildSpotlight(rankedAll, userState, art ?? {}, spotlightPicks),
+    [rankedAll, userState, art, spotlightPicks],
+  );
+  const activeSpotlight = spotlight.find((slot) => slot.id === spotlightId) ?? spotlight[0];
+  const spotlightGameId = activeSpotlight?.item.game.id;
+
+  // O jogo em destaque dá as cores do site inteiro
+  useEffect(() => {
+    if (!art) return;
+    const colors = buildSiteTheme(spotlightGameId ? art[spotlightGameId] : undefined, theme);
+    const root = document.documentElement;
+    root.style.setProperty('--bg', colors.bg);
+    root.style.setProperty('--surface', colors.surface);
+    root.style.setProperty('--surface-2', colors.surface2);
+    root.style.setProperty('--surface-3', colors.surface3);
+    root.style.setProperty('--border', colors.border);
+    root.style.setProperty('--text', colors.text);
+    root.style.setProperty('--muted', colors.muted);
+    root.style.setProperty('--accent', colors.accent);
+    root.style.setProperty('--on-accent', colors.onAccent);
+    root.style.setProperty('--on-tone', onTone(theme));
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', colors.bg);
+  }, [art, spotlightGameId, theme]);
+
+  const tones = useMemo(() => {
+    const map = new Map<string, string | undefined>();
+    for (const [id, gameArt] of Object.entries(art ?? {})) map.set(id, gameTone(gameArt, theme));
+    return map;
+  }, [art, theme]);
 
   // Reset pagination when filters change
   useEffect(() => {
     setVisibleLimit(PAGE_SIZE);
+    setJustBeaten([]);
   }, [filters]);
 
   // Rolagem infinita automática (sem botão "Carregar mais")
@@ -382,7 +461,7 @@ export function App() {
   }, [visibleLimit, filteredGames.length]);
 
   const stats = useMemo(() => {
-    if (!catalog) return { completed: 0, playing: 0, completedHours: 0, remainingHours: 0 };
+    if (!catalog) return { completed: 0, playing: 0, completedHours: 0 };
     let completed = 0;
     let playing = 0;
     let completedHours = 0;
@@ -394,16 +473,14 @@ export function App() {
       }
       if (st === 'playing') playing++;
     }
-    const remainingHours = filteredGames.reduce((acc, item) => {
-      const st = userState.entries[item.game.id]?.status;
-      if (st === 'completed') return acc;
-      return acc + (item.game.mainHours ?? 0);
-    }, 0);
-    return { completed, playing, completedHours, remainingHours };
-  }, [catalog, userState, filteredGames]);
+    return { completed, playing, completedHours };
+  }, [catalog, userState]);
 
   function handleSetStatus(gameId: string, status: GameStatus) {
     setUserState((prev) => setGameStatusInState(prev, gameId, status, 'manual'));
+    setJustBeaten((prev) =>
+      status === 'completed' ? [...prev.filter((id) => id !== gameId), gameId] : prev.filter((id) => id !== gameId),
+    );
   }
 
   function handleSetReview(gameId: string, rating: number | null, note: string) {
@@ -439,23 +516,8 @@ export function App() {
   }
 
   function handleGoToGame(gameId: string) {
-    const idx = filteredGames.findIndex((r) => r.game.id === gameId);
-    if (idx < 0) {
-      // Fora da lista (ex.: acabou de ser marcado como zerado na roleta): abre a ficha direto
-      const ranked = rankedAll.find((r) => r.game.id === gameId);
-      if (ranked) setDetailGame({ game: ranked.game, rank: ranked.rank });
-      return;
-    }
-    setActiveSection('ranking');
-    if (idx >= visibleLimit) {
-      setVisibleLimit(idx + 5);
-    }
-    window.setTimeout(() => {
-      const el = document.getElementById(`game-${gameId}`);
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }
-    }, 80);
+    const ranked = rankedAll.find((r) => r.game.id === gameId);
+    if (ranked) setDetailGame({ game: ranked.game, rank: ranked.rank });
   }
 
   function handleSaveProfile(platform: keyof UserState['profiles'], value: string) {
@@ -533,7 +595,7 @@ export function App() {
     );
   }
 
-  if (!catalog) {
+  if (!catalog || !art) {
     return (
       <main className="app-shell">
         <p style={{ color: 'var(--muted)' }}>Carregando catálogo Must-Play...</p>
@@ -541,18 +603,21 @@ export function App() {
     );
   }
 
-  const visibleSlice = filteredGames.slice(0, visibleLimit);
+  const podium = isBrowsing(filters) ? rankedAll.slice(0, PODIUM_SIZE) : [];
+  const podiumIds = new Set(podium.map((r) => r.game.id));
+  const listedGames = filteredGames.filter((r) => !podiumIds.has(r.game.id));
+  const visibleSlice = listedGames.slice(0, visibleLimit);
+  const openDetails = (game: CatalogGame, rank: number) => setDetailGame({ game, rank });
 
   return (
-    <main className="app-shell">
-      <HeaderStats
-        totalCatalog={catalog.games.length}
-        visibleCount={filteredGames.length}
-        completedCount={stats.completed}
-        playingCount={stats.playing}
-        completedHours={stats.completedHours}
-        remainingHours={stats.remainingHours}
-        updatedAt={catalog.meta.updatedAt}
+    <div className={`site ${activeSection === 'ranking' && activeSpotlight ? 'has-spotlight' : ''}`}>
+      <SiteHeader
+        section={activeSection}
+        watchlistCount={watchlist.length}
+        onChangeSection={(next) => {
+          setActiveSection(next);
+          window.scrollTo({ top: 0 });
+        }}
         theme={theme}
         lang={lang}
         onToggleTheme={() => setTheme((cur) => (cur === 'dark' ? 'light' : 'dark'))}
@@ -560,40 +625,25 @@ export function App() {
         onOpenSync={() => setSyncOpen(true)}
         onOpenStats={() => setStatsOpen(true)}
         onOpenFeedback={() => setFeedbackOpen(true)}
-        onPickRandom={handlePickRandom}
         onCopyMarkdown={handleCopyMarkdown}
         onDownloadShareCard={handleDownloadShareCard}
       />
 
-      <nav className="main-section-nav" aria-label={lang === 'en' ? 'Main sections' : 'Seções principais'}>
-        <button
-          type="button"
-          className={`main-nav-tab ${activeSection === 'ranking' ? 'active' : ''}`}
-          onClick={() => setActiveSection('ranking')}
-        >
-          <Trophy size={16} />
-          {lang === 'en' ? 'Must-Play Ranking' : 'Ranking Must-Play'}
-        </button>
-        <button
-          type="button"
-          className={`main-nav-tab ${activeSection === 'releases' ? 'active' : ''}`}
-          onClick={() => setActiveSection('releases')}
-        >
-          <Calendar size={16} />
-          {lang === 'en' ? 'Big Releases' : 'Grandes Lançamentos'}
-          {watchlist.length > 0 && <span className="nav-count-pill">{watchlist.length}</span>}
-        </button>
-        <button
-          type="button"
-          className={`main-nav-tab ${activeSection === 'timelines' ? 'active' : ''}`}
-          onClick={() => setActiveSection('timelines')}
-        >
-          <Clock size={16} />
-          {lang === 'en' ? 'Chronological Order' : 'Ordem Cronológica'}
-          {timelinesData && <span className="nav-count-pill">{timelinesData.meta.totalFranchises}</span>}
-        </button>
-      </nav>
+      {activeSection === 'ranking' && activeSpotlight && (
+        <Spotlight
+          slots={spotlight}
+          active={activeSpotlight}
+          art={art}
+          lang={lang}
+          onSelect={setSpotlightId}
+          onAnother={(slot) =>
+            setSpotlightPicks((prev) => ({ ...prev, [slot.id]: pickAnother(slot, rankedAll, userState) }))
+          }
+          onOpenDetails={openDetails}
+        />
+      )}
 
+      <main className="app-shell">
       {activeSection === 'timelines' ? (
         <TimelinesView
           data={timelinesData}
@@ -628,6 +678,16 @@ export function App() {
         />
       ) : (
         <>
+          <RankingHeading
+            mode={filters.rankingMode}
+            completedCount={stats.completed}
+            completedHours={stats.completedHours}
+            lang={lang}
+            onChangeMode={(rankingMode) => setFilters((prev) => ({ ...prev, rankingMode }))}
+          />
+
+          {podium.length > 0 && <Podium games={podium} userState={userState} lang={lang} onOpenDetails={openDetails} />}
+
           <FilterBar
             filters={filters}
             genres={genres}
@@ -636,14 +696,11 @@ export function App() {
             onChangeViewMode={setViewMode}
             onChange={setFilters}
             onReset={() => setFilters(DEFAULT_FILTERS)}
+            onPickRandom={handlePickRandom}
           />
 
           {visibleSlice.length === 0 ? (
-            <div className="filter-panel" style={{ textAlign: 'center', padding: '32px' }}>
-              <p style={{ margin: 0, color: 'var(--muted)' }}>
-                {t.noGamesFound}
-              </p>
-            </div>
+            <p className="empty-note">{t.noGamesFound}</p>
           ) : viewMode === 'grid' ? (
             <section className="game-grid" aria-label="Grade de jogos">
               {visibleSlice.map(({ game, rank }) => (
@@ -655,34 +712,36 @@ export function App() {
                   lang={lang}
                   entry={userState.entries[game.id]}
                   onSetStatus={handleSetStatus}
-                  onOpenDetails={(g, r) => setDetailGame({ game: g, rank: r })}
+                  tone={tones.get(game.id)}
+                  onOpenDetails={openDetails}
                 />
               ))}
             </section>
           ) : (
-            <section className="game-list" aria-label="Lista de jogos">
+            <ol className="game-list" aria-label={t.navRanking}>
               {visibleSlice.map(({ game, rank }) => (
-                <GameCard
+                <GameRow
                   key={game.id}
                   game={game}
                   rank={rank}
-                  rankingMode={filters.rankingMode}
                   lang={lang}
+                  art={art[game.id]}
+                  tone={tones.get(game.id)}
                   entry={userState.entries[game.id]}
                   onSetStatus={handleSetStatus}
                   onSetReview={handleSetReview}
                 />
               ))}
-            </section>
+            </ol>
           )}
 
-          {visibleLimit < filteredGames.length && (
-            <div ref={loadMoreRef} className="load-more-wrap" style={{ color: 'var(--muted)', fontSize: '0.86rem' }}>
+          {visibleLimit < listedGames.length && (
+            <div ref={loadMoreRef} className="load-more-wrap" style={{ color: 'var(--muted)' }}>
               {t.loadingMore}
             </div>
           )}
 
-          {visibleLimit >= filteredGames.length && filters.topLimit === 100 && rankedAll.length > 100 && (
+          {visibleLimit >= listedGames.length && filters.topLimit === 100 && rankedAll.length > 100 && (
             <div className="load-more-wrap">
               <button
                 type="button"
@@ -693,8 +752,11 @@ export function App() {
               </button>
             </div>
           )}
+
+          <HowItWorks lang={lang} />
         </>
       )}
+      </main>
 
       <SyncModal
         open={syncOpen}
@@ -804,6 +866,9 @@ export function App() {
       )}
 
       <footer className="site-footer">
+        <p>
+          {t.heroSub(new Date(catalog.meta.updatedAt).toLocaleDateString(lang))}
+        </p>
         {lang === 'en' ? (
           <>
             <p>
@@ -860,6 +925,6 @@ export function App() {
           </>
         )}
       </footer>
-    </main>
+    </div>
   );
 }

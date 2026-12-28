@@ -39,7 +39,6 @@ export function MatchReviewDrawer({ report, onApprove, onDismiss, onClose }: Mat
                     alignItems: 'center',
                     gap: '10px',
                     padding: '10px 12px',
-                    borderRadius: '10px',
                     background: 'var(--surface-2)',
                     border: '1px solid var(--border)',
                   }}
@@ -54,13 +53,12 @@ export function MatchReviewDrawer({ report, onApprove, onDismiss, onClose }: Mat
                           width: '40px',
                           height: '54px',
                           objectFit: 'cover',
-                          borderRadius: '6px',
                           border: '1px solid var(--border)',
                           flexShrink: 0,
                         }}
                       />
                     )}
-                    <div style={{ fontSize: '0.88rem', minWidth: 0 }}>
+                    <div style={{ minWidth: 0 }}>
                       <div>
                         <strong>{cand.externalTitle}</strong> →{' '}
                         <strong style={{ color: 'var(--accent)' }}>

@@ -4,7 +4,6 @@ import {
   BookOpen,
   Check,
   Clapperboard,
-  Clock,
   Cpu,
   ExternalLink,
   Gamepad2,
@@ -274,7 +273,7 @@ export function TimelinesView({
 
   if (!data) {
     return (
-      <div className="filter-panel" style={{ textAlign: 'center', padding: '32px', color: 'var(--muted)' }}>
+      <div className="empty-note">
         {isEn ? 'Loading chronological timelines...' : 'Carregando linhas do tempo cronológicas...'}
       </div>
     );
@@ -323,14 +322,13 @@ export function TimelinesView({
 
           <div className="timeline-franchise-hero">
             <div style={{ flex: 1, minWidth: 0 }}>
-              <h2 style={{ margin: 0, fontSize: '1.35rem', display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-                <Clock size={20} style={{ color: 'var(--accent)' }} />
+              <h2 className="section-title display">
                 {activeFranchise.name}
                 <span className="badge badge-source">
                   {activeFranchise.entries.length} {isEn ? 'canonical entries' : 'obras canônicas'}
                 </span>
               </h2>
-              <p style={{ margin: '6px 0 0', fontSize: '0.88rem', color: 'var(--muted)', lineHeight: 1.45 }}>
+              <p className="section-intro">
                 {activeFranchise.summary}
               </p>
             </div>
@@ -409,7 +407,7 @@ export function TimelinesView({
         </div>
 
         {filteredEntries.length === 0 ? (
-          <div className="filter-panel" style={{ textAlign: 'center', padding: '32px', color: 'var(--muted)' }}>
+          <div className="empty-note">
             {isEn ? 'No entries match the current filters.' : 'Nenhuma obra encontrada com os filtros atuais.'}
           </div>
         ) : (
@@ -666,15 +664,14 @@ export function TimelinesView({
       <div className="filter-panel">
         <div className="releases-header-row">
           <div>
-            <h2 style={{ margin: 0, fontSize: '1.25rem', display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-              <Clock size={20} style={{ color: 'var(--accent)' }} />
+            <h2 className="section-title display">
               {isEn ? 'Chronological Order of Gaming Franchises' : 'Ordem Cronológica das Franquias'}
               <span className="badge badge-combined">
                 {data.meta.totalFranchises} {isEn ? 'franchises' : 'franquias'} · {data.meta.totalEntries}{' '}
                 {isEn ? 'entries' : 'obras'}
               </span>
             </h2>
-            <p style={{ margin: '4px 0 0', fontSize: '0.86rem', color: 'var(--muted)' }}>
+            <p className="section-intro">
               {isEn
                 ? 'Canonical lore order covering games, DLCs, movies, series, anime, books, comics, manga, and audio dramas, with store links, emulators, PC recomps, and RetroAchievements.'
                 : 'Ordem canônica da história (não de lançamento) reunindo jogos, DLCs, filmes, séries, animes, livros, HQs, mangás e áudio dramas, com links para adquirir, emuladores, recomps PC e RetroAchievements.'}
@@ -711,7 +708,7 @@ export function TimelinesView({
       </div>
 
       {filteredFranchises.length === 0 ? (
-        <div className="filter-panel" style={{ textAlign: 'center', padding: '32px', color: 'var(--muted)' }}>
+        <div className="empty-note">
           {isEn ? 'No franchise found for this search.' : 'Nenhuma franquia encontrada para essa busca.'}
         </div>
       ) : (

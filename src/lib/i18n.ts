@@ -1,30 +1,17 @@
 export type Language = 'pt-BR' | 'en';
 
 export interface Translations {
-  betaPill: string;
   heroSub: (date: string) => string;
   syncBacklog: string;
   randomPick: string;
-  markdown: string;
   feedback: string;
-  showingNow: string;
-  completedGames: string;
-  playingNow: string;
-  remainingHours: string;
-  rankCombined: string;
   rankCombinedDesc: string;
-  rankCritics: string;
   rankCriticsDesc: string;
-  rankUsers: string;
   rankUsersDesc: string;
   searchPlaceholder: string;
   allGenres: string;
   allPlatforms: string;
   anyDuration: string;
-  upTo10h: string;
-  upTo20h: string;
-  upTo40h: string;
-  upTo70h: string;
   anyStatus: string;
   unplayed: string;
   playing: string;
@@ -33,7 +20,6 @@ export interface Translations {
   hideCompleted: string;
   hideHidden: string;
   onlyRecomp: string;
-  mergeVersions: string;
   showBeyondTop100: string;
   officialMustPlay: string;
   clearFilters: string;
@@ -51,7 +37,6 @@ export interface Translations {
   recompLabel: string;
   emulatorLabel: string;
   whereToBuy: string;
-  openHltb: string;
   otherVersions: (count: number, kinds: string) => string;
   expandBeyondTop100: (extraCount: number) => string;
   loadingMore: string;
@@ -60,35 +45,55 @@ export interface Translations {
   scoreCritics: string;
   scoreUsers: string;
   markedVia: (src: string) => string;
-  noData: string;
+  syncShort: string;
+  navLabel: string;
+  navRanking: string;
+  navReleases: string;
+  navTimelines: string;
+  menuMore: string;
+  menuStats: string;
+  menuShareCard: string;
+  menuMarkdown: string;
+  menuLanguage: string;
+  menuLight: string;
+  menuDark: string;
+  spotLabel: string;
+  spotQuestion: string;
+  spotContinue: string;
+  spotStart: string;
+  spotWeekend: string;
+  spotTwoWeeks: string;
+  spotHolidays: string;
+  spotWhere: string;
+  spotAnother: string;
+  spotNote: (rank: number, year: number | null) => string;
+  spotNotePlaying: (rank: number) => string;
+  progressBeaten: (count: number) => string;
+  progressHours: string;
+  filtersLabel: string;
+  filters: string;
+  viewModeLabel: string;
+  viewList: string;
+  viewCovers: string;
+  upToHours: (hours: number) => string;
+  timeRangeLabel: string;
+  onlyPtBr: string;
+  timeLineHint: string;
 }
 
 const PT_BR: Translations = {
-  betaPill: 'Beta Pública',
   heroSub: (date) =>
     `Catálogo Metacritic (Críticos, Usuários e Média) com HowLongToBeat, Recomps/Decomps e sincronização de backlog. Atualizado em ${date}.`,
   syncBacklog: 'Sincronizar Backlog',
   randomPick: 'Sortear jogo',
-  markdown: 'Markdown',
   feedback: 'Feedback',
-  showingNow: 'Exibindo agora',
-  completedGames: 'Jogos zerados',
-  playingNow: 'Jogando agora',
-  remainingHours: 'Horas restantes (HLTB Main)',
-  rankCombined: 'Os 2 juntos (Média)',
   rankCombinedDesc: 'Críticos + Usuários (peso igual)',
-  rankCritics: 'Só Críticos (Metascore)',
   rankCriticsDesc: 'Ordenado pela nota da imprensa',
-  rankUsers: 'Só Usuários (User Score)',
   rankUsersDesc: 'Ordenado pela nota dos jogadores',
   searchPlaceholder: 'Buscar jogo, gênero, plataforma, emulador (ex.: PCSX2, Dolphin) ou recomp...',
   allGenres: 'Todos os gêneros',
   allPlatforms: 'Todas as plataformas',
   anyDuration: 'Qualquer duração',
-  upTo10h: 'Curtíssimo (até 10 h)',
-  upTo20h: 'Curto (até 20 h)',
-  upTo40h: 'Médio (até 40 h)',
-  upTo70h: 'Longo (até 70 h)',
   anyStatus: 'Qualquer status',
   unplayed: 'Não jogados',
   playing: 'Jogando agora',
@@ -97,7 +102,6 @@ const PT_BR: Translations = {
   hideCompleted: 'Ocultar já zerados',
   hideHidden: 'Ocultar ignorados',
   onlyRecomp: 'Só com Recomp/Decomp (PC)',
-  mergeVersions: 'Não separar por plataforma, remake ou remaster',
   showBeyondTop100: 'Mostrar além do Top 100 (todos os 75+ verdes)',
   officialMustPlay: 'Selo oficial Must-Play (90+ e 15+ críticas)',
   clearFilters: 'Limpar filtros',
@@ -115,7 +119,6 @@ const PT_BR: Translations = {
   recompLabel: 'Recomp / Decomp (PC):',
   emulatorLabel: 'Emulador desta edição:',
   whereToBuy: 'Onde comprar:',
-  openHltb: 'Abrir no HowLongToBeat',
   otherVersions: (count, kinds) => `Outras versões (${count}): ${kinds}`,
   expandBeyondTop100: (extraCount) => `Expandir além do Top 100 (ver mais ${extraCount} jogos elegíveis)`,
   loadingMore: 'Carregando mais jogos...',
@@ -124,35 +127,55 @@ const PT_BR: Translations = {
   scoreCritics: 'Críticos',
   scoreUsers: 'Usuários',
   markedVia: (src) => `Marcado via ${src}`,
-  noData: 'sem dado',
+  syncShort: 'Sincronizar',
+  navLabel: 'Seções principais',
+  navRanking: 'Ranking',
+  navReleases: 'Lançamentos',
+  navTimelines: 'Cronologia',
+  menuMore: 'Mais',
+  menuStats: 'Estatísticas',
+  menuShareCard: 'Cartão para compartilhar',
+  menuMarkdown: 'Copiar lista para o Discord',
+  menuLanguage: 'Switch to English',
+  menuLight: 'Tema claro',
+  menuDark: 'Tema escuro',
+  spotLabel: 'O que jogar agora',
+  spotQuestion: 'Quanto tempo você tem?',
+  spotContinue: 'Continuar jogando',
+  spotStart: 'Comece por aqui',
+  spotWeekend: 'Um fim de semana',
+  spotTwoWeeks: 'Duas semanas',
+  spotHolidays: 'As férias inteiras',
+  spotWhere: 'Ver onde jogar',
+  spotAnother: 'Sortear outro',
+  spotNote: (rank, year) => `${rank}º do ranking${year ? `, lançado em ${year}` : ''}.`,
+  spotNotePlaying: (rank) => `Você já começou este. É o ${rank}º do ranking.`,
+  progressBeaten: (count) => (count === 1 ? 'zerado' : 'zerados'),
+  progressHours: 'de história',
+  filtersLabel: 'Filtros',
+  filters: 'Filtros',
+  viewModeLabel: 'Modo de visualização',
+  viewList: 'Lista',
+  viewCovers: 'Capas',
+  upToHours: (hours) => `Até ${hours} horas`,
+  timeRangeLabel: 'Tempo máximo para zerar',
+  onlyPtBr: 'Só com PT-BR oficial',
+  timeLineHint: 'A barra embaixo de cada jogo é o tempo para zerar.',
 };
 
 const EN: Translations = {
-  betaPill: 'Public Beta',
   heroSub: (date) =>
     `Metacritic catalog (Critics, Users & Average) with HowLongToBeat, PC Recomps/Decomps, and backlog sync. Updated on ${date}.`,
   syncBacklog: 'Sync Backlog',
   randomPick: 'Random Pick',
-  markdown: 'Markdown',
   feedback: 'Feedback',
-  showingNow: 'Showing now',
-  completedGames: 'Completed games',
-  playingNow: 'Playing now',
-  remainingHours: 'Remaining hours (HLTB Main)',
-  rankCombined: 'Combined (Average)',
   rankCombinedDesc: 'Critics + Users (equal weight)',
-  rankCritics: 'Critics Only (Metascore)',
   rankCriticsDesc: 'Sorted by press reviews',
-  rankUsers: 'Users Only (User Score)',
   rankUsersDesc: 'Sorted by player reviews',
   searchPlaceholder: 'Search game, genre, platform, emulator (e.g. PCSX2, Dolphin) or recomp...',
   allGenres: 'All genres',
   allPlatforms: 'All platforms',
   anyDuration: 'Any length',
-  upTo10h: 'Very short (up to 10 h)',
-  upTo20h: 'Short (up to 20 h)',
-  upTo40h: 'Medium (up to 40 h)',
-  upTo70h: 'Long (up to 70 h)',
   anyStatus: 'Any status',
   unplayed: 'Unplayed',
   playing: 'Playing now',
@@ -161,7 +184,6 @@ const EN: Translations = {
   hideCompleted: 'Hide completed',
   hideHidden: 'Hide ignored',
   onlyRecomp: 'PC Recomp/Decomp only',
-  mergeVersions: 'Merge platforms, remakes & remasters',
   showBeyondTop100: 'Show beyond Top 100 (all 75+ green)',
   officialMustPlay: 'Official Must-Play seal (90+ & 15+ reviews)',
   clearFilters: 'Clear filters',
@@ -179,7 +201,6 @@ const EN: Translations = {
   recompLabel: 'PC Recomp / Decomp:',
   emulatorLabel: 'Emulator for this edition:',
   whereToBuy: 'Where to buy:',
-  openHltb: 'Open on HowLongToBeat',
   otherVersions: (count, kinds) => `Other versions (${count}): ${kinds}`,
   expandBeyondTop100: (extraCount) => `Expand beyond Top 100 (see ${extraCount} more eligible games)`,
   loadingMore: 'Loading more games...',
@@ -188,7 +209,40 @@ const EN: Translations = {
   scoreCritics: 'Critics',
   scoreUsers: 'Users',
   markedVia: (src) => `Synced via ${src}`,
-  noData: 'no data',
+  syncShort: 'Sync',
+  navLabel: 'Main sections',
+  navRanking: 'Ranking',
+  navReleases: 'Releases',
+  navTimelines: 'Timelines',
+  menuMore: 'More',
+  menuStats: 'Stats',
+  menuShareCard: 'Share card',
+  menuMarkdown: 'Copy list for Discord',
+  menuLanguage: 'Mudar para português',
+  menuLight: 'Light theme',
+  menuDark: 'Dark theme',
+  spotLabel: 'What to play now',
+  spotQuestion: 'How much time do you have?',
+  spotContinue: 'Keep playing',
+  spotStart: 'Start here',
+  spotWeekend: 'One weekend',
+  spotTwoWeeks: 'Two weeks',
+  spotHolidays: 'The whole holidays',
+  spotWhere: 'See where to play',
+  spotAnother: 'Pick another',
+  spotNote: (rank, year) => `#${rank} in the ranking${year ? `, released in ${year}` : ''}.`,
+  spotNotePlaying: (rank) => `You already started this one. It is #${rank} in the ranking.`,
+  progressBeaten: () => 'beaten',
+  progressHours: 'of story',
+  filtersLabel: 'Filters',
+  filters: 'Filters',
+  viewModeLabel: 'View mode',
+  viewList: 'List',
+  viewCovers: 'Covers',
+  upToHours: (hours) => `Up to ${hours} hours`,
+  timeRangeLabel: 'Maximum time to beat',
+  onlyPtBr: 'PT-BR official only',
+  timeLineHint: 'The bar under each game is its time to beat.',
 };
 
 export function getTranslations(lang: Language): Translations {

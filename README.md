@@ -8,6 +8,7 @@ Ranking público e interativo de jogos Must-Play do Metacritic (Críticos, Usuá
 - **Sincronização de backlog:** Your Gamer Profile (via extensão MV3 em `extension/`), Steam, RetroAchievements, Xbox (OpenXBL), RecompLauncher / RecompAchievements e backup JSON local.
 - **Onde jogar por edição:** Steam, GOG, IsThereAnyDeal, GG.deals, PCGamingWiki, PS Store, Xbox Store, Nintendo Switch Online, emuladores por plataforma e projetos de Recomp/Decomp para PC.
 - **Roleta Must-Play:** sorteio animado filtrado por ranking e faixa, com marcação direta de status.
+- **Visual que vem dos jogos:** as cores do site saem da arte do jogo em destaque. Depois de adicionar jogos ao catálogo, rode `npm run catalog:art` para gerar as cores deles.
 - **Bilíngue:** Português (PT-BR) e Inglês (EN).
 
 ## Desenvolvimento local

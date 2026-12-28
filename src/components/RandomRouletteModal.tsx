@@ -156,7 +156,7 @@ export function RandomRouletteModal({
           </div>
         ) : (
           <>
-            <p style={{ margin: '0 0 10px', color: 'var(--muted)', fontSize: '0.85rem' }}>
+            <p style={{ margin: '0 0 10px', color: 'var(--muted)' }}>
               Sorteando entre <strong>{rankedPool.length}</strong> jogos não zerados ({MODE_LABELS.find((m) => m.mode === mode)?.label}).
             </p>
 
@@ -184,7 +184,7 @@ export function RandomRouletteModal({
                     <h2 className="roulette-game-title">
                       {activeItem.game.title} {activeItem.game.year ? `(${activeItem.game.year})` : ''}
                     </h2>
-                    <p style={{ margin: '4px 0 10px', color: 'var(--muted)', fontSize: '0.88rem' }}>
+                    <p style={{ margin: '4px 0 10px', color: 'var(--muted)' }}>
                       {activeItem.game.genre}
                       {activeItem.game.scores.criticPlatform ? ` · ${activeItem.game.scores.criticPlatform}` : ''}
                     </p>

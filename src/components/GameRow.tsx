@@ -1,0 +1,130 @@
+import { useState, type CSSProperties } from 'react';
+import { ChevronDown, EyeOff, Gamepad2 } from 'lucide-react';
+import type { GameArt } from '../lib/gameArt';
+import { getTranslations, type Language } from '../lib/i18n';
+import type { CatalogGame, GameStatus, UserGameEntry } from '../types/catalog';
+import { GameDetails, GameFacts, StatusActions } from './GameCard';
+
+interface GameRowProps {
+  game: CatalogGame;
+  rank: number;
+  lang: Language;
+  entry?: UserGameEntry;
+  art?: GameArt;
+  /** Cor própria do jogo; sem ela, vale o destaque do site. */
+  tone?: string;
+  onSetStatus: (gameId: string, status: GameStatus) => void;
+  onSetReview: (gameId: string, rating: number | null, note: string) => void;
+}
+
+/**
+ * Linha do ranking. A barra embaixo é o tempo para zerar: a largura toda vale 100 horas,
+ * a mesma escala do controle de tempo dos filtros.
+ */
+export function GameRow({ game, rank, lang, entry, art, tone, onSetStatus, onSetReview }: GameRowProps) {
+  const t = getTranslations(lang);
+  const [open, setOpen] = useState(false);
+  const [coverFailed, setCoverFailed] = useState(false);
+  const status: GameStatus = entry?.status ?? 'unplayed';
+  const platform = game.scores.criticPlatform ?? game.scores.userPlatform;
+  const detailsId = `details-${game.id}`;
+
+  const toggle = (target: GameStatus) => onSetStatus(game.id, status === target ? 'unplayed' : target);
+
+  return (
+    <li
+      id={`game-${game.id}`}
+      className={`game-row is-${status} ${open ? 'is-open' : ''}`}
+      style={tone ? ({ '--tone': tone } as CSSProperties) : undefined}
+    >
+      <div className="game-row-main">
+        {game.coverUrl && !coverFailed ? (
+          <img
+            className="game-row-cover"
+            src={game.coverUrl}
+            alt=""
+            loading="lazy"
+            referrerPolicy="no-referrer"
+            onError={() => setCoverFailed(true)}
+          />
+        ) : (
+          <span className="game-row-cover" aria-hidden="true" />
+        )}
+        <span className="game-row-rank display">{rank}</span>
+        <div className="game-row-title">
+          <h3>
+            <button type="button" aria-expanded={open} aria-controls={detailsId} onClick={() => setOpen((v) => !v)}>
+              {game.title}
+              <ChevronDown className="game-row-chevron" size={18} aria-hidden="true" />
+            </button>
+          </h3>
+          <p>
+            {[platform, game.year].filter(Boolean).join(', ')}
+            {status === 'playing' && <strong className="game-row-playing"> {t.btnPlaying}</strong>}
+          </p>
+        </div>
+        <p className="game-row-score">
+          <strong>{game.scores.metascore ?? '–'}</strong>
+          <span>{t.scoreCritics}</span>
+        </p>
+        <p className="game-row-score">
+          <strong>{game.scores.userScore?.toLocaleString(lang, { minimumFractionDigits: 1 }) ?? '–'}</strong>
+          <span>{t.scoreUsers}</span>
+        </p>
+        <p className="game-row-hours display">{game.mainHours !== null ? `${Math.max(1, Math.round(game.mainHours))}h` : '–'}</p>
+        <div className="game-row-actions">
+          <button
+            type="button"
+            className="icon-btn"
+            aria-pressed={status === 'playing'}
+            aria-label={`${t.btnPlaying}: ${game.title}`}
+            title={t.btnPlaying}
+            onClick={() => toggle('playing')}
+          >
+            <Gamepad2 size={18} />
+          </button>
+          <button
+            type="button"
+            className="icon-btn"
+            aria-pressed={status === 'hidden'}
+            aria-label={`${status === 'hidden' ? t.btnHidden : t.btnHide}: ${game.title}`}
+            title={status === 'hidden' ? t.btnHidden : t.btnHide}
+            onClick={() => toggle('hidden')}
+          >
+            <EyeOff size={18} />
+          </button>
+          <button
+            type="button"
+            className="beat-btn"
+            aria-pressed={status === 'completed'}
+            onClick={() => toggle('completed')}
+          >
+            {status === 'completed' ? t.btnCompleted : t.btnMarkCompleted}
+          </button>
+        </div>
+      </div>
+      <span
+        className="time-line"
+        style={{ '--hours': Math.min(100, game.mainHours ?? 0) } as CSSProperties}
+        aria-hidden="true"
+      />
+      {open && (
+        <div id={detailsId} className="game-row-details">
+          {art?.wide && (
+            <div
+              className="game-row-band"
+              style={{ backgroundImage: `url(${art.wide})`, backgroundPositionX: `${(art.focus ?? 0.5) * 100}%` }}
+              aria-hidden="true"
+            />
+          )}
+          {/* Em telas estreitas a linha só tem "Zerei"; aqui ficam os outros status */}
+          <div className="game-row-status">
+            <StatusActions game={game} lang={lang} entry={entry} onSetStatus={onSetStatus} />
+          </div>
+          <GameFacts game={game} lang={lang} entry={entry} />
+          <GameDetails game={game} lang={lang} entry={entry} onSetReview={onSetReview} />
+        </div>
+      )}
+    </li>
+  );
+}

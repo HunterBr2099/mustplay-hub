@@ -83,12 +83,12 @@ export function FeedbackModal({ open, onClose }: FeedbackModalProps) {
           </button>
         </div>
 
-        <p style={{ margin: '0 0 14px', color: 'var(--muted)', fontSize: '0.88rem' }}>
+        <p style={{ margin: '0 0 14px', color: 'var(--muted)' }}>
           Achou algum bug, trailer fora do ar, jogo faltando ou tem uma ideia para melhorar o site? Manda aqui:
         </p>
 
         <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-          <label style={{ fontSize: '0.84rem', fontWeight: 600 }}>
+          <label style={{ fontWeight: 600 }}>
             Assunto
             <select
               className="select"
@@ -104,7 +104,7 @@ export function FeedbackModal({ open, onClose }: FeedbackModalProps) {
             </select>
           </label>
 
-          <label style={{ fontSize: '0.84rem', fontWeight: 600 }}>
+          <label style={{ fontWeight: 600 }}>
             Mensagem
             <textarea
               className="textarea"
@@ -117,7 +117,7 @@ export function FeedbackModal({ open, onClose }: FeedbackModalProps) {
             />
           </label>
 
-          <label style={{ fontSize: '0.84rem', fontWeight: 600 }}>
+          <label style={{ fontWeight: 600 }}>
             Seu Discord ou e-mail (opcional)
             <input
               type="text"

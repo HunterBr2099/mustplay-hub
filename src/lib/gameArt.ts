@@ -1,0 +1,150 @@
+/**
+ * Cores do site a partir da arte dos jogos.
+ *
+ * public/data/game-art.json (gerado por scripts/build_game_art.mjs) guarda duas cores por jogo.
+ * Aqui elas viram um tema completo, com a luminosidade corrigida até o texto ficar legível.
+ */
+
+export interface GameArt {
+  /** Cor dominante da arte: define o clima do fundo. */
+  base?: string;
+  /** Cor mais viva da arte: define os destaques. */
+  accent?: string;
+  /** Arte horizontal (1920x620) da Steam, quando existe. */
+  wide?: string;
+  /** Posição horizontal do personagem na arte larga, de 0 a 1. */
+  focus?: number;
+}
+
+export type GameArtMap = Record<string, GameArt>;
+export type ColorScheme = 'dark' | 'light';
+
+export const FALLBACK_ART = { base: '#3d4a5c', accent: '#ffb52e' } as const;
+
+const MIN_CONTRAST = 4.5;
+
+interface Hsl {
+  h: number;
+  s: number;
+  l: number;
+}
+
+function hexToRgb(hex: string): [number, number, number] {
+  return [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255) as [number, number, number];
+}
+
+function hexToHsl(hex: string): Hsl {
+  const [r, g, b] = hexToRgb(hex);
+  const max = Math.max(r, g, b);
+  const min = Math.min(r, g, b);
+  const l = (max + min) / 2;
+  const d = max - min;
+  if (d === 0) return { h: 0, s: 0, l: l * 100 };
+  const s = d / (1 - Math.abs(2 * l - 1));
+  const h = max === r ? ((g - b) / d + 6) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  return { h: h * 60, s: s * 100, l: l * 100 };
+}
+
+function hslToHex({ h, s, l }: Hsl): string {
+  const sat = s / 100;
+  const light = l / 100;
+  const a = sat * Math.min(light, 1 - light);
+  const channel = (n: number) => {
+    const k = (n + h / 30) % 12;
+    const value = light - a * Math.max(-1, Math.min(k - 3, 9 - k, 1));
+    return Math.round(value * 255)
+      .toString(16)
+      .padStart(2, '0');
+  };
+  return `#${channel(0)}${channel(8)}${channel(4)}`;
+}
+
+function luminance(hex: string): number {
+  const [r, g, b] = hexToRgb(hex).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+/** Contraste WCAG entre duas cores (1 a 21). */
+export function contrastRatio(a: string, b: string): number {
+  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+}
+
+/** Clareia (no escuro) ou escurece (no claro) a cor até ela ser legível sobre o fundo. */
+function makeReadable(color: string, background: string, scheme: ColorScheme): string {
+  const hsl = hexToHsl(color);
+  // Cores quase cinzas continuam discretas; as demais não podem ficar lavadas
+  if (hsl.s > 12) hsl.s = Math.max(hsl.s, 45);
+  if (scheme === 'dark') hsl.l = Math.max(hsl.l, 58);
+  else hsl.l = Math.min(hsl.l, 42);
+
+  let result = hslToHex(hsl);
+  while (contrastRatio(result, background) < MIN_CONTRAST && hsl.l > 0 && hsl.l < 100) {
+    hsl.l += scheme === 'dark' ? 2 : -2;
+    result = hslToHex(hsl);
+  }
+  return result;
+}
+
+export interface SiteTheme {
+  bg: string;
+  surface: string;
+  surface2: string;
+  surface3: string;
+  border: string;
+  text: string;
+  muted: string;
+  accent: string;
+  onAccent: string;
+}
+
+export function buildSiteTheme(art: GameArt | undefined, scheme: ColorScheme): SiteTheme {
+  const { h, s } = hexToHsl(art?.base ?? FALLBACK_ART.base);
+  const shade = (sat: number, l: number) => hslToHex({ h, s: Math.min(s, sat), l });
+  const accentSource = art?.accent ?? FALLBACK_ART.accent;
+
+  if (scheme === 'light') {
+    const surface3 = shade(34, 87);
+    return {
+      bg: shade(34, 94),
+      surface: shade(34, 98),
+      surface2: shade(34, 96),
+      surface3,
+      border: shade(26, 78),
+      text: shade(30, 11),
+      muted: shade(16, 33),
+      accent: makeReadable(accentSource, surface3, 'light'),
+      onAccent: '#ffffff',
+    };
+  }
+
+  const bg = shade(48, 7.5);
+  const surface3 = shade(46, 20);
+  return {
+    bg,
+    surface: shade(48, 12.5),
+    surface2: shade(48, 15.5),
+    surface3,
+    border: shade(38, 27),
+    text: '#f6f3ef',
+    muted: shade(14, 77),
+    accent: makeReadable(accentSource, surface3, 'dark'),
+    onAccent: bg,
+  };
+}
+
+/** Cor própria de um jogo dentro de uma lista (número, linha de tempo e botão). */
+export function gameTone(art: GameArt | undefined, scheme: ColorScheme): string | undefined {
+  if (!art?.accent) return undefined; // sem cor própria: o CSS usa o destaque do site
+  return makeReadable(art.accent, scheme === 'dark' ? '#3a382a' : '#dedfe2', scheme);
+}
+
+/** Texto sobre um botão pintado com gameTone(). */
+export function onTone(scheme: ColorScheme): string {
+  return scheme === 'dark' ? '#120d0b' : '#ffffff';
+}
+
+/** A capa do catálogo tem 528px; o pódio e o destaque precisam da versão maior do IGDB. */
+export function largeCover(url: string | null): string | null {
+  return url ? url.replace(/(images\.igdb\.com\/.*\/)t_[a-z0-9_]+\//, '$1t_1080p/') : null;
+}

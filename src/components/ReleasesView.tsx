@@ -5,7 +5,6 @@ import {
   Calendar,
   Check,
   ExternalLink,
-  Flame,
   Info,
   LayoutGrid,
   LayoutList,
@@ -196,7 +195,7 @@ export function ReleasesView({
 
   if (!data) {
     return (
-      <div className="filter-panel" style={{ textAlign: 'center', padding: '32px', color: 'var(--muted)' }}>
+      <div className="empty-note">
         {isEn ? 'Loading big releases radar...' : 'Carregando radar de grandes lançamentos...'}
       </div>
     );
@@ -207,11 +206,10 @@ export function ReleasesView({
       <div className="filter-panel">
         <div className="releases-header-row">
           <div>
-            <h2 style={{ margin: 0, fontSize: '1.25rem', display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <Flame size={20} style={{ color: 'var(--gold)' }} />
+            <h2 className="section-title display">
               {isEn ? 'Big Releases Radar' : 'Radar de Grandes Lançamentos'}
             </h2>
-            <p style={{ margin: '4px 0 0', fontSize: '0.86rem', color: 'var(--muted)' }}>
+            <p className="section-intro">
               {isEn
                 ? 'Top wishlisted PC games (Steam), major console exclusives (PS5, Switch 2, Xbox) & critically acclaimed recent hits (Metacritic 82+).'
                 : 'Jogos mais aguardados (Steam Wishlist), grandes exclusivos de consoles (PS5, Switch 2, Xbox) e destaques recém-lançados (Metacritic 82+).'}
@@ -289,7 +287,7 @@ export function ReleasesView({
       </div>
 
       {filtered.length === 0 ? (
-        <div className="filter-panel" style={{ textAlign: 'center', padding: '32px', color: 'var(--muted)' }}>
+        <div className="empty-note">
           {tab === 'watchlist'
             ? isEn
               ? 'Your watchlist is empty. Click "Watch" on any release below to track it here.'
@@ -335,7 +333,7 @@ export function ReleasesView({
 
                   <div className="grid-scores">
                     {item.metascore !== null && <span className="badge badge-meta">{item.metascore}</span>}
-                    {item.userScore !== null && <span className="badge badge-user">{item.userScore.toFixed(1)}</span>}
+                    {Boolean(item.userScore) && <span className="badge badge-user">{item.userScore?.toFixed(1)}</span>}
                     {item.ptBr && <span className="badge badge-ptbr">PT-BR</span>}
                     <span className="badge badge-source">{item.platforms[0]}</span>
                   </div>
@@ -444,9 +442,9 @@ export function ReleasesView({
                         {isEn ? 'Critics' : 'Críticos'} {item.metascore}
                       </span>
                     )}
-                    {item.userScore !== null && (
+                    {Boolean(item.userScore) && (
                       <span className="badge badge-user">
-                        {isEn ? 'Users' : 'Usuários'} {item.userScore.toFixed(1)}
+                        {isEn ? 'Users' : 'Usuários'} {item.userScore?.toFixed(1)}
                       </span>
                     )}
                     {item.ptBr && (
@@ -537,9 +535,9 @@ export function ReleasesView({
                       {isEn ? 'Critics' : 'Críticos'} {selectedItem.metascore}
                     </span>
                   )}
-                  {selectedItem.userScore !== null && (
+                  {Boolean(selectedItem.userScore) && (
                     <span className="badge badge-user">
-                      {isEn ? 'Users' : 'Usuários'} {selectedItem.userScore.toFixed(1)}
+                      {isEn ? 'Users' : 'Usuários'} {selectedItem.userScore?.toFixed(1)}
                     </span>
                   )}
                   {selectedItem.ptBr && (
