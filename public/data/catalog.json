@@ -38043,7 +38043,7 @@
           "url": "https://www.metacritic.com/game/god-of-war-2005/"
         }
       ],
-      "coverUrl": null,
+      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co3dik.jpg",
       "scores": {
         "metascore": 94,
         "criticPlatform": "PlayStation 2",
@@ -38066,7 +38066,7 @@
           "type": "Original",
           "title": "God of War (PlayStation 2)",
           "year": 2005,
-          "coverUrl": null,
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co3dik.jpg",
           "coverAlt": "Capa de God of War (2005)",
           "synopsis": "Em busca de redenção e vingança contra Ares, o deus da guerra, o guerreiro espartano Kratos embarca em uma jornada épica pela Grécia Antiga para encontrar a Caixa de Pandora. Marco da ação hack-and-slash no PlayStation 2.",
           "synopsisEn": "Seeking redemption and vengeance against Ares, the God of War, Spartan warrior Kratos embarks on a brutal quest across Ancient Greece to find Pandora's Box. A landmark PlayStation 2 action-adventure.",
@@ -38086,18 +38086,18 @@
             "note": null
           },
           "trailer": {
-            "mode": "link",
-            "src": "https://www.youtube.com/results?search_query=God+of+War+2005+PS2+official+trailer",
+            "mode": "iframe",
+            "src": "https://www.youtube-nocookie.com/embed/Q8-Si4M1b2U",
             "title": "God of War (2005) - Trailer Oficial",
-            "summary": "Buscar trailer oficial no YouTube",
-            "sourceUrl": "https://www.youtube.com/results?search_query=God+of+War+2005+PS2+official+trailer"
+            "summary": "Assistir ao trailer oficial",
+            "sourceUrl": "https://www.youtube.com/watch?v=Q8-Si4M1b2U"
           }
         },
         {
           "type": "Remaster",
           "title": "God of War Collection (PS3 / PS Vita)",
           "year": 2009,
-          "coverUrl": null,
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co3dik.jpg",
           "coverAlt": "Capa de God of War Collection",
           "synopsis": "Remasterização em HD (720p / 60 fps) com suporte a troféus para PlayStation 3 e PlayStation Vita.",
           "synopsisEn": "HD remaster (720p / 60 fps) with trophy support for PlayStation 3 and PlayStation Vita.",
