@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Check, ExternalLink, EyeOff, Gamepad2, Play, ShoppingCart, Sparkles } from 'lucide-react';
+import { Check, ExternalLink, EyeOff, Gamepad2, Play, ShoppingCart, Sparkles, Star } from 'lucide-react';
 import { getTranslations, type Language } from '../lib/i18n';
 import { buildEditionLinks } from '../lib/whereToPlay';
 import type { CatalogGame, GameEdition, GameStatus, RankingMode, UserGameEntry } from '../types/catalog';
@@ -11,6 +11,7 @@ interface GameCardProps {
   lang: Language;
   entry?: UserGameEntry;
   onSetStatus: (gameId: string, status: GameStatus) => void;
+  onSetReview?: (gameId: string, rating: number | null, note: string) => void;
 }
 
 const SOURCE_LABELS: Record<string, string> = {
@@ -312,7 +313,7 @@ function CompactPortsBox({ game, ports, lang }: { game: CatalogGame; ports: Game
   );
 }
 
-export function GameCard({ game, rank, rankingMode, lang, entry, onSetStatus }: GameCardProps) {
+export function GameCard({ game, rank, rankingMode, lang, entry, onSetStatus, onSetReview }: GameCardProps) {
   const t = getTranslations(lang);
   const status: GameStatus = entry?.status ?? 'unplayed';
   const primaryEdition = game.editions[0];
@@ -476,6 +477,44 @@ export function GameCard({ game, rank, rankingMode, lang, entry, onSetStatus }: 
             <CompactPortsBox game={game} ports={simplePorts} lang={lang} />
           )}
         </details>
+      )}
+
+      {onSetReview && (
+        <div className="personal-review-box">
+          <div className="personal-review-rating">
+            <span className="personal-review-label">
+              <Star size={13} /> {lang === 'en' ? 'My rating:' : 'Minha nota:'}
+            </span>
+            <div className="rating-pills" role="group" aria-label={lang === 'en' ? 'Personal rating 1 to 10' : 'Nota pessoal de 1 a 10'}>
+              {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((val) => {
+                const active = entry?.personalRating === val;
+                return (
+                  <button
+                    key={val}
+                    type="button"
+                    className={`rating-pill ${active ? 'active' : ''}`}
+                    onClick={() => onSetReview(game.id, active ? null : val, entry?.personalNote ?? '')}
+                    aria-pressed={active}
+                  >
+                    {val}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+          <input
+            type="text"
+            className="input personal-note-input"
+            maxLength={180}
+            placeholder={
+              lang === 'en'
+                ? 'Quick personal note (saved locally)...'
+                : 'Comentário rápido pessoal (salvo neste navegador)...'
+            }
+            value={entry?.personalNote ?? ''}
+            onChange={(e) => onSetReview(game.id, entry?.personalRating ?? null, e.target.value)}
+          />
+        </div>
       )}
     </article>
   );

@@ -134,6 +134,11 @@ export function GameGridCard({
           {game.ptBr && (
             <span className="badge badge-ptbr">PT-BR</span>
           )}
+          {entry?.personalRating ? (
+            <span className="badge badge-combined" title={entry.personalNote || (lang === 'en' ? 'My rating' : 'Minha nota')}>
+              ★ {entry.personalRating}/10
+            </span>
+          ) : null}
         </div>
 
         <div className="grid-actions">

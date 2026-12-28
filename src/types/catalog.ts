@@ -116,6 +116,8 @@ export interface UserGameEntry {
   source: SyncSource;
   updatedAt: string;
   matchedTitle?: string;
+  personalRating?: number | null;
+  personalNote?: string;
 }
 
 export interface UserState {

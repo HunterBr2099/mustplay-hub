@@ -1,4 +1,5 @@
-import { LayoutGrid, LayoutList, RotateCcw } from 'lucide-react';
+import { useState } from 'react';
+import { ChevronDown, ChevronUp, LayoutGrid, LayoutList, RotateCcw, SlidersHorizontal } from 'lucide-react';
 import { getTranslations, type Language } from '../lib/i18n';
 import type { DecadeOption, FilterState, RankingMode, SortByOption } from '../types/catalog';
 
@@ -33,9 +34,23 @@ const PLATFORM_OPTIONS = [
 
 export function FilterBar({ filters, genres, lang, viewMode, onChangeViewMode, onChange, onReset }: FilterBarProps) {
   const t = getTranslations(lang);
+  const [mobileOpen, setMobileOpen] = useState(false);
   const update = <K extends keyof FilterState>(key: K, value: FilterState[K]) => {
     onChange({ ...filters, [key]: value });
   };
+
+  const activeFilterCount = [
+    filters.genre !== 'all',
+    filters.platform !== 'all',
+    filters.maxHours !== null,
+    Boolean(filters.decade && filters.decade !== 'all'),
+    Boolean(filters.sortBy && filters.sortBy !== 'score'),
+    filters.statusFilter !== 'all',
+    filters.onlyRecomp,
+    Boolean(filters.onlyPtBr),
+    filters.onlyOfficialMustPlay,
+    filters.topLimit === 'all',
+  ].filter(Boolean).length;
 
   const rankingOptions: Array<{ mode: RankingMode; label: string; desc: string }> = [
     { mode: 'combined', label: t.rankCombined, desc: t.rankCombinedDesc },
@@ -61,7 +76,7 @@ export function FilterBar({ filters, genres, lang, viewMode, onChangeViewMode, o
         ))}
       </div>
 
-      <div className="filter-row">
+      <div className="mobile-filter-bar">
         <input
           type="search"
           className="input"
@@ -69,6 +84,28 @@ export function FilterBar({ filters, genres, lang, viewMode, onChangeViewMode, o
           value={filters.search}
           onChange={(e) => update('search', e.target.value)}
         />
+        <button
+          type="button"
+          className={`btn btn-sm mobile-filter-toggle ${mobileOpen ? 'btn-primary' : ''}`}
+          onClick={() => setMobileOpen((v) => !v)}
+          aria-expanded={mobileOpen}
+        >
+          <SlidersHorizontal size={14} />
+          {lang === 'en' ? 'Filters' : 'Filtros'}
+          {activeFilterCount > 0 ? ` (${activeFilterCount})` : ''}
+          {mobileOpen ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+        </button>
+      </div>
+
+      <div className={`filter-collapsible ${mobileOpen ? 'is-open' : ''}`}>
+        <div className="filter-row">
+          <input
+            type="search"
+            className="input desktop-search-input"
+            placeholder={t.searchPlaceholder}
+            value={filters.search}
+            onChange={(e) => update('search', e.target.value)}
+          />
 
         <select
           className="select"
@@ -238,6 +275,7 @@ export function FilterBar({ filters, genres, lang, viewMode, onChangeViewMode, o
             {t.clearFilters}
           </button>
         </div>
+      </div>
       </div>
     </section>
   );

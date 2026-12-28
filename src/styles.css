@@ -2188,3 +2188,237 @@ body {
 .release-card:hover {
   border-color: rgba(124, 179, 255, 0.55);
 }
+
+/* Filtros colapsáveis no mobile */
+.mobile-filter-bar {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  .mobile-filter-bar {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .mobile-filter-bar .input {
+    flex: 1;
+    min-width: 0;
+  }
+  .mobile-filter-toggle {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .desktop-search-input {
+    display: none;
+  }
+  .filter-collapsible {
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .filter-collapsible.is-open {
+    display: flex;
+  }
+}
+
+/* Nota pessoal (1-10) e comentário no card */
+.personal-review-box {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.personal-review-rating {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.personal-review-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.rating-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.rating-pill {
+  width: 28px;
+  height: 26px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.rating-pill:hover {
+  border-color: var(--gold);
+  color: var(--text);
+}
+
+.rating-pill.active {
+  background: var(--gold-bg);
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.personal-note-input {
+  font-size: 0.84rem;
+  padding: 7px 10px;
+}
+
+/* Painel de Estatísticas Pessoais */
+.stats-modal-card {
+  width: min(760px, 100%);
+}
+
+.personal-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.personal-kpi {
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.personal-kpi-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.78rem;
+  color: var(--muted);
+  font-weight: 650;
+}
+
+.personal-kpi strong {
+  font-size: 1.35rem;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+.personal-kpi small {
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+.personal-charts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 12px;
+}
+
+.personal-chart-box {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+
+.personal-chart-box h4 {
+  margin: 0 0 10px;
+  font-size: 0.9rem;
+}
+
+.bar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.bar-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.bar-row-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.bar-row-head strong {
+  color: var(--text);
+}
+
+.bar-track {
+  width: 100%;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 999px;
+}
+
+.bar-fill.tone-blue {
+  background: linear-gradient(90deg, #3b82f6, #38bdf8);
+}
+
+.bar-fill.tone-green {
+  background: linear-gradient(90deg, #16a34a, #4ade80);
+}
+
+.personal-empty {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.personal-source-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.personal-rated-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 0.84rem;
+}
+
+.personal-rated-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.personal-rated-note {
+  color: var(--muted);
+  font-style: italic;
+}

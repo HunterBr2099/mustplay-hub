@@ -1,4 +1,4 @@
-import { Copy, Dices, Globe, ImageDown, MessageSquarePlus, Moon, RefreshCw, Sun, Trophy } from 'lucide-react';
+import { BarChart3, Copy, Dices, Globe, ImageDown, MessageSquarePlus, Moon, RefreshCw, Sun, Trophy } from 'lucide-react';
 import { getTranslations, type Language } from '../lib/i18n';
 
 interface HeaderStatsProps {
@@ -14,6 +14,7 @@ interface HeaderStatsProps {
   onToggleTheme: () => void;
   onToggleLang: () => void;
   onOpenSync: () => void;
+  onOpenStats: () => void;
   onOpenFeedback: () => void;
   onPickRandom: () => void;
   onCopyMarkdown: () => void;
@@ -33,6 +34,7 @@ export function HeaderStats({
   onToggleTheme,
   onToggleLang,
   onOpenSync,
+  onOpenStats,
   onOpenFeedback,
   onPickRandom,
   onCopyMarkdown,
@@ -63,6 +65,10 @@ export function HeaderStats({
           <button type="button" className="btn" onClick={onPickRandom}>
             <Dices size={16} />
             {t.randomPick}
+          </button>
+          <button type="button" className="btn" onClick={onOpenStats}>
+            <BarChart3 size={16} />
+            {lang === 'en' ? 'Stats' : 'Estatísticas'}
           </button>
           <button type="button" className="btn" onClick={onDownloadShareCard} title={lang === 'en' ? 'Download shareable PNG progress card' : 'Baixar cartão PNG do seu progresso para compartilhar'}>
             <ImageDown size={16} />

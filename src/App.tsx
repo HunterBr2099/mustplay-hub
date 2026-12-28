@@ -6,6 +6,7 @@ import { GameCard } from './components/GameCard';
 import { GameGridCard } from './components/GameGridCard';
 import { HeaderStats } from './components/HeaderStats';
 import { MatchReviewDrawer } from './components/MatchReviewDrawer';
+import { PersonalStatsModal } from './components/PersonalStatsModal';
 import { RandomRouletteModal } from './components/RandomRouletteModal';
 import { ReleasesView, type ReleasesData } from './components/ReleasesView';
 import { ShareCardModal } from './components/ShareCardModal';
@@ -21,7 +22,7 @@ import {
   normalizeTitle,
 } from './lib/matching';
 import { extractTopGenres, filterRankedGames, mergeGameVersions, sortGamesByMode } from './lib/ranking';
-import { loadUserState, saveUserState, setGameStatusInState } from './lib/storage';
+import { loadUserState, saveUserState, setGameReviewInState, setGameStatusInState } from './lib/storage';
 import type {
   CatalogData,
   CatalogGame,
@@ -72,6 +73,7 @@ export function App() {
   const [visibleLimit, setVisibleLimit] = useState(PAGE_SIZE);
   const loadMoreRef = useRef<HTMLDivElement | null>(null);
   const [syncOpen, setSyncOpen] = useState(false);
+  const [statsOpen, setStatsOpen] = useState(false);
   const [rouletteOpen, setRouletteOpen] = useState(false);
   const [feedbackOpen, setFeedbackOpen] = useState(false);
   const [shareCardOpen, setShareCardOpen] = useState(false);
@@ -396,6 +398,10 @@ export function App() {
     setUserState((prev) => setGameStatusInState(prev, gameId, status, 'manual'));
   }
 
+  function handleSetReview(gameId: string, rating: number | null, note: string) {
+    setUserState((prev) => setGameReviewInState(prev, gameId, rating, note));
+  }
+
   function handleApproveReview(cand: SyncMatchCandidate) {
     if (!syncReport) return;
     setUserState((prev) => setGameStatusInState(prev, cand.gameId, 'completed', syncReport.source, cand.externalTitle));
@@ -520,6 +526,7 @@ export function App() {
         onToggleTheme={() => setTheme((cur) => (cur === 'dark' ? 'light' : 'dark'))}
         onToggleLang={() => setLang((cur) => (cur === 'pt-BR' ? 'en' : 'pt-BR'))}
         onOpenSync={() => setSyncOpen(true)}
+        onOpenStats={() => setStatsOpen(true)}
         onOpenFeedback={() => setFeedbackOpen(true)}
         onPickRandom={handlePickRandom}
         onCopyMarkdown={handleCopyMarkdown}
@@ -631,6 +638,7 @@ export function App() {
                   lang={lang}
                   entry={userState.entries[game.id]}
                   onSetStatus={handleSetStatus}
+                  onSetReview={handleSetReview}
                 />
               ))}
             </section>
@@ -691,6 +699,15 @@ export function App() {
 
       <FeedbackModal open={feedbackOpen} onClose={() => setFeedbackOpen(false)} />
 
+      <PersonalStatsModal
+        open={statsOpen}
+        games={catalog.games}
+        top100Ids={new Set(rankedAll.slice(0, 100).map((r) => r.game.id))}
+        userState={userState}
+        lang={lang}
+        onClose={() => setStatsOpen(false)}
+      />
+
       <ShareCardModal
         open={shareCardOpen}
         stats={shareCardStats}
@@ -727,6 +744,7 @@ export function App() {
               lang={lang}
               entry={userState.entries[detailGame.game.id]}
               onSetStatus={handleSetStatus}
+              onSetReview={handleSetReview}
             />
           </div>
         </div>

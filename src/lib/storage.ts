@@ -65,14 +65,43 @@ export function setGameStatusInState(
   matchedTitle?: string,
 ): UserState {
   const nextEntries = { ...state.entries };
-  if (status === 'unplayed') {
+  const prev = nextEntries[gameId];
+  if (status === 'unplayed' && !prev?.personalRating && !prev?.personalNote?.trim()) {
     delete nextEntries[gameId];
   } else {
     nextEntries[gameId] = {
+      ...prev,
       status,
       source,
       updatedAt: new Date().toISOString(),
-      matchedTitle,
+      matchedTitle: matchedTitle ?? prev?.matchedTitle,
+    };
+  }
+  return { ...state, entries: nextEntries };
+}
+
+export function setGameReviewInState(
+  state: UserState,
+  gameId: string,
+  personalRating: number | null,
+  personalNote: string,
+): UserState {
+  const nextEntries = { ...state.entries };
+  const prev = nextEntries[gameId];
+  const trimmedNote = personalNote.trim();
+  const normalizedRating =
+    personalRating !== null && personalRating >= 1 && personalRating <= 10 ? Math.round(personalRating) : null;
+
+  if (!normalizedRating && !trimmedNote && (!prev || prev.status === 'unplayed')) {
+    delete nextEntries[gameId];
+  } else {
+    nextEntries[gameId] = {
+      status: prev?.status ?? 'unplayed',
+      source: prev?.source ?? 'manual',
+      matchedTitle: prev?.matchedTitle,
+      updatedAt: new Date().toISOString(),
+      personalRating: normalizedRating,
+      personalNote: trimmedNote || undefined,
     };
   }
   return { ...state, entries: nextEntries };
