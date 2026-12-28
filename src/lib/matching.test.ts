@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { matchExternalTitles, normalizeTitle } from './matching';
+import { getTimelineMatchKeys, matchExternalTitles, normalizeTitle } from './matching';
 import type { CatalogGame } from '../types/catalog';
 
 const SAMPLE_CATALOG: CatalogGame[] = [
@@ -201,5 +201,27 @@ describe('matching', () => {
     expect(rep.needsReview.map((m) => m.gameId)).toContain('dmc-1');
     expect(rep.needsReview.map((m) => m.gameId)).not.toContain('smash-ultimate');
     expect(rep.needsReview.map((m) => m.gameId)).not.toContain('tomb-raider-1996');
+  });
+
+  it('reconhece variações de Call of Duty, Half-Life e títulos compostos da Ordem Cronológica', () => {
+    expect(normalizeTitle('Half-Life 2: Episode One')).toBe('half life 2 episode 1');
+    expect(normalizeTitle('Half-Life 2: Episode 1')).toBe('half life 2 episode 1');
+    expect(normalizeTitle('Half-Life 2: Episode Two')).toBe('half life 2 episode 2');
+    expect(normalizeTitle('Call of Duty: WWII')).toBe('call of duty ww2');
+    expect(normalizeTitle('Call of Duty: WW2')).toBe('call of duty ww2');
+    expect(normalizeTitle('Call of Duty: Modern Warfare 2 Campaign Remastered')).toBe('call of duty modern warfare 2');
+
+    expect(getTimelineMatchKeys('Half-Life (Remake: Black Mesa)')).toEqual(
+      expect.arrayContaining(['half life', 'black mesa']),
+    );
+    expect(getTimelineMatchKeys('Resident Evil 4 + DLC Separate Ways')).toContain('resident evil 4');
+    expect(getTimelineMatchKeys('God of War Ragnarök + DLC Valhalla')).toContain('god of war ragnarok');
+    expect(getTimelineMatchKeys('Call of Duty: Modern Warfare I, II e III (Reboot)')).toEqual(
+      expect.arrayContaining([
+        'call of duty modern warfare',
+        'call of duty modern warfare 2',
+        'call of duty modern warfare 3',
+      ]),
+    );
   });
 });

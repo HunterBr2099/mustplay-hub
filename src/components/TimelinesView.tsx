@@ -16,7 +16,7 @@ import {
   Trophy,
   Tv,
 } from 'lucide-react';
-import { normalizeTitle } from '../lib/matching';
+import { getTimelineMatchKeys } from '../lib/matching';
 import { buildTimelineLinks } from '../lib/whereToPlay';
 import type { Language } from '../lib/i18n';
 import type { CatalogGame } from '../types/catalog';
@@ -181,8 +181,7 @@ export function TimelinesView({
 
   const isEntryAutoMatched = (entry: TimelineEntry): boolean => {
     if (entry.mediaKind !== 'game' && entry.mediaKind !== 'dlc') return false;
-    const norm = normalizeTitle(entry.title);
-    return Boolean(norm && completedTitleKeys.has(norm));
+    return getTimelineMatchKeys(entry.title).some((k) => completedTitleKeys.has(k));
   };
 
   const isEntryDone = (franchiseId: string, entry: TimelineEntry): boolean => {
@@ -420,7 +419,9 @@ export function TimelinesView({
 
               const matchedCatalog =
                 entry.mediaKind === 'game' || entry.mediaKind === 'dlc'
-                  ? catalogByNormTitle.get(normalizeTitle(entry.title))
+                  ? getTimelineMatchKeys(entry.title)
+                      .map((k) => catalogByNormTitle.get(k))
+                      .find((g): g is CatalogGame => Boolean(g))
                   : undefined;
 
               const quickLinks = buildTimelineLinks(entry);

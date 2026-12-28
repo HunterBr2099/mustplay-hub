@@ -1,7 +1,7 @@
 import type { CatalogGame, SyncMatchCandidate, SyncMatchReport, SyncSource } from '../types/catalog';
 
 const EDITION_SUFFIX_REGEX =
-  /\b(master collection version|scholar of the first sin|remastered|remake|definitive edition|complete edition|goty|game of the year|ultimate edition|edition|version|hd|directors cut|director s cut|royal|golden|fes|reload|deluxe|anniversary|special edition|switch 2 edition|dx|plus|ps5|ps4|pc|nintendo switch|xbox|steam|part i)\b/gi;
+  /\b(master collection version|scholar of the first sin|campaign remastered|remastered|remaster|remake|definitive edition|complete edition|goty|game of the year|ultimate edition|25th anniversary|anniversary|special edition|switch 2 edition|single[- ]?player|edition|version|hd|directors cut|director s cut|royal|golden|fes|reload|deluxe|dx|plus|ps5|ps4|pc|nintendo switch|xbox|steam|part i)\b/gi;
 
 // Títulos que tiveram reboots ou launchers modernos com exatamente o mesmo nome base
 // (ex.: Call of Duty HQ vs Call of Duty 2003, Tomb Raider 2013 vs 1996, God of War 2018 vs 2005).
@@ -215,6 +215,13 @@ export function normalizeTitle(raw: string): string {
   s = s.replace(/\([^)]*\)/g, ' ').replace(/\[[^\]]*\]/g, ' ');
   s = s.replace(/&/g, ' and ').replace(/['’`]/g, '').replace(/[^a-z0-9]+/g, ' ');
   s = s.replace(EDITION_SUFFIX_REGEX, ' ').replace(STANDALONE_3D_REGEX, ' ');
+  // Padroniza "Episode One/Two/Three" -> "Episode 1/2/3" e "WWII" -> "WW2"
+  s = s
+    .replace(/\b(episode|part|chapter|act)\s+one\b/g, '$1 1')
+    .replace(/\b(episode|part|chapter|act)\s+two\b/g, '$1 2')
+    .replace(/\b(episode|part|chapter|act)\s+three\b/g, '$1 3')
+    .replace(/\b(episode|part|chapter|act)\s+four\b/g, '$1 4')
+    .replace(/\bwwii\b/g, 'ww2');
   s = s
     .split(/\s+/)
     .filter(Boolean)
@@ -222,6 +229,84 @@ export function normalizeTitle(raw: string): string {
     .join(' ');
   s = s.replace(/^the\s+/, '');
   return s.trim();
+}
+
+const CANONICAL_EQUIVALENTS: Record<string, string[]> = {
+  'black mesa': ['half life'],
+  'half life': ['black mesa'],
+  'half life source': ['half life'],
+  'half life 2 update': ['half life 2'],
+  'call of duty 4 modern warfare': ['call of duty modern warfare'],
+  'call of duty modern warfare': ['call of duty 4 modern warfare'],
+  'resident evil 1': ['resident evil'],
+  'metal gear solid delta snake eater': ['metal gear solid 3 snake eater'],
+  'metal gear solid d snake eater': ['metal gear solid 3 snake eater'],
+};
+
+export function expandCanonicalAliases(normKey: string): string[] {
+  if (!normKey) return [];
+  const extras = CANONICAL_EQUIVALENTS[normKey] ?? [];
+  return [normKey, ...extras];
+}
+
+/**
+ * Extrai todas as chaves normalizadas válidas de um título da aba Ordem Cronológica,
+ * lidando com títulos compostos (+ DLC, (Remake: ...), &, /, I, II e III).
+ */
+export function getTimelineMatchKeys(entryTitle: string): string[] {
+  const keys = new Set<string>();
+  const add = (raw: string) => {
+    const n = normalizeTitle(raw);
+    if (!n) return;
+    for (const alias of expandCanonicalAliases(n)) {
+      keys.add(alias);
+    }
+  };
+
+  add(entryTitle);
+
+  // Parte principal antes de "+ DLC ..." ou "+ ..."
+  if (entryTitle.includes('+')) {
+    add(entryTitle.split(/\s*\+\s*/)[0]);
+  }
+
+  // Remakes citados entre parênteses, ex.: "Half-Life (Remake: Black Mesa)"
+  const remakeMatch = entryTitle.match(/\((?:Mod\s+)?Remake:\s*([^)]+)\)/i);
+  if (remakeMatch?.[1]) {
+    add(remakeMatch[1]);
+  }
+
+  // Resident Evil 3: Nemesis (1ª/2ª Metade) também casa com "Resident Evil 3" (Remake 2020)
+  if (/resident evil 3:\s*nemesis/i.test(entryTitle)) {
+    add('Resident Evil 3');
+  }
+
+  // Padrão "Call of Duty: Modern Warfare I, II e III (Reboot)"
+  if (/modern warfare\s+i,\s*ii\s+e\s+iii/i.test(entryTitle)) {
+    add('Call of Duty: Modern Warfare');
+    add('Call of Duty: Modern Warfare 2');
+    add('Call of Duty: Modern Warfare 3');
+  }
+
+  // Padrão "Final Fantasy VII (Original) / Remake & Rebirth"
+  if (/final fantasy vii.*remake.*rebirth/i.test(entryTitle)) {
+    add('Final Fantasy VII');
+    add('Final Fantasy VII Remake');
+    add('Final Fantasy VII Rebirth');
+  }
+
+  // Pares simples com " & " onde cada lado tem pelo menos 2 palavras ou número (ex.: "Nioh & Nioh 2", "Super Mario Galaxy & Super Mario Galaxy 2")
+  const noParens = entryTitle.replace(/\([^)]*\)/g, ' ').trim();
+  if (noParens.includes(' & ') && !noParens.includes('->')) {
+    const parts = noParens.split(/\s+&\s+/).map((p) => p.trim()).filter(Boolean);
+    if (parts.length === 2 && parts.every((p) => p.split(/\s+/).length >= 1)) {
+      for (const p of parts) {
+        if (p.length >= 4) add(p);
+      }
+    }
+  }
+
+  return Array.from(keys);
 }
 
 function expandCollections(
@@ -333,7 +418,13 @@ function buildIndex(catalog: CatalogGame[]): IndexedGame[] {
       .filter((t) => !isMultiGameCollectionTitle(t));
     const rawNames = [game.title, ...(game.aliases ?? []), ...editionNames];
     const exactLower = new Set(rawNames.map((n) => n.trim().toLowerCase()));
-    const normalizedSet = new Set(rawNames.map(normalizeTitle).filter(Boolean));
+    const normalizedSet = new Set<string>();
+    for (const raw of rawNames) {
+      const n = normalizeTitle(raw);
+      for (const alias of expandCanonicalAliases(n)) {
+        normalizedSet.add(alias);
+      }
+    }
     return { game, exactLower, normalizedKeys: Array.from(normalizedSet) };
   });
 }

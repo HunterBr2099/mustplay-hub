@@ -13,7 +13,13 @@ import { SyncModal } from './components/SyncModal';
 import { TimelinesView, type TimelinesData } from './components/TimelinesView';
 import { readSyncPayloadFromHash } from './lib/bookmarklet';
 import { getTranslations, type Language } from './lib/i18n';
-import { isAmbiguousRebootTitle, isMultiGameCollectionTitle, matchExternalTitles, normalizeTitle } from './lib/matching';
+import {
+  expandCanonicalAliases,
+  isAmbiguousRebootTitle,
+  isMultiGameCollectionTitle,
+  matchExternalTitles,
+  normalizeTitle,
+} from './lib/matching';
 import { extractTopGenres, filterRankedGames, mergeGameVersions, sortGamesByMode } from './lib/ranking';
 import { loadUserState, saveUserState, setGameStatusInState } from './lib/storage';
 import type {
@@ -140,13 +146,21 @@ export function App() {
 
   const completedTitleKeys = useMemo(() => {
     const keys = new Set<string>();
+    const addKey = (raw: string) => {
+      const n = normalizeTitle(raw);
+      if (!n) return;
+      for (const alias of expandCanonicalAliases(n)) {
+        keys.add(alias);
+      }
+    };
+
     if (catalog) {
       for (const g of catalog.games) {
         const entry = userState.entries[g.id];
         if (entry?.status === 'completed') {
-          keys.add(normalizeTitle(g.title));
+          addKey(g.title);
           if (entry.matchedTitle && !isMultiGameCollectionTitle(entry.matchedTitle)) {
-            keys.add(normalizeTitle(entry.matchedTitle));
+            addKey(entry.matchedTitle);
           }
         }
       }
@@ -155,8 +169,7 @@ export function App() {
     // Grandes Lançamentos e Ordem Cronológica mesmo quando o jogo não está no Top 437 do Ranking Must-Play.
     for (const rawTitle of userState.syncedTitles ?? []) {
       if (isMultiGameCollectionTitle(rawTitle) || isAmbiguousRebootTitle(rawTitle)) continue;
-      const n = normalizeTitle(rawTitle);
-      if (n) keys.add(n);
+      addKey(rawTitle);
     }
     return keys;
   }, [catalog, userState.entries, userState.syncedTitles]);
