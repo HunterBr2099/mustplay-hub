@@ -37,11 +37,7 @@ export function GameGridCard({
     onSetStatus(game.id, status === target ? 'unplayed' : target);
   };
 
-  const mainTime = primaryEdition?.hltb?.main && primaryEdition.hltb.main !== '--'
-    ? primaryEdition.hltb.main
-    : game.mainHours
-      ? `${Math.round(game.mainHours)} h`
-      : null;
+  const mainTime = game.mainHours ? `${Math.max(1, Math.round(game.mainHours))} h` : null;
 
   return (
     <article
@@ -71,7 +67,7 @@ export function GameGridCard({
                 loading="lazy"
                 referrerPolicy="no-referrer"
                 src={imgSrc}
-                alt={primaryEdition?.coverAlt || `Capa de ${game.title}`}
+                alt={`Capa de ${game.title}`}
                 onError={() => {
                   if (imgSrc && game.coverUrl && imgSrc !== game.coverUrl) {
                     setImgSrc(game.coverUrl);

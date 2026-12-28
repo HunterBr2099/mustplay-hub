@@ -1084,6 +1084,11 @@ input[type='checkbox'] {
   margin-bottom: 18px;
 }
 
+.sheet-loading {
+  min-height: 260px;
+  color: var(--muted);
+}
+
 .edition-box {
   display: grid;
   grid-template-columns: 200px minmax(0, 1fr);

@@ -82,6 +82,7 @@ export function mergeGameVersions(games: CatalogGame[], mode: RankingMode): Cata
     merged.push({
       ...primary,
       aliases: Array.from(extraAliases),
+      mergedIds: sorted.slice(1).map((other) => other.id),
       editions: combinedEditions,
       hasRecomp: combinedEditions.some((e) => e.communityProjects.length > 0),
       recompCount: combinedEditions.reduce((acc, e) => acc + e.communityProjects.length, 0),

@@ -473,9 +473,9 @@ export function TimelinesView({
                                   {isEn ? 'Users' : 'Usuários'} {matchedCatalog.scores.userScore.toFixed(1)}
                                 </span>
                               )}
-                              {matchedCatalog?.editions[0]?.hltb?.main && matchedCatalog.editions[0].hltb.main !== 'N/A' && (
+                              {matchedCatalog?.mainHours && (
                                 <span className="badge badge-source">
-                                  HLTB: {matchedCatalog.editions[0].hltb.main}
+                                  HLTB: {Math.max(1, Math.round(matchedCatalog.mainHours))} h
                                 </span>
                               )}
                             </div>

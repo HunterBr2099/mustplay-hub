@@ -59,6 +59,7 @@ export default defineConfig(({ mode }) => {
 
   return {
     plugins: [react(), localApiPlugin()],
+    define: { __BUILD_ID__: JSON.stringify(Date.now().toString(36)) },
     server: {
       host: '127.0.0.1',
       port: 5173,

@@ -1,5 +1,8 @@
 node_modules/
 dist/
+# Gerados de catalog.json por scripts/split_catalog.mjs
+public/data/catalog-list.json
+public/data/games/
 .env
 .env.local
 .env.*.local

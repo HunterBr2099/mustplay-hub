@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Check, ExternalLink, EyeOff, Gamepad2, Play, ShoppingCart, Sparkles, Star } from 'lucide-react';
+import { useEditions } from '../lib/editions';
 import { formatGenres } from '../lib/genres';
 import { getTranslations, type Language } from '../lib/i18n';
 import { buildEditionLinks } from '../lib/whereToPlay';
@@ -449,8 +450,9 @@ export function GameDetails({
   onSetReview,
 }: GameSheetProps & { onSetReview?: GameCardProps['onSetReview'] }) {
   const t = getTranslations(lang);
-  const primaryEdition = game.editions[0];
-  const extraEditions = game.editions.slice(1);
+  const { editions, failed, retry } = useEditions(game);
+  const primaryEdition = editions?.[0];
+  const extraEditions = editions?.slice(1) ?? [];
   const simplePorts = extraEditions.filter((ed) => isSimplePort(ed, primaryEdition));
   const richEditions = extraEditions.filter((ed) => !isSimplePort(ed, primaryEdition));
   const extraKinds = Array.from(new Set(extraEditions.map(classifyEditionKind)));
@@ -477,6 +479,21 @@ export function GameDetails({
             )}
           </dd>
         </dl>
+      )}
+
+      {!editions && (
+        <div className="sheet-loading" role="status">
+          {failed ? (
+            <>
+              {t.sheetFailed}{' '}
+              <button type="button" className="btn btn-sm" onClick={retry}>
+                {t.tryAgain}
+              </button>
+            </>
+          ) : (
+            t.loadingSheet
+          )}
+        </div>
       )}
 
       {primaryEdition && <EditionBlock game={game} edition={primaryEdition} lang={lang} />}

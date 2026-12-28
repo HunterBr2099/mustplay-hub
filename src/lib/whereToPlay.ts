@@ -1,4 +1,4 @@
-import type { CatalogGame, GameEdition } from '../types/catalog';
+import type { CatalogGame, EditionSummary } from '../types/catalog';
 
 export interface QuickLink {
   label: string;
@@ -49,7 +49,7 @@ function slugifyItad(title: string): string {
     .replace(/^-+|-+$/g, '');
 }
 
-function extractSteamAppId(game: CatalogGame, edition: GameEdition): string | null {
+function extractSteamAppId(game: CatalogGame, edition: EditionSummary): string | null {
   const sources = [
     edition.sourceUrl || '',
     edition.howToPlay || '',
@@ -82,7 +82,7 @@ function inferStoreLabel(url: string, fallback: string): string {
  * Monta os links de Recomp/Decomp, Onde Comprar e Emuladores ESPECÍFICOS de uma única edição,
  * com termos de busca limpos, cobertura completa de consoles e sem duplicar rótulos.
  */
-export function buildEditionLinks(game: CatalogGame, edition: GameEdition): QuickLink[] {
+export function buildEditionLinks(game: CatalogGame, edition: EditionSummary): QuickLink[] {
   const links: QuickLink[] = [];
   const seenUrls = new Set<string>();
   const seenLabels = new Set<string>();

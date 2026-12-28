@@ -79,6 +79,9 @@ export interface Translations {
   timeRangeLabel: string;
   onlyPtBr: string;
   timeLineHint: string;
+  loadingSheet: string;
+  sheetFailed: string;
+  tryAgain: string;
   owned: string;
   ownedOnSteam: (hours: number | null) => string;
   onlyOwned: string;
@@ -163,6 +166,9 @@ const PT_BR: Translations = {
   upToHours: (hours) => `Até ${hours} horas`,
   timeRangeLabel: 'Tempo máximo para zerar',
   onlyPtBr: 'Só com PT-BR oficial',
+  loadingSheet: 'Carregando a ficha...',
+  sheetFailed: 'Não foi possível carregar a ficha.',
+  tryAgain: 'Tentar de novo',
   owned: 'Já tenho',
   ownedOnSteam: (hours) => {
     if (hours === null) return 'Na sua Steam, em uma coletânea';
@@ -251,6 +257,9 @@ const EN: Translations = {
   upToHours: (hours) => `Up to ${hours} hours`,
   timeRangeLabel: 'Maximum time to beat',
   onlyPtBr: 'PT-BR official only',
+  loadingSheet: 'Loading details...',
+  sheetFailed: 'Could not load the details.',
+  tryAgain: 'Try again',
   owned: 'Owned',
   ownedOnSteam: (hours) => {
     if (hours === null) return 'In your Steam library, in a collection';

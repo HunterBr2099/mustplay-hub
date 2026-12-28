@@ -254,7 +254,7 @@ export function App() {
 
   useEffect(() => {
     let active = true;
-    fetch('/data/game-art.json')
+    fetch(`/data/game-art.json?v=${__BUILD_ID__}`)
       .then((r) => (r.ok ? (r.json() as Promise<GameArtMap>) : {}))
       .catch(() => ({}))
       .then((data) => {
@@ -267,7 +267,7 @@ export function App() {
 
   useEffect(() => {
     let active = true;
-    fetch(`/data/releases.json?v=${Date.now()}`, { cache: 'no-store' })
+    fetch(`/data/releases.json?v=${__BUILD_ID__}`)
       .then((r) => (r.ok ? (r.json() as Promise<ReleasesData>) : null))
       .then((data) => {
         if (active && data) setReleasesData(data);
@@ -282,7 +282,7 @@ export function App() {
 
   useEffect(() => {
     let active = true;
-    fetch(`/data/timelines.json?v=${Date.now()}`, { cache: 'no-store' })
+    fetch(`/data/timelines.json?v=${__BUILD_ID__}`)
       .then((r) => (r.ok ? (r.json() as Promise<TimelinesData>) : null))
       .then((data) => {
         if (active && data) setTimelinesData(data);
@@ -319,7 +319,7 @@ export function App() {
 
   useEffect(() => {
     let active = true;
-    fetch(`/data/catalog.json?v=${Date.now()}`, { cache: 'no-store' })
+    fetch(`/data/catalog-list.json?v=${__BUILD_ID__}`)
       .then((r) => {
         if (!r.ok) throw new Error(`HTTP ${r.status}`);
         return r.json() as Promise<CatalogData>;

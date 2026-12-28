@@ -45,16 +45,22 @@ export interface TrailerData {
   sourceUrl: string;
 }
 
-export interface GameEdition {
+/** O que a lista de jogos traz de cada edição (busca, links e emuladores). */
+export interface EditionSummary {
   type: string;
   title: string;
   year: number | null;
   coverUrl: string | null;
+  howToPlay: string;
+  sourceUrl: string | null;
+  communityProjects: Array<Pick<CommunityProject, 'name' | 'url'>>;
+}
+
+/** Edição completa, carregada quando a ficha abre (src/lib/editions.ts). */
+export interface GameEdition extends EditionSummary {
   coverAlt: string;
   synopsis: string;
   synopsisEn?: string;
-  howToPlay: string;
-  sourceUrl: string | null;
   communityProjects: CommunityProject[];
   hltb: HltbData;
   trailer: TrailerData | null;
@@ -77,7 +83,7 @@ export interface GameScores {
 
 export interface CatalogGame {
   id: string;
-  legacyOrder: number | null;
+  legacyOrder?: number | null;
   title: string;
   aliases?: string[];
   year: number | null;
@@ -85,7 +91,7 @@ export interface CatalogGame {
   developer?: string;
   publisher?: string;
   ptBr?: 'dubbed' | 'subtitled';
-  statusNote: string;
+  statusNote?: string;
   officialPlatforms: string;
   officialLinks: ExternalLink[];
   coverUrl: string | null;
@@ -93,7 +99,9 @@ export interface CatalogGame {
   mainHours: number | null;
   hasRecomp: boolean;
   recompCount: number;
-  editions: GameEdition[];
+  editions: EditionSummary[];
+  /** Outros ids unificados neste card, para buscar também as edições deles. */
+  mergedIds?: string[];
   source: 'curated-legacy' | 'metacritic-sync' | string;
 }
 
