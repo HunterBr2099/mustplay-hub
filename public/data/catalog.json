@@ -10705,7 +10705,7 @@
           "type": "Remaster",
           "title": "Quake Remastered (2021)",
           "year": 2021,
-          "coverUrl": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2310/17ce44f881f95430f7f204434648e09ce9714934/capsule_616x353.jpg?t=1786035741",
+          "coverUrl": "https://cdn2.steamgriddb.com/grid/906fec3cca7ccc130fa2b1844aa10126.jpg",
           "coverAlt": "Arte da loja de Quake Remastered",
           "synopsis": "A campanha original volta com melhorias visuais e episódios adicionais, incluindo Dimension of the Machine.",
           "howToPlay": "PC nativo, PS4, PS5, Xbox One, Xbox Series e Switch.",
@@ -15681,7 +15681,7 @@
           "url": "https://www.metacritic.com/game/trails-in-the-sky-2nd-chapter/"
         }
       ],
-      "coverUrl": "https://howlongtobeat.com/games/The_Legend_of_Heroes_Trails_in_the_Sky_SC_header.jpg",
+      "coverUrl": "https://cdn2.steamgriddb.com/grid/e61aeeec4e3e400d0e9e052cdde2d170.png",
       "scores": {
         "metascore": 90,
         "criticPlatform": "PlayStation 5",
@@ -15704,7 +15704,7 @@
           "type": "Original",
           "title": "The Legend of Heroes: Trails in the Sky SC (2006)",
           "year": 2006,
-          "coverUrl": "https://howlongtobeat.com/games/The_Legend_of_Heroes_Trails_in_the_Sky_SC_header.jpg",
+          "coverUrl": "https://cdn2.steamgriddb.com/grid/e61aeeec4e3e400d0e9e052cdde2d170.png",
           "coverAlt": "Capa de The Legend of Heroes: Trails in the Sky SC",
           "synopsis": "Estelle procura Joshua e investiga o plano da sociedade Ouroboros no reino de Liberl.",
           "howToPlay": "PC nativo ou PPSSPP para PSP.",
