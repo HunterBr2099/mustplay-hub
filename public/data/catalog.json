@@ -2,7 +2,7 @@
   "meta": {
     "version": "1.0.0-beta",
     "updatedAt": "2026-12-26T00:18:27.359126+00:00",
-    "totalGames": 438,
+    "totalGames": 437,
     "withRecomp": 71,
     "withHltb": 412,
     "sourceNote": "Migrado do catálogo curado (capas, HLTB 4 métricas, trailers e projetos de recomp/decomp) + pronto para atualização Metacritic.",
@@ -26961,7 +26961,7 @@
           "url": "https://www.metacritic.com/game/guitar-hero/"
         }
       ],
-      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co97zc.jpg",
+      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1wa0.jpg",
       "scores": {
         "metascore": 91,
         "criticPlatform": "PlayStation 2",
@@ -26984,7 +26984,7 @@
           "type": "Edição principal",
           "title": "Guitar Hero (PlayStation 2)",
           "year": 2005,
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co97zc.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1wa0.jpg",
           "coverAlt": "Capa de Guitar Hero",
           "synopsis": "Coloque seu controlador Guitar Hero SG, plug-in e CRANK IT UP. Guitar Hero cria todas as sensações de ser uma estrela do rock, enquanto você toca 30 dos maiores hinos do rock de todos os tempos e muito mais. A trilha sonora inclui músicas que ficaram famosas por artistas lendários como Red Hot Chili Peppers, David Bowie, Boston, Sum 41, Ozzy Osbourne, Audioslave, White Zombie, Franz Ferdinand e The Ramones. Então dê adeus àquela air guitar e prepare-se para o rock. Apresenta mais de 30 das melhores músicas de rock de todos os tempos. 4 níveis de dificuldade (Fácil, Médio, Difícil e Especialista). 6 locais que vão desde festas em porões até estádios lotados. 8 personagens diferentes, cada um com seu próprio visual e estilo único de tocar, do metal ao rock clássico. Modo para dois jogadores que oferece muita diversão multijogador. [Octanagem Vermelha]",
           "howToPlay": "Disponível oficialmente em: PlayStation 2.",
@@ -36919,75 +36919,6 @@
       "publisher": "PQube"
     },
     {
-      "id": "pokemon-platinum-version",
-      "legacyOrder": null,
-      "title": "Pokemon Platinum Version",
-      "year": 2009,
-      "genre": "Trainer RPG",
-      "statusNote": "Edição DS (2009). Sincronizado automaticamente via Metacritic.",
-      "officialPlatforms": "DS",
-      "officialLinks": [
-        {
-          "label": "Metacritic",
-          "url": "https://www.metacritic.com/game/pokemon-platinum-version/"
-        }
-      ],
-      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co8gvp.jpg",
-      "scores": {
-        "metascore": 83,
-        "criticPlatform": "DS",
-        "criticCount": 46,
-        "userScore": 8.9,
-        "userPlatform": "DS",
-        "userCount": 1685,
-        "combinedScore": 86.0,
-        "criticRankOrigin": null,
-        "userRankOrigin": null,
-        "originLabel": "Metacritic Top Usuários (DS)",
-        "criticUrl": "https://www.metacritic.com/game/pokemon-platinum-version/critic-reviews/",
-        "userUrl": "https://www.metacritic.com/game/pokemon-platinum-version/user-reviews/"
-      },
-      "mainHours": null,
-      "hasRecomp": false,
-      "recompCount": 0,
-      "editions": [
-        {
-          "type": "Edição principal",
-          "title": "Pokemon Platinum Version (DS)",
-          "year": 2009,
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co8gvp.jpg",
-          "coverAlt": "Capa de Pokemon Platinum Version",
-          "synopsis": "À medida que a história se desenrola, os jogadores encontram o misterioso novo Distortion World, uma área diferente de qualquer outra vista em um videogame Pokémon antes. A área Battle Frontier (introduzida pela primeira vez em Pokémon Emerald) foi adicionada a Sinnoh, contendo cinco novas instalações de batalha para os treinadores desafiarem, cada uma com suas próprias regras especiais. Os jogadores podem explorar o novo Wi-Fi Plaza, um parque de diversões Pokémon virtual repleto de atividades, incluindo três novos minijogos onde até 4 jogadores podem competir ao mesmo tempo.",
-          "synopsisEn": "As the story unfolds, players encounter the mysterious new Distortion World, an area unlike any seen in a Pokemon video game before. The Battle Frontier area (first introduced in Pokemon Emerald) has been added to Sinnoh, containing five new Battle Facilities for Trainers to challenge, each with its own special rules. Players can explore the new Wi-Fi Plaza a virtual Pokemon amusement park filled with activities, including three new mini-games where up to 4 players can compete at once.",
-          "howToPlay": "Disponível oficialmente em: DS.",
-          "sourceUrl": "https://www.metacritic.com/game/pokemon-platinum-version/",
-          "communityProjects": [],
-          "hltb": {
-            "main": "sem dado",
-            "mainHours": null,
-            "mainSides": "sem dado",
-            "mainSidesHours": null,
-            "completionist": "sem dado",
-            "completionistHours": null,
-            "allPlayStyles": "sem dado",
-            "allPlayStylesHours": null,
-            "url": null,
-            "note": null
-          },
-          "trailer": {
-            "mode": "iframe",
-            "src": "https://www.youtube-nocookie.com/embed/RQS0BS0r5Kk",
-            "title": "Pokemon Platinum Version - Trailer Oficial",
-            "summary": "Assistir ao trailer oficial",
-            "sourceUrl": "https://www.youtube.com/watch?v=RQS0BS0r5Kk"
-          }
-        }
-      ],
-      "source": "metacritic-sync",
-      "developer": "Game Freak",
-      "publisher": "Nintendo"
-    },
-    {
       "id": "yakuza-2",
       "legacyOrder": null,
       "title": "Yakuza 2",
@@ -38043,7 +37974,7 @@
           "url": "https://www.metacritic.com/game/god-of-war-2005/"
         }
       ],
-      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co3dik.jpg",
+      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co3ddc.jpg",
       "scores": {
         "metascore": 94,
         "criticPlatform": "PlayStation 2",
@@ -38066,7 +37997,7 @@
           "type": "Original",
           "title": "God of War (PlayStation 2)",
           "year": 2005,
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co3dik.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co3ddc.jpg",
           "coverAlt": "Capa de God of War (2005)",
           "synopsis": "Em busca de redenção e vingança contra Ares, o deus da guerra, o guerreiro espartano Kratos embarca em uma jornada épica pela Grécia Antiga para encontrar a Caixa de Pandora. Marco da ação hack-and-slash no PlayStation 2.",
           "synopsisEn": "Seeking redemption and vengeance against Ares, the God of War, Spartan warrior Kratos embarks on a brutal quest across Ancient Greece to find Pandora's Box. A landmark PlayStation 2 action-adventure.",
@@ -38097,7 +38028,7 @@
           "type": "Remaster",
           "title": "God of War Collection (PS3 / PS Vita)",
           "year": 2009,
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co3dik.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co3ddc.jpg",
           "coverAlt": "Capa de God of War Collection",
           "synopsis": "Remasterização em HD (720p / 60 fps) com suporte a troféus para PlayStation 3 e PlayStation Vita.",
           "synopsisEn": "HD remaster (720p / 60 fps) with trophy support for PlayStation 3 and PlayStation Vita.",
