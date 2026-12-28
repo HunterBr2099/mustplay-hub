@@ -24,7 +24,7 @@
           "platforms": "PS2, PS3, Xbox 360, PS Vita, 3DS, PC, PS4, PS5, Xbox Series X|S, Switch (Master Collection Vol. 1 / Delta)",
           "emulators": "Port nativo de PC (Steam). Clássico: PCSX2 (PS2), RPCS3 (PS3), Azahar (3DS).",
           "retroAchievements": "Versão de PS2 suportada nativamente no PCSX2 e via RetroArch. Não aplicável ao PC/Delta.",
-          "coverUrl": "https://www.metacritic.com/a/img/catalog/provider/6/3/6-1-53441-13.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co5ei5.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=mdVhZvq-mKk"
         },
         {
@@ -36,7 +36,7 @@
           "platforms": "PSP",
           "emulators": "PPSSPP (PSP).",
           "retroAchievements": "Suportado nativamente no PPSSPP e via RetroArch.",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/0d637f2fcede3fabb4247146127eb331.png",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2qok.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=16DQ3xyO3Hc"
         },
         {
@@ -48,7 +48,7 @@
           "platforms": "PSP, PS3, Xbox 360 (HD Collection) e PC/Consoles Atuais (Master Collection Vol. 2)",
           "emulators": "Port nativo de PC (Steam via Master Collection Vol. 2). Clássico: PPSSPP (PSP) ou RPCS3 (PS3).",
           "retroAchievements": "Versão de PSP suportada nativamente no PPSSPP e via RetroArch. Sem suporte no RPCS3/PC.",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/0e389ec6972ea32999fbbf4fe01ac954.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coawb5.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=0chmJjO8xT4"
         },
         {
@@ -70,7 +70,7 @@
           "platforms": "PC, PS3, PS4, Xbox 360, Xbox One",
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/078c1993dcaa199add4a1b83be1a0c04.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1v88.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=D-afMxILwxM"
         },
         {
@@ -82,7 +82,7 @@
           "platforms": "PC, PS3, PS4, Xbox 360, Xbox One",
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
-          "coverUrl": "https://www.metacritic.com/a/img/catalog/provider/6/12/6-1-584331-52.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1v85.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=b2x4qz_rjts"
         },
         {
@@ -95,7 +95,7 @@
           "emulators": "Port nativo de PC (Master Collection Vol. 1). Clássico: openMSX / blueMSX.",
           "retroAchievements": "Suportado via RetroArch (núcleos blueMSX ou fmsx).",
           "trailerUrl": "https://www.youtube.com/watch?v=HvA-0JfbHOQ",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/300e886725c1be52bfffc0692c6a656d.png"
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co3p0n.jpg"
         },
         {
           "id": "1999-metal-gear-2-solid-snake-msx2",
@@ -107,7 +107,7 @@
           "emulators": "Port nativo de PC (Master Collection Vol. 1). Clássico: openMSX / blueMSX.",
           "retroAchievements": "Suportado via RetroArch (núcleos blueMSX ou fmsx).",
           "trailerUrl": "https://www.youtube.com/results?search_query=Metal+Gear+2%3A+Solid+Snake+official+game+trailer",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/84018b719eac27eeb1b8a391c628384f.png"
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co8fux.jpg"
         },
         {
           "id": "2005-metal-gear-solid",
@@ -118,7 +118,7 @@
           "platforms": "PS1, PC, PS3/PSP/Vita, PS4, PS5, Xbox Series X|S, Switch (Master Collection Vol. 1)",
           "emulators": "Port nativo de PC (Master Collection Vol. 1 / GOG). Clássico: DuckStation (PS1) ou Dolphin (Twin Snakes).",
           "retroAchievements": "PS1 suportado nativamente no DuckStation e via RetroArch. Twin Snakes suportado no Dolphin.",
-          "coverUrl": "https://www.metacritic.com/a/img/catalog/provider/6/12/6-1-5144-52.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cobpao.jpg",
           "trailerUrl": "https://www.youtube.com/results?search_query=Metal+Gear+Solid+1998+official+trailer"
         },
         {
@@ -141,7 +141,7 @@
           "platforms": "Celulares (N-Gage 2.0)",
           "emulators": "EKA2L1 (emulador Symbian/N-Gage 2.0).",
           "retroAchievements": "Sem suporte.",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/35e3931695792daac9e08a8218d03834.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co3dmn.jpg",
           "trailerUrl": "https://www.youtube.com/results?search_query=Metal+Gear+Solid%3A+Mobile+official+game+trailer"
         },
         {
@@ -153,7 +153,7 @@
           "platforms": "PS2, Xbox, PC, PS3, Xbox 360, PS Vita, PS4, PS5, Xbox Series X|S, Switch (Master Collection Vol. 1)",
           "emulators": "Port nativo de PC (Master Collection Vol. 1). Clássico: PCSX2 (PS2).",
           "retroAchievements": "Versão de PS2 suportada nativamente no PCSX2 e via RetroArch.",
-          "coverUrl": "https://www.metacritic.com/a/img/catalog/provider/6/3/6-1-9662-13.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co5e1c.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=cq6L1HV5gz4"
         },
         {
@@ -165,7 +165,7 @@
           "platforms": "PS3 e PC/Consoles Atuais (Master Collection Vol. 2)",
           "emulators": "Port nativo de PC (Master Collection Vol. 2). Clássico: RPCS3 (PS3).",
           "retroAchievements": "Sem suporte atual no RPCS3 ou PC.",
-          "coverUrl": "https://www.metacritic.com/a/img/catalog/provider/6/12/6-1-495767-52.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co5eju.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=RRDc68wpbIQ"
         },
         {
@@ -177,7 +177,7 @@
           "platforms": "PC, PS3, Xbox 360 (Retrocompatível no Xbox Series X|S)",
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
-          "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/235460/library_600x900.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2l1t.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=EMCkbDnaTDM"
         }
       ]
@@ -204,7 +204,7 @@
           "platforms": "GameCube, Wii, PC, PS3, PS4, Xbox 360, Xbox One, Switch",
           "emulators": "Port nativo de PC (Steam). Clássico: Dolphin (GameCube).",
           "retroAchievements": "GameCube suportado nativamente no Dolphin e via RetroArch.",
-          "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/339340/library_600x900.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1z3p.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=Sq_H2-DcbCQ"
         },
         {
@@ -217,7 +217,7 @@
           "emulators": "Port nativo de PC (Steam). Clássico: Dolphin (GameCube) / DuckStation (PS1 1996).",
           "retroAchievements": "GameCube (Dolphin) e PS1 (DuckStation) suportados nativamente e via RetroArch.",
           "trailerUrl": "https://www.youtube.com/results?search_query=Resident+Evil+(Remake)+2002+official+trailer",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/af37c0651e1224f45466dcb8fc082b8f.png"
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co82br.jpg"
         },
         {
           "id": "set-1998-resident-evil-outbreak-outbreak-file-2",
@@ -228,7 +228,7 @@
           "platforms": "PS2",
           "emulators": "PCSX2 (PS2).",
           "retroAchievements": "Suportados nativamente no PCSX2 e via RetroArch.",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/efc1129c3689cbcb00b243dfae22ac9c.png",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2w5p.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=1fDJamOfm14"
         },
         {
@@ -240,7 +240,7 @@
           "platforms": "PC, PS4, PS5, Xbox One, Xbox Series X|S",
           "emulators": "Port nativo de PC (Steam). Clássico PS1: DuckStation.",
           "retroAchievements": "Não aplicável ao Remake PC. Clássico PS1 suportado no DuckStation e RetroArch.",
-          "coverUrl": "https://www.metacritic.com/a/img/catalog/provider/6/12/6-1-6666-52.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cobxdc.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=kcR3EvBA3p0"
         },
         {
@@ -252,7 +252,7 @@
           "platforms": "PC, PS4, PS5, Xbox One, Xbox Series X|S",
           "emulators": "Port nativo de PC (Steam). Clássico PS1: DuckStation.",
           "retroAchievements": "Não aplicável ao Remake PC. Clássico PS1 suportado no DuckStation e RetroArch.",
-          "coverUrl": "https://www.metacritic.com/a/img/catalog/provider/6/12/6-1-698295-52.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2vz0.jpg",
           "trailerUrl": "https://www.youtube.com/results?search_query=Resident+Evil+2+2019+official+trailer"
         },
         {
@@ -264,7 +264,7 @@
           "platforms": "PC, PS4, PS5, Xbox One, Xbox Series X|S",
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável ao Remake PC.",
-          "coverUrl": "https://www.metacritic.com/a/img/catalog/provider/6/12/6-1-6666-52.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cobxdc.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=kcR3EvBA3p0"
         },
         {
@@ -276,7 +276,7 @@
           "platforms": "PS1, PC",
           "emulators": "DuckStation (PS1).",
           "retroAchievements": "Suportado nativamente no DuckStation e via RetroArch.",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/325def1d9a6e9bddf0f89a23a5330e88.png",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co3tp5.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=yyfJGINGgVE"
         },
         {
@@ -288,7 +288,7 @@
           "platforms": "Dreamcast, PS2, GameCube, PS3, PS4, Xbox 360",
           "emulators": "PCSX2 (PS2), Flycast (Dreamcast), Dolphin (GameCube).",
           "retroAchievements": "PS2 (PCSX2) e Dreamcast (Flycast) suportados nativamente e via RetroArch.",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/9ab45beb213b81202a330cfa5e99b411.png",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2vzv.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=xQkpj0b_Hg8"
         },
         {
@@ -300,7 +300,7 @@
           "platforms": "Wii, PS3",
           "emulators": "Dolphin (Wii), RPCS3 (PS3).",
           "retroAchievements": "Versão de Wii suportada nativamente no Dolphin e via RetroArch.",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/9b4fcddbab500cf6eb631a726bb833f2.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2wmx.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=u0d3sTzfLg0"
         },
         {
@@ -312,7 +312,7 @@
           "platforms": "PS2",
           "emulators": "PCSX2 (PS2).",
           "retroAchievements": "Suportado nativamente no PCSX2 e via RetroArch.",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/f5d9c08c602145792a1095e92ce0dc73.png",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2w5n.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=wt4d1lvbCpU"
         },
         {
@@ -336,7 +336,7 @@
           "platforms": "PC, PS4, PS5, Xbox Series X|S, iOS, Mac",
           "emulators": "Port nativo de PC (Steam). Clássico: PCSX2 (PS2) / Dolphin (GC/Wii).",
           "retroAchievements": "Não aplicável ao Remake PC. Clássico suportado no PCSX2 e Dolphin.",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/46cc597bae1fee3cd19314f32c6cb4f0.png",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cobsxl.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=ojtLi74i1pU"
         },
         {
@@ -348,7 +348,7 @@
           "platforms": "3DS, PC, PS3, PS4, Xbox 360, Xbox One, Wii U, Switch",
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável ao PC.",
-          "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/222480/library_600x900.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co8zvu.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=Zn-dhvYybYg"
         },
         {
@@ -384,7 +384,7 @@
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
           "trailerUrl": "https://www.youtube.com/watch?v=8M4YZHCkjsQ",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/f44910410bd7cd5713c7dc2dc493ee64.png"
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co741z.jpg"
         },
         {
           "id": "2009-resident-evil-5-dlc-desperate-escape",
@@ -395,7 +395,7 @@
           "platforms": "PC, PS3, PS4, Xbox 360, Xbox One, Switch",
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/f44910410bd7cd5713c7dc2dc493ee64.png",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cobtgs.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=KHyw3Z_6q9M"
         },
         {
@@ -417,7 +417,7 @@
           "platforms": "PC, PS3, PS4, PS Vita, Xbox 360, Xbox One, Switch",
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
-          "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/287290/library_600x900.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co92d9.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=O7VpWghbDO8"
         },
         {
@@ -452,7 +452,7 @@
           "platforms": "PC, PS3, PS4, Xbox 360, Xbox One, Switch",
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
-          "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/221040/library_600x900.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cobgod.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=sS_bGpe9qE8"
         },
         {
@@ -511,7 +511,7 @@
           "platforms": "PC, PS4, PS5, Xbox One, Xbox Series X|S, Switch (Cloud), iOS, Mac",
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
-          "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/418370/library_600x900.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cobtwh.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=h3hvpxSe4h8"
         },
         {
@@ -523,7 +523,7 @@
           "platforms": "PC, PS4, PS5, Xbox One, Xbox Series X|S, Switch (Cloud), iOS, Mac",
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
-          "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1196590/library_600x900.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coab9q.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=26tay8lMZW4"
         },
         {
@@ -535,7 +535,7 @@
           "platforms": "PC, PS5, Xbox Series X|S",
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
-          "coverUrl": "https://www.metacritic.com/a/img/catalog/provider/7/2/7-1763427062.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cobmj0.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=POz1-EmLsTY"
         },
         {
@@ -547,7 +547,7 @@
           "platforms": "PC, PS4, PS5, Xbox One, Xbox Series X|S",
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/eaf686eb29341fa99d452a595f35714d.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cocl9w.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=2WtMjZkwdCE"
         }
       ]
@@ -572,7 +572,7 @@
           "platforms": "PC, PS5, Xbox Series X|S",
           "emulators": "Port nativo de PC (Steam / Epic).",
           "retroAchievements": "Não aplicável.",
-          "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2947440/library_600x900.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co9wy4.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=_qFEyq8quhA"
         },
         {
@@ -594,7 +594,7 @@
           "platforms": "PSP, PS2",
           "emulators": "PPSSPP (PSP) ou PCSX2 (PS2).",
           "retroAchievements": "Suportado nativamente no PPSSPP, PCSX2 e via RetroArch.",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/ff7b29042de2ddca8a4cd0554276013d.png",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2vyq.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=NopBfzpi3L0"
         },
         {
@@ -606,7 +606,7 @@
           "platforms": "PS1, PS3/PSP/Vita (PS Classics)",
           "emulators": "DuckStation (PS1).",
           "retroAchievements": "Suportado nativamente no DuckStation e via RetroArch.",
-          "coverUrl": "https://howlongtobeat.com/games/8522_Silent_Hill.png",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2vyq.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=e8czMBkF8RU"
         },
         {
@@ -618,7 +618,7 @@
           "platforms": "PC, PS5 (Remake); PS2, Xbox, PC (Original)",
           "emulators": "Port nativo de PC (Steam). Clássico: PCSX2 (PS2) ou PC Enhanced Edition.",
           "retroAchievements": "Não aplicável ao Remake PC. Clássico PS2 suportado no PCSX2 e RetroArch.",
-          "coverUrl": "https://www.metacritic.com/a/img/catalog/provider/6/3/6-1-11967-13.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coavaf.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=8qPdInnvMzg"
         },
         {
@@ -630,7 +630,7 @@
           "platforms": "PS2, PC, PS3/Xbox 360 (HD Collection)",
           "emulators": "PCSX2 (PS2) ou versão original de PC com patch widescreen.",
           "retroAchievements": "PS2 suportado nativamente no PCSX2 e via RetroArch.",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/a228a3fd54f3096e2fdac092e7127afc.png",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co5wkq.jpg",
           "trailerUrl": "https://www.youtube.com/results?search_query=Silent+Hill+3+official+game+trailer"
         },
         {
@@ -642,7 +642,7 @@
           "platforms": "PC (GOG), PS2, Xbox",
           "emulators": "Port nativo de PC (GOG). Clássico: PCSX2 (PS2).",
           "retroAchievements": "PS2 suportado nativamente no PCSX2 e via RetroArch.",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/a00ffcaff1ed3a0803a8d48d7b4bde91.png",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2vyk.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=GW_is7yL6_U"
         },
         {
@@ -654,7 +654,7 @@
           "platforms": "PC, PS3, Xbox 360",
           "emulators": "Port nativo de PC (Steam) ou RPCS3 (PS3).",
           "retroAchievements": "Não aplicável.",
-          "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/19000/library_600x900.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2vyn.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=za2iYFR-FhI"
         },
         {
@@ -677,7 +677,7 @@
           "platforms": "PS3, Xbox 360",
           "emulators": "RPCS3 (PS3) ou Xenia (Xbox 360).",
           "retroAchievements": "Sem suporte atual.",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/0595e5860fe9c5eaba82fb617087dbc1.png",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2vyo.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=zj1xwO6lBGY"
         },
         {
@@ -689,7 +689,7 @@
           "platforms": "PS5",
           "emulators": "Exclusivo de PS5.",
           "retroAchievements": "Não aplicável.",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/26ebe658c275aab8905d05580286d361.png",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co7p8y.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=RmEamyHS3c4"
         },
         {
@@ -724,7 +724,7 @@
           "platforms": "PS3",
           "emulators": "RPCS3 (PS3).",
           "retroAchievements": "Sem suporte atual.",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/08a45f6c13e692943ada130a739b1f68.png",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co3die.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=owyXzeUbpZo"
         },
         {
@@ -736,7 +736,7 @@
           "platforms": "PSP, PS3 (Origins Collection)",
           "emulators": "PPSSPP (PSP) ou RPCS3 (PS3).",
           "retroAchievements": "PSP suportado nativamente no PPSSPP e via RetroArch.",
-          "coverUrl": "https://www.metacritic.com/a/img/catalog/provider/6/12/6-1-84362-52.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co5qi2.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=qnivOk03e3A"
         },
         {
@@ -749,7 +749,7 @@
           "emulators": "PCSX2 (PS2), RPCS3 (PS3), Vita3K.",
           "retroAchievements": "PS2 suportado nativamente no PCSX2 e via RetroArch.",
           "trailerUrl": "https://www.youtube.com/watch?v=Q8-Si4M1b2U",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/72d0eaa80cc3412fda4a133ca1f884e8.png"
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co3dik.jpg"
         },
         {
           "id": "ordem-4-god-of-war-dc-comics-2010",
@@ -771,7 +771,7 @@
           "platforms": "PSP, PS3 (Origins Collection)",
           "emulators": "PPSSPP (PSP) ou RPCS3 (PS3).",
           "retroAchievements": "PSP suportado nativamente no PPSSPP e via RetroArch.",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/1f751f12b2347aeaa24c1c1184996a0d.png",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co5qi1.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=VMZqGjgLJXU"
         },
         {
@@ -783,7 +783,7 @@
           "platforms": "Celulares Java (J2ME)",
           "emulators": "KEmulator (PC) ou J2ME Loader (Android).",
           "retroAchievements": "Sem suporte.",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/4d4633a4aa2af86f77864e37192ba368.png",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2edk.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=hLbh7Da1SDU"
         },
         {
@@ -795,7 +795,7 @@
           "platforms": "PS2, PS3 (Collection), PS Vita",
           "emulators": "PCSX2 (PS2), RPCS3 (PS3), Vita3K.",
           "retroAchievements": "PS2 suportado nativamente no PCSX2 e via RetroArch.",
-          "coverUrl": "https://www.metacritic.com/a/img/catalog/provider/6/3/6-1-74276-13.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co3dik.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=HhpqvmKZDDM"
         },
         {
@@ -807,7 +807,7 @@
           "platforms": "PS3, PS4 (Remastered)",
           "emulators": "RPCS3 (PS3).",
           "retroAchievements": "Sem suporte atual.",
-          "coverUrl": "https://www.metacritic.com/a/img/catalog/provider/6/3/6-1-92639-13.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co3koi.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=MMUbcBbIXIA"
         },
         {
@@ -830,7 +830,7 @@
           "platforms": "Web / Vídeo Interativo",
           "emulators": "Não aplicável.",
           "retroAchievements": "Não aplicável.",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/72d0eaa80cc3412fda4a133ca1f884e8.png",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co9pxm.jpg",
           "trailerUrl": "https://www.youtube.com/results?search_query=God+of+War%3A+A+Call+from+the+Wilds+official+game+trailer"
         },
         {
@@ -854,7 +854,7 @@
           "emulators": "Port nativo de PC (Steam / Epic).",
           "retroAchievements": "Não aplicável.",
           "trailerUrl": "https://www.youtube.com/watch?v=Q8-Si4M1b2U",
-          "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1593500/library_600x900.jpg"
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cobkt6.jpg"
         },
         {
           "id": "ordem-13-god-of-war-ragnarok-dlc-valhalla",
@@ -865,7 +865,7 @@
           "platforms": "PC, PS4, PS5",
           "emulators": "Port nativo de PC (Steam / Epic).",
           "retroAchievements": "Não aplicável.",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/df9e663fb6659069960184f2900898e8.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coba3d.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=EE-4GvjKcfs"
         }
       ]
@@ -888,7 +888,7 @@
           "emulators": "Dolphin (Wii) ou Ryujinx (Switch).",
           "retroAchievements": "Versão de Wii suportada nativamente no Dolphin e via RetroArch.",
           "timelineBranch": "Linha Unificada",
-          "coverUrl": "https://www.metacritic.com/a/img/resize/83003d1cc931a121b916b119b9c4d7042c4b8a94/catalog/provider/6/3/6-1-690276-13.jpg?auto=webp&fit=cover&height=288&quality=70&width=192",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co5wrj.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=SMkvcKhVCEk"
         },
         {
@@ -901,7 +901,7 @@
           "emulators": "Port nativo PC (Minish Cap PC Port) ou mGBA.",
           "retroAchievements": "Suportado nativamente no mGBA e via RetroArch.",
           "timelineBranch": "Linha Unificada",
-          "coverUrl": "https://www.metacritic.com/a/img/resize/08abd371b4153c513d649c992a80580bc52e1141/catalog/provider/6/12/6-1-398451-52.jpg?auto=webp&fit=cover&height=288&quality=70&width=192",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co3nsk.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=cSIDghMWVMA"
         },
         {
@@ -915,7 +915,7 @@
           "retroAchievements": "Suportado nativamente no mGBA e via RetroArch.",
           "timelineBranch": "Linha Unificada",
           "trailerUrl": "https://www.youtube.com/results?search_query=The+Legend+of+Zelda%3A+Four+Swords+official+game+trailer",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/0383caf72eb0502bb39a2e81fa4fbf01.png"
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co5w9w.jpg"
         },
         {
           "id": "ordem-4-the-legend-of-zelda-ocarina-of-time",
@@ -927,7 +927,7 @@
           "emulators": "Port nativo PC (Ship of Harkinian / Zelda64Recomp) ou Azahar (3DS).",
           "retroAchievements": "N64 suportado via RetroArch; Ship of Harkinian possui integração nativa com RA.",
           "timelineBranch": "Linha Unificada",
-          "coverUrl": "https://www.metacritic.com/a/img/resize/b0d430b04993cd88e8cca96e8dabaa54348d3d6c/catalog/provider/6/3/6-1-4763-13.jpg?auto=webp&fit=cover&height=288&quality=70&width=192",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cocv5r.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=uUKZrH6R8oc"
         },
         {
@@ -940,7 +940,7 @@
           "emulators": "Port nativo PC (Zelda3) ou Snes9x.",
           "retroAchievements": "Suportado via RetroArch e emuladores autônomos.",
           "timelineBranch": "Linha do Herói Caído",
-          "coverUrl": "https://www.metacritic.com/a/img/catalog/provider/6/3/6-1-18316-13.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co5x34.jpg",
           "trailerUrl": "https://www.youtube.com/results?search_query=The+Legend+of+Zelda%3A+A+Link+to+the+Past+official+game+trailer"
         },
         {
@@ -953,7 +953,7 @@
           "emulators": "Port nativo PC (Link's Awakening DX HD) ou Ryujinx (Remake Switch).",
           "retroAchievements": "Original GB/GBC suportado nativamente no mGBA e via RetroArch.",
           "timelineBranch": "Linha do Herói Caído",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/0ec360c243d4a23244accb3d04851604.png",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1qve.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=_U-_XfDGgDw"
         },
         {
@@ -966,7 +966,7 @@
           "emulators": "mGBA ou Gambatte (RetroArch).",
           "retroAchievements": "Suportado nativamente no mGBA e via RetroArch.",
           "timelineBranch": "Linha do Herói Caído",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/1f218b10871e882b90a8dd82996cbdca.png",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2tw0.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=iqScK_AQDoY"
         },
         {
@@ -979,7 +979,7 @@
           "emulators": "Azahar / Citra (3DS).",
           "retroAchievements": "Sem suporte atual no emulador 3DS.",
           "timelineBranch": "Linha do Herói Caído",
-          "coverUrl": "https://www.metacritic.com/a/img/resize/5c9c0580764f858a68264224ae5f54e3d36f0b75/catalog/provider/6/3/6-1-330421-13.jpg?auto=webp&fit=cover&height=288&quality=70&width=192",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co3p0j.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=qAluniNRibs"
         },
         {
@@ -992,7 +992,7 @@
           "emulators": "Azahar / Citra (3DS).",
           "retroAchievements": "Sem suporte atual.",
           "timelineBranch": "Linha do Herói Caído",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/aba25a9fda63263672f8e84b6d7a4c6e.png",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co3p1a.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=1mptQhqArcA"
         },
         {
@@ -1006,7 +1006,7 @@
           "retroAchievements": "Suportado via RetroArch e Mesen.",
           "timelineBranch": "Linha do Herói Caído",
           "trailerUrl": "https://www.youtube.com/watch?v=-ShryDiv2gc",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/e49cc7c344acaf1160fd6c2a0190f056.png"
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1uii.jpg"
         },
         {
           "id": "ordem-11-zelda-ii-the-adventure-of-link",
@@ -1018,7 +1018,7 @@
           "emulators": "Mesen ou FCEUmm (RetroArch).",
           "retroAchievements": "Suportado via RetroArch e Mesen.",
           "timelineBranch": "Linha do Herói Caído",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/657b0ad0569f3ceae3427be2623753cc.png",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1uje.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=wxiCgBt-dPo"
         },
         {
@@ -1031,7 +1031,7 @@
           "emulators": "Port nativo PC (2Ship2Harkinian / Zelda64Recomp) ou Azahar (3DS).",
           "retroAchievements": "N64 suportado via RetroArch; 2Ship2Harkinian possui suporte nativo ao RA.",
           "timelineBranch": "Linha da Criança",
-          "coverUrl": "https://www.metacritic.com/a/img/resize/e4bb5c71dc21f95cd9544b30e0baa9b247dd425a/catalog/provider/6/3/6-1-4758-13.jpg?auto=webp&fit=cover&height=288&quality=70&width=192",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co3pah.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=Hj6cXziHpjQ"
         },
         {
@@ -1044,7 +1044,7 @@
           "emulators": "Cemu (Wii U HD) ou Dolphin (GameCube/Wii).",
           "retroAchievements": "GameCube suportado nativamente no Dolphin e via RetroArch.",
           "timelineBranch": "Linha da Criança",
-          "coverUrl": "https://www.metacritic.com/a/img/resize/ce2b5dadbab0c1fe0ecccff1cbea95c77be32ca3/catalog/provider/6/3/6-1-60566-13.jpg?auto=webp&fit=cover&height=288&quality=70&width=192",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co3w1h.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=ODZ2J0vecpM"
         },
         {
@@ -1058,7 +1058,7 @@
           "retroAchievements": "Suportado nativamente no Dolphin e via RetroArch.",
           "timelineBranch": "Linha da Criança",
           "trailerUrl": "https://www.youtube.com/watch?v=1AZMO5iBeDg",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/0383caf72eb0502bb39a2e81fa4fbf01.png"
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cob9xf.jpg"
         },
         {
           "id": "ordem-15-the-legend-of-zelda-the-wind-waker",
@@ -1070,7 +1070,7 @@
           "emulators": "Cemu (Wii U HD) ou Dolphin (GameCube).",
           "retroAchievements": "GameCube suportado nativamente no Dolphin e via RetroArch.",
           "timelineBranch": "Linha do Adulto",
-          "coverUrl": "https://www.metacritic.com/a/img/resize/623ffba3c3a414c65217777029329768e9a0ed68/catalog/provider/6/3/6-1-12911-13.jpg?auto=webp&fit=cover&height=288&quality=70&width=192",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co3ohz.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=RxMos9muPYQ"
         },
         {
@@ -1083,7 +1083,7 @@
           "emulators": "melonDS.",
           "retroAchievements": "Suportado nativamente no melonDS e via RetroArch.",
           "timelineBranch": "Linha do Adulto",
-          "coverUrl": "https://www.metacritic.com/a/img/resize/024d45018dc43a4e91042129cac2c49da096a73c/catalog/provider/6/12/6-1-589786-52.jpg?auto=webp&fit=cover&height=288&quality=70&width=192",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co3ocu.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=-gnZGtb8c7c"
         },
         {
@@ -1096,7 +1096,7 @@
           "emulators": "melonDS.",
           "retroAchievements": "Suportado nativamente no melonDS e via RetroArch.",
           "timelineBranch": "Linha do Adulto",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/3bf132226d3001406fa2a834558912a2.png",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co3oj6.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=1-tJnmNP5ow"
         },
         {
@@ -1109,7 +1109,7 @@
           "emulators": "Cemu (Wii U) ou Ryujinx (Switch).",
           "retroAchievements": "Sem suporte atual.",
           "timelineBranch": "Era da Selvagem",
-          "coverUrl": "https://www.metacritic.com/a/img/resize/d58b8badae2b909d1d312f2c7673fc476e9e7145/catalog/provider/6/3/6-1-844837-13.jpg?auto=webp&fit=cover&height=288&quality=70&width=192",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co3p2d.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=1rPxiXXxftE"
         },
         {
@@ -1122,7 +1122,7 @@
           "emulators": "Ryujinx (Switch).",
           "retroAchievements": "Não aplicável.",
           "timelineBranch": "Era da Selvagem",
-          "coverUrl": "https://www.metacritic.com/a/img/resize/a93bf6e07a0d4a867b61e01a2ae58c08f06a43ee/catalog/provider/6/3/6-1-939061-13.jpg?auto=webp&fit=cover&height=288&quality=70&width=192",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co5vmg.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=fYZuiFDQwQw"
         },
         {
@@ -1135,7 +1135,7 @@
           "emulators": "Ryujinx (Switch).",
           "retroAchievements": "Não aplicável.",
           "timelineBranch": "Era da Selvagem",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/e488d6f4064e1584c115f2cd7bed74f0.png",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co8d9b.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=Sh0l78KD7mA"
         }
       ]
@@ -1182,7 +1182,7 @@
           "emulators": "RPCS3 (PS3).",
           "retroAchievements": "Sem suporte atual.",
           "trailerUrl": "https://www.youtube.com/watch?v=tfRu7z_MDOM",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/63a24a588a38679d827e8fcdd8ddff67.png"
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coccwj.jpg"
         },
         {
           "id": "ano-1099-drakengard",
@@ -1194,7 +1194,7 @@
           "emulators": "PCSX2 (PS2).",
           "retroAchievements": "Suportado nativamente no PCSX2 e via RetroArch.",
           "trailerUrl": "https://www.youtube.com/watch?v=rwAp54ZWu10",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/51feaa5b847cc05c5a0ef838eef3ebee.png"
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co4agx.jpg"
         },
         {
           "id": "ano-1117-drakengard-2",
@@ -1206,7 +1206,7 @@
           "emulators": "PCSX2 (PS2).",
           "retroAchievements": "Sem suporte atual.",
           "timelineBranch": "Ramo A",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/b771874b37d598c1d825b68a60489af8.png",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co25ox.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=CmTYAz_KF2g"
         },
         {
@@ -1231,7 +1231,7 @@
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
           "timelineBranch": "Ramo E (NieR)",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/9dcecafda1dec7a08c0630b896ff82cc.png",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co5h0n.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=FfG_6qKBPsQ"
         },
         {
@@ -1278,7 +1278,7 @@
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
           "timelineBranch": "Ramo E (NieR)",
-          "coverUrl": "https://www.metacritic.com/a/img/catalog/provider/6/12/6-1-704061-52.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co5pcj.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=brp-8Xq9tGw"
         },
         {
@@ -1340,7 +1340,7 @@
           "emulators": "Port nativo PC (Ever Crisis no Steam).",
           "retroAchievements": "Não aplicável.",
           "trailerUrl": "https://www.youtube.com/watch?v=Qe0f45gNhN4",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/6425925926d172ad8e660b885dd27402.png"
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2tyz.jpg"
         },
         {
           "id": "7-anos-antes-crisis-core-final-fantasy-vii-reunion",
@@ -1351,7 +1351,7 @@
           "platforms": "PC, PS4, PS5, Xbox One, Xbox Series X|S, Switch",
           "emulators": "Port nativo de PC (Steam). Clássico: PPSSPP (PSP).",
           "retroAchievements": "Original PSP suportado nativamente no PPSSPP e via RetroArch.",
-          "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1608070/library_600x900.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cobjb3.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=RjXBCaZexK4"
         },
         {
@@ -1364,7 +1364,7 @@
           "emulators": "Acompanhar via resumo/vídeo ou remake de fã.",
           "retroAchievements": "Não aplicável.",
           "trailerUrl": "https://www.youtube.com/watch?v=AdUBeTDKASQ",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/4d8bb121c305148c417a383070377063.png"
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2yuo.jpg"
         },
         {
           "id": "infancia-final-fantasy-vii-remake-traces-of-two-pasts",
@@ -1386,7 +1386,7 @@
           "platforms": "PC, PS1, PS4, PS5, Xbox, Switch",
           "emulators": "Port nativo de PC (Steam). Clássico PS1: DuckStation.",
           "retroAchievements": "Original PS1 suportado nativamente no DuckStation e via RetroArch.",
-          "coverUrl": "https://www.metacritic.com/a/img/catalog/provider/6/12/6-1-786-52.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co4xgb.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=10Xdbr60wcg"
         },
         {
@@ -1432,7 +1432,7 @@
           "platforms": "PS2",
           "emulators": "PCSX2 (PS2).",
           "retroAchievements": "Suportado nativamente no PCSX2 e via RetroArch.",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/509a8130c69ae4799a9e17d3cbab5bd4.png",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co205e.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=vhWbHrUmzJg"
         }
       ]
@@ -1469,7 +1469,7 @@
           "platforms": "PS4, Xbox One",
           "emulators": "Console nativo.",
           "retroAchievements": "Não aplicável.",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/1999c64abb6e85ce70f8cdc66810a65b.png",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co23t0.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=tKJ_Ni4d5EE"
         },
         {
@@ -1515,7 +1515,7 @@
           "platforms": "PC, PS4, Xbox One",
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
-          "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/637650/library_600x900.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1vln.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=Pb6uAkGJz3M"
         },
         {
@@ -1573,7 +1573,7 @@
           "platforms": "PS2, PC, PS3, PS4, Xbox 360, Xbox One, Switch",
           "emulators": "Port nativo de PC (HD Collection) ou Ryujinx (Switch). Clássico: PCSX2.",
           "retroAchievements": "PS2 suportado nativamente no PCSX2 e via RetroArch.",
-          "coverUrl": "https://howlongtobeat.com/games/2498_Devil_May_Cry_3_Dantes_Awakening.png",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1u6u.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=4TqMnjAXShw"
         },
         {
@@ -1585,7 +1585,7 @@
           "platforms": "PS2, PC, PS3, PS4, Xbox 360, Xbox One, Switch",
           "emulators": "Port nativo de PC (HD Collection). Clássico: PCSX2.",
           "retroAchievements": "PS2 suportado nativamente no PCSX2 e via RetroArch.",
-          "coverUrl": "https://www.metacritic.com/a/img/resize/34e937e961c9faf4b1a50de5d3c7d788180bceaf/catalog/provider/6/3/6-1-12072-13.jpg?auto=webp&fit=cover&height=288&quality=70&width=192",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co95yo.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=PLBtO3oiYKg"
         },
         {
@@ -1609,7 +1609,7 @@
           "platforms": "PS2, PC, PS3, PS4, Xbox 360, Xbox One, Switch",
           "emulators": "Port nativo de PC (HD Collection). Clássico: PCSX2.",
           "retroAchievements": "PS2 suportado nativamente no PCSX2 e via RetroArch.",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/43606fb0ee4264097f44e53743208f04.png",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co3diu.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=u3Q8wLyH2t0"
         },
         {
@@ -1632,7 +1632,7 @@
           "platforms": "PC, PS4, Xbox One",
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
-          "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/329050/library_600x900.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cobbuu.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=Uz58uS7FZ28"
         },
         {
@@ -1666,7 +1666,7 @@
           "platforms": "PC, PS4, PS5, Xbox One, Xbox Series X|S",
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
-          "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/601150/library_600x900.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1rb4.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=NiC5aCJKifs"
         }
       ]
@@ -1691,7 +1691,7 @@
           "platforms": "PC, PS3, Xbox 360, Wii U",
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/2a17dafef6f0b54770c97b59b51e28e2.png",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co3zg8.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=HP4gbMtSyNs"
         },
         {
@@ -1703,7 +1703,7 @@
           "platforms": "PC, PS3, Xbox 360, PS Vita, 3DS",
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/1a01d4765449d0ca43d17f33392014a4.png",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2hzg.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=3cFiPcjRfS0"
         },
         {
@@ -1715,7 +1715,7 @@
           "platforms": "Meta Quest 3 (VR)",
           "emulators": "Exclusivo Meta Quest 3.",
           "retroAchievements": "Não aplicável.",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/cd237a4af78850f8bb22112f8d5befa4.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co85hu.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=8yk3HKhe5mo"
         },
         {
@@ -1750,7 +1750,7 @@
           "platforms": "PC, PS3, PS4, Xbox 360, Xbox One, Switch",
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
-          "coverUrl": "https://www.metacritic.com/a/img/catalog/provider/6/12/6-1-103011-52.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1voj.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=uPnTSvX86Dw"
         },
         {
@@ -1773,7 +1773,7 @@
           "platforms": "PC, PS3, PS4, Xbox 360, Xbox One, Wii U, Switch",
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
-          "coverUrl": "https://www.metacritic.com/a/img/catalog/provider/6/12/6-1-136025-52.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1voh.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=FCTdm8Nb7Ps"
         },
         {
@@ -1818,7 +1818,7 @@
           "platforms": "PC VR, PSVR",
           "emulators": "Port nativo de PC VR (Steam).",
           "retroAchievements": "Não aplicável.",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/eef6a64b783848767a67f9711909fe9d.png",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co22zo.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=eSfxk2c31xY"
         },
         {
@@ -1830,7 +1830,7 @@
           "platforms": "PC, PS4, Xbox One, Switch",
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/f84188cb2659a5c8c875d7f0e9fc847c.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2fva.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=J6YykbX2PdA"
         },
         {
@@ -1853,7 +1853,7 @@
           "platforms": "PC, PS5, Xbox Series X|S",
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
-          "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/315210/library_600x900.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co40fu.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=FlwgE8YrDqg"
         }
       ]
@@ -1876,7 +1876,7 @@
           "platforms": "PC, PS2 (Original); PC (Black Mesa)",
           "emulators": "Port nativo de PC (Steam). Clássico PS2: PCSX2.",
           "retroAchievements": "Original PS2 suportado nativamente no PCSX2 e via RetroArch. Não aplicável ao PC.",
-          "coverUrl": "https://www.metacritic.com/a/img/catalog/provider/6/12/6-1-277-52.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coc2ea.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=s2FL1G3s9q8"
         },
         {
@@ -1888,7 +1888,7 @@
           "platforms": "PC",
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
-          "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/50/library_600x900.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co802y.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=ZNZsWm-Ulk4"
         },
         {
@@ -1900,7 +1900,7 @@
           "platforms": "PC",
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
-          "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/130/library_600x900.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co80rn.jpg",
           "trailerUrl": "https://www.youtube.com/results?search_query=Half-Life%3A+Blue+Shift+official+dlc+trailer"
         },
         {
@@ -1912,7 +1912,7 @@
           "platforms": "PS2 (e port de fãs no PC)",
           "emulators": "PCSX2 (PS2).",
           "retroAchievements": "Suportado nativamente no PCSX2 e via RetroArch.",
-          "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1874090/library_600x900.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co7ixz.jpg",
           "trailerUrl": "https://www.youtube.com/results?search_query=Half-Life%3A+Decay+official+dlc+trailer"
         },
         {
@@ -1924,7 +1924,7 @@
           "platforms": "PC, PS3, Xbox 360, Switch",
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
-          "coverUrl": "https://www.metacritic.com/a/img/catalog/provider/6/12/6-1-78332-52.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co4i78.jpg",
           "trailerUrl": "https://www.youtube.com/results?search_query=Portal+2007+official+trailer"
         },
         {
@@ -1936,7 +1936,7 @@
           "platforms": "PC (VR)",
           "emulators": "Port nativo de PC VR (Steam).",
           "retroAchievements": "Não aplicável.",
-          "coverUrl": "https://www.metacritic.com/a/img/resize/ff7ee6a1d6ece62e3619cadb2a3501d71785d63d/catalog/provider/6/12/6-1-733130-52.jpg?auto=webp&fit=cover&height=288&quality=70&width=192",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co87vg.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=LTLotwKpLgk"
         },
         {
@@ -1948,7 +1948,7 @@
           "platforms": "PC, Xbox, Xbox 360, PS3",
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
-          "coverUrl": "https://www.metacritic.com/a/img/catalog/provider/6/12/6-1-43971-52.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1nmw.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=ID1dWN3n7q4"
         },
         {
@@ -1960,7 +1960,7 @@
           "platforms": "PC, Xbox 360, PS3",
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/692db12cf85a73b210c1854ef3bd385b.png",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co9c5r.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=DL_mPw7KEU8"
         },
         {
@@ -1972,7 +1972,7 @@
           "platforms": "PC, Xbox 360, PS3",
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
-          "coverUrl": "https://www.metacritic.com/a/img/catalog/provider/6/12/6-1-89129-52.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2mw2.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=n0l5N6Exjz0"
         },
         {
@@ -1984,7 +1984,7 @@
           "platforms": "PC / Steam Deck",
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
-          "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1902490/library_600x900.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co4ibh.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=mVDFJRM6F9k"
         },
         {
@@ -1996,7 +1996,7 @@
           "platforms": "PC, PS3, Xbox 360, Switch",
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
-          "coverUrl": "https://www.metacritic.com/a/img/catalog/provider/6/12/6-1-146293-52.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1rs4.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=mC_u9ZwlIUc"
         }
       ]
@@ -2020,7 +2020,7 @@
           "emulators": "PCSX2 (PS2).",
           "retroAchievements": "Suportado nativamente no PCSX2 e via RetroArch.",
           "timelineBranch": "Red Dead",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/5c189c8af264bcf258bf18cd0a8328eb.png",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2lcn.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=N-exuahRl2g"
         },
         {
@@ -2033,7 +2033,7 @@
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
           "timelineBranch": "Red Dead",
-          "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1404210/library_600x900.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2l9j.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=cWJzdDnrH_M"
         },
         {
@@ -2046,7 +2046,7 @@
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
           "timelineBranch": "Red Dead",
-          "coverUrl": "https://www.metacritic.com/a/img/catalog/provider/6/12/6-1-689098-52.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1q1f.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=94B-38sX5fs"
         },
         {
@@ -2059,7 +2059,7 @@
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
           "timelineBranch": "Red Dead",
-          "coverUrl": "https://www.metacritic.com/a/img/catalog/provider/6/12/6-1-109215-52.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2lcv.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=PD24MkbHQrc"
         },
         {
@@ -2072,7 +2072,7 @@
           "emulators": "PCSX2 (PS2) ou PPSSPP (PSP).",
           "retroAchievements": "Suportado nativamente no PCSX2, PPSSPP e via RetroArch.",
           "timelineBranch": "GTA Universo 3D",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/6af372925dee4b675a32d87ae1bc7c0c.png",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2lc8.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=vEZzUMjSl8E"
         },
         {
@@ -2085,7 +2085,7 @@
           "emulators": "Port nativo de PC (Steam). Clássico: PCSX2 (PS2).",
           "retroAchievements": "Original PS2 suportado no PCSX2 e RetroArch.",
           "timelineBranch": "GTA Universo 3D",
-          "coverUrl": "https://www.metacritic.com/a/img/catalog/provider/6/12/6-1-18299-52.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2lbb.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=MpmDawqOfqs"
         },
         {
@@ -2111,7 +2111,7 @@
           "emulators": "Port nativo de PC (Steam). Clássico: PCSX2 (PS2).",
           "retroAchievements": "Original PS2 suportado no PCSX2 e RetroArch.",
           "timelineBranch": "GTA Universo 3D",
-          "coverUrl": "https://www.metacritic.com/a/img/catalog/provider/6/12/6-1-584274-52.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2lb9.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=vdlpWZpwOq0"
         },
         {
@@ -2124,7 +2124,7 @@
           "emulators": "PPSSPP (PSP) ou PCSX2 (PS2).",
           "retroAchievements": "Suportado nativamente no PPSSPP, PCSX2 e via RetroArch.",
           "timelineBranch": "GTA Universo 3D",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/6ba32142b6b23ecd32a4c0aff11c2c41.png",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co8jav.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=RZvrlXBT1OI"
         },
         {
@@ -2138,7 +2138,7 @@
           "retroAchievements": "Suportado nativamente no mGBA e via RetroArch.",
           "timelineBranch": "GTA Universo 3D",
           "trailerUrl": "https://www.youtube.com/watch?v=EMfSxxZidF4",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/098882ce07c19021afe6d3b28975501a.png"
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2lbf.jpg"
         },
         {
           "id": "2001-grand-theft-auto-iii",
@@ -2150,7 +2150,7 @@
           "emulators": "Port nativo de PC (Steam). Clássico: PCSX2 (PS2).",
           "retroAchievements": "Original PS2 suportado no PCSX2 e RetroArch.",
           "timelineBranch": "GTA Universo 3D",
-          "coverUrl": "https://www.metacritic.com/a/img/catalog/provider/6/12/6-1-12656-52.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2lb8.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=PtbUORusNvo"
         },
         {
@@ -2163,7 +2163,7 @@
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
           "timelineBranch": "GTA Universo HD",
-          "coverUrl": "https://www.metacritic.com/a/img/catalog/provider/6/12/6-1-76228-52.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2lbv.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=kOZ8bRAO7YQ"
         },
         {
@@ -2176,7 +2176,7 @@
           "emulators": "melonDS (DS) ou PPSSPP (PSP).",
           "retroAchievements": "Suportado nativamente no melonDS, PPSSPP e via RetroArch.",
           "timelineBranch": "GTA Universo HD",
-          "coverUrl": "https://www.metacritic.com/a/img/resize/1824450ce4ca5adf51f6a1ed828f083eeee5d285/catalog/provider/6/3/6-1-101495-13.jpg?auto=webp&fit=cover&height=288&quality=70&width=192",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2lba.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=ZI3pmr_FzBY"
         },
         {
@@ -2189,7 +2189,7 @@
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
           "timelineBranch": "GTA Universo HD",
-          "coverUrl": "https://www.metacritic.com/a/img/catalog/provider/6/12/6-1-353605-52.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co9751.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=hvoD7ehZPcM"
         },
         {
@@ -2202,7 +2202,7 @@
           "emulators": "Consoles atuais.",
           "retroAchievements": "Não aplicável.",
           "timelineBranch": "GTA Universo HD",
-          "coverUrl": "https://www.metacritic.com/a/img/catalog/provider/7/2/7-1781822993.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cocv1v.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=QdBZY2fkU-0"
         }
       ]
@@ -2225,7 +2225,7 @@
           "platforms": "PC, PS2, Xbox, GBA, Mobile",
           "emulators": "Port nativo de PC (Steam). Clássico: PCSX2 (PS2) / mGBA.",
           "retroAchievements": "PS2 (PCSX2) e GBA (mGBA) suportados nativamente e via RetroArch.",
-          "coverUrl": "https://www.metacritic.com/a/img/catalog/provider/6/12/6-1-9820-52.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co926i.jpg",
           "trailerUrl": "https://www.youtube.com/results?search_query=Max+Payne+official+game+trailer"
         },
         {
@@ -2237,7 +2237,7 @@
           "platforms": "PC, PS2, Xbox",
           "emulators": "Port nativo de PC (Steam). Clássico: PCSX2 (PS2).",
           "retroAchievements": "PS2 suportado nativamente no PCSX2 e via RetroArch.",
-          "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/12150/library_600x900.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2lcl.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=bvHMIg4yCAY"
         },
         {
@@ -2260,7 +2260,7 @@
           "platforms": "PC, PS4, PS5, Xbox One, Xbox Series X|S, Switch",
           "emulators": "Port nativo de PC (Epic / Steam).",
           "retroAchievements": "Não aplicável.",
-          "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/108710/library_600x900.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2dft.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=qSGPU3FnD8Q"
         },
         {
@@ -2272,7 +2272,7 @@
           "platforms": "PC, Xbox 360",
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
-          "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/202750/library_600x900.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2eh1.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=Dg02_suSIAQ"
         },
         {
@@ -2284,7 +2284,7 @@
           "platforms": "PC, PS3, Xbox 360",
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
-          "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/204100/library_600x900.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2mjo.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=J2UYToJyZaU"
         },
         {
@@ -2296,7 +2296,7 @@
           "platforms": "PC, Xbox One",
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
-          "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/474960/library_600x900.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co8gsr.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=_1CJL7c_9nk"
         },
         {
@@ -2308,7 +2308,7 @@
           "platforms": "PC, PS4, PS5, Xbox One, Xbox Series X|S, Switch (Cloud)",
           "emulators": "Port nativo de PC (Steam / Epic).",
           "retroAchievements": "Não aplicável.",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/44ac98ca186db9210e830e029421d58c.png",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2j0h.jpg",
           "trailerUrl": "https://www.youtube.com/results?search_query=Control+%28+official+game+trailer"
         },
         {
@@ -2320,7 +2320,7 @@
           "platforms": "PC, PS5, Xbox Series X|S",
           "emulators": "Port nativo de PC (Epic Games Store).",
           "retroAchievements": "Não aplicável.",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/a7147fd59ab64d16e49e819733ad2187.png",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co6jar.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=zyJvCq4HvQ4"
         }
       ]
@@ -2344,7 +2344,7 @@
           "emulators": "Port nativo de PC (Steam / GZDoom).",
           "retroAchievements": "Port clássico suportado via RetroArch.",
           "trailerUrl": "https://www.youtube.com/watch?v=e5UD5QQH_as",
-          "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2280/library_600x900.jpg"
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co3ws0.jpg"
         },
         {
           "id": "1994-doom-ii-hell-on-earth",
@@ -2355,7 +2355,7 @@
           "platforms": "PC, Consoles Modernos",
           "emulators": "Port nativo de PC (Steam / GZDoom).",
           "retroAchievements": "Não aplicável ao PC.",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/2b4a31d8f333db874891affd5ca41593.png",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co6iip.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=BSKJ3NLhnug"
         },
         {
@@ -2389,7 +2389,7 @@
           "platforms": "Nintendo 64, PC, PS4, Xbox One, Switch",
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "N64 suportado via RetroArch.",
-          "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1148590/library_600x900.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co5qmz.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=mtvHGrPyJw8"
         },
         {
@@ -2401,7 +2401,7 @@
           "platforms": "PC, PS5, Xbox Series X|S",
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
-          "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3017860/library_600x900.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co9b3o.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=4tk8lkmYGWQ"
         },
         {
@@ -2413,7 +2413,7 @@
           "platforms": "PC, PS4, Xbox One, Switch",
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
-          "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/379720/library_600x900.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1nc7.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=ybo30QlSk64"
         },
         {
@@ -2425,7 +2425,7 @@
           "platforms": "PC VR, PSVR",
           "emulators": "Port nativo de PC VR (Steam).",
           "retroAchievements": "Não aplicável.",
-          "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/650000/library_600x900.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1xev.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=IAOk0DhaKeY"
         },
         {
@@ -2437,7 +2437,7 @@
           "platforms": "PC, PS4, PS5, Xbox One, Xbox Series X|S, Switch",
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
-          "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/782330/library_600x900.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co3p5n.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=BbIBsrnkOf0"
         },
         {
@@ -2450,7 +2450,7 @@
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
           "timelineBranch": "Universo Doom 3",
-          "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/208200/library_600x900.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1v3n.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=j8NaZZa54cs"
         }
       ]
@@ -2472,7 +2472,7 @@
           "platforms": "GBA, Wii U, Switch (Nintendo Classics)",
           "emulators": "mGBA.",
           "retroAchievements": "Suportado nativamente no mGBA e via RetroArch.",
-          "coverUrl": "https://www.metacritic.com/a/img/catalog/provider/6/12/6-1-533766-52.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1vci.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=fDmy2evOpQ8"
         },
         {
@@ -2484,7 +2484,7 @@
           "platforms": "GameCube, Wii, Switch",
           "emulators": "Ryujinx (Switch) ou PrimeHack/Dolphin (PC com teclado e mouse).",
           "retroAchievements": "Clássico GameCube suportado nativamente no PrimeHack/Dolphin e via RetroArch.",
-          "coverUrl": "https://www.metacritic.com/a/img/resize/d4e396665aa315ea1188298ea3ea5b51077da76b/catalog/provider/6/3/6-1-12131-13.jpg?auto=webp&fit=cover&height=288&quality=70&width=192",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co6m4m.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=e7Tn8dJvnAg"
         },
         {
@@ -2496,7 +2496,7 @@
           "platforms": "Nintendo DS",
           "emulators": "melonDS.",
           "retroAchievements": "Suportado nativamente no melonDS e via RetroArch.",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/bfa22713f10ab2395b2edc4555fb072e.png",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co7j9t.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=_kOdXhAzHRo"
         },
         {
@@ -2508,7 +2508,7 @@
           "platforms": "GameCube, Wii",
           "emulators": "PrimeHack / Dolphin.",
           "retroAchievements": "Suportado nativamente no Dolphin e via RetroArch.",
-          "coverUrl": "https://www.metacritic.com/a/img/resize/e6bf831f675cef3ec5c3eb43d6efe6bc635718d2/catalog/provider/6/3/6-1-52337-13.jpg?auto=webp&fit=cover&height=288&quality=70&width=192",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cobbn6.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=Gbl91ADbM9c"
         },
         {
@@ -2520,7 +2520,7 @@
           "platforms": "Wii",
           "emulators": "PrimeHack / Dolphin.",
           "retroAchievements": "Suportado nativamente no Dolphin e via RetroArch.",
-          "coverUrl": "https://www.metacritic.com/a/img/resize/48bb57c58fead0c2502c1a87009db816030e5128/catalog/provider/6/3/6-1-69098-13.jpg?auto=webp&fit=cover&height=288&quality=70&width=192",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cobaun.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=lQLIwauAVNU"
         },
         {
@@ -2532,7 +2532,7 @@
           "platforms": "3DS",
           "emulators": "Azahar / Citra (3DS). Original GB: mGBA.",
           "retroAchievements": "Sem suporte no 3DS; original GB suportado via RetroArch.",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/cad7492939c76269441fe77353480fe1.png",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co3j82.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=UOrkRW2NPQ8"
         },
         {
@@ -2544,7 +2544,7 @@
           "platforms": "SNES, Switch (Nintendo Classics)",
           "emulators": "Snes9x / bsnes.",
           "retroAchievements": "Suportado nativamente no Snes9x e via RetroArch.",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/167248f62dbaf61aff4b7d1be9439282.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co5osy.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=ls5uo4xidwQ"
         },
         {
@@ -2556,7 +2556,7 @@
           "platforms": "Wii",
           "emulators": "Dolphin (Wii).",
           "retroAchievements": "Suportado nativamente no Dolphin e via RetroArch.",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/cf4aa1d389db2d82136f8bf8e0fc1731.png",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cobc4u.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=2jWXRB-d8IM"
         },
         {
@@ -2568,7 +2568,7 @@
           "platforms": "GBA, Switch (Nintendo Classics)",
           "emulators": "mGBA.",
           "retroAchievements": "Suportado nativamente no mGBA e via RetroArch.",
-          "coverUrl": "https://www.metacritic.com/a/img/resize/1a4ec9746b64f8497c0f9afbde4a22d8b7a3690b/catalog/provider/6/3/6-1-14319-13.jpg?auto=webp&fit=cover&height=288&quality=70&width=192",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co3w49.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=wT85j0C9Eu0"
         },
         {
@@ -2580,7 +2580,7 @@
           "platforms": "Switch",
           "emulators": "Ryujinx (Switch).",
           "retroAchievements": "Não aplicável.",
-          "coverUrl": "https://www.metacritic.com/a/img/resize/4baa9425b8402fc2b207fd19c23acf994b15e1eb/catalog/provider/6/3/6-1-821638-13.jpg?auto=webp&fit=cover&height=288&quality=70&width=192",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coba9g.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=8NjCICl7dDo"
         }
       ]
@@ -2615,7 +2615,7 @@
           "platforms": "PC, PS3, PS4, Xbox 360, Xbox One, Wii U, Switch",
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
-          "coverUrl": "https://www.metacritic.com/a/img/catalog/provider/6/12/6-1-97033-52.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co9xp1.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=h7PZ1i992kc"
         },
         {
@@ -2639,7 +2639,7 @@
           "platforms": "Wii U, Switch",
           "emulators": "Cemu (Wii U) ou Ryujinx (Switch).",
           "retroAchievements": "Sem suporte atual.",
-          "coverUrl": "https://www.metacritic.com/a/img/resize/c9c75d239bd9008e4188459f353a1bec67119741/catalog/provider/6/3/6-1-592699-13.jpg?auto=webp&fit=cover&height=288&quality=70&width=192",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cob9e8.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=BQNWORoYZXI"
         },
         {
@@ -2651,7 +2651,7 @@
           "platforms": "Switch",
           "emulators": "Ryujinx (Switch).",
           "retroAchievements": "Não aplicável.",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/886995438c8f55ae8934ba6b86d8ca5d.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co4z2i.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=XPU7HOmU8uU"
         }
       ]
@@ -2675,7 +2675,7 @@
           "platforms": "PS4 (compatível com PS5); PS Vita original",
           "emulators": "Console PlayStation (Vita3K para o original).",
           "retroAchievements": "Sem suporte atual.",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/357e4cc4f1dfe19f1843e634ae4a2138.png",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co8583.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=wMGaMOyr0GI"
         },
         {
@@ -2688,7 +2688,7 @@
           "emulators": "Console PlayStation.",
           "retroAchievements": "Não aplicável.",
           "trailerUrl": "https://www.youtube.com/watch?v=LLf8ZgiUPW4",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/5fd1a0ece08ea16ecdc124774e81e698.png"
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co30zp.jpg"
         },
         {
           "id": "ordem-3-gravity-rush-overture-the-animation",
@@ -2710,7 +2710,7 @@
           "platforms": "PS4 (compatível com PS5)",
           "emulators": "Console PlayStation.",
           "retroAchievements": "Não aplicável.",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/cee0281e36d843e932cbabe3aaa22d50.png",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coaxyt.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=fMwmaxZc8WE"
         }
       ]
@@ -2734,7 +2734,7 @@
           "platforms": "PC, PS4, PS5, Xbox One, Xbox Series X|S, Switch, Wii",
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável ao PC.",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/bc9aad4a2cba8d35c0df8f847508ac8e.png",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co6065.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=XwxRTmO_lrY"
         },
         {
@@ -2746,7 +2746,7 @@
           "platforms": "PS2, Xbox, PS3",
           "emulators": "PCSX2 (PS2).",
           "retroAchievements": "Suportado nativamente no PCSX2 e via RetroArch.",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/bc9aad4a2cba8d35c0df8f847508ac8e.png",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co90v3.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=e3DeXfOuPoU"
         },
         {
@@ -2768,7 +2768,7 @@
           "platforms": "PS2, Xbox, Wii",
           "emulators": "PCSX2 (PS2) ou Dolphin (Wii).",
           "retroAchievements": "PS2 e Wii suportados nativamente no PCSX2/Dolphin e via RetroArch.",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/c3a43720c014f12196186301258b31ef.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1ov0.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=nFG5g-mZB1Q"
         },
         {
@@ -2781,7 +2781,7 @@
           "emulators": "PCSX2 (PS2).",
           "retroAchievements": "Suportado nativamente no PCSX2 e via RetroArch.",
           "trailerUrl": "https://www.youtube.com/watch?v=ECMAh7RJqh8",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/f64cb2ae15db9587c73f1fe82581dde7.png"
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1ov1.jpg"
         },
         {
           "id": "2012-spirit-camera-the-cursed-memoir",
@@ -2793,7 +2793,7 @@
           "emulators": "Azahar / Citra (3DS).",
           "retroAchievements": "Sem suporte atual.",
           "trailerUrl": "https://www.youtube.com/watch?v=d6s4AXx0A7Q",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/8e74350f06869535737999a0d631be30.jpg"
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2v3e.jpg"
         },
         {
           "id": "2014-gekijoban-zero-fatal-frame-the-movie",
@@ -2816,7 +2816,7 @@
           "platforms": "PC, PS4, PS5, Xbox One, Xbox Series X|S, Switch, Wii U",
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável ao PC.",
-          "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1732190/library_600x900.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2zcv.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=4lDC5wC3OMw"
         }
       ]
@@ -2841,7 +2841,7 @@
           "emulators": "Port nativo de PC.",
           "retroAchievements": "Não aplicável.",
           "timelineBranch": "Linha Unificada",
-          "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1985820/library_600x900.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co3kq8.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=OQ1CwPhE8KQ"
         },
         {
@@ -2854,7 +2854,7 @@
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
           "timelineBranch": "Linha Unificada",
-          "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/10090/library_600x900.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1wl8.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=ondfCsioE0E"
         },
         {
@@ -2867,7 +2867,7 @@
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
           "timelineBranch": "Linha Unificada",
-          "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/476600/library_600x900.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1rdj.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=xSB0WCruGgo"
         },
         {
@@ -2880,7 +2880,7 @@
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
           "timelineBranch": "Linha Unificada",
-          "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/42700/library_600x900.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1wkl.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=OPTOVQFRggI"
         },
         {
@@ -2893,7 +2893,7 @@
           "emulators": "Port nativo de PC (Steam / Battle.net).",
           "retroAchievements": "Não aplicável.",
           "timelineBranch": "Linha Unificada",
-          "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1985810/library_600x900.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2n6j.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=3G2JektAKW8"
         },
         {
@@ -2906,7 +2906,7 @@
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
           "timelineBranch": "Linha Unificada",
-          "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/202970/library_600x900.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1wkv.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=x3tedlWs1XY"
         },
         {
@@ -2919,7 +2919,7 @@
           "emulators": "Port nativo de PC (Steam / Game Pass).",
           "retroAchievements": "Não aplicável.",
           "timelineBranch": "Linha Unificada",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/54a6c70aa1e0a17ea1513f0888b0e2da.png",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co8zis.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=dqEvH7TBSnA"
         },
         {
@@ -2932,7 +2932,7 @@
           "emulators": "Port nativo de PC.",
           "retroAchievements": "Não aplicável.",
           "timelineBranch": "Linha Unificada",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/0bc22e1c47f26addd1907b4931e507b1.png",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1rsg.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=X8Do_zXNc_E"
         },
         {
@@ -2945,7 +2945,7 @@
           "emulators": "Port nativo de PC.",
           "retroAchievements": "Não aplicável.",
           "timelineBranch": "Linha Unificada",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/5cef43602bc7486da26ba5fbf4483f43.png",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co4sbw.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=ISc1orDBziY"
         },
         {
@@ -2958,7 +2958,7 @@
           "emulators": "Port nativo de PC.",
           "retroAchievements": "Não aplicável.",
           "timelineBranch": "Linha Unificada",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/05ed1987620e03be7b15b9322ed05cfa.png",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co7ctx.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=ITIcmA4Zwa8"
         },
         {
@@ -2972,7 +2972,7 @@
           "retroAchievements": "Não aplicável.",
           "timelineBranch": "Linha Unificada",
           "trailerUrl": "https://www.youtube.com/watch?v=x3tedlWs1XY",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/853695e4fd475d6b482d94895c6b595d.jpg"
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1wkv.jpg"
         },
         {
           "id": "2043-call-of-duty-black-ops-4-hqs-dos-especialistas",
@@ -2984,7 +2984,7 @@
           "emulators": "Port nativo de PC (Battle.net).",
           "retroAchievements": "Não aplicável.",
           "timelineBranch": "Linha Unificada",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/b26ee07f8571a599ecfc3dfc22aac445.png",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1wkf.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=lNSL5IbA_4Y"
         },
         {
@@ -2997,7 +2997,7 @@
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
           "timelineBranch": "Linha Unificada",
-          "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/311210/library_600x900.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co60bm.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=2WUJbA3dSMw"
         },
         {
@@ -3010,7 +3010,7 @@
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
           "timelineBranch": "Modern Warfare Clássica",
-          "coverUrl": "https://www.metacritic.com/a/img/resize/47f464083c6aba0e47e3c40aa026c046b38986c2/catalog/provider/6/12/6-1-85439-52.jpg?auto=webp&fit=cover&height=288&quality=70&width=192",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2adc.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=BcGoRzD1DOA"
         },
         {
@@ -3048,7 +3048,7 @@
           "emulators": "Port nativo de PC (Battle.net).",
           "retroAchievements": "Não aplicável.",
           "timelineBranch": "Modern Warfare Clássica",
-          "coverUrl": "https://www.metacritic.com/a/img/resize/6bb6eb2eafc6315c92df5934209ca2cf12abf5fd/catalog/provider/6/12/6-1-102587-52.jpg?auto=webp&fit=cover&height=288&quality=70&width=192",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co3cwt.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=TiFSSpYdPuc"
         },
         {
@@ -3061,7 +3061,7 @@
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
           "timelineBranch": "Modern Warfare Clássica",
-          "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/42680/library_600x900.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1wkn.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=1xjCdN_rWCE"
         }
       ]
@@ -3087,7 +3087,7 @@
           "platforms": "PC, PS4, Xbox One",
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
-          "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/371660/library_600x900.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co28ha.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=4E6THsoiokA"
         },
         {
@@ -3099,7 +3099,7 @@
           "platforms": "PC, PS3, Xbox 360",
           "emulators": "Port nativo de PC (Steam / GOG).",
           "retroAchievements": "Não aplicável.",
-          "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/19900/library_600x900.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co9cnj.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=xBSzXfZYY-k"
         },
         {
@@ -3123,7 +3123,7 @@
           "platforms": "PC, PS3, PS4, Xbox 360, Xbox One",
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
-          "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/220240/library_600x900.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1vpd.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=0yZI_hUCVZM"
         },
         {
@@ -3135,7 +3135,7 @@
           "platforms": "PC, PS3, PS4, Xbox 360, Xbox One",
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
-          "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/298110/library_600x900.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2npa.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=TGr79DZTymo"
         },
         {
@@ -3170,7 +3170,7 @@
           "platforms": "PC, PS4, Xbox One",
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
-          "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/552520/library_600x900.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co21a6.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=DW6lQSwL8oA"
         },
         {
@@ -3183,7 +3183,7 @@
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
           "timelineBranch": "Linha Pós-Apocalipse",
-          "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/939960/library_600x900.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1vpg.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=M3GtCFKw86o"
         },
         {
@@ -3207,7 +3207,7 @@
           "emulators": "Port nativo de PC (Steam / Ubisoft).",
           "retroAchievements": "Não aplicável.",
           "timelineBranch": "Linha Sem Explosão",
-          "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2369390/library_600x900.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2npg.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=BtUq-XSv3w0"
         }
       ]
@@ -3230,7 +3230,7 @@
           "emulators": "Snes9x (SNES) ou mGBA.",
           "retroAchievements": "Suportado nativamente no Snes9x, mGBA e via RetroArch.",
           "timelineBranch": "Universo Principal",
-          "coverUrl": "https://howlongtobeat.com/games/9388_Super_Mario_World_2_Yoshis_Island.png",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2kn9.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=SbIWiq1pDuw"
         },
         {
@@ -3244,7 +3244,7 @@
           "retroAchievements": "Suportado via RetroArch e Mesen.",
           "timelineBranch": "Universo Principal",
           "trailerUrl": "https://www.youtube.com/watch?v=C_PrG8P5W8o",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/2feff4d998eb08c295cdecc02c3fb213.png"
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cobxjk.jpg"
         },
         {
           "id": "ordem-3-super-mario-bros-lost-levels-smb2-smb3-super-mario-world",
@@ -3256,7 +3256,7 @@
           "emulators": "Snes9x / Mesen.",
           "retroAchievements": "Suportado nativamente e via RetroArch.",
           "timelineBranch": "Universo Principal",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/75f29e87a3923053bde594667a5e33d3.png",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co5k7b.jpg",
           "trailerUrl": "https://www.youtube.com/results?search_query=Super+Mario+Bros.+official+game+trailer"
         },
         {
@@ -3269,7 +3269,7 @@
           "emulators": "Port nativo PC (sm64coopdx) ou melonDS (DS).",
           "retroAchievements": "N64 e DS suportados via RetroArch / melonDS.",
           "timelineBranch": "Universo Principal",
-          "coverUrl": "https://www.metacritic.com/a/img/catalog/provider/6/12/6-1-542320-52.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co5wv6.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=UaY9QZrPvBc"
         },
         {
@@ -3282,7 +3282,7 @@
           "emulators": "Dolphin (GameCube).",
           "retroAchievements": "Suportado nativamente no Dolphin e via RetroArch.",
           "timelineBranch": "Universo Principal",
-          "coverUrl": "https://www.metacritic.com/a/img/resize/4df039806ebbfa24b9ceb6d892b2df0b097197bf/catalog/provider/6/3/6-1-15327-13.jpg?auto=webp&fit=cover&height=288&quality=70&width=192",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co68sg.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=raploQp8OKA"
         },
         {
@@ -3295,7 +3295,7 @@
           "emulators": "Dolphin (Wii).",
           "retroAchievements": "Suportado nativamente no Dolphin e via RetroArch.",
           "timelineBranch": "Universo Principal",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/850660ba5cb014184e5cc0e6b3d4c6bb.png",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co5wv7.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=49nsrugEMW4"
         },
         {
@@ -3308,7 +3308,7 @@
           "emulators": "Cemu (Wii U) ou Ryujinx (Switch).",
           "retroAchievements": "Não aplicável.",
           "timelineBranch": "Universo Principal",
-          "coverUrl": "https://assets.nintendo.com/image/upload/f_auto/q_auto/dpr_2.0/store/software/switch/70010000034439/ccb69a8bf2746b2dc0a9b11a9e48c9893baa1631486326f0d681b7a36385221f",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cob8wh.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=wLOKVABfrzw"
         },
         {
@@ -3321,7 +3321,7 @@
           "emulators": "Ryujinx (Switch).",
           "retroAchievements": "Não aplicável.",
           "timelineBranch": "Universo Principal",
-          "coverUrl": "https://www.metacritic.com/a/img/resize/d3107d79adbdef4e19dc0448ba84ef3b0c29acf0/catalog/provider/6/3/6-1-856470-13.jpg?auto=webp&fit=cover&height=288&quality=70&width=192",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1mxf.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=5kcdRBHM7kM"
         },
         {
@@ -3334,7 +3334,7 @@
           "emulators": "Ryujinx (Switch).",
           "retroAchievements": "Não aplicável.",
           "timelineBranch": "Universo Principal",
-          "coverUrl": "https://www.metacritic.com/a/img/resize/ff664ccbf49c13d0b1fb54a0c0bffc3604d22977/catalog/provider/7/2/7-1695782940.jpg?auto=webp&fit=cover&height=288&quality=70&width=192",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co6nnl.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=JStAYvbeSHc"
         },
         {
@@ -3347,7 +3347,7 @@
           "emulators": "Ryujinx (Switch) / Azahar (3DS) / melonDS (DS).",
           "retroAchievements": "Versões de GBA/DS suportadas no mGBA/melonDS e RetroArch.",
           "timelineBranch": "Linha dos RPGs",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/f7122e97f7a81c2f5207b733c63591ee.png",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coba9n.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=0r5PJx7rlds"
         },
         {
@@ -3361,7 +3361,7 @@
           "retroAchievements": "N64 e GameCube suportados via RetroArch / Dolphin.",
           "timelineBranch": "Universo Paper Mario",
           "trailerUrl": "https://www.youtube.com/watch?v=mZU9sbtU0mc",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/b109d948a80f5daedcecf2d6e082cfd7.png"
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cob9xy.jpg"
         }
       ]
     },
@@ -3415,7 +3415,7 @@
           "platforms": "PC, PS3/Xbox 360 (via DLC de Madness Returns)",
           "emulators": "Port nativo de PC.",
           "retroAchievements": "Não aplicável.",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/a0987687e1767745b0d2b0c936ec90c6.png",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2bwl.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=Fg4FG0kCMBU"
         },
         {
@@ -3427,7 +3427,7 @@
           "platforms": "PC, PS3, Xbox 360",
           "emulators": "Port nativo de PC (Steam / EA).",
           "retroAchievements": "Não aplicável.",
-          "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/19680/library_600x900.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2n91.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=cFrs5UGB-ns"
         },
         {
@@ -3485,7 +3485,7 @@
           "platforms": "PS2, PS3, Xbox 360 (HD Collection)",
           "emulators": "PCSX2 (PS2) ou RPCS3 (PS3).",
           "retroAchievements": "PS2 suportado nativamente no PCSX2 e via RetroArch.",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/6bc44bf736056fecfd958fec6893cc83.png",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co260o.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=q6XYJugnJzc"
         },
         {
@@ -3509,7 +3509,7 @@
           "emulators": "mGBA.",
           "retroAchievements": "Suportado nativamente no mGBA e via RetroArch.",
           "trailerUrl": "https://www.youtube.com/watch?v=_WjuDp1sb40",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/8a5bef4998bcf1e09d59f818b7846bd5.png"
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2ry2.jpg"
         },
         {
           "id": "2174-zone-of-the-enders-the-2nd-runner-mars",
@@ -3521,7 +3521,7 @@
           "emulators": "Port nativo de PC (Steam). Clássico: PCSX2.",
           "retroAchievements": "PS2 suportado nativamente no PCSX2 e via RetroArch.",
           "trailerUrl": "https://www.youtube.com/watch?v=ctlefthn6H8",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/98bec5287acf8eeb806da38991bfdc84.png"
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2gzx.jpg"
         }
       ]
     },
@@ -3544,7 +3544,7 @@
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
           "trailerUrl": "https://www.youtube.com/watch?v=16_Obhy5OR0",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/30673e7e307068842de337f188101a26.png"
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co20xg.jpg"
         },
         {
           "id": "era-moderna-1-ninja-gaiden-black-sigma",
@@ -3555,7 +3555,7 @@
           "platforms": "Xbox, PS3, PS Vita, PC, PS4, Xbox One, Switch (Master Collection)",
           "emulators": "Port nativo de PC (Steam) ou xemu (Black).",
           "retroAchievements": "Não aplicável ao PC.",
-          "coverUrl": "https://www.metacritic.com/a/img/catalog/provider/6/3/6-1-807563-13.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co5ip5.jpg",
           "trailerUrl": "https://www.youtube.com/results?search_query=Ninja+Gaiden+(2004)+2004+official+trailer"
         },
         {
@@ -3568,7 +3568,7 @@
           "emulators": "melonDS.",
           "retroAchievements": "Suportado nativamente no melonDS e via RetroArch.",
           "trailerUrl": "https://www.youtube.com/results?search_query=Ninja+Gaiden%3A+Dragon+Sword+official+game+trailer",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/ae0488628d706833e0578c102cdea2cb.png"
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co404s.jpg"
         },
         {
           "id": "era-moderna-3-ninja-gaiden-ii-sigma-2-dead-or-alive-1-4",
@@ -3580,7 +3580,7 @@
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável ao PC.",
           "trailerUrl": "https://www.youtube.com/results?search_query=Ninja+Gaiden+II+official+game+trailer",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/952316a1c27f03d5b6cd9d6d530d1ee2.png"
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2stg.jpg"
         },
         {
           "id": "era-moderna-4-ninja-gaiden-3-razor-s-edge-dead-or-alive-5-6",
@@ -3591,7 +3591,7 @@
           "platforms": "PC, PS3, PS4, Xbox 360, Xbox One, Wii U, Switch",
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
-          "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1369760/library_600x900.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cob1ty.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=ZHCYAlWhMFQ"
         },
         {
@@ -3627,7 +3627,7 @@
           "retroAchievements": "Suportado nativamente no DuckStation e via RetroArch.",
           "timelineBranch": "Continuidade 1-2",
           "trailerUrl": "https://www.youtube.com/results?search_query=Armored+Core%3A+Project+Phantasma+official+game+trailer",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/1358e4831cf1f088a7f700f43ad446a1.png"
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co9jt6.jpg"
         },
         {
           "id": "ordem-2-armored-core-1997",
@@ -3640,7 +3640,7 @@
           "retroAchievements": "Suportado nativamente no DuckStation e via RetroArch.",
           "timelineBranch": "Continuidade 1-2",
           "trailerUrl": "https://www.youtube.com/watch?v=YxglvimsDBg",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/fe239dc20857d3b957d45116c7dd486b.jpg"
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co9qr0.jpg"
         },
         {
           "id": "ordem-3-armored-core-master-of-arena",
@@ -3653,7 +3653,7 @@
           "retroAchievements": "Suportado nativamente no DuckStation e via RetroArch.",
           "timelineBranch": "Continuidade 1-2",
           "trailerUrl": "https://www.youtube.com/results?search_query=Armored+Core%3A+Master+of+Arena+official+game+trailer",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/ad427b2cdc4fa9d272eb09348a9fbc92.png"
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co9jt7.jpg"
         },
         {
           "id": "ordem-4-armored-core-2-another-age",
@@ -3666,7 +3666,7 @@
           "retroAchievements": "Suportado nativamente no PCSX2 e via RetroArch.",
           "timelineBranch": "Continuidade 1-2",
           "trailerUrl": "https://www.youtube.com/watch?v=EkiNiZaj4T8",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/0652c52064751f0d209bfa00e60f0060.png"
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co4dtx.jpg"
         },
         {
           "id": "ordem-5-armored-core-3-silent-line-nexus-last-raven",
@@ -3679,7 +3679,7 @@
           "retroAchievements": "Suportados nativamente no PCSX2, PPSSPP e via RetroArch.",
           "timelineBranch": "Continuidade 3",
           "trailerUrl": "https://www.youtube.com/watch?v=NLR7njNqw5I",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/73cb0e68705c719eebaef5f5e41ecd58.jpg"
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co9qqs.jpg"
         },
         {
           "id": "ordem-6-armored-core-4-for-answer-v-verdict-day",
@@ -3692,7 +3692,7 @@
           "retroAchievements": "Sem suporte atual.",
           "timelineBranch": "Continuidade 4-5",
           "trailerUrl": "https://www.youtube.com/watch?v=nSsGpopK1Q4",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/085f926d9cf7937c90aea0d2c8173054.png"
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co4ki0.jpg"
         },
         {
           "id": "ordem-7-armored-core-vi-fires-of-rubicon",
@@ -3705,7 +3705,7 @@
           "retroAchievements": "Não aplicável.",
           "timelineBranch": "Continuidade 6",
           "trailerUrl": "https://www.youtube.com/watch?v=_px40TUf6zQ",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/947311776d58362bacda9495a9b32182.png"
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coc408.jpg"
         }
       ]
     },
@@ -3727,7 +3727,7 @@
           "emulators": "MAME / Mesen / mGBA.",
           "retroAchievements": "Suportado nativamente e via RetroArch.",
           "trailerUrl": "https://www.youtube.com/watch?v=C_PrG8P5W8o",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/2feff4d998eb08c295cdecc02c3fb213.png"
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1wd9.jpg"
         },
         {
           "id": "ordem-2-donkey-kong-jr-donkey-kong-3",
@@ -3739,7 +3739,7 @@
           "emulators": "MAME / Mesen.",
           "retroAchievements": "Suportado nativamente e via RetroArch.",
           "trailerUrl": "https://www.youtube.com/watch?v=gc2L4vxPJF0",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/1f61e49e6d486ec1dbf5fd959a28c32e.png"
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co4387.jpg"
         },
         {
           "id": "ordem-3-donkey-kong-country-1-2-e-3",
@@ -3763,7 +3763,7 @@
           "emulators": "simple64 / RMG (N64).",
           "retroAchievements": "Suportado via núcleos de N64 do RetroArch.",
           "trailerUrl": "https://www.youtube.com/watch?v=XXvzvNZYOjc",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/4c38b84197c2e1a8444814d95c2487a8.png"
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1wgj.jpg"
         },
         {
           "id": "ordem-5-donkey-kong-jungle-beat",
@@ -3775,7 +3775,7 @@
           "emulators": "Dolphin.",
           "retroAchievements": "Suportado nativamente no Dolphin e via RetroArch.",
           "trailerUrl": "https://www.youtube.com/results?search_query=Donkey+Kong+Jungle+Beat+official+game+trailer",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/a36045f8bb9a0d9eab81bd346765aebb.png"
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co5y6u.jpg"
         },
         {
           "id": "ordem-6-donkey-kong-country-returns-hd",
@@ -3787,7 +3787,7 @@
           "emulators": "Ryujinx (Switch) ou Dolphin (Wii).",
           "retroAchievements": "Original de Wii suportado no Dolphin e via RetroArch.",
           "trailerUrl": "https://www.youtube.com/watch?v=qdjam3yHC-4",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/7591917c22808d0c2d961c42e1f6904d.png"
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cob9sh.jpg"
         },
         {
           "id": "ordem-7-donkey-kong-country-tropical-freeze",
@@ -3798,7 +3798,7 @@
           "platforms": "Wii U, Switch",
           "emulators": "Cemu (Wii U) ou Ryujinx (Switch).",
           "retroAchievements": "Sem suporte atual.",
-          "coverUrl": "https://howlongtobeat.com/games/2691_Donkey_Kong_Country_Tropical_Freeze.png",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co7pmi.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=UtPfTW7X-dw"
         },
         {
@@ -3811,7 +3811,7 @@
           "emulators": "Ryujinx (Switch) ou mGBA (original).",
           "retroAchievements": "Original GBA suportado no mGBA e via RetroArch.",
           "trailerUrl": "https://www.youtube.com/watch?v=5sPwqplxHXc",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/5e80df328f8ea95031018b02920b7cf6.png"
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co4prx.jpg"
         }
       ]
     },
@@ -3833,7 +3833,7 @@
           "emulators": "mGBA / SameBoy.",
           "retroAchievements": "Suportado nativamente no mGBA e via RetroArch.",
           "trailerUrl": "https://www.youtube.com/watch?v=paP177p1RVQ",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/c895dc8a5716d0b0a4a47459e03e89a0.png"
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co3ffy.jpg"
         },
         {
           "id": "ordem-2-kirby-nightmare-in-dream-land",
@@ -3845,7 +3845,7 @@
           "emulators": "mGBA.",
           "retroAchievements": "Suportado nativamente no mGBA e via RetroArch.",
           "trailerUrl": "https://www.youtube.com/watch?v=JBSyUDcs6fs",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/c51ba765433ff00146f22da10ed4f73e.png"
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1wcd.jpg"
         },
         {
           "id": "ordem-3-kirby-s-dream-land-2",
@@ -3857,7 +3857,7 @@
           "emulators": "mGBA / SameBoy.",
           "retroAchievements": "Suportado nativamente no mGBA e via RetroArch.",
           "trailerUrl": "https://www.youtube.com/watch?v=Zstm37Clc5M",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/a765514f6174d63c8626630cc5232482.png"
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co7crs.jpg"
         },
         {
           "id": "ordem-4-kirby-super-star-ultra",
@@ -3869,7 +3869,7 @@
           "emulators": "melonDS.",
           "retroAchievements": "Suportado nativamente no melonDS e via RetroArch.",
           "trailerUrl": "https://www.youtube.com/watch?v=u4GzBAvKFII",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/a8acac6db18421876c283612b5b0aa0e.png"
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co3g9j.jpg"
         },
         {
           "id": "ordem-5-kirby-s-dream-land-3-kirby-64-the-crystal-shards",
@@ -3881,7 +3881,7 @@
           "emulators": "Snes9x (SNES) / simple64 (N64).",
           "retroAchievements": "Suportado via Snes9x e núcleos N64 do RetroArch.",
           "trailerUrl": "https://www.youtube.com/watch?v=-VOD73eAI2Y",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/42380e6e48aafbf13a7678fa836af4ac.png"
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cocikz.jpg"
         },
         {
           "id": "ordem-6-kirby-the-amazing-mirror-squeak-squad",
@@ -3893,7 +3893,7 @@
           "emulators": "mGBA / melonDS.",
           "retroAchievements": "Suportado nativamente e via RetroArch.",
           "trailerUrl": "https://www.youtube.com/watch?v=Oo7e11_b_wA",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/fbac6930aa8796206296d50cc53ebcd3.png"
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co4au2.jpg"
         },
         {
           "id": "ordem-7-kirby-s-return-to-dream-land-deluxe",
@@ -3905,7 +3905,7 @@
           "emulators": "Ryujinx (Switch) ou Dolphin (Wii).",
           "retroAchievements": "Original Wii suportado no Dolphin e via RetroArch.",
           "trailerUrl": "https://www.youtube.com/watch?v=zAQZY2UVcoQ",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/51bd49687a20bb1336523c8d5339fb8b.jpg"
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co8dp2.jpg"
         },
         {
           "id": "ordem-8-kirby-triple-deluxe-planet-robobot",
@@ -3917,7 +3917,7 @@
           "emulators": "Azahar / Citra (3DS).",
           "retroAchievements": "Sem suporte atual.",
           "trailerUrl": "https://www.youtube.com/watch?v=rG-FfvIS-kI",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/e97f4360f6ecf96cf0b3b580ad4c43eb.png"
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1q9m.jpg"
         },
         {
           "id": "ordem-9-kirby-star-allies-kirby-and-the-forgotten-land",
@@ -3929,7 +3929,7 @@
           "emulators": "Ryujinx (Switch).",
           "retroAchievements": "Não aplicável.",
           "trailerUrl": "https://www.youtube.com/watch?v=1vNmTih9IXI",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/aa4f48df80b9b9add2872af63855768c.png"
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co8ezz.jpg"
         }
       ]
     },
@@ -3967,7 +3967,7 @@
           "retroAchievements": "PS2 e PSP suportados nativamente e via RetroArch.",
           "timelineBranch": "Ratchet & Clank",
           "trailerUrl": "https://www.youtube.com/watch?v=9s7IcPmUVDs",
-          "coverUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1895880/library_600x900.jpg"
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1oym.jpg"
         },
         {
           "id": "2010-hq-ratchet-clank-dc-comics",
@@ -3991,7 +3991,7 @@
           "retroAchievements": "Não aplicável.",
           "timelineBranch": "Ratchet & Clank",
           "trailerUrl": "https://www.youtube.com/watch?v=D_7W4-9Rfsc",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/240a51f4b921c7f7f6be204a89e0f876.png"
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co230s.jpg"
         },
         {
           "id": "2002-2005-sly-cooper-1-hq-adventures-of-sly-cooper-1-2-sly-2-sly-3",
