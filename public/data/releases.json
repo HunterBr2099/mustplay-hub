@@ -1,8 +1,8 @@
 {
   "meta": {
-    "updatedAt": "2026-12-27T23:17:20.438804+00:00",
-    "total": 85,
-    "upcomingCount": 56,
+    "updatedAt": "2026-12-28T00:27:18.406276+00:00",
+    "total": 86,
+    "upcomingCount": 57,
     "recentCount": 29
   },
   "items": [
@@ -2377,6 +2377,35 @@
       "metacriticUrl": "https://www.metacritic.com/game/untitled-john-wick-game/",
       "trailerUrl": "https://www.youtube.com/watch?v=OhHvHrDBru8",
       "source": "steam-metacritic-curated"
+    },
+    {
+      "id": "mc-stellar-blade-blood-rain",
+      "title": "Stellar Blade: Blood Rain",
+      "kind": "upcoming",
+      "wishlistRank": null,
+      "releaseDate": null,
+      "releaseLabelPt": "Em breve",
+      "releaseLabelEn": "Coming Soon",
+      "platforms": [
+        "PC",
+        "PlayStation 5",
+        "Xbox Series X|S"
+      ],
+      "genre": "Ação e Aventura",
+      "developer": "Shift Up",
+      "publisher": "Shift Up",
+      "coverUrl": "https://cdn2.steamgriddb.com/grid/f22df27d9bd4489d4f54c852bbdb21fa.jpg",
+      "synopsis": "Sequência oficial de Stellar Blade desenvolvida e autopublicada pela Shift Up em Unreal Engine 5, expandindo o universo pós-apocalíptico de EVE com combate de ação frenético e escala multiplataforma.",
+      "synopsisEn": "Official sequel to Stellar Blade developed and self-published by Shift Up in Unreal Engine 5, expanding EVE post-apocalyptic universe with fast-paced action combat.",
+      "metascore": null,
+      "userScore": null,
+      "ptBr": null,
+      "steamAppId": null,
+      "storeUrl": "https://www.metacritic.com/game/stellar-blade-blood-rain/",
+      "itadUrl": null,
+      "metacriticUrl": "https://www.metacritic.com/game/stellar-blade-blood-rain/",
+      "trailerUrl": "https://www.youtube.com/watch?v=zhdh_LspRHk",
+      "source": "metacritic-igdb-sgdb"
     }
   ]
 }

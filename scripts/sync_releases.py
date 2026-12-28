@@ -53,6 +53,7 @@ MAJOR_CONSOLE_UPCOMING_SLUGS = [
     "the-wolf-among-us-2",
     "hollow-knight-silksong",
     "untitled-john-wick-game",
+    "stellar-blade-blood-rain",
 ]
 
 
