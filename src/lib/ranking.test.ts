@@ -37,12 +37,12 @@ function makeGame(id: string, title: string, metascore: number, userScore: numbe
 
 describe('ranking', () => {
   const games = [
-    makeGame('critic-king', 'Critic King', 98, 7.5),
-    makeGame('user-king', 'User King', 84, 9.5),
+    makeGame('critic-king', 'Critic King', 98, 7.2),
+    makeGame('user-king', 'User King', 72, 9.5),
     makeGame('balanced', 'Balanced Masterpiece', 95, 9.2),
   ];
 
-  it('ordena e filtra elegibilidade corretamente por Críticos (90+), Usuários (8.5+) e Média', () => {
+  it('ordena e filtra elegibilidade corretamente por Críticos (75+), Usuários (7.5+) e Média', () => {
     expect(sortGamesByMode(games, 'critics').map((r) => r.game.id)).toEqual([
       'critic-king',
       'balanced',
@@ -53,8 +53,8 @@ describe('ranking', () => {
     ]);
     expect(sortGamesByMode(games, 'combined').map((r) => r.game.id)).toEqual([
       'balanced',
-      'user-king',
       'critic-king',
+      'user-king',
     ]);
   });
 
@@ -81,6 +81,6 @@ describe('ranking', () => {
     };
 
     const filtered = filterRankedGames(ranked, filters, userState);
-    expect(filtered.map((r) => r.game.id)).toEqual(['user-king', 'critic-king']);
+    expect(filtered.map((r) => r.game.id)).toEqual(['critic-king', 'user-king']);
   });
 });
