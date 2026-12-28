@@ -209,8 +209,14 @@ export function isAmbiguousRebootTitle(raw: string): boolean {
   return extractYear(raw) === null;
 }
 
+/** Remove ™, ®, © e ℠, que as lojas colocam nos nomes (ex.: "DARK SOULS™ III"). */
+export function stripTrademarks(raw: string): string {
+  return raw.replace(/[™®©℠]/g, '');
+}
+
 export function normalizeTitle(raw: string): string {
-  let s = raw
+  // Os símbolos saem antes do NFKD, que transformaria "Souls™" em "SoulsTM"
+  let s = stripTrademarks(raw)
     .normalize('NFKD')
     .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase();
@@ -328,9 +334,10 @@ function expandCollections(
   }> = [];
   for (const raw of externalTitles) {
     const clean = raw.trim();
-    if (clean.length < 2) continue;
-    const matchedRules = COLLECTION_EXPANSIONS.filter((rule) => rule.pattern.test(clean));
-    expanded.push({ title: clean, originLabel: clean, isCollectionRoot: matchedRules.length > 0 });
+    const title = stripTrademarks(clean).trim();
+    if (title.length < 2) continue;
+    const matchedRules = COLLECTION_EXPANSIONS.filter((rule) => rule.pattern.test(title));
+    expanded.push({ title, originLabel: clean, isCollectionRoot: matchedRules.length > 0 });
 
     for (const rule of matchedRules) {
       for (const innerGame of rule.games) {
@@ -468,6 +475,7 @@ export function matchExternalTitles(
     }
 
     const extYear = extractYear(ext);
+    const isAmbiguousTitle = AMBIGUOUS_REBOOT_TITLES.has(extNorm);
     const isTombRaider2013Definitive =
       extNorm === 'tomb raider' && /definitive edition/i.test(ext);
     const isCodMwRebootRoman =
@@ -478,7 +486,7 @@ export function matchExternalTitles(
     for (const item of index) {
       // Proteção contra reboots de mesmo nome (ex.: Tomb Raider 2013 vs 1996, Call of Duty HQ vs 2003,
       // Modern Warfare II 2022 vs Modern Warfare 2 2009, God of War 2018 vs 2005)
-      if (AMBIGUOUS_REBOOT_TITLES.has(extNorm) && item.normalizedKeys.includes(extNorm)) {
+      if (isAmbiguousTitle && item.normalizedKeys.includes(extNorm)) {
         if (isTombRaider2013Definitive && item.game.year && item.game.year < 2010) {
           continue;
         }
@@ -531,6 +539,10 @@ export function matchExternalTitles(
         break;
       }
 
+      // Títulos ambíguos já são nomes completos: o match parcial só traria sequências
+      // (ex.: "God of War" -> "God of War: Ragnarok")
+      if (isAmbiguousTitle) continue;
+
       for (const gNorm of item.normalizedKeys) {
         const sim = scorePartialMatch(extNorm, gNorm);
         if (sim > 0 && (!best || sim > best.confidence)) {
@@ -549,7 +561,7 @@ export function matchExternalTitles(
     }
 
     if (!best) {
-      if (originLabel === ext && !isCollectionRoot) unmatched.push(ext);
+      if (!fromCollection) unmatched.push(originLabel);
       continue;
     }
 
@@ -577,5 +589,35 @@ export function matchExternalTitles(
     autoMatched,
     needsReview,
     unmatched,
+  };
+}
+
+function uniqueByGameId(candidates: SyncMatchCandidate[]): SyncMatchCandidate[] {
+  const seen = new Set<string>();
+  return candidates.filter((cand) => {
+    if (seen.has(cand.gameId)) return false;
+    seen.add(cand.gameId);
+    return true;
+  });
+}
+
+/**
+ * Junta o relatório de uma plataforma ao que já está aberto para revisão, para que
+ * "Sincronizar todas" não descarte as confirmações pendentes das plataformas anteriores.
+ * Jogos já marcados automaticamente por qualquer uma delas saem da revisão.
+ */
+export function mergeSyncReports(prev: SyncMatchReport | null, next: SyncMatchReport): SyncMatchReport {
+  const autoMatched = uniqueByGameId([...(prev?.autoMatched ?? []), ...next.autoMatched]);
+  const autoIds = new Set(autoMatched.map((cand) => cand.gameId));
+  const prevSources = prev ? (prev.sources ?? [prev.source]) : [];
+  return {
+    source: next.source,
+    sources: Array.from(new Set([...prevSources, next.source])),
+    totalImported: (prev?.totalImported ?? 0) + next.totalImported,
+    autoMatched,
+    needsReview: uniqueByGameId([...(prev?.needsReview ?? []), ...next.needsReview]).filter(
+      (cand) => !autoIds.has(cand.gameId),
+    ),
+    unmatched: Array.from(new Set([...(prev?.unmatched ?? []), ...next.unmatched])),
   };
 }

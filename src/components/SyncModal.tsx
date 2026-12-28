@@ -12,15 +12,16 @@ import {
   XCircle,
 } from 'lucide-react';
 import { exportUserStateJson, parseImportedBackup } from '../lib/storage';
-import type { SyncSource, UserState } from '../types/catalog';
+import type { BackupExtras, ImportedBackup, SyncSource, UserState } from '../types/catalog';
 
 interface SyncModalProps {
   open: boolean;
   userState: UserState;
+  backupExtras: BackupExtras;
   onClose: () => void;
   onImportTitles: (titles: string[], source: SyncSource) => void;
   onSaveProfile: (platform: keyof UserState['profiles'], value: string) => void;
-  onReplaceUserState: (next: UserState) => void;
+  onRestoreBackup: (backup: ImportedBackup) => void;
 }
 
 type SyncTab = 'connections' | 'ygp' | 'recomp' | 'backup';
@@ -61,10 +62,11 @@ interface SyncStatusResponse {
 export function SyncModal({
   open,
   userState,
+  backupExtras,
   onClose,
   onImportTitles,
   onSaveProfile,
-  onReplaceUserState,
+  onRestoreBackup,
 }: SyncModalProps) {
   const [tab, setTab] = useState<SyncTab>('connections');
   const [ygpLink, setYgpLink] = useState(userState.profiles.ygp ?? '');
@@ -375,7 +377,7 @@ export function SyncModal({
   }
 
   function handleDownloadBackup() {
-    const blob = new Blob([exportUserStateJson(userState)], { type: 'application/json' });
+    const blob = new Blob([exportUserStateJson(userState, backupExtras)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
@@ -394,7 +396,7 @@ export function SyncModal({
         setFeedback({ kind: 'error', text: 'Arquivo de backup inválido.' });
         return;
       }
-      onReplaceUserState(parsed);
+      onRestoreBackup(parsed);
       setFeedback({ kind: 'success', text: 'Backup restaurado com sucesso!' });
     };
     reader.readAsText(file);

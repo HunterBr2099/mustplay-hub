@@ -1,4 +1,4 @@
-import type { GameStatus, SyncSource, UserState } from '../types/catalog';
+import type { BackupExtras, GameStatus, ImportedBackup, SyncSource, UserState } from '../types/catalog';
 import { isAmbiguousRebootTitle, isMultiGameCollectionTitle } from './matching';
 
 const STORAGE_KEY = 'mustplay_hub_user_v1';
@@ -107,28 +107,46 @@ export function setGameReviewInState(
   return { ...state, entries: nextEntries };
 }
 
-export function exportUserStateJson(state: UserState): string {
+export function exportUserStateJson(state: UserState, extras: BackupExtras): string {
   return JSON.stringify(
     {
       schema: 'mustplay-hub-backup-v1',
       exportedAt: new Date().toISOString(),
       ...state,
+      ...extras,
     },
     null,
     2,
   );
 }
 
-export function parseImportedBackup(rawJson: string): UserState | null {
+function toStringList(value: unknown): string[] | undefined {
+  return Array.isArray(value) ? value.filter((v): v is string => typeof v === 'string') : undefined;
+}
+
+export function parseImportedBackup(rawJson: string): ImportedBackup | null {
   try {
-    const parsed = JSON.parse(rawJson) as Partial<UserState>;
-    if (!parsed || typeof parsed !== 'object' || typeof parsed.entries !== 'object') {
+    const parsed = JSON.parse(rawJson) as Partial<UserState & BackupExtras> | null;
+    // Sem um mapa de jogos válido o arquivo não é um backup: aceitar apagaria o progresso atual
+    if (!parsed?.entries || typeof parsed.entries !== 'object' || Array.isArray(parsed.entries)) {
       return null;
     }
+
+    const extras: ImportedBackup['extras'] = {};
+    for (const key of ['watchlist', 'completedReleaseIds', 'timelineDoneIds', 'timelineDismissedIds'] as const) {
+      const list = toStringList(parsed[key]);
+      if (list) extras[key] = list;
+    }
+
     return {
-      entries: parsed.entries ?? {},
-      profiles: parsed.profiles ?? {},
-      lastSyncAt: parsed.lastSyncAt ?? {},
+      state: {
+        entries: sanitizeEntries(parsed.entries),
+        profiles: parsed.profiles ?? {},
+        lastSyncAt: parsed.lastSyncAt ?? {},
+        dismissedMatches: toStringList(parsed.dismissedMatches) ?? [],
+        syncedTitles: toStringList(parsed.syncedTitles) ?? [],
+      },
+      extras,
     };
   } catch {
     return null;

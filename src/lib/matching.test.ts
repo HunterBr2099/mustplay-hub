@@ -1,7 +1,8 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { detectHubGamesFromAchievements } from '../../api/_hubAchievements';
-import { getTimelineMatchKeys, matchExternalTitles, normalizeTitle } from './matching';
-import type { CatalogGame } from '../types/catalog';
+import { getTimelineMatchKeys, matchExternalTitles, mergeSyncReports, normalizeTitle } from './matching';
+import type { CatalogData, CatalogGame } from '../types/catalog';
 
 const SAMPLE_CATALOG: CatalogGame[] = [
   {
@@ -261,5 +262,79 @@ describe('matching', () => {
     );
     expect(rep.autoMatched).toEqual([]);
     expect(rep.needsReview).toEqual([]);
+  });
+});
+
+describe('nomes de loja com ™ e ®', () => {
+  const { games } = JSON.parse(readFileSync('public/data/catalog.json', 'utf8')) as CatalogData;
+  const autoId = (title: string) => matchExternalTitles([title], games, 'steam').autoMatched[0]?.gameId;
+
+  it('não cola "tm" na palavra anterior', () => {
+    expect(normalizeTitle('DARK SOULS™ III')).toBe(normalizeTitle('Dark Souls III'));
+    expect(autoId('Sekiro™: Shadows Die Twice - GOTY Edition')).toBe('sekiro-shadows-die-twice');
+    expect(autoId('BioShock™')).toBe('bioshock');
+  });
+
+  it('reconhece com ™ todo jogo do catálogo que é reconhecido sem ele', () => {
+    const plain = matchExternalTitles(games.map((g) => g.title), games, 'steam');
+    const marked = matchExternalTitles(games.map((g) => g.title.replace(/^[^:]+/, '$&™')), games, 'steam');
+    expect(plain.autoMatched.length).toBeGreaterThan(400);
+    expect(marked.autoMatched.map((m) => m.gameId)).toEqual(plain.autoMatched.map((m) => m.gameId));
+  });
+
+  it('mantém o nome original da loja no relatório', () => {
+    expect(matchExternalTitles(['Jogo Fora do Catálogo™'], games, 'steam').unmatched).toEqual([
+      'Jogo Fora do Catálogo™',
+    ]);
+  });
+});
+
+describe('títulos ambíguos', () => {
+  const godOfWar: CatalogGame = { ...SAMPLE_CATALOG[0], id: 'god-of-war', title: 'God of War', year: 2018 };
+  const ragnarok: CatalogGame = { ...SAMPLE_CATALOG[0], id: 'ragnarok', title: 'God of War: Ragnarok', year: 2022 };
+
+  it.each([[[godOfWar, ragnarok]], [[ragnarok, godOfWar]]])('sugere o próprio God of War, não Ragnarok', (catalog) => {
+    const report = matchExternalTitles(['God of War'], catalog, 'steam');
+    expect(report.autoMatched).toEqual([]);
+    expect(report.needsReview.map((c) => c.gameId)).toEqual(['god-of-war']);
+  });
+
+  it('não sugere Ragnarok para o God of War de 2005 e ainda reconhece o Ragnarok', () => {
+    const catalog = [godOfWar, ragnarok];
+    expect(matchExternalTitles(['God of War (2005)'], catalog, 'steam').needsReview).toEqual([]);
+    expect(matchExternalTitles(['God of War Ragnarök'], catalog, 'steam').autoMatched[0]?.gameId).toBe('ragnarok');
+  });
+});
+
+describe('mergeSyncReports', () => {
+  const cand = (gameId: string) => ({
+    externalTitle: gameId,
+    gameId,
+    gameTitle: gameId,
+    confidence: 0.9,
+    reason: 'token' as const,
+  });
+  const steam = {
+    source: 'steam' as const,
+    totalImported: 3,
+    autoMatched: [cand('a')],
+    needsReview: [cand('halo-2'), cand('halo-3')],
+    unmatched: ['x'],
+  };
+  const xbox = {
+    source: 'xbox' as const,
+    totalImported: 2,
+    autoMatched: [cand('halo-3')],
+    needsReview: [cand('mass-effect'), cand('halo-2'), cand('a')],
+    unmatched: ['x', 'y'],
+  };
+
+  it('soma as revisões das plataformas, sem repetir nem reperguntar o que já foi marcado', () => {
+    const merged = mergeSyncReports(mergeSyncReports(null, steam), xbox);
+    expect(merged.needsReview.map((c) => c.gameId)).toEqual(['halo-2', 'mass-effect']);
+    expect(merged.autoMatched.map((c) => c.gameId)).toEqual(['a', 'halo-3']);
+    expect(merged.sources).toEqual(['steam', 'xbox']);
+    expect(merged.totalImported).toBe(5);
+    expect(merged.unmatched).toEqual(['x', 'y']);
   });
 });

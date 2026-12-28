@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Check, Dices, ExternalLink, EyeOff, Gamepad2, ShoppingCart, Sparkles, X } from 'lucide-react';
-import { sortGamesByMode, type RankedGame } from '../lib/ranking';
+import { buildRoulettePool, type RankedGame } from '../lib/ranking';
 import { buildWhereToPlayLinks } from '../lib/whereToPlay';
 import type { CatalogGame, GameStatus, RankingMode, UserState } from '../types/catalog';
 
 interface RandomRouletteModalProps {
   open: boolean;
+  allGames: CatalogGame[];
   gamesPool: CatalogGame[];
   initialMode: RankingMode;
   userState: UserState;
@@ -22,6 +23,7 @@ const MODE_LABELS: Array<{ mode: RankingMode; label: string }> = [
 
 export function RandomRouletteModal({
   open,
+  allGames,
   gamesPool,
   initialMode,
   userState,
@@ -42,14 +44,10 @@ export function RandomRouletteModal({
     }
   }, [open, initialMode]);
 
-  const rankedPool = useMemo(() => {
-    const ranked = sortGamesByMode(gamesPool, mode);
-    const sliced = topLimit === 'all' ? ranked : ranked.slice(0, topLimit);
-    return sliced.filter(({ game }) => {
-      const st = userState.entries[game.id]?.status;
-      return st !== 'completed' && st !== 'hidden';
-    });
-  }, [gamesPool, mode, topLimit, userState]);
+  const rankedPool = useMemo(
+    () => buildRoulettePool(allGames, gamesPool, mode, topLimit, userState),
+    [allGames, gamesPool, mode, topLimit, userState],
+  );
 
   function clearSpinTimer() {
     if (timerRef.current !== null) {

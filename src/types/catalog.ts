@@ -137,6 +137,20 @@ export interface UserState {
   syncedTitles?: string[];
 }
 
+/** Progresso salvo fora do UserState (abas Grandes Lançamentos e Ordem Cronológica). */
+export interface BackupExtras {
+  watchlist: string[];
+  completedReleaseIds: string[];
+  timelineDoneIds: string[];
+  timelineDismissedIds: string[];
+}
+
+export interface ImportedBackup {
+  state: UserState;
+  /** Contém só as listas presentes no arquivo: backups antigos não as têm. */
+  extras: Partial<BackupExtras>;
+}
+
 export type SortByOption = 'score' | 'most_reviewed' | 'shortest' | 'newest' | 'oldest';
 export type DecadeOption = 'all' | '1990s' | '2000s' | '2010s' | '2020s';
 
@@ -170,6 +184,8 @@ export interface SyncMatchCandidate {
 
 export interface SyncMatchReport {
   source: SyncSource;
+  /** Todas as plataformas reunidas neste relatório (ex.: "Sincronizar todas"). */
+  sources?: SyncSource[];
   totalImported: number;
   autoMatched: SyncMatchCandidate[];
   needsReview: SyncMatchCandidate[];

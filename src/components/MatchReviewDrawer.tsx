@@ -15,7 +15,7 @@ export function MatchReviewDrawer({ report, onApprove, onDismiss, onClose }: Mat
     <div className="modal-backdrop" role="dialog" aria-modal="true" aria-label="Resumo da sincronização">
       <div className="modal-card">
         <div className="modal-header">
-          <h3>Resumo da sincronização ({report.source.toUpperCase()})</h3>
+          <h3>Resumo da sincronização ({(report.sources ?? [report.source]).join(' + ').toUpperCase()})</h3>
           <button type="button" className="btn btn-sm" onClick={onClose} aria-label="Fechar">
             <X size={16} />
           </button>

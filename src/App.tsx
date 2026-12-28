@@ -19,15 +19,18 @@ import {
   isAmbiguousRebootTitle,
   isMultiGameCollectionTitle,
   matchExternalTitles,
+  mergeSyncReports,
   normalizeTitle,
 } from './lib/matching';
 import { extractTopGenres, filterRankedGames, mergeGameVersions, sortGamesByMode } from './lib/ranking';
 import { loadUserState, saveUserState, setGameReviewInState, setGameStatusInState } from './lib/storage';
 import type {
+  BackupExtras,
   CatalogData,
   CatalogGame,
   FilterState,
   GameStatus,
+  ImportedBackup,
   SyncMatchCandidate,
   SyncMatchReport,
   SyncSource,
@@ -69,6 +72,9 @@ export function App() {
   const [catalog, setCatalog] = useState<CatalogData | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [userState, setUserState] = useState<UserState>(() => loadUserState());
+  // "Sincronizar todas" termina uma plataforma por vez: a ref evita decidir com um estado antigo
+  const userStateRef = useRef(userState);
+  userStateRef.current = userState;
   const [filters, setFilters] = useState<FilterState>(() => loadSavedFilters());
   const [visibleLimit, setVisibleLimit] = useState(PAGE_SIZE);
   const loadMoreRef = useRef<HTMLDivElement | null>(null);
@@ -290,15 +296,14 @@ export function App() {
   function handleImportTitles(titles: string[], source: SyncSource) {
     if (!catalog) return;
     const report = matchExternalTitles(titles, catalog.games, source);
-    const dismissedSet = new Set(userState.dismissedMatches ?? []);
-    const existingIds = new Set(Object.keys(userState.entries));
-    const filteredNeedsReview = report.needsReview.filter(
-      (cand) => !dismissedSet.has(cand.gameId) && !existingIds.has(cand.gameId),
-    );
-    const filteredReport: SyncMatchReport = {
+    const dismissedSet = new Set(userStateRef.current.dismissedMatches ?? []);
+    const existingIds = new Set(Object.keys(userStateRef.current.entries));
+    const filteredReport = mergeSyncReports(null, {
       ...report,
-      needsReview: filteredNeedsReview,
-    };
+      needsReview: report.needsReview.filter(
+        (cand) => !dismissedSet.has(cand.gameId) && !existingIds.has(cand.gameId),
+      ),
+    });
 
     setUserState((prev) => {
       let next = prev;
@@ -319,8 +324,11 @@ export function App() {
       };
     });
 
-    if (filteredNeedsReview.length > 0) {
-      setSyncReport(filteredReport);
+    // Soma às confirmações pendentes de outra plataforma em vez de substituí-las
+    const hasReview = filteredReport.needsReview.length > 0;
+    setSyncReport((prev) => (prev || hasReview ? mergeSyncReports(prev, filteredReport) : null));
+
+    if (hasReview) {
       setSyncOpen(false);
     } else {
       showToast(
@@ -432,7 +440,14 @@ export function App() {
 
   function handleGoToGame(gameId: string) {
     const idx = filteredGames.findIndex((r) => r.game.id === gameId);
-    if (idx >= 0 && idx >= visibleLimit) {
+    if (idx < 0) {
+      // Fora da lista (ex.: acabou de ser marcado como zerado na roleta): abre a ficha direto
+      const ranked = rankedAll.find((r) => r.game.id === gameId);
+      if (ranked) setDetailGame({ game: ranked.game, rank: ranked.rank });
+      return;
+    }
+    setActiveSection('ranking');
+    if (idx >= visibleLimit) {
       setVisibleLimit(idx + 5);
     }
     window.setTimeout(() => {
@@ -448,6 +463,22 @@ export function App() {
       ...prev,
       profiles: { ...prev.profiles, [platform]: value },
     }));
+  }
+
+  const backupExtras: BackupExtras = {
+    watchlist,
+    completedReleaseIds,
+    timelineDoneIds,
+    timelineDismissedIds,
+  };
+
+  function handleRestoreBackup({ state, extras }: ImportedBackup) {
+    setUserState(state);
+    if (extras.watchlist) setWatchlist(extras.watchlist);
+    if (extras.completedReleaseIds) setCompletedReleaseIds(extras.completedReleaseIds);
+    if (extras.timelineDoneIds) setTimelineDoneIds(extras.timelineDoneIds);
+    if (extras.timelineDismissedIds) setTimelineDismissedIds(extras.timelineDismissedIds);
+    showToast('Progresso restaurado com sucesso!');
   }
 
   function handleDownloadShareCard() {
@@ -668,17 +699,16 @@ export function App() {
       <SyncModal
         open={syncOpen}
         userState={userState}
+        backupExtras={backupExtras}
         onClose={() => setSyncOpen(false)}
         onImportTitles={handleImportTitles}
         onSaveProfile={handleSaveProfile}
-        onReplaceUserState={(next) => {
-          setUserState(next);
-          showToast('Progresso restaurado com sucesso!');
-        }}
+        onRestoreBackup={handleRestoreBackup}
       />
 
       <RandomRouletteModal
         open={rouletteOpen}
+        allGames={catalog.games}
         gamesPool={rouletteGamesPool}
         initialMode={filters.rankingMode}
         userState={userState}

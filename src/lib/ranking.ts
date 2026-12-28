@@ -279,6 +279,26 @@ export function filterRankedGames(
   return filtered;
 }
 
+/**
+ * Jogos que a roleta pode sortear: os que passaram nos filtros da tela e ainda não foram
+ * zerados/ocultados, com a posição global no modo escolhido (a mesma exibida nos cards).
+ */
+export function buildRoulettePool(
+  allGames: CatalogGame[],
+  filteredGames: CatalogGame[],
+  mode: RankingMode,
+  topLimit: 'all' | 100 | 50,
+  userState: UserState,
+): RankedGame[] {
+  const filteredIds = new Set(filteredGames.map((g) => g.id));
+  return sortGamesByMode(mergeGameVersions(allGames, mode), mode).filter(({ game, rank }) => {
+    if (!filteredIds.has(game.id)) return false;
+    if (topLimit !== 'all' && rank > topLimit) return false;
+    const status = userState.entries[game.id]?.status;
+    return status !== 'completed' && status !== 'hidden';
+  });
+}
+
 export function extractTopGenres(games: CatalogGame[]): string[] {
   const counts = new Map<string, number>();
   for (const g of games) {

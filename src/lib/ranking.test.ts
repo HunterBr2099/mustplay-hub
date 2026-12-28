@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { filterRankedGames, sortGamesByMode } from './ranking';
+import { buildRoulettePool, filterRankedGames, sortGamesByMode } from './ranking';
 import type { CatalogGame, FilterState, UserState } from '../types/catalog';
 
 function makeGame(id: string, title: string, metascore: number, userScore: number, criticCount = 30): CatalogGame {
@@ -82,5 +82,37 @@ describe('ranking', () => {
 
     const filtered = filterRankedGames(ranked, filters, userState);
     expect(filtered.map((r) => r.game.id)).toEqual(['critic-king', 'user-king']);
+  });
+});
+
+describe('buildRoulettePool', () => {
+  const games = [
+    makeGame('first', 'First', 99, 9.9),
+    makeGame('second', 'Second', 95, 9.5),
+    makeGame('third', 'Third', 90, 9.0),
+  ];
+  const userState: UserState = {
+    entries: { first: { status: 'completed', source: 'manual', updatedAt: '' } },
+    profiles: {},
+  };
+
+  it('mantém a posição global mesmo com jogos filtrados ou zerados', () => {
+    const pool = buildRoulettePool(games, [games[1], games[2]], 'combined', 'all', userState);
+    expect(pool.map((r) => [r.game.id, r.rank])).toEqual([
+      ['second', 2],
+      ['third', 3],
+    ]);
+  });
+
+  it('não sorteia jogo zerado nem fora dos filtros', () => {
+    expect(buildRoulettePool(games, [games[0], games[2]], 'combined', 'all', userState).map((r) => r.game.id)).toEqual([
+      'third',
+    ]);
+  });
+
+  it('aplica o limite Top 50 sobre a posição global', () => {
+    const many = Array.from({ length: 60 }, (_, i) => makeGame(`g${i}`, `Jogo Numero ${i}`, 99, 9.9 - i * 0.01));
+    const pool = buildRoulettePool(many, many.slice(45), 'combined', 50, { entries: {}, profiles: {} });
+    expect(pool.map((r) => r.rank)).toEqual([46, 47, 48, 49, 50]);
   });
 });
