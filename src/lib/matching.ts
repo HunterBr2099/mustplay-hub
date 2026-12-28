@@ -478,6 +478,9 @@ export function matchExternalTitles(
             externalTitle: originLabel,
             gameId: item.game.id,
             gameTitle: item.game.title,
+            gameYear: item.game.year,
+            gamePlatforms: item.game.officialPlatforms,
+            gameCoverUrl: item.game.coverUrl,
             confidence: 0.85,
             reason: 'token',
           };
@@ -490,6 +493,9 @@ export function matchExternalTitles(
           externalTitle: originLabel,
           gameId: item.game.id,
           gameTitle: item.game.title,
+          gameYear: item.game.year,
+          gamePlatforms: item.game.officialPlatforms,
+          gameCoverUrl: item.game.coverUrl,
           confidence: 1.0,
           reason: 'exact',
         };
@@ -501,6 +507,9 @@ export function matchExternalTitles(
           externalTitle: originLabel,
           gameId: item.game.id,
           gameTitle: item.game.title,
+          gameYear: item.game.year,
+          gamePlatforms: item.game.officialPlatforms,
+          gameCoverUrl: item.game.coverUrl,
           confidence: 0.96,
           reason: 'normalized',
         };
@@ -514,6 +523,9 @@ export function matchExternalTitles(
             externalTitle: originLabel,
             gameId: item.game.id,
             gameTitle: item.game.title,
+            gameYear: item.game.year,
+            gamePlatforms: item.game.officialPlatforms,
+            gameCoverUrl: item.game.coverUrl,
             confidence: sim,
             reason: 'token',
           };

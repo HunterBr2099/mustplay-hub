@@ -157,6 +157,9 @@ export interface SyncMatchCandidate {
   externalTitle: string;
   gameId: string;
   gameTitle: string;
+  gameYear?: number | null;
+  gamePlatforms?: string;
+  gameCoverUrl?: string | null;
   confidence: number;
   reason: 'exact' | 'normalized' | 'token';
 }

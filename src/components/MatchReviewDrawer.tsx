@@ -44,13 +44,35 @@ export function MatchReviewDrawer({ report, onApprove, onDismiss, onClose }: Mat
                     border: '1px solid var(--border)',
                   }}
                 >
-                  <div style={{ fontSize: '0.88rem' }}>
-                    <div>
-                      <strong>{cand.externalTitle}</strong> → {cand.gameTitle}
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0 }}>
+                    {cand.gameCoverUrl && (
+                      <img
+                        src={cand.gameCoverUrl}
+                        alt={cand.gameTitle}
+                        referrerPolicy="no-referrer"
+                        style={{
+                          width: '40px',
+                          height: '54px',
+                          objectFit: 'cover',
+                          borderRadius: '6px',
+                          border: '1px solid var(--border)',
+                          flexShrink: 0,
+                        }}
+                      />
+                    )}
+                    <div style={{ fontSize: '0.88rem', minWidth: 0 }}>
+                      <div>
+                        <strong>{cand.externalTitle}</strong> →{' '}
+                        <strong style={{ color: 'var(--accent)' }}>
+                          {cand.gameTitle}
+                          {cand.gameYear ? ` (${cand.gameYear})` : ''}
+                        </strong>
+                      </div>
+                      <small style={{ color: 'var(--muted)', display: 'block', marginTop: '2px' }}>
+                        {cand.gamePlatforms ? `${cand.gamePlatforms} · ` : ''}
+                        Confiança: {Math.round(cand.confidence * 100)}%
+                      </small>
                     </div>
-                    <small style={{ color: 'var(--muted)' }}>
-                      Confiança: {Math.round(cand.confidence * 100)}%
-                    </small>
                   </div>
                   <div style={{ display: 'flex', gap: '6px' }}>
                     <button type="button" className="btn btn-sm btn-success-active" onClick={() => onApprove(cand)}>
