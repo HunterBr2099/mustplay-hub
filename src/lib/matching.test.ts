@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { detectHubGamesFromAchievements } from '../../api/_hubAchievements';
 import { getTimelineMatchKeys, matchExternalTitles, normalizeTitle } from './matching';
 import type { CatalogGame } from '../types/catalog';
 
@@ -223,5 +224,18 @@ describe('matching', () => {
         'call of duty modern warfare 3',
       ]),
     );
+  });
+
+  it('detecta Call of Duty: Black Ops 6 e Halo individuais por conquistas dentro do hub/coletânea', () => {
+    const codDetected = detectHubGamesFromAchievements('Call of Duty®', [
+      { name: 'Case Closed', description: 'Complete the Campaign in Black Ops 6' },
+    ]);
+    expect(codDetected).toEqual(['Call of Duty: Black Ops 6']);
+
+    const haloDetected = detectHubGamesFromAchievements('Halo: The Master Chief Collection', [
+      { name: 'The Maw', description: 'Halo: CE: Complete The Maw' },
+      { name: 'Finish the Fight', description: 'Halo 3: Complete the Campaign' },
+    ]);
+    expect(haloDetected).toEqual(['Halo: Combat Evolved', 'Halo 3']);
   });
 });

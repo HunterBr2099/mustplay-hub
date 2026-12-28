@@ -1,11 +1,26 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
+import { detectHubGamesFromAchievements, isKnownAchievementHubTitle, type UnlockedAchievement } from '../_hubAchievements.js';
 import { guardApiRequest } from '../_security.js';
 
 interface OpenXblTitle {
+  titleId?: string;
   name?: string;
   achievement?: {
     progressPercentage?: number;
     currentAchievements?: number;
+  };
+}
+
+interface OpenXblAchievementItem {
+  name?: string;
+  description?: string;
+  progressState?: string;
+}
+
+interface OpenXblTitleAchievementsResponse {
+  achievements?: OpenXblAchievementItem[];
+  content?: {
+    achievements?: OpenXblAchievementItem[];
   };
 }
 
@@ -105,16 +120,48 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
 
     const titlesData = (await titlesResp.json()) as OpenXblTitlesResponse;
     const allTitles = titlesData.content?.titles ?? titlesData.titles ?? [];
-    const titles = allTitles
+    const baseTitles = allTitles
       .filter((t) => t.name && ((t.achievement?.progressPercentage ?? 0) >= 35 || (t.achievement?.currentAchievements ?? 0) >= 10))
       .map((t) => t.name as string);
+
+    // Inspeciona conquistas de hubs/coletâneas (ex.: Call of Duty HQ -> Black Ops 6 / MWII / MWIII, Halo MCC)
+    const hubTitles = allTitles.filter(
+      (t) => t.name && t.titleId && isKnownAchievementHubTitle(t.name) && (t.achievement?.currentAchievements ?? 0) > 0,
+    );
+    const detectedHubGames: string[] = [];
+    const xblHeaders = {
+      'X-Authorization': apiKey,
+      Accept: 'application/json',
+      'Accept-Language': 'en-US',
+      'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
+    };
+
+    for (const hub of hubTitles.slice(0, 4)) {
+      try {
+        const achResp = await fetch(
+          `https://xbl.io/api/v2/achievements/player/${encodeURIComponent(xuid)}/${encodeURIComponent(hub.titleId as string)}`,
+          { headers: xblHeaders },
+        );
+        if (!achResp.ok) continue;
+        const achData = (await achResp.json()) as OpenXblTitleAchievementsResponse;
+        const rawAchs = achData.achievements ?? achData.content?.achievements ?? [];
+        const unlocked: UnlockedAchievement[] = rawAchs
+          .filter((a) => String(a.progressState || '').toLowerCase() === 'achieved')
+          .map((a) => ({ name: a.name, description: a.description }));
+        detectedHubGames.push(...detectHubGamesFromAchievements(hub.name as string, unlocked));
+      } catch {
+        // Ignora erro pontual de leitura de conquistas de um hub
+      }
+    }
+
+    const titles = Array.from(new Set([...baseTitles, ...detectedHubGames]));
 
     sendJson(res, 200, {
       source: 'xbox',
       user: gamertag,
       xuid,
       total: titles.length,
-      titles: Array.from(new Set(titles)),
+      titles,
     });
   } catch {
     sendJson(res, 502, { error: 'Erro ao consultar a API do Xbox (OpenXBL).' });
