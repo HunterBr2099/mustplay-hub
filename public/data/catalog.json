@@ -2,7 +2,7 @@
   "meta": {
     "version": "1.0.0-beta",
     "updatedAt": "2026-12-26T00:18:27.359126+00:00",
-    "totalGames": 437,
+    "totalGames": 438,
     "withRecomp": 71,
     "withHltb": 412,
     "sourceNote": "Migrado do catálogo curado (capas, HLTB 4 métricas, trailers e projetos de recomp/decomp) + pronto para atualização Metacritic.",
@@ -38021,6 +38021,105 @@
       "source": "metacritic-sync",
       "developer": "Vanillaware",
       "publisher": "Atlus"
+    },
+    {
+      "id": "god-of-war-2005",
+      "legacyOrder": null,
+      "title": "God of War",
+      "aliases": [
+        "God of War (2005)",
+        "God of War I",
+        "God of War 1"
+      ],
+      "year": 2005,
+      "genre": "Action Adventure",
+      "developer": "SCE Santa Monica",
+      "publisher": "Sony Computer Entertainment",
+      "statusNote": "",
+      "officialPlatforms": "PlayStation 2, PlayStation 3, PlayStation Vita",
+      "officialLinks": [
+        {
+          "label": "Metacritic",
+          "url": "https://www.metacritic.com/game/god-of-war-2005/"
+        }
+      ],
+      "coverUrl": null,
+      "scores": {
+        "metascore": 94,
+        "criticPlatform": "PlayStation 2",
+        "criticCount": 75,
+        "userScore": 8.9,
+        "userPlatform": "PlayStation 2",
+        "userCount": 2480,
+        "combinedScore": 91.5,
+        "criticRankOrigin": null,
+        "userRankOrigin": null,
+        "originLabel": "Críticos 94 · Usuários 8.9",
+        "criticUrl": "https://www.metacritic.com/game/god-of-war-2005/critic-reviews/",
+        "userUrl": "https://www.metacritic.com/game/god-of-war-2005/user-reviews/"
+      },
+      "mainHours": 9.03,
+      "hasRecomp": false,
+      "recompCount": 0,
+      "editions": [
+        {
+          "type": "Original",
+          "title": "God of War (PlayStation 2)",
+          "year": 2005,
+          "coverUrl": null,
+          "coverAlt": "Capa de God of War (2005)",
+          "synopsis": "Em busca de redenção e vingança contra Ares, o deus da guerra, o guerreiro espartano Kratos embarca em uma jornada épica pela Grécia Antiga para encontrar a Caixa de Pandora. Marco da ação hack-and-slash no PlayStation 2.",
+          "synopsisEn": "Seeking redemption and vengeance against Ares, the God of War, Spartan warrior Kratos embarks on a brutal quest across Ancient Greece to find Pandora's Box. A landmark PlayStation 2 action-adventure.",
+          "howToPlay": "Original de PlayStation 2 (jogue no PC com PCSX2). Também disponível na God of War Collection de PlayStation 3 (RPCS3) e PlayStation Vita (Vita3K).",
+          "sourceUrl": "https://www.metacritic.com/game/god-of-war-2005/",
+          "communityProjects": [],
+          "hltb": {
+            "main": "9 h 02 min",
+            "mainHours": 9.03,
+            "mainSides": "10 h 30 min",
+            "mainSidesHours": 10.5,
+            "completionist": "13 h 15 min",
+            "completionistHours": 13.25,
+            "allPlayStyles": "9 h 40 min",
+            "allPlayStylesHours": 9.67,
+            "url": "https://howlongtobeat.com/game/3979",
+            "note": null
+          },
+          "trailer": {
+            "mode": "link",
+            "src": "https://www.youtube.com/results?search_query=God+of+War+2005+PS2+official+trailer",
+            "title": "God of War (2005) - Trailer Oficial",
+            "summary": "Buscar trailer oficial no YouTube",
+            "sourceUrl": "https://www.youtube.com/results?search_query=God+of+War+2005+PS2+official+trailer"
+          }
+        },
+        {
+          "type": "Remaster",
+          "title": "God of War Collection (PS3 / PS Vita)",
+          "year": 2009,
+          "coverUrl": null,
+          "coverAlt": "Capa de God of War Collection",
+          "synopsis": "Remasterização em HD (720p / 60 fps) com suporte a troféus para PlayStation 3 e PlayStation Vita.",
+          "synopsisEn": "HD remaster (720p / 60 fps) with trophy support for PlayStation 3 and PlayStation Vita.",
+          "howToPlay": "Disponível para PlayStation 3 (RPCS3) e PlayStation Vita (Vita3K).",
+          "sourceUrl": "https://www.metacritic.com/game/god-of-war-collection/",
+          "communityProjects": [],
+          "hltb": {
+            "main": "9 h 02 min",
+            "mainHours": 9.03,
+            "mainSides": "10 h 30 min",
+            "mainSidesHours": 10.5,
+            "completionist": "13 h 15 min",
+            "completionistHours": 13.25,
+            "allPlayStyles": "9 h 40 min",
+            "allPlayStylesHours": 9.67,
+            "url": "https://howlongtobeat.com/game/3979",
+            "note": null
+          },
+          "trailer": null
+        }
+      ],
+      "source": "curated-legacy"
     }
   ]
 }

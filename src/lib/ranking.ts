@@ -8,14 +8,27 @@ export interface RankedGame {
   displayScore: number | null;
 }
 
+const DISTINCT_REBOOT_TITLES = new Set([
+  'god of war',
+  'doom',
+  'tomb raider',
+  'prey',
+  'call of duty',
+  'call of duty modern warfare',
+  'call of duty modern warfare 2',
+  'call of duty modern warfare 3',
+]);
+
 /**
  * Unifica entradas da mesma obra (versões de plataformas diferentes, remakes e remasters)
  * em um único card, mantendo a melhor nota no modo atual e juntando as edições.
+ * Reboots com mesmo nome e anos distintos (ex.: God of War 2005 vs 2018) permanecem separados.
  */
 export function mergeGameVersions(games: CatalogGame[], mode: RankingMode): CatalogGame[] {
   const groups = new Map<string, CatalogGame[]>();
   for (const g of games) {
-    const key = normalizeTitle(g.title) || g.id;
+    const baseKey = normalizeTitle(g.title) || g.id;
+    const key = DISTINCT_REBOOT_TITLES.has(baseKey) && g.year ? `${baseKey}::${g.year}` : baseKey;
     const list = groups.get(key);
     if (list) list.push(g);
     else groups.set(key, [g]);
