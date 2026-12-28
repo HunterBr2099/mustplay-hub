@@ -73,13 +73,22 @@ async function resolveXuid(gamertag: string, apiKey: string): Promise<string | n
   return null;
 }
 
+function extractXboxGamertag(raw: string): string {
+  const cleaned = raw.trim().replace(/\/+$/, '');
+  const queryMatch = cleaned.match(/[?&]gamertag=([^&#]+)/i);
+  if (queryMatch?.[1]) return decodeURIComponent(queryMatch[1]).trim();
+  const userPathMatch = cleaned.match(/xbox\.com\/[^/]+\/(?:play\/)?user\/([^/?#]+)/i);
+  if (userPathMatch?.[1]) return decodeURIComponent(userPathMatch[1]).trim();
+  return cleaned;
+}
+
 /**
  * Integração direta de Xbox via OpenXBL (requer OPENXBL_API_KEY gratuita no servidor).
  */
 export default async function handler(req: IncomingMessage, res: ServerResponse): Promise<void> {
   if (!guardApiRequest(req, res, { bucket: 'xbox', maxPerMinute: 12 })) return;
   const url = new URL(req.url || '/', 'http://localhost');
-  const gamertag = (url.searchParams.get('user') || '').trim();
+  const gamertag = extractXboxGamertag(url.searchParams.get('user') || '');
   const apiKey = process.env.OPENXBL_API_KEY;
 
   if (!gamertag || gamertag.length < 2 || gamertag.length > 32) {

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import {
+  AlertCircle,
   CheckCircle2,
   Download,
   ExternalLink,
@@ -8,6 +9,7 @@ import {
   RefreshCw,
   Upload,
   X,
+  XCircle,
 } from 'lucide-react';
 import { exportUserStateJson, parseImportedBackup } from '../lib/storage';
 import type { SyncSource, UserState } from '../types/catalog';
@@ -76,6 +78,9 @@ export function SyncModal({
   const [extReady, setExtReady] = useState(false);
   const [apiStatus, setApiStatus] = useState<SyncStatusResponse | null>(null);
   const [feedback, setFeedback] = useState<{ kind: 'info' | 'error' | 'success'; text: string } | null>(null);
+  const [syncResults, setSyncResults] = useState<
+    Array<{ label: string; ok: boolean; count: number; error?: string }> | null
+  >(null);
 
   useEffect(() => {
     function onMessage(event: MessageEvent) {
@@ -104,29 +109,29 @@ export function SyncModal({
   async function runServerSync(key: string, endpoint: string, source: SyncSource) {
     setLoadingKey(key);
     setFeedback(null);
+    setSyncResults(null);
+    const labelMap: Record<string, string> = {
+      ygp: 'YGP',
+      steam: 'Steam',
+      ra: 'RetroAchievements',
+      recomp: 'RecompLauncher',
+      xbox: 'Xbox',
+    };
+    const label = labelMap[key] || source.toUpperCase();
     try {
       const resp = await fetch(endpoint);
       const data = (await resp.json()) as SyncApiResponse;
       if (!resp.ok) {
-        setFeedback({ kind: 'error', text: data.error || 'Falha ao consultar a integração.' });
+        setSyncResults([{ label, ok: false, count: 0, error: data.error || 'Falha ao consultar a integração.' }]);
         return;
       }
       const titles = data.titles ?? [];
-      if (titles.length === 0) {
-        setFeedback({ kind: 'info', text: 'Nenhum jogo concluído encontrado nesse perfil.' });
-        return;
-      }
-      onImportTitles(titles, source);
-      const who = data.profile?.name ? ` de ${data.profile.name}` : '';
-      setFeedback({
-        kind: 'success',
-        text: `${titles.length} jogos zerados lidos automaticamente${who}!`,
-      });
+      if (titles.length > 0) onImportTitles(titles, source);
+      setSyncResults([{ label, ok: true, count: titles.length }]);
     } catch {
-      setFeedback({
-        kind: 'error',
-        text: 'Erro de conexão com o servidor de sincronização. Tente novamente em instantes.',
-      });
+      setSyncResults([
+        { label, ok: false, count: 0, error: 'Erro de conexão com o servidor de sincronização. Tente novamente.' },
+      ]);
     } finally {
       setLoadingKey(null);
     }
@@ -159,24 +164,19 @@ export function SyncModal({
     if (extReady) {
       setLoadingKey('ygp');
       setFeedback(null);
+      setSyncResults(null);
       const data = await syncYgpViaExtension(clean);
       setLoadingKey(null);
 
       if (!data.ok) {
-        setFeedback({ kind: 'error', text: data.error || 'Não foi possível ler o perfil do YGP pela extensão.' });
+        setSyncResults([
+          { label: 'YGP', ok: false, count: 0, error: data.error || 'Não foi possível ler o perfil do YGP pela extensão.' },
+        ]);
         return;
       }
       const titles = data.titles ?? [];
-      if (titles.length === 0) {
-        setFeedback({ kind: 'info', text: 'Nenhum jogo encontrado na aba Finished desse perfil.' });
-        return;
-      }
-      onImportTitles(titles, 'ygp');
-      const who = data.profile?.name ? ` de ${data.profile.name}` : '';
-      setFeedback({
-        kind: 'success',
-        text: `${titles.length} jogos zerados sincronizados automaticamente via extensão${who}!`,
-      });
+      if (titles.length > 0) onImportTitles(titles, 'ygp');
+      setSyncResults([{ label: 'YGP', ok: true, count: titles.length }]);
       return;
     }
 
@@ -193,6 +193,7 @@ export function SyncModal({
     }
     setLoadingKey('all');
     setFeedback(null);
+    setSyncResults(null);
 
     const tasks: Array<Promise<{ label: string; ok: boolean; count: number; error?: string }>> = [];
 
@@ -279,26 +280,7 @@ export function SyncModal({
 
     const results = await Promise.all(tasks);
     setLoadingKey(null);
-
-    const okParts = results.filter((r) => r.ok).map((r) => `${r.label} (${r.count})`);
-    const errParts = results.filter((r) => !r.ok).map((r) => `${r.label}: ${r.error}`);
-
-    if (okParts.length > 0 && errParts.length === 0) {
-      setFeedback({
-        kind: 'success',
-        text: `Tudo sincronizado de uma vez! ${okParts.join(' · ')}.`,
-      });
-    } else if (okParts.length > 0) {
-      setFeedback({
-        kind: 'info',
-        text: `Sincronizados: ${okParts.join(' · ')}. Falhas: ${errParts.join(' | ')}.`,
-      });
-    } else {
-      setFeedback({
-        kind: 'error',
-        text: `Não foi possível sincronizar: ${errParts.join(' | ')}.`,
-      });
-    }
+    setSyncResults(results);
   }
 
   function handlePasteImport(source: SyncSource) {
@@ -873,6 +855,44 @@ export function SyncModal({
                 </label>
               </div>
             </div>
+          </div>
+        )}
+
+        {syncResults && syncResults.length > 0 && (
+          <div className="sync-results-box" role="status" aria-live="polite">
+            <div className="sync-results-header">
+              <strong>Resultado da sincronização</strong>
+              <span>
+                {syncResults.filter((r) => r.ok).length} OK
+                {syncResults.some((r) => !r.ok) && ` · ${syncResults.filter((r) => !r.ok).length} com erro`}
+              </span>
+            </div>
+            <ul className="sync-results-list">
+              {syncResults.map((res) => {
+                const state = !res.ok ? 'error' : res.count > 0 ? 'success' : 'empty';
+                return (
+                  <li key={res.label} className={`sync-result-row state-${state}`}>
+                    <span className="sync-result-icon" aria-hidden="true">
+                      {state === 'success' ? (
+                        <CheckCircle2 size={15} />
+                      ) : state === 'error' ? (
+                        <XCircle size={15} />
+                      ) : (
+                        <AlertCircle size={15} />
+                      )}
+                    </span>
+                    <strong className="sync-result-label">{res.label}</strong>
+                    <span className="sync-result-detail">
+                      {state === 'success'
+                        ? `${res.count} jogo${res.count === 1 ? '' : 's'} importado${res.count === 1 ? '' : 's'}`
+                        : state === 'empty'
+                          ? 'Conectado, mas nenhum jogo zerado encontrado'
+                          : res.error}
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
         )}
 
