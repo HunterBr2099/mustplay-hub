@@ -27,8 +27,10 @@ interface OpenXblTitleAchievementsResponse {
 interface OpenXblProfileResponse {
   content?: {
     profileUsers?: Array<{ id?: string }>;
+    people?: Array<{ xuid?: string; gamertag?: string }>;
   };
   profileUsers?: Array<{ id?: string }>;
+  people?: Array<{ xuid?: string; gamertag?: string }>;
 }
 
 interface OpenXblTitlesResponse {
@@ -59,6 +61,21 @@ async function resolveXuid(gamertag: string, apiKey: string): Promise<string | n
   );
 
   for (const candidate of candidates) {
+    // Endpoint principal /api/v2/search/{gt} (evita rate limit global de /friends/search)
+    const searchResp = await fetch(
+      `https://xbl.io/api/v2/search/${encodeURIComponent(candidate)}`,
+      { headers },
+    );
+    if (searchResp.ok) {
+      const sData = (await searchResp.json()) as OpenXblProfileResponse;
+      const people = sData.content?.people ?? sData.people ?? [];
+      const exact = people.find(
+        (p) => (p.gamertag || '').replace(/#/g, '').toLowerCase() === candidate.toLowerCase(),
+      );
+      const xuid = exact?.xuid ?? people[0]?.xuid;
+      if (xuid) return xuid;
+    }
+
     const resp = await fetch(
       `https://xbl.io/api/v2/friends/search?gt=${encodeURIComponent(candidate)}`,
       { headers },
@@ -77,7 +94,7 @@ function extractXboxGamertag(raw: string): string {
   const cleaned = raw.trim().replace(/\/+$/, '');
   const queryMatch = cleaned.match(/[?&]gamertag=([^&#]+)/i);
   if (queryMatch?.[1]) return decodeURIComponent(queryMatch[1]).trim();
-  const userPathMatch = cleaned.match(/xbox\.com\/[^/]+\/(?:play\/)?user\/([^/?#]+)/i);
+  const userPathMatch = cleaned.match(/xbox\.com\/(?:[^/]+\/)?(?:play\/)?user\/([^/?#]+)/i);
   if (userPathMatch?.[1]) return decodeURIComponent(userPathMatch[1]).trim();
   return cleaned;
 }

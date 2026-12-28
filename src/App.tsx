@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Calendar, Clock, Trophy, X } from 'lucide-react';
+import { ArrowUp, Calendar, Clock, Trophy, X } from 'lucide-react';
 import { FeedbackModal } from './components/FeedbackModal';
 import { FilterBar } from './components/FilterBar';
 import { GameCard } from './components/GameCard';
@@ -114,7 +114,15 @@ export function App() {
     }
   });
   const [detailGame, setDetailGame] = useState<{ game: CatalogGame; rank: number } | null>(null);
+  const [showScrollTop, setShowScrollTop] = useState(false);
   const t = getTranslations(lang);
+
+  useEffect(() => {
+    const onScroll = () => setShowScrollTop(window.scrollY > 450);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => {
     localStorage.setItem('mustplay_view_mode', viewMode);
@@ -711,6 +719,19 @@ export function App() {
       />
 
       {toast && <div className="toast" role="status">{toast}</div>}
+
+      {showScrollTop && (
+        <button
+          type="button"
+          className="scroll-top-btn"
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          aria-label={lang === 'en' ? 'Back to top' : 'Voltar ao topo'}
+          title={lang === 'en' ? 'Back to top' : 'Voltar ao topo'}
+        >
+          <ArrowUp size={18} />
+          <span>{lang === 'en' ? 'Top' : 'Topo'}</span>
+        </button>
+      )}
 
       <footer className="site-footer">
         {lang === 'en' ? (
