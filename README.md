@@ -14,9 +14,9 @@ Ranking público e interativo de jogos Must-Play do Metacritic (Críticos, Usuá
 ## Desenvolvimento local
 
 ```bash
-npm install
-cp .env.example .env.local
-npm run dev
+npm install #baixa as dependencias do projeto
+cp .env.example .env.local # serve pra copiar suas chaves de API sem vazar no GIT 
+npm run dev # vai executar o site localmente
 ```
 
 ## Variáveis de ambiente (Vercel ou `.env.local`)
