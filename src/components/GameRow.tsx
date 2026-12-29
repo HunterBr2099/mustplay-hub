@@ -93,17 +93,19 @@ export const GameRow = memo(function GameRow({
             {status === 'playing' && <strong className="game-row-playing"> {t.btnPlaying}</strong>}
           </p>
         </div>
-        <p className="game-row-score">
-          <strong>{game.scores.metascore ?? '–'}</strong>
-          <span>{t.scoreCritics}</span>
-        </p>
-        <p className="game-row-score">
-          <strong>{game.scores.userScore?.toLocaleString(lang, { minimumFractionDigits: 1 }) ?? '–'}</strong>
-          <span>{t.scoreUsers}</span>
-        </p>
-        <p className="game-row-hours display">
-          {game.mainHours !== null ? formatHoursCompact(game.mainHours, lang) : '–'}
-        </p>
+        <div className="game-row-metrics">
+          <p className="game-row-score">
+            <strong>{game.scores.metascore ?? '–'}</strong>
+            <span>{t.scoreCritics}</span>
+          </p>
+          <p className="game-row-score">
+            <strong>{game.scores.userScore?.toLocaleString(lang, { minimumFractionDigits: 1 }) ?? '–'}</strong>
+            <span>{t.scoreUsers}</span>
+          </p>
+          <p className="game-row-hours display">
+            {game.mainHours !== null ? formatHoursCompact(game.mainHours, lang) : '–'}
+          </p>
+        </div>
         <div className="game-row-actions">
           <button
             type="button"
@@ -143,7 +145,7 @@ export const GameRow = memo(function GameRow({
       {detailsMounted && (
         <div id={detailsId} className="accordion-collapse" data-state={detailsState}>
           <div className="accordion-collapse-inner">
-            <div className="game-row-details">
+            <div className={`game-row-details ${art?.wide ? 'has-wide-band' : ''}`}>
               {art?.wide && (
                 <div
                   className="game-row-band"

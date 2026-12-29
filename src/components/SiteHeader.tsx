@@ -1,5 +1,5 @@
 import { useRef, type MouseEvent } from 'react';
-import { BarChart3, ChevronDown, Copy, ImageDown, MessageSquarePlus, Moon, Sun } from 'lucide-react';
+import { BarChart3, ChevronDown, Copy, ImageDown, Menu, MessageSquarePlus, Moon, Sun } from 'lucide-react';
 import { getTranslations, type Language } from '../lib/i18n';
 import { useSlidingIndicator } from '../lib/motion';
 
@@ -146,13 +146,16 @@ export function SiteHeader({
 
         <details
           ref={menuRef}
-          className="site-menu"
+          className="site-menu header-more-menu"
           onBlur={(e) => {
             if (!e.currentTarget.contains(e.relatedTarget)) e.currentTarget.open = false;
           }}
         >
-          <summary className="btn">
-            {t.menuMore} <ChevronDown className="menu-chevron" size={15} aria-hidden="true" />
+          <summary className="btn header-more-btn" aria-label={t.menuMore} title={t.menuMore}>
+            <span className="only-desktop-header">
+              {t.menuMore} <ChevronDown className="menu-chevron" size={15} aria-hidden="true" />
+            </span>
+            <Menu className="only-mobile-header" size={19} aria-hidden="true" />
           </summary>
           <div className="site-menu-list">
             {menuItems.map(({ icon: Icon, label, run }) => (
@@ -167,6 +170,25 @@ export function SiteHeader({
                 <Icon size={16} aria-hidden="true" /> {label}
               </button>
             ))}
+            <div className="mobile-lang-section" role="group" aria-label={t.langSelectLabel}>
+              <span className="mobile-lang-title">{t.menuLanguage}</span>
+              <div className="mobile-lang-options">
+                {langOptions.map((opt) => (
+                  <button
+                    key={opt.code}
+                    type="button"
+                    className="mobile-lang-pill"
+                    aria-current={lang === opt.code ? 'true' : undefined}
+                    onClick={() => {
+                      if (menuRef.current) menuRef.current.open = false;
+                      onChangeLang(opt.code);
+                    }}
+                  >
+                    {opt.short}
+                  </button>
+                ))}
+              </div>
+            </div>
           </div>
         </details>
         <button
