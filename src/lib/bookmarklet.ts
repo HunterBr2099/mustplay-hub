@@ -1,4 +1,5 @@
 import type { SyncSource } from '../types/catalog';
+import type { Language } from './i18n';
 
 /**
  * Gera um Bookmarklet de 1 clique que funciona em:
@@ -9,8 +10,16 @@ import type { SyncSource } from '../types/catalog';
  * Ele lê os títulos diretamente da página aberta no navegador do usuário (sem precisar de login/API bloqueada)
  * e envia para o Must-Play Hub via hash de URL.
  */
-export function buildUniversalSyncBookmarklet(appOrigin: string): string {
+const EMPTY_ALERTS: Record<Language, string> = {
+  'pt-BR':
+    'Nenhum jogo encontrado nesta página. Role até carregar sua lista (ex.: aba Finished no YGP) e tente novamente.',
+  en: 'No games found on this page. Scroll until your list loads (e.g. the Finished tab on YGP) and try again.',
+  ru: 'Игры на этой странице не найдены. Прокрутите список до полной загрузки (например, вкладка Finished на YGP) и попробуйте снова.',
+};
+
+export function buildUniversalSyncBookmarklet(appOrigin: string, lang: Language = 'pt-BR'): string {
   const cleanOrigin = appOrigin.replace(/\/+$/, '');
+  const emptyMsg = JSON.stringify(EMPTY_ALERTS[lang] ?? EMPTY_ALERTS['pt-BR']);
   const code = `(function(){
 var h=location.hostname.toLowerCase();
 var src=h.includes('yourgamerprofile')?'ygp':h.includes('recomp')?'recompachievements':'text';
@@ -25,7 +34,7 @@ if(src==='ygp'){
   document.querySelectorAll('a[href*="/game"],h2,h3,[class*="game"] [class*="title"],[class*="title"]').forEach(function(el){add(el.textContent);});
 }
 var list=Array.from(set);
-if(!list.length){alert('Nenhum jogo encontrado nesta pagina. Role ate carregar sua lista (ex.: aba Finished no YGP) e tente novamente.');return;}
+if(!list.length){alert(${emptyMsg});return;}
 var payload=btoa(unescape(encodeURIComponent(JSON.stringify({source:src,url:location.href,titles:list}))));
 window.open('${cleanOrigin}/#sync='+encodeURIComponent(payload),'_blank');
 })();`;

@@ -1,4 +1,5 @@
 import type { CatalogGame, EditionSummary } from '../types/catalog';
+import type { Language } from './i18n';
 
 export interface QuickLink {
   label: string;
@@ -62,7 +63,7 @@ function extractSteamAppId(game: CatalogGame, edition: EditionSummary): string |
   return null;
 }
 
-function inferStoreLabel(url: string, fallback: string): string {
+export function inferStoreLabel(url: string, fallback: string): string {
   const low = url.toLowerCase();
   if (low.includes('steampowered.com')) return 'Steam';
   if (low.includes('gog.com')) return 'GOG';
@@ -82,7 +83,7 @@ function inferStoreLabel(url: string, fallback: string): string {
  * Monta os links de Recomp/Decomp, Onde Comprar e Emuladores ESPECÍFICOS de uma única edição,
  * com termos de busca limpos, cobertura completa de consoles e sem duplicar rótulos.
  */
-export function buildEditionLinks(game: CatalogGame, edition: EditionSummary): QuickLink[] {
+export function buildEditionLinks(game: CatalogGame, edition: EditionSummary, lang: Language = 'pt-BR'): QuickLink[] {
   const links: QuickLink[] = [];
   const seenUrls = new Set<string>();
   const seenLabels = new Set<string>();
@@ -117,18 +118,28 @@ export function buildEditionLinks(game: CatalogGame, edition: EditionSummary): Q
     }
     pushUnique({
       label: 'RecompLauncher / Store',
-      url: 'https://recomplauncher.com/?lang=pt-BR',
+      url: `https://recomplauncher.com/?lang=${lang === 'pt-BR' ? 'pt-BR' : 'en'}`,
       kind: 'recomp',
     });
   } else if (RECOMP_SCENE_REGEX.test(edContext)) {
     // Console clássico com cena ativa de recomps/decomps: permite verificar novidades em 1 clique
     pushUnique({
-      label: 'Buscar no RecompLauncher',
-      url: 'https://recomplauncher.com/?lang=pt-BR',
+      label:
+        lang === 'en'
+          ? 'Search on RecompLauncher'
+          : lang === 'ru'
+            ? 'Искать в RecompLauncher'
+            : 'Buscar no RecompLauncher',
+      url: `https://recomplauncher.com/?lang=${lang === 'pt-BR' ? 'pt-BR' : 'en'}`,
       kind: 'recomp',
     });
     pushUnique({
-      label: 'Buscar no Gaming Emporium',
+      label:
+        lang === 'en'
+          ? 'Search on Gaming Emporium'
+          : lang === 'ru'
+            ? 'Искать в Gaming Emporium'
+            : 'Buscar no Gaming Emporium',
       url: `https://thegamingemporium.com/?s=${q}`,
       kind: 'recomp',
     });
@@ -223,23 +234,26 @@ export function buildEditionLinks(game: CatalogGame, edition: EditionSummary): Q
       kind: 'store',
     });
   } else if ((hasSwitch || hasSwitch2) && !links.some((l) => l.url.includes('nintendo.com'))) {
+    const nintendoBase = lang === 'pt-BR' ? 'https://www.nintendo.com/pt-br/search/' : 'https://www.nintendo.com/us/search/';
     pushUnique({
       label: hasSwitch2 ? 'Nintendo eShop (Switch 2)' : 'Nintendo eShop',
-      url: `https://www.nintendo.com/us/search/#q=${q}&p=1&cat=gme&sort=df`,
+      url: `${nintendoBase}#q=${q}&p=1&cat=gme&sort=df`,
       kind: 'store',
     });
   }
   if (hasModernPs && !links.some((l) => l.url.includes('playstation.com'))) {
+    const psLocale = lang === 'pt-BR' ? 'pt-br' : 'en-us';
     pushUnique({
       label: 'PlayStation Store',
-      url: `https://store.playstation.com/pt-br/search/${q}`,
+      url: `https://store.playstation.com/${psLocale}/search/${q}`,
       kind: 'store',
     });
   }
   if (hasModernXbox && !links.some((l) => l.url.includes('xbox.com'))) {
+    const xbLocale = lang === 'pt-BR' ? 'pt-br' : 'en-us';
     pushUnique({
       label: 'Xbox Store',
-      url: `https://www.xbox.com/pt-br/Search/Results?q=${q}`,
+      url: `https://www.xbox.com/${xbLocale}/Search/Results?q=${q}`,
       kind: 'store',
     });
   }
@@ -250,10 +264,10 @@ export function buildEditionLinks(game: CatalogGame, edition: EditionSummary): Q
 /**
  * Resumo para a Roleta (usa a edição principal do jogo).
  */
-export function buildWhereToPlayLinks(game: CatalogGame): QuickLink[] {
+export function buildWhereToPlayLinks(game: CatalogGame, lang: Language = 'pt-BR'): QuickLink[] {
   const first = game.editions[0];
   if (!first) return [];
-  return buildEditionLinks(game, first);
+  return buildEditionLinks(game, first, lang);
 }
 
 export function getEmulatorNamesForGame(game: CatalogGame): string[] {
@@ -270,13 +284,16 @@ export function getEmulatorNamesForGame(game: CatalogGame): string[] {
  * Monta links de onde adquirir/assistir/ler, emuladores, recomps e RetroAchievements
  * para uma obra da aba Ordem Cronológica (jogos, DLCs, filmes, séries, animes, livros, HQs, mangás).
  */
-export function buildTimelineLinks(entry: {
-  title: string;
-  mediaKind: string;
-  platforms: string;
-  emulators: string;
-  retroAchievements: string;
-}): QuickLink[] {
+export function buildTimelineLinks(
+  entry: {
+    title: string;
+    mediaKind: string;
+    platforms: string;
+    emulators: string;
+    retroAchievements: string;
+  },
+  lang: Language = 'pt-BR',
+): QuickLink[] {
   const links: QuickLink[] = [];
   const seenUrls = new Set<string>();
   const seenLabels = new Set<string>();
@@ -318,21 +335,28 @@ export function buildTimelineLinks(entry: {
       pushUnique({ label: 'PCGamingWiki', url: `https://www.pcgamingwiki.com/w/index.php?search=${q}`, kind: 'store' });
     }
     if (hasPs) {
-      pushUnique({ label: 'PlayStation Store', url: `https://store.playstation.com/pt-br/search/${q}`, kind: 'store' });
+      const psLocale = lang === 'pt-BR' ? 'pt-br' : 'en-us';
+      pushUnique({ label: 'PlayStation Store', url: `https://store.playstation.com/${psLocale}/search/${q}`, kind: 'store' });
     }
     if (hasXbox) {
-      pushUnique({ label: 'Xbox Store', url: `https://www.xbox.com/pt-br/Search/Results?q=${q}`, kind: 'store' });
+      const xbLocale = lang === 'pt-BR' ? 'pt-br' : 'en-us';
+      pushUnique({ label: 'Xbox Store', url: `https://www.xbox.com/${xbLocale}/Search/Results?q=${q}`, kind: 'store' });
     }
     if (hasSwitch) {
+      const nintendoBase = lang === 'pt-BR' ? 'https://www.nintendo.com/pt-br/search/' : 'https://www.nintendo.com/us/search/';
       pushUnique({
         label: 'Nintendo eShop',
-        url: `https://www.nintendo.com/us/search/#q=${q}&p=1&cat=gme&sort=df`,
+        url: `${nintendoBase}#q=${q}&p=1&cat=gme&sort=df`,
         kind: 'store',
       });
     }
 
     if (/\b(recomp|decomp|ship of harkinian|2ship2harkinian|zelda64recomp|openmw|daggerfall unity|devilutionx|dhewm3|gzdoom|re3|revc|sm64pc)\b/i.test(ctx)) {
-      pushUnique({ label: 'RecompLauncher', url: 'https://recomplauncher.com/?lang=pt-BR', kind: 'recomp' });
+      pushUnique({
+        label: 'RecompLauncher',
+        url: `https://recomplauncher.com/?lang=${lang === 'pt-BR' ? 'pt-BR' : 'en'}`,
+        kind: 'recomp',
+      });
       pushUnique({ label: 'Gaming Emporium', url: `https://thegamingemporium.com/?s=${q}`, kind: 'recomp' });
     }
 
@@ -364,16 +388,25 @@ export function buildTimelineLinks(entry: {
       });
     }
   } else if (kind === 'movie' || kind === 'series' || kind === 'anime') {
+    const jwRegion = lang === 'pt-BR' ? 'br/busca' : lang === 'ru' ? 'ru/поиск' : 'us/search';
     pushUnique({
-      label: 'Onde assistir (JustWatch)',
-      url: `https://www.justwatch.com/br/busca?q=${q}`,
+      label:
+        lang === 'en'
+          ? 'Where to watch (JustWatch)'
+          : lang === 'ru'
+            ? 'Где смотреть (JustWatch)'
+            : 'Onde assistir (JustWatch)',
+      url: `https://www.justwatch.com/${jwRegion}?q=${q}`,
       kind: 'store',
     });
-    pushUnique({
-      label: 'Prime Video / Amazon',
-      url: `https://www.amazon.com.br/s?k=${q}&i=instant-video`,
-      kind: 'store',
-    });
+    const amazonHost = lang === 'pt-BR' ? 'amazon.com.br' : 'amazon.com';
+    if (lang !== 'ru') {
+      pushUnique({
+        label: 'Prime Video / Amazon',
+        url: `https://www.${amazonHost}/s?k=${q}&i=instant-video`,
+        kind: 'store',
+      });
+    }
     if (kind === 'anime') {
       pushUnique({
         label: 'Crunchyroll',
@@ -387,11 +420,14 @@ export function buildTimelineLinks(entry: {
       });
     }
   } else if (kind === 'book' || kind === 'comic' || kind === 'manga') {
-    pushUnique({
-      label: 'Amazon Brasil',
-      url: `https://www.amazon.com.br/s?k=${q}&i=stripbooks`,
-      kind: 'store',
-    });
+    if (lang !== 'ru') {
+      const amazonHost = lang === 'pt-BR' ? 'amazon.com.br' : 'amazon.com';
+      pushUnique({
+        label: lang === 'pt-BR' ? 'Amazon Brasil' : 'Amazon',
+        url: `https://www.${amazonHost}/s?k=${q}&i=stripbooks`,
+        kind: 'store',
+      });
+    }
     pushUnique({
       label: 'Goodreads',
       url: `https://www.goodreads.com/search?q=${q}`,
@@ -406,15 +442,23 @@ export function buildTimelineLinks(entry: {
     }
   } else {
     pushUnique({
-      label: 'Buscar no YouTube',
+      label:
+        lang === 'en'
+          ? 'Search on YouTube'
+          : lang === 'ru'
+            ? 'Искать на YouTube'
+            : 'Buscar no YouTube',
       url: `https://www.youtube.com/results?search_query=${q}`,
       kind: 'emulator',
     });
-    pushUnique({
-      label: 'Amazon',
-      url: `https://www.amazon.com.br/s?k=${q}`,
-      kind: 'store',
-    });
+    if (lang !== 'ru') {
+      const amazonHost = lang === 'pt-BR' ? 'amazon.com.br' : 'amazon.com';
+      pushUnique({
+        label: lang === 'pt-BR' ? 'Amazon Brasil' : 'Amazon',
+        url: `https://www.${amazonHost}/s?k=${q}`,
+        kind: 'store',
+      });
+    }
   }
 
   return links;

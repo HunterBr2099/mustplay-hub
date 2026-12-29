@@ -1,7 +1,7 @@
 import { useState, type CSSProperties } from 'react';
 import { ChevronDown, EyeOff, Gamepad2 } from 'lucide-react';
 import type { GameArt } from '../lib/gameArt';
-import { getTranslations, type Language } from '../lib/i18n';
+import { formatHoursCompact, getTranslations, type Language } from '../lib/i18n';
 import type { CatalogGame, GameStatus, LibraryEntry, UserGameEntry } from '../types/catalog';
 import { GameDetails, GameFacts, StatusActions } from './GameCard';
 
@@ -77,7 +77,9 @@ export function GameRow({ game, rank, lang, entry, owned, art, tone, onSetStatus
           <strong>{game.scores.userScore?.toLocaleString(lang, { minimumFractionDigits: 1 }) ?? '–'}</strong>
           <span>{t.scoreUsers}</span>
         </p>
-        <p className="game-row-hours display">{game.mainHours !== null ? `${Math.max(1, Math.round(game.mainHours))}h` : '–'}</p>
+        <p className="game-row-hours display">
+          {game.mainHours !== null ? formatHoursCompact(game.mainHours, lang) : '–'}
+        </p>
         <div className="game-row-actions">
           <button
             type="button"

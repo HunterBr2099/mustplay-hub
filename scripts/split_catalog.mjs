@@ -18,6 +18,8 @@ const summarize = (game) => (edition) => ({
   year: edition.year,
   coverUrl: edition.coverUrl === game.coverUrl ? null : edition.coverUrl, // quem usa cai na capa do jogo
   howToPlay: edition.howToPlay,
+  ...(edition.howToPlayEn ? { howToPlayEn: edition.howToPlayEn } : {}),
+  ...(edition.howToPlayRu ? { howToPlayRu: edition.howToPlayRu } : {}),
   sourceUrl: edition.sourceUrl,
   communityProjects: edition.communityProjects.map(({ name, url }) => ({ name, url })),
 });

@@ -3,6 +3,7 @@ import { Dices, RotateCcw, Search, SlidersHorizontal } from 'lucide-react';
 import type { GenreId } from '../lib/genres';
 import { getTranslations, type Language } from '../lib/i18n';
 import type { DecadeOption, FilterState, SortByOption } from '../types/catalog';
+import { ViewModeToggle } from './ViewModeToggle';
 
 interface FilterBarProps {
   filters: FilterState;
@@ -17,19 +18,25 @@ interface FilterBarProps {
 
 const PLATFORM_OPTIONS = [
   'PC',
-  'Switch',
   'Switch 2',
+  'Switch',
   'PS5',
   'PS4',
   'PS3',
   'PS2',
   'PS1',
+  'PS Vita',
+  'PSP',
+  'Xbox Series X|S',
+  'Xbox One',
+  'Xbox 360',
   'Xbox',
   'Nintendo 64',
   'GameCube',
   'Wii',
   'SNES',
   'Dreamcast',
+  'GBA',
   'DS',
   '3DS',
 ];
@@ -90,14 +97,7 @@ export function FilterBar({
           <SlidersHorizontal size={16} aria-hidden="true" /> {t.filters}
           {activeFilterCount > 0 ? ` (${activeFilterCount})` : ''}
         </button>
-        <div className="segmented" role="group" aria-label={t.viewModeLabel}>
-          <button type="button" aria-pressed={viewMode === 'list'} onClick={() => onChangeViewMode('list')}>
-            {t.viewList}
-          </button>
-          <button type="button" aria-pressed={viewMode === 'grid'} onClick={() => onChangeViewMode('grid')}>
-            {t.viewCovers}
-          </button>
-        </div>
+        <ViewModeToggle value={viewMode} lang={lang} onChange={onChangeViewMode} />
       </div>
 
       <div className={`time-range ${viewMode === 'list' ? 'is-aligned' : ''}`}>
@@ -162,26 +162,26 @@ export function FilterBar({
               className="select"
               value={filters.decade ?? 'all'}
               onChange={(e) => update('decade', e.target.value as DecadeOption)}
-              aria-label={lang === 'en' ? 'Decade' : 'Década'}
+              aria-label={t.decadeLabels.aria}
             >
-              <option value="all">{lang === 'en' ? 'All decades' : 'Todas as décadas'}</option>
-              <option value="1990s">{lang === 'en' ? '1990s & earlier' : 'Anos 90 e antes'}</option>
-              <option value="2000s">{lang === 'en' ? '2000s (2000–2009)' : 'Anos 2000 (2000–2009)'}</option>
-              <option value="2010s">{lang === 'en' ? '2010s (2010–2019)' : 'Anos 2010 (2010–2019)'}</option>
-              <option value="2020s">{lang === 'en' ? '2020s (2020+)' : 'Anos 2020 (2020+)'}</option>
+              <option value="all">{t.decadeLabels.all}</option>
+              <option value="1990s">{t.decadeLabels.d1990s}</option>
+              <option value="2000s">{t.decadeLabels.d2000s}</option>
+              <option value="2010s">{t.decadeLabels.d2010s}</option>
+              <option value="2020s">{t.decadeLabels.d2020s}</option>
             </select>
 
             <select
               className="select"
               value={filters.sortBy ?? 'score'}
               onChange={(e) => update('sortBy', e.target.value as SortByOption)}
-              aria-label={lang === 'en' ? 'Sort order' : 'Ordenação'}
+              aria-label={t.sortLabels.aria}
             >
-              <option value="score">{lang === 'en' ? 'Sort: Highest score' : 'Ordem: Maior nota'}</option>
-              <option value="most_reviewed">{lang === 'en' ? 'Sort: Most reviewed' : 'Ordem: Mais avaliados'}</option>
-              <option value="shortest">{lang === 'en' ? 'Sort: Shortest first (HLTB)' : 'Ordem: Mais curto (HLTB)'}</option>
-              <option value="newest">{lang === 'en' ? 'Sort: Newest first' : 'Ordem: Mais novo'}</option>
-              <option value="oldest">{lang === 'en' ? 'Sort: Chronological (oldest)' : 'Ordem: Cronológica (antigos)'}</option>
+              <option value="score">{t.sortLabels.score}</option>
+              <option value="most_reviewed">{t.sortLabels.mostReviewed}</option>
+              <option value="shortest">{t.sortLabels.shortest}</option>
+              <option value="newest">{t.sortLabels.newest}</option>
+              <option value="oldest">{t.sortLabels.oldest}</option>
             </select>
 
             <select
@@ -195,9 +195,7 @@ export function FilterBar({
               <option value="playing">{t.playing}</option>
               <option value="completed">{t.completed}</option>
               <option value="hidden">{t.hidden}</option>
-              <option value="completed_or_hidden">
-                {lang === 'en' ? 'Completed & hidden only' : 'Só zerados e ignorados'}
-              </option>
+              <option value="completed_or_hidden">{t.statusCompletedOrHidden}</option>
             </select>
           </div>
 

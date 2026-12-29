@@ -9,15 +9,17 @@ import {
   Gamepad2,
   GitBranch,
   Layers,
+  Link as LinkIcon,
   Play,
   ShoppingCart,
   Sparkles,
   Trophy,
   Tv,
 } from 'lucide-react';
+import { formatHoursCompact, formatScore, getTranslations, pickLocalized, type Language } from '../lib/i18n';
 import { getTimelineMatchKeys } from '../lib/matching';
+import type { RankedGame } from '../lib/ranking';
 import { buildTimelineLinks } from '../lib/whereToPlay';
-import type { Language } from '../lib/i18n';
 import type { CatalogGame } from '../types/catalog';
 
 export type TimelineMediaKind =
@@ -37,11 +39,21 @@ export interface TimelineEntry {
   title: string;
   mediaKind: TimelineMediaKind;
   status: string;
+  statusEn?: string;
+  statusRu?: string;
   platforms: string;
+  platformsEn?: string;
+  platformsRu?: string;
   emulators: string;
+  emulatorsEn?: string;
+  emulatorsRu?: string;
   retroAchievements: string;
+  retroAchievementsEn?: string;
+  retroAchievementsRu?: string;
   timelineBranch?: string;
   note?: string;
+  noteEn?: string;
+  noteRu?: string;
   coverUrl?: string;
   trailerUrl?: string;
 }
@@ -50,6 +62,8 @@ export interface TimelineFranchise {
   id: string;
   name: string;
   summary: string;
+  summaryEn?: string;
+  summaryRu?: string;
   mediaTypes: TimelineMediaKind[];
   entries: TimelineEntry[];
 }
@@ -65,9 +79,16 @@ export interface TimelinesData {
 
 interface TimelinesViewProps {
   data: TimelinesData | null;
+  loadError?: boolean;
+  onRetry?: () => void;
   lang: Language;
+  selectedFranchiseId: string | null;
+  onSelectFranchise: (id: string | null) => void;
+  onCopyFranchiseLink?: (franchiseId: string) => void;
   completedTitleKeys: Set<string>;
-  catalogByNormTitle: Map<string, CatalogGame>;
+  rankedByNormTitle: Map<string, RankedGame>;
+  showCatalogLink?: boolean;
+  onOpenGameDetails?: (game: CatalogGame, rank: number) => void;
   doneEntryIds: string[];
   dismissedEntryIds: string[];
   onToggleEntryDone: (compositeKey: string, currentlyDone: boolean) => void;
@@ -76,23 +97,11 @@ interface TimelinesViewProps {
 type MediaGroupFilter = 'all' | 'games' | 'screen' | 'reading';
 type FranchiseSort = 'alpha' | 'entries' | 'progress';
 
-const MEDIA_LABELS: Record<TimelineMediaKind, { pt: string; en: string }> = {
-  game: { pt: 'Jogo', en: 'Game' },
-  dlc: { pt: 'DLC / Expansão', en: 'DLC / Expansion' },
-  movie: { pt: 'Filme', en: 'Movie' },
-  series: { pt: 'Série', en: 'Series' },
-  anime: { pt: 'Anime', en: 'Anime' },
-  book: { pt: 'Livro', en: 'Book' },
-  comic: { pt: 'HQ / Quadrinho', en: 'Comic' },
-  manga: { pt: 'Mangá', en: 'Manga' },
-  other: { pt: 'Áudio / Peça / Extra', en: 'Audio / Stage / Extra' },
-};
-
 function isNotApplicable(text?: string): boolean {
   if (!text) return true;
   const trimmed = text.trim();
   if (!trimmed) return true;
-  return /^(n[aã]o aplic[aá]vel|sem suporte|n\/a|-)\.?\s*$/i.test(trimmed);
+  return /^(n[aã]o aplic[aá]vel|sem suporte|not applicable|n\/a|-|неприменимо)\.?\s*$/i.test(trimmed);
 }
 
 function matchesMediaGroup(kind: TimelineMediaKind, group: MediaGroupFilter): boolean {
@@ -106,18 +115,18 @@ function getMediaIcon(kind: TimelineMediaKind, size = 12) {
   switch (kind) {
     case 'game':
     case 'dlc':
-      return <Gamepad2 size={size} />;
+      return <Gamepad2 size={size} aria-hidden="true" />;
     case 'movie':
-      return <Clapperboard size={size} />;
+      return <Clapperboard size={size} aria-hidden="true" />;
     case 'series':
     case 'anime':
-      return <Tv size={size} />;
+      return <Tv size={size} aria-hidden="true" />;
     case 'book':
     case 'comic':
     case 'manga':
-      return <BookOpen size={size} />;
+      return <BookOpen size={size} aria-hidden="true" />;
     default:
-      return <Sparkles size={size} />;
+      return <Sparkles size={size} aria-hidden="true" />;
   }
 }
 
@@ -154,24 +163,24 @@ function TimelineCover({ entry }: { entry: TimelineEntry }) {
   );
 }
 
-function getStoreLabel(kind: TimelineMediaKind, isEn: boolean): string {
-  if (kind === 'game' || kind === 'dlc') return isEn ? 'Where to buy:' : 'Onde comprar:';
-  if (kind === 'movie' || kind === 'series' || kind === 'anime') return isEn ? 'Where to watch:' : 'Onde assistir / adquirir:';
-  if (kind === 'book' || kind === 'comic' || kind === 'manga') return isEn ? 'Where to buy / read:' : 'Onde adquirir / ler:';
-  return isEn ? 'Where to find:' : 'Onde encontrar:';
-}
-
 export function TimelinesView({
   data,
+  loadError = false,
+  onRetry,
   lang,
+  selectedFranchiseId,
+  onSelectFranchise,
+  onCopyFranchiseLink,
   completedTitleKeys,
-  catalogByNormTitle,
+  rankedByNormTitle,
+  showCatalogLink = true,
+  onOpenGameDetails,
   doneEntryIds,
   dismissedEntryIds,
   onToggleEntryDone,
 }: TimelinesViewProps) {
-  const isEn = lang === 'en';
-  const [selectedFranchiseId, setSelectedFranchiseId] = useState<string | null>(null);
+  const t = getTranslations(lang);
+  const tl = t.timelines;
   const [franchiseSearch, setFranchiseSearch] = useState('');
   const [franchiseSort, setFranchiseSort] = useState<FranchiseSort>('alpha');
   const [entrySearch, setEntrySearch] = useState('');
@@ -224,22 +233,23 @@ export function TimelinesView({
     const q = franchiseSearch.trim().toLowerCase();
     const list = data.franchises.filter((f) => {
       if (!q) return true;
-      if (f.name.toLowerCase().includes(q) || f.summary.toLowerCase().includes(q)) return true;
+      const hay = `${f.name} ${f.summary} ${f.summaryEn ?? ''} ${f.summaryRu ?? ''}`.toLowerCase();
+      if (hay.includes(q)) return true;
       return f.entries.some((e) => e.title.toLowerCase().includes(q));
     });
 
     return [...list].sort((a, b) => {
       if (franchiseSort === 'entries') {
-        return b.entries.length - a.entries.length || a.name.localeCompare(b.name);
+        return b.entries.length - a.entries.length || a.name.localeCompare(b.name, lang);
       }
       if (franchiseSort === 'progress') {
         const sa = franchiseStats.get(a.id)?.pct ?? 0;
         const sb = franchiseStats.get(b.id)?.pct ?? 0;
-        return sb - sa || a.name.localeCompare(b.name);
+        return sb - sa || a.name.localeCompare(b.name, lang);
       }
-      return a.name.localeCompare(b.name);
+      return a.name.localeCompare(b.name, lang);
     });
-  }, [data, franchiseSearch, franchiseSort, franchiseStats]);
+  }, [data, franchiseSearch, franchiseSort, franchiseStats, lang]);
 
   const activeFranchise = useMemo(() => {
     if (!data || !selectedFranchiseId) return null;
@@ -257,6 +267,8 @@ export function TimelinesView({
           entry.orderLabel,
           entry.title,
           entry.status,
+          entry.statusEn ?? '',
+          entry.statusRu ?? '',
           entry.platforms,
           entry.emulators,
           entry.retroAchievements,
@@ -271,12 +283,30 @@ export function TimelinesView({
     });
   }, [activeFranchise, entrySearch, mediaGroup, hideDone, doneSet, dismissedSet, completedTitleKeys]);
 
-  if (!data) {
+  const getStoreLabel = (kind: TimelineMediaKind) => {
+    if (kind === 'game' || kind === 'dlc') return tl.storeGames;
+    if (kind === 'movie' || kind === 'series' || kind === 'anime') return tl.storeScreen;
+    if (kind === 'book' || kind === 'comic' || kind === 'manga') return tl.storeReading;
+    return tl.storeOther;
+  };
+
+  if (loadError) {
     return (
       <div className="empty-note">
-        {isEn ? 'Loading chronological timelines...' : 'Carregando linhas do tempo cronológicas...'}
+        <p style={{ margin: 0 }}>{t.timelinesLoadError}</p>
+        {onRetry && (
+          <div className="empty-note-actions">
+            <button type="button" className="btn btn-sm btn-primary" onClick={onRetry}>
+              {t.tryAgain}
+            </button>
+          </div>
+        )}
       </div>
     );
+  }
+
+  if (!data) {
+    return <div className="empty-note">{t.loadingTimelines}</div>;
   }
 
   if (activeFranchise) {
@@ -284,30 +314,51 @@ export function TimelinesView({
     const gamesCount = activeFranchise.entries.filter((e) => matchesMediaGroup(e.mediaKind, 'games')).length;
     const screenCount = activeFranchise.entries.filter((e) => matchesMediaGroup(e.mediaKind, 'screen')).length;
     const readingCount = activeFranchise.entries.filter((e) => matchesMediaGroup(e.mediaKind, 'reading')).length;
+    const summaryText = pickLocalized(lang, activeFranchise.summary, activeFranchise.summaryEn, activeFranchise.summaryRu);
+
+    const mediaTabs: Array<{ id: MediaGroupFilter; label: string }> = [
+      { id: 'all', label: tl.tabAll(activeFranchise.entries.length) },
+      { id: 'games', label: tl.tabGames(gamesCount) },
+      ...(screenCount > 0 ? [{ id: 'screen' as const, label: tl.tabScreen(screenCount) }] : []),
+      ...(readingCount > 0 ? [{ id: 'reading' as const, label: tl.tabReading(readingCount) }] : []),
+    ];
 
     return (
       <section aria-label={activeFranchise.name}>
         <div className="filter-panel">
           <div className="timeline-detail-top">
-            <button
-              type="button"
-              className="btn btn-sm"
-              onClick={() => {
-                setSelectedFranchiseId(null);
-                setEntrySearch('');
-                setMediaGroup('all');
-              }}
-            >
-              <ArrowLeft size={14} />
-              {isEn ? 'All franchises' : 'Todas as franquias'}
-            </button>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center' }}>
+              <button
+                type="button"
+                className="btn btn-sm"
+                onClick={() => {
+                  onSelectFranchise(null);
+                  setEntrySearch('');
+                  setMediaGroup('all');
+                }}
+              >
+                <ArrowLeft size={14} aria-hidden="true" />
+                {tl.allFranchises}
+              </button>
+
+              {onCopyFranchiseLink && (
+                <button
+                  type="button"
+                  className="btn btn-sm"
+                  onClick={() => onCopyFranchiseLink(activeFranchise.id)}
+                >
+                  <LinkIcon size={14} aria-hidden="true" />
+                  {t.copyLink}
+                </button>
+              )}
+            </div>
 
             <select
               className="select timeline-quick-switch"
-              aria-label={isEn ? 'Switch franchise' : 'Trocar franquia'}
+              aria-label={tl.switchFranchiseAria}
               value={activeFranchise.id}
               onChange={(e) => {
-                setSelectedFranchiseId(e.target.value);
+                onSelectFranchise(e.target.value);
                 setEntrySearch('');
                 setMediaGroup('all');
               }}
@@ -323,19 +374,15 @@ export function TimelinesView({
           <div className="timeline-franchise-hero">
             <div style={{ flex: 1, minWidth: 0 }}>
               <h2 className="section-title display">
-                {activeFranchise.name}
-                <span className="badge badge-source">
-                  {activeFranchise.entries.length} {isEn ? 'canonical entries' : 'obras canônicas'}
-                </span>
+                {activeFranchise.name}{' '}
+                <span className="badge badge-source">{tl.canonicalEntries(activeFranchise.entries.length)}</span>
               </h2>
-              <p className="section-intro">
-                {activeFranchise.summary}
-              </p>
+              <p className="section-intro">{summaryText}</p>
             </div>
 
             <div className="timeline-progress-box">
               <div className="timeline-progress-label">
-                <span>{isEn ? 'Your progress' : 'Seu progresso'}</span>
+                <span>{tl.yourProgress}</span>
                 <strong>
                   {fStat.done} / {fStat.total} ({fStat.pct}%)
                 </strong>
@@ -343,73 +390,44 @@ export function TimelinesView({
               <div className="timeline-progress-track">
                 <div className="timeline-progress-fill" style={{ width: `${fStat.pct}%` }} />
               </div>
-              <span className="timeline-progress-hint">
-                {isEn
-                  ? 'Synced beaten games are auto-checked across all platforms. Click any item to mark books, movies, manga, or games.'
-                  : 'Jogos zerados no seu backlog sincronizado marcam sozinhos. Clique em qualquer obra para marcar livros, filmes, mangás ou jogos.'}
-              </span>
+              <span className="timeline-progress-hint">{tl.progressHint}</span>
             </div>
           </div>
 
           <div className="toggles-row" style={{ marginTop: 0 }}>
-            <div className="sync-tabs" role="tablist" style={{ marginBottom: 0 }}>
-              <button
-                type="button"
-                className={`sync-tab ${mediaGroup === 'all' ? 'active' : ''}`}
-                onClick={() => setMediaGroup('all')}
-              >
-                {isEn ? `All (${activeFranchise.entries.length})` : `Tudo (${activeFranchise.entries.length})`}
-              </button>
-              <button
-                type="button"
-                className={`sync-tab ${mediaGroup === 'games' ? 'active' : ''}`}
-                onClick={() => setMediaGroup('games')}
-              >
-                {isEn ? `Games & DLCs (${gamesCount})` : `Jogos e DLCs (${gamesCount})`}
-              </button>
-              {screenCount > 0 && (
+            <div className="sync-tabs" role="tablist" aria-label={activeFranchise.name} style={{ marginBottom: 0 }}>
+              {mediaTabs.map((item) => (
                 <button
+                  key={item.id}
                   type="button"
-                  className={`sync-tab ${mediaGroup === 'screen' ? 'active' : ''}`}
-                  onClick={() => setMediaGroup('screen')}
+                  role="tab"
+                  aria-selected={mediaGroup === item.id}
+                  className={`sync-tab ${mediaGroup === item.id ? 'active' : ''}`}
+                  onClick={() => setMediaGroup(item.id)}
                 >
-                  {isEn ? `Movies / Series / Anime (${screenCount})` : `Filmes / Séries / Animes (${screenCount})`}
+                  {item.label}
                 </button>
-              )}
-              {readingCount > 0 && (
-                <button
-                  type="button"
-                  className={`sync-tab ${mediaGroup === 'reading' ? 'active' : ''}`}
-                  onClick={() => setMediaGroup('reading')}
-                >
-                  {isEn ? `Books / Comics / Manga (${readingCount})` : `Livros / HQs / Mangás (${readingCount})`}
-                </button>
-              )}
+              ))}
             </div>
 
             <label className="toggle-chip">
               <input type="checkbox" checked={hideDone} onChange={(e) => setHideDone(e.target.checked)} />
-              {isEn ? 'Hide completed' : 'Ocultar concluídos'}
+              {tl.hideCompleted}
             </label>
           </div>
 
           <input
             type="search"
             className="input"
-            placeholder={
-              isEn
-                ? 'Filter by title, year/era, platform, emulator, or timeline branch...'
-                : 'Filtrar por título, ano/era, plataforma, emulador ou ramificação...'
-            }
+            aria-label={tl.filterEntriesAria}
+            placeholder={tl.filterEntriesPlaceholder}
             value={entrySearch}
             onChange={(e) => setEntrySearch(e.target.value)}
           />
         </div>
 
         {filteredEntries.length === 0 ? (
-          <div className="empty-note">
-            {isEn ? 'No entries match the current filters.' : 'Nenhuma obra encontrada com os filtros atuais.'}
-          </div>
+          <div className="empty-note">{tl.emptyEntries}</div>
         ) : (
           <ol className="timeline-list">
             {filteredEntries.map((entry, idx) => {
@@ -418,23 +436,35 @@ export function TimelinesView({
               const autoMatched = !dismissed && isEntryAutoMatched(entry);
               const manuallyDone = !dismissed && doneSet.has(compositeKey);
               const done = manuallyDone || autoMatched;
-              const mediaLabel = isEn ? MEDIA_LABELS[entry.mediaKind].en : MEDIA_LABELS[entry.mediaKind].pt;
+              const mediaLabel = tl.mediaLabels[entry.mediaKind] ?? entry.mediaKind;
 
-              const matchedCatalog =
+              const matchedRanked =
                 entry.mediaKind === 'game' || entry.mediaKind === 'dlc'
                   ? getTimelineMatchKeys(entry.title)
-                      .map((k) => catalogByNormTitle.get(k))
-                      .find((g): g is CatalogGame => Boolean(g))
+                      .map((k) => rankedByNormTitle.get(k))
+                      .find((g): g is RankedGame => Boolean(g))
                   : undefined;
 
-              const quickLinks = buildTimelineLinks(entry);
+              const matchedCatalog = matchedRanked?.game;
+              const quickLinks = buildTimelineLinks(entry, lang);
               const storeLinks = quickLinks.filter((l) => l.kind === 'store');
               const emuLinks = quickLinks.filter((l) => l.kind === 'emulator');
               const recompLinks = quickLinks.filter((l) => l.kind === 'recomp');
 
-              const showPlatforms = !isNotApplicable(entry.platforms);
-              const showEmulators = !isNotApplicable(entry.emulators);
-              const showRa = !isNotApplicable(entry.retroAchievements);
+              const statusText = pickLocalized(lang, entry.status, entry.statusEn, entry.statusRu);
+              const platformsText = pickLocalized(lang, entry.platforms, entry.platformsEn, entry.platformsRu);
+              const emulatorsText = pickLocalized(lang, entry.emulators, entry.emulatorsEn, entry.emulatorsRu);
+              const raText = pickLocalized(
+                lang,
+                entry.retroAchievements,
+                entry.retroAchievementsEn,
+                entry.retroAchievementsRu,
+              );
+              const noteText = pickLocalized(lang, entry.note, entry.noteEn, entry.noteRu);
+
+              const showPlatforms = !isNotApplicable(platformsText);
+              const showEmulators = !isNotApplicable(emulatorsText);
+              const showRa = !isNotApplicable(raText);
 
               return (
                 <li key={entry.id} className={`timeline-item ${done ? 'is-done' : ''}`}>
@@ -459,24 +489,35 @@ export function TimelinesView({
                               </span>
                               {entry.timelineBranch && (
                                 <span className="timeline-branch-pill">
-                                  <GitBranch size={11} />
+                                  <GitBranch size={11} aria-hidden="true" />
                                   {entry.timelineBranch}
                                 </span>
                               )}
-                              {matchedCatalog?.scores.metascore !== null && matchedCatalog?.scores.metascore !== undefined && (
-                                <span className="badge badge-meta">
-                                  {isEn ? 'Critics' : 'Críticos'} {matchedCatalog.scores.metascore}
-                                </span>
-                              )}
-                              {matchedCatalog?.scores.userScore !== null && matchedCatalog?.scores.userScore !== undefined && (
-                                <span className="badge badge-user">
-                                  {isEn ? 'Users' : 'Usuários'} {matchedCatalog.scores.userScore.toFixed(1)}
-                                </span>
-                              )}
+                              {matchedCatalog?.scores.metascore !== null &&
+                                matchedCatalog?.scores.metascore !== undefined && (
+                                  <span className="badge badge-meta">
+                                    {t.scoreCritics} {matchedCatalog.scores.metascore}
+                                  </span>
+                                )}
+                              {matchedCatalog?.scores.userScore !== null &&
+                                matchedCatalog?.scores.userScore !== undefined && (
+                                  <span className="badge badge-user">
+                                    {t.scoreUsers} {formatScore(matchedCatalog.scores.userScore, lang)}
+                                  </span>
+                                )}
                               {matchedCatalog?.mainHours && (
                                 <span className="badge badge-source">
-                                  HLTB: {Math.max(1, Math.round(matchedCatalog.mainHours))} h
+                                  HLTB: {formatHoursCompact(matchedCatalog.mainHours, lang)}
                                 </span>
+                              )}
+                              {showCatalogLink && matchedRanked && onOpenGameDetails && (
+                                <button
+                                  type="button"
+                                  className="btn btn-sm timeline-catalog-btn"
+                                  onClick={() => onOpenGameDetails(matchedRanked.game, matchedRanked.rank)}
+                                >
+                                  {tl.rankedBadge(matchedRanked.rank)}
+                                </button>
                               )}
                             </div>
                             <h3 className="timeline-entry-title">{entry.title}</h3>
@@ -486,68 +527,51 @@ export function TimelinesView({
                             <button
                               type="button"
                               className={`btn btn-sm ${done ? 'btn-success-active' : ''}`}
+                              aria-pressed={done}
                               onClick={() => onToggleEntryDone(compositeKey, done)}
-                              title={
-                                done
-                                  ? isEn
-                                    ? 'Click to unmark as completed'
-                                    : 'Clique para remover de concluídos'
-                                  : isEn
-                                    ? 'Mark as completed'
-                                    : 'Marcar como concluído'
-                              }
+                              title={done ? tl.unmarkDoneTitle : tl.markDoneTitle}
                             >
-                              <Check size={14} />
-                              {done
-                                ? autoMatched && !manuallyDone
-                                  ? isEn
-                                    ? 'Beaten (Sync) · Remove'
-                                    : 'Zerado (Sync) · Remover'
-                                  : isEn
-                                    ? 'Completed'
-                                    : 'Concluído'
-                                : isEn
-                                  ? 'Mark done'
-                                  : 'Marcar concluído'}
+                              <Check size={14} aria-hidden="true" />
+                              {done ? (autoMatched && !manuallyDone ? tl.syncedRemove : tl.markedDone) : tl.markDone}
                             </button>
                           </div>
                         </div>
 
                         <dl className="timeline-meta-dl">
-                          <dt>Status</dt>
-                          <dd>{entry.status}</dd>
+                          <dt>{tl.statusLabel}</dt>
+                          <dd>{statusText}</dd>
 
                           {showPlatforms && (
                             <>
                               <dt>
-                                <Layers size={12} /> {isEn ? 'Official Platforms' : 'Plataformas Oficiais'}
+                                <Layers size={12} aria-hidden="true" /> {tl.officialPlatforms}
                               </dt>
-                              <dd>{entry.platforms}</dd>
+                              <dd>{platformsText}</dd>
                             </>
                           )}
 
                           {showEmulators && (
                             <>
                               <dt>
-                                <Cpu size={12} /> {isEn ? 'Emulators / PC Ports' : 'Emuladores / Ports PC'}
+                                <Cpu size={12} aria-hidden="true" /> {tl.emulatorsPcPorts}
                               </dt>
-                              <dd>{entry.emulators}</dd>
+                              <dd>{emulatorsText}</dd>
                             </>
                           )}
 
                           {showRa && (
                             <>
                               <dt>
-                                <Trophy size={12} /> RetroAchievements
+                                <Trophy size={12} aria-hidden="true" /> RetroAchievements
                               </dt>
-                              <dd>{entry.retroAchievements}</dd>
+                              <dd>{raText}</dd>
                             </>
                           )}
 
-                          {entry.note && (
+                          {noteText && (
                             <>
-                              <dt>{isEn ? 'Note' : 'Nota'}</dt>
-                              <dd>{entry.note}</dd>
+                              <dt>{tl.noteLabel}</dt>
+                              <dd>{noteText}</dd>
                             </>
                           )}
                         </dl>
@@ -557,7 +581,7 @@ export function TimelinesView({
                             {storeLinks.length > 0 && (
                               <div className="quick-links-group">
                                 <span className="quick-links-label">
-                                  <ShoppingCart size={12} /> {getStoreLabel(entry.mediaKind, isEn)}
+                                  <ShoppingCart size={12} aria-hidden="true" /> {getStoreLabel(entry.mediaKind)}
                                 </span>
                                 <div className="quick-links-list">
                                   {storeLinks.map((lk) => (
@@ -568,7 +592,7 @@ export function TimelinesView({
                                       rel="noreferrer"
                                       className="quick-link-pill kind-store"
                                     >
-                                      {lk.label} <ExternalLink size={11} />
+                                      {lk.label} <ExternalLink size={11} aria-hidden="true" />
                                     </a>
                                   ))}
                                 </div>
@@ -579,12 +603,8 @@ export function TimelinesView({
                               <div className="quick-links-group">
                                 <span className="quick-links-label">
                                   {entry.mediaKind === 'game' || entry.mediaKind === 'dlc'
-                                    ? isEn
-                                      ? 'Emulators:'
-                                      : 'Emuladores:'
-                                    : isEn
-                                      ? 'Catalog / Info:'
-                                      : 'Referência:'}
+                                    ? tl.emulatorsShort
+                                    : tl.referenceShort}
                                 </span>
                                 <div className="quick-links-list">
                                   {emuLinks.map((lk) => (
@@ -595,7 +615,7 @@ export function TimelinesView({
                                       rel="noreferrer"
                                       className="quick-link-pill kind-emulator"
                                     >
-                                      {lk.label} <ExternalLink size={11} />
+                                      {lk.label} <ExternalLink size={11} aria-hidden="true" />
                                     </a>
                                   ))}
                                 </div>
@@ -604,9 +624,7 @@ export function TimelinesView({
 
                             {recompLinks.length > 0 && (
                               <div className="quick-links-group">
-                                <span className="quick-links-label">
-                                  {isEn ? 'Recomp / RA:' : 'Recomp / RA:'}
-                                </span>
+                                <span className="quick-links-label">{tl.recompRaShort}</span>
                                 <div className="quick-links-list">
                                   {recompLinks.map((lk) => (
                                     <a
@@ -616,7 +634,7 @@ export function TimelinesView({
                                       rel="noreferrer"
                                       className="quick-link-pill kind-recomp"
                                     >
-                                      {lk.label} <ExternalLink size={11} />
+                                      {lk.label} <ExternalLink size={11} aria-hidden="true" />
                                     </a>
                                   ))}
                                 </div>
@@ -632,15 +650,9 @@ export function TimelinesView({
                                     rel="noreferrer"
                                     className="quick-link-pill kind-emulator"
                                   >
-                                    <Play size={11} />
-                                    {entry.trailerUrl.includes('watch?v=')
-                                      ? isEn
-                                        ? 'Watch official trailer (YouTube)'
-                                        : 'Assistir trailer oficial (YouTube)'
-                                      : isEn
-                                        ? 'Search official trailer (YouTube)'
-                                        : 'Buscar trailer oficial no YouTube'}
-                                    <ExternalLink size={11} />
+                                    <Play size={11} aria-hidden="true" />
+                                    {entry.trailerUrl.includes('watch?v=') ? t.watchTrailerYt : t.searchTrailerYt}
+                                    <ExternalLink size={11} aria-hidden="true" />
                                   </a>
                                 </div>
                               </div>
@@ -660,57 +672,47 @@ export function TimelinesView({
   }
 
   return (
-    <section aria-label={isEn ? 'Franchise Chronological Order' : 'Ordem Cronológica das Franquias'}>
+    <section aria-label={tl.sectionAria}>
       <div className="filter-panel">
         <div className="releases-header-row">
           <div>
             <h2 className="section-title display">
-              {isEn ? 'Chronological Order of Gaming Franchises' : 'Ordem Cronológica das Franquias'}
+              {tl.title}{' '}
               <span className="badge badge-combined">
-                {data.meta.totalFranchises} {isEn ? 'franchises' : 'franquias'} · {data.meta.totalEntries}{' '}
-                {isEn ? 'entries' : 'obras'}
+                {tl.franchisesCount(data.meta.totalFranchises)} · {tl.entriesCount(data.meta.totalEntries)}
               </span>
             </h2>
-            <p className="section-intro">
-              {isEn
-                ? 'Canonical lore order covering games, DLCs, movies, series, anime, books, comics, manga, and audio dramas, with store links, emulators, PC recomps, and RetroAchievements.'
-                : 'Ordem canônica da história (não de lançamento) reunindo jogos, DLCs, filmes, séries, animes, livros, HQs, mangás e áudio dramas, com links para adquirir, emuladores, recomps PC e RetroAchievements.'}
-            </p>
+            <p className="section-intro">{tl.intro}</p>
           </div>
           <div className="badge badge-meta" style={{ alignSelf: 'flex-start', whiteSpace: 'nowrap' }}>
-            {globalProgress.done} / {globalProgress.total} {isEn ? 'completed' : 'concluídos'}
+            {tl.completedCount(globalProgress.done, globalProgress.total)}
           </div>
         </div>
 
-        <div className="filter-row" style={{ gridTemplateColumns: '2fr 1fr' }}>
+        <div className="filter-row filter-row-split">
           <input
             type="search"
             className="input"
-            style={{ gridColumn: 'span 1' }}
-            placeholder={
-              isEn
-                ? 'Search franchise or specific game, movie, book, manga...'
-                : 'Buscar franquia ou um jogo, filme, livro, HQ ou mangá específico...'
-            }
+            aria-label={tl.searchFranchiseAria}
+            placeholder={tl.searchFranchisePlaceholder}
             value={franchiseSearch}
             onChange={(e) => setFranchiseSearch(e.target.value)}
           />
           <select
             className="select"
+            aria-label={tl.sortAria}
             value={franchiseSort}
             onChange={(e) => setFranchiseSort(e.target.value as FranchiseSort)}
           >
-            <option value="alpha">{isEn ? 'Sort: A - Z' : 'Ordem: A - Z'}</option>
-            <option value="entries">{isEn ? 'Sort: Most entries' : 'Ordem: Mais obras'}</option>
-            <option value="progress">{isEn ? 'Sort: Highest progress' : 'Ordem: Maior progresso'}</option>
+            <option value="alpha">{tl.sortAlpha}</option>
+            <option value="entries">{tl.sortEntries}</option>
+            <option value="progress">{tl.sortProgress}</option>
           </select>
         </div>
       </div>
 
       {filteredFranchises.length === 0 ? (
-        <div className="empty-note">
-          {isEn ? 'No franchise found for this search.' : 'Nenhuma franquia encontrada para essa busca.'}
-        </div>
+        <div className="empty-note">{tl.emptyFranchise}</div>
       ) : (
         <div className="timelines-franchise-grid">
           {filteredFranchises.map((franchise) => {
@@ -718,12 +720,13 @@ export function TimelinesView({
             const previewCovers = Array.from(
               new Set(franchise.entries.map((e) => e.coverUrl).filter((u): u is string => Boolean(u))),
             ).slice(0, 4);
+            const summaryText = pickLocalized(lang, franchise.summary, franchise.summaryEn, franchise.summaryRu);
             return (
               <button
                 key={franchise.id}
                 type="button"
                 className="franchise-card"
-                onClick={() => setSelectedFranchiseId(franchise.id)}
+                onClick={() => onSelectFranchise(franchise.id)}
               >
                 {previewCovers.length > 0 && (
                   <div className="franchise-cover-strip" aria-hidden="true">
@@ -737,27 +740,23 @@ export function TimelinesView({
 
                 <div className="franchise-card-top">
                   <h3 className="franchise-card-title">{franchise.name}</h3>
-                  <span className="badge badge-source">
-                    {st.total} {isEn ? 'items' : 'obras'}
-                  </span>
+                  <span className="badge badge-source">{tl.entriesCount(st.total)}</span>
                 </div>
 
-                <p className="franchise-card-summary">{franchise.summary}</p>
+                <p className="franchise-card-summary">{summaryText}</p>
 
                 <div className="franchise-media-row">
                   {franchise.mediaTypes.map((kind) => (
                     <span key={kind} className={`media-pill media-${kind}`}>
                       {getMediaIcon(kind)}
-                      {isEn ? MEDIA_LABELS[kind].en : MEDIA_LABELS[kind].pt}
+                      {tl.mediaLabels[kind] ?? kind}
                     </span>
                   ))}
                 </div>
 
                 <div className="franchise-card-progress">
                   <div className="timeline-progress-label">
-                    <span>
-                      {st.done} / {st.total} {isEn ? 'completed' : 'concluídos'}
-                    </span>
+                    <span>{tl.completedCount(st.done, st.total)}</span>
                     <strong>{st.pct}%</strong>
                   </div>
                   <div className="timeline-progress-track">

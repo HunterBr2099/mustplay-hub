@@ -15,7 +15,11 @@ describe('cores dos jogos', () => {
         expect(contrastRatio(theme.muted, surface), `${id}: texto discreto`).toBeGreaterThanOrEqual(4.5);
         expect(contrastRatio(theme.accent, surface), `${id}: destaque`).toBeGreaterThanOrEqual(4.5);
       }
+      for (const surface of [theme.bg, theme.surface, theme.surface2]) {
+        expect(contrastRatio(theme.borderStrong, surface), `${id}: borda`).toBeGreaterThanOrEqual(3);
+      }
       expect(contrastRatio(theme.onAccent, theme.accent), `${id}: botão`).toBeGreaterThanOrEqual(4.5);
+      expect(contrastRatio(theme.heroAccent, theme.heroBg), `${id}: destaque hero`).toBeGreaterThanOrEqual(4.5);
     }
   });
 

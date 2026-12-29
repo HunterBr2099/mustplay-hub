@@ -85,8 +85,17 @@ def head_ok(url: str) -> bool:
         return False
 
 
+ZERO_WIDTH_RE = re.compile(r"[\u200B-\u200D\uFEFF]")
+
+
+def sanitize_text(text: str | None) -> str:
+    if not text:
+        return ""
+    return ZERO_WIDTH_RE.sub("", text).strip()
+
+
 def translate_ptbr(text: str) -> str:
-    text = (text or "").strip()
+    text = sanitize_text(text)
     if not text:
         return ""
     try:
@@ -95,7 +104,7 @@ def translate_ptbr(text: str) -> str:
         req = urllib.request.Request(url, headers={"User-Agent": HEADERS["User-Agent"]})
         with urllib.request.urlopen(req, timeout=10) as resp:
             data = json.loads(resp.read().decode("utf-8", "ignore"))
-        return "".join(seg[0] for seg in data[0] if seg and seg[0]).strip()
+        return sanitize_text("".join(seg[0] for seg in data[0] if seg and seg[0]))
     except Exception:
         return text
 

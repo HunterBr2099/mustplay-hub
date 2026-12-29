@@ -1,20 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
-import {
-  Bookmark,
-  BookmarkCheck,
-  Calendar,
-  Check,
-  ExternalLink,
-  Info,
-  LayoutGrid,
-  LayoutList,
-  Play,
-  Sparkles,
-  X,
-} from 'lucide-react';
-import { normalizeTitle } from '../lib/matching';
+import { Bookmark, BookmarkCheck, Calendar, Check, ExternalLink, Info, Play, Sparkles, X } from 'lucide-react';
 import { formatGenres, genreSearchText } from '../lib/genres';
-import type { Language } from '../lib/i18n';
+import { formatReleaseLabel, formatScore, getTranslations, pickLocalized, type Language } from '../lib/i18n';
+import { normalizeTitle } from '../lib/matching';
+import { matchesPlatform } from '../lib/ranking';
+import { Modal } from './Modal';
+import { ViewModeToggle } from './ViewModeToggle';
 
 export interface ReleaseItem {
   id: string;
@@ -24,6 +15,7 @@ export interface ReleaseItem {
   releaseDate: string | null;
   releaseLabelPt: string;
   releaseLabelEn: string;
+  releaseLabelRu?: string;
   platforms: string[];
   genre: string;
   developer: string | null;
@@ -31,6 +23,7 @@ export interface ReleaseItem {
   coverUrl: string | null;
   synopsis: string;
   synopsisEn: string;
+  synopsisRu?: string;
   metascore: number | null;
   userScore: number | null;
   ptBr: 'dubbed' | 'subtitled' | null;
@@ -54,6 +47,8 @@ export interface ReleasesData {
 
 interface ReleasesViewProps {
   data: ReleasesData | null;
+  loadError?: boolean;
+  onRetry?: () => void;
   lang: Language;
   watchlist: string[];
   completedTitleKeys: Set<string>;
@@ -64,43 +59,35 @@ interface ReleasesViewProps {
 
 type ReleaseFilterTab = 'all' | 'upcoming' | 'recent' | 'watchlist';
 
-function getCountdownBadge(item: ReleaseItem, lang: Language): { text: string; tone: 'soon' | 'today' | 'released' | 'tba' } {
-  const isEn = lang === 'en';
+function getCountdownBadge(
+  item: ReleaseItem,
+  lang: Language,
+): { text: string; tone: 'soon' | 'today' | 'released' | 'tba' } {
+  const r = getTranslations(lang).releases;
+  const rawLabel = pickLocalized(lang, item.releaseLabelPt, item.releaseLabelEn, item.releaseLabelRu);
   if (!item.releaseDate) {
-    const lbl = isEn ? item.releaseLabelEn : item.releaseLabelPt;
-    return { text: lbl || (isEn ? 'Coming soon' : 'Em breve'), tone: 'tba' };
+    return { text: formatReleaseLabel(rawLabel, null, lang) || r.comingSoon, tone: 'tba' };
   }
   const target = new Date(`${item.releaseDate}T00:00:00`);
   if (Number.isNaN(target.getTime())) {
-    return { text: isEn ? item.releaseLabelEn : item.releaseLabelPt, tone: 'tba' };
+    return { text: formatReleaseLabel(rawLabel, item.releaseDate, lang), tone: 'tba' };
   }
   const now = new Date();
   const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   const diffDays = Math.round((target.getTime() - today.getTime()) / 86_400_000);
 
-  if (diffDays > 0) {
-    return {
-      text: isEn ? `In ${diffDays} day${diffDays === 1 ? '' : 's'}` : `Faltam ${diffDays} dia${diffDays === 1 ? '' : 's'}`,
-      tone: 'soon',
-    };
-  }
-  if (diffDays === 0) {
-    return { text: isEn ? 'Releases today!' : 'Lança hoje!', tone: 'today' };
-  }
+  if (diffDays > 0) return { text: r.countdownInDays(diffDays), tone: 'soon' };
+  if (diffDays === 0) return { text: r.countdownToday, tone: 'today' };
   const ago = Math.abs(diffDays);
-  if (ago <= 45) {
-    return {
-      text: isEn ? `Out ${ago}d ago` : `Lançado há ${ago}d`,
-      tone: 'released',
-    };
-  }
+  if (ago <= 45) return { text: r.countdownAgo(ago), tone: 'released' };
   return {
-    text: target.toLocaleDateString(isEn ? 'en-US' : 'pt-BR'),
+    text: target.toLocaleDateString(lang === 'en' ? 'en-US' : lang),
     tone: 'released',
   };
 }
 
 function ReleaseCover({ item, lang }: { item: ReleaseItem; lang: Language }) {
+  const t = getTranslations(lang);
   const [src, setSrc] = useState<string | null>(item.coverUrl);
 
   useEffect(() => {
@@ -116,7 +103,7 @@ function ReleaseCover({ item, lang }: { item: ReleaseItem; lang: Language }) {
   };
 
   if (!src) {
-    return <div className="cover-placeholder">{lang === 'en' ? 'No cover' : 'Sem capa'}</div>;
+    return <div className="cover-placeholder">{t.noCover}</div>;
   }
 
   return (
@@ -134,7 +121,7 @@ function ReleaseCover({ item, lang }: { item: ReleaseItem; lang: Language }) {
         loading="lazy"
         referrerPolicy="no-referrer"
         src={src}
-        alt={item.title}
+        alt=""
         onError={handleError}
       />
     </>
@@ -143,6 +130,8 @@ function ReleaseCover({ item, lang }: { item: ReleaseItem; lang: Language }) {
 
 export function ReleasesView({
   data,
+  loadError = false,
+  onRetry,
   lang,
   watchlist,
   completedTitleKeys,
@@ -150,6 +139,8 @@ export function ReleasesView({
   onToggleWatchlist,
   onToggleReleaseCompleted,
 }: ReleasesViewProps) {
+  const t = getTranslations(lang);
+  const r = t.releases;
   const [tab, setTab] = useState<ReleaseFilterTab>('all');
   const [search, setSearch] = useState('');
   const [platform, setPlatform] = useState('all');
@@ -158,7 +149,6 @@ export function ReleasesView({
     return (localStorage.getItem('mustplay_releases_view_mode') as 'list' | 'grid') || 'grid';
   });
   const [selectedItem, setSelectedItem] = useState<ReleaseItem | null>(null);
-  const isEn = lang === 'en';
   const watchSet = useMemo(() => new Set(watchlist), [watchlist]);
   const completedReleaseSet = useMemo(() => new Set(completedReleaseIds), [completedReleaseIds]);
 
@@ -181,9 +171,8 @@ export function ReleasesView({
       if (tab === 'recent' && item.kind !== 'recent') return false;
       if (tab === 'watchlist' && !watchSet.has(item.id)) return false;
 
-      if (platform !== 'all') {
-        const joined = item.platforms.join(' ').toLowerCase();
-        if (!joined.includes(platform.toLowerCase())) return false;
+      if (platform !== 'all' && !matchesPlatform(item.platforms.join(' '), platform)) {
+        return false;
       }
 
       if (q) {
@@ -194,44 +183,63 @@ export function ReleasesView({
     });
   }, [data, tab, search, platform, watchSet, hideCompleted, completedTitleKeys, completedReleaseSet]);
 
-  if (!data) {
+  if (loadError) {
     return (
       <div className="empty-note">
-        {isEn ? 'Loading big releases radar...' : 'Carregando radar de grandes lançamentos...'}
+        <p style={{ margin: 0 }}>{t.releasesLoadError}</p>
+        {onRetry && (
+          <div className="empty-note-actions">
+            <button type="button" className="btn btn-sm btn-primary" onClick={onRetry}>
+              {t.tryAgain}
+            </button>
+          </div>
+        )}
       </div>
     );
   }
 
+  if (!data) {
+    return <div className="empty-note">{t.loadingReleases}</div>;
+  }
+
+  const tabs: Array<{ id: ReleaseFilterTab; label: string }> = [
+    { id: 'all', label: r.tabAll(data.items.length) },
+    { id: 'upcoming', label: r.tabUpcoming(data.meta.upcomingCount) },
+    { id: 'recent', label: r.tabRecent(data.meta.recentCount) },
+    { id: 'watchlist', label: r.tabWatchlist(watchlist.length) },
+  ];
+
+  const getReleaseDateLabel = (item: ReleaseItem) =>
+    formatReleaseLabel(
+      pickLocalized(lang, item.releaseLabelPt, item.releaseLabelEn, item.releaseLabelRu),
+      item.releaseDate,
+      lang,
+    );
+
   return (
-    <section aria-label={isEn ? 'Big Releases Radar' : 'Radar de Grandes Lançamentos'}>
+    <section aria-label={r.sectionAria}>
       <div className="filter-panel">
         <div className="releases-header-row">
           <div>
-            <h2 className="section-title display">
-              {isEn ? 'Big Releases Radar' : 'Radar de Grandes Lançamentos'}
-            </h2>
-            <p className="section-intro">
-              {isEn
-                ? 'Top wishlisted PC games (Steam), major console exclusives (PS5, Switch 2, Xbox) & critically acclaimed recent hits (Metacritic 82+).'
-                : 'Jogos mais aguardados (Steam Wishlist), grandes exclusivos de consoles (PS5, Switch 2, Xbox) e destaques recém-lançados (Metacritic 82+).'}
-            </p>
+            <h2 className="section-title display">{r.title}</h2>
+            <p className="section-intro">{r.intro}</p>
           </div>
         </div>
 
         <div className="toggles-row" style={{ marginTop: 0 }}>
-          <div className="sync-tabs" role="tablist" style={{ marginBottom: 0 }}>
-            <button type="button" className={`sync-tab ${tab === 'all' ? 'active' : ''}`} onClick={() => setTab('all')}>
-              {isEn ? `All (${data.items.length})` : `Todos (${data.items.length})`}
-            </button>
-            <button type="button" className={`sync-tab ${tab === 'upcoming' ? 'active' : ''}`} onClick={() => setTab('upcoming')}>
-              {isEn ? `Upcoming (${data.meta.upcomingCount})` : `Em breve (${data.meta.upcomingCount})`}
-            </button>
-            <button type="button" className={`sync-tab ${tab === 'recent' ? 'active' : ''}`} onClick={() => setTab('recent')}>
-              {isEn ? `Recent Hits (${data.meta.recentCount})` : `Recém-lançados (${data.meta.recentCount})`}
-            </button>
-            <button type="button" className={`sync-tab ${tab === 'watchlist' ? 'active' : ''}`} onClick={() => setTab('watchlist')}>
-              {isEn ? `Watchlist (${watchlist.length})` : `Na minha mira (${watchlist.length})`}
-            </button>
+          <div className="sync-tabs" role="tablist" aria-label={r.sectionAria} style={{ marginBottom: 0 }}>
+            {tabs.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                role="tab"
+                aria-selected={tab === item.id}
+                className={`sync-tab ${tab === item.id ? 'active' : ''}`}
+                onClick={() => setTab(item.id)}
+              >
+                {item.label}
+              </button>
+            ))}
           </div>
 
           <div className="filter-right-actions">
@@ -241,46 +249,32 @@ export function ReleasesView({
                 checked={hideCompleted}
                 onChange={(e) => setHideCompleted(e.target.checked)}
               />
-              {isEn ? 'Hide beaten' : 'Ocultar já zerados'}
+              {r.hideBeaten}
             </label>
 
-            <div className="view-mode-toggle" role="group" aria-label={isEn ? 'View mode' : 'Modo de visualização'}>
-              <button
-                type="button"
-                className={`btn btn-sm ${viewMode === 'list' ? 'btn-primary' : ''}`}
-                onClick={() => setViewMode('list')}
-                aria-pressed={viewMode === 'list'}
-              >
-                <LayoutList size={14} />
-                {isEn ? 'List' : 'Lista'}
-              </button>
-              <button
-                type="button"
-                className={`btn btn-sm ${viewMode === 'grid' ? 'btn-primary' : ''}`}
-                onClick={() => setViewMode('grid')}
-                aria-pressed={viewMode === 'grid'}
-              >
-                <LayoutGrid size={14} />
-                {isEn ? 'Grid' : 'Grade'}
-              </button>
-            </div>
+            <ViewModeToggle value={viewMode} lang={lang} onChange={setViewMode} />
           </div>
         </div>
 
-        <div className="filter-row" style={{ gridTemplateColumns: '2fr 1fr' }}>
+        <div className="filter-row filter-row-split">
           <input
             type="search"
             className="input"
-            style={{ gridColumn: 'span 1' }}
-            placeholder={isEn ? 'Search upcoming or recent game, studio, genre...' : 'Buscar lançamento, estúdio, gênero...'}
+            aria-label={r.searchAria}
+            placeholder={r.searchPlaceholder}
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />
-          <select className="select" value={platform} onChange={(e) => setPlatform(e.target.value)}>
-            <option value="all">{isEn ? 'All platforms' : 'Todas as plataformas'}</option>
+          <select
+            className="select"
+            aria-label={r.platformAria}
+            value={platform}
+            onChange={(e) => setPlatform(e.target.value)}
+          >
+            <option value="all">{t.allPlatforms}</option>
             <option value="PC">PC</option>
-            <option value="PlayStation 5">PS5</option>
-            <option value="Xbox Series">Xbox Series X|S</option>
+            <option value="PS5">PS5</option>
+            <option value="Xbox Series X|S">Xbox Series X|S</option>
             <option value="Switch 2">Nintendo Switch 2</option>
             <option value="Switch">Nintendo Switch</option>
           </select>
@@ -289,44 +283,52 @@ export function ReleasesView({
 
       {filtered.length === 0 ? (
         <div className="empty-note">
-          {tab === 'watchlist'
-            ? isEn
-              ? 'Your watchlist is empty. Click "Watch" on any release below to track it here.'
-              : 'Sua lista "Na mira" está vazia. Clique em "Quero jogar" em qualquer lançamento abaixo para acompanhar aqui.'
-            : isEn
-              ? 'No releases match the current filters.'
-              : 'Nenhum lançamento encontrado com os filtros atuais.'}
+          {tab === 'watchlist' ? (
+            <>
+              <p style={{ margin: 0 }}>{r.emptyWatchlist}</p>
+              <div className="empty-note-actions">
+                <button type="button" className="btn btn-sm btn-primary" onClick={() => setTab('all')}>
+                  {r.browseAll(data.items.length)}
+                </button>
+              </div>
+            </>
+          ) : (
+            r.emptyFilter
+          )}
         </div>
       ) : viewMode === 'grid' ? (
         <div className="game-grid">
           {filtered.map((item) => {
             const countdown = getCountdownBadge(item, lang);
             const watched = watchSet.has(item.id);
+            const completed = isItemCompleted(item);
             return (
               <article key={item.id} className={`grid-card ${watched ? 'is-playing' : ''}`}>
                 <button
                   type="button"
                   className="grid-cover-btn"
                   onClick={() => setSelectedItem(item)}
-                  aria-label={`${item.title} - ${isEn ? 'Expand details' : 'Expandir detalhes'}`}
+                  aria-label={t.viewDetailsAria(item.title)}
                 >
                   <div className="grid-cover-frame">
                     <ReleaseCover item={item} lang={lang} />
                   </div>
                   <span className={`release-countdown tone-${countdown.tone}`}>
-                    <Calendar size={11} /> {countdown.text}
+                    <Calendar size={11} aria-hidden="true" /> {countdown.text}
                   </span>
                   {item.wishlistRank && (
                     <span className="release-wish-rank">
-                      <Sparkles size={11} /> #{item.wishlistRank}
+                      <Sparkles size={11} aria-hidden="true" /> #{item.wishlistRank}
                     </span>
                   )}
                 </button>
 
                 <div className="grid-card-body">
-                  <button type="button" className="grid-title-btn" onClick={() => setSelectedItem(item)}>
-                    <h3 className="grid-title">{item.title}</h3>
-                  </button>
+                  <h3 className="grid-title">
+                    <button type="button" className="grid-title-btn" onClick={() => setSelectedItem(item)}>
+                      {item.title}
+                    </button>
+                  </h3>
 
                   <div className="grid-meta">
                     <span>{item.developer || formatGenres(item.genre, lang)}</span>
@@ -334,7 +336,9 @@ export function ReleasesView({
 
                   <div className="grid-scores">
                     {item.metascore !== null && <span className="badge badge-meta">{item.metascore}</span>}
-                    {Boolean(item.userScore) && <span className="badge badge-user">{item.userScore?.toFixed(1)}</span>}
+                    {Boolean(item.userScore) && item.userScore !== null && (
+                      <span className="badge badge-user">{formatScore(item.userScore, lang)}</span>
+                    )}
                     {item.ptBr && <span className="badge badge-ptbr">PT-BR</span>}
                     <span className="badge badge-source">{item.platforms[0]}</span>
                   </div>
@@ -344,18 +348,22 @@ export function ReleasesView({
                       type="button"
                       className={`btn btn-sm ${watched ? 'btn-primary' : ''}`}
                       onClick={() => onToggleWatchlist(item.id)}
-                      title={watched ? (isEn ? 'Watching' : 'Na mira') : isEn ? 'Watch' : 'Quero jogar'}
+                      aria-pressed={watched}
+                      aria-label={`${watched ? r.watching : r.watch}: ${item.title}`}
+                      title={watched ? r.watching : r.watch}
                     >
-                      {watched ? <BookmarkCheck size={13} /> : <Bookmark size={13} />}
+                      {watched ? <BookmarkCheck size={14} aria-hidden="true" /> : <Bookmark size={14} aria-hidden="true" />}
                     </button>
                     {item.kind === 'recent' && (
                       <button
                         type="button"
-                        className={`btn btn-sm ${isItemCompleted(item) ? 'btn-success-active' : ''}`}
+                        className={`btn btn-sm ${completed ? 'btn-success-active' : ''}`}
                         onClick={() => onToggleReleaseCompleted(item.id)}
-                        title={isItemCompleted(item) ? (isEn ? 'Beaten' : 'Zerado') : isEn ? 'Mark as beaten' : 'Marcar como zerado'}
+                        aria-pressed={completed}
+                        aria-label={`${completed ? t.btnCompleted : r.markBeatenTitle}: ${item.title}`}
+                        title={completed ? t.btnCompleted : r.markBeatenTitle}
                       >
-                        <Check size={13} />
+                        <Check size={14} aria-hidden="true" />
                       </button>
                     )}
                     <button
@@ -363,8 +371,8 @@ export function ReleasesView({
                       className="btn btn-sm grid-details-btn"
                       onClick={() => setSelectedItem(item)}
                     >
-                      <Info size={13} />
-                      {isEn ? 'Details' : 'Detalhes'}
+                      <Info size={13} aria-hidden="true" />
+                      {t.detailsLabel}
                     </button>
                   </div>
                 </div>
@@ -377,22 +385,23 @@ export function ReleasesView({
           {filtered.map((item) => {
             const countdown = getCountdownBadge(item, lang);
             const watched = watchSet.has(item.id);
-            const synopsis = isEn && item.synopsisEn ? item.synopsisEn : item.synopsis;
+            const completed = isItemCompleted(item);
+            const synopsis = pickLocalized(lang, item.synopsis, item.synopsisEn, item.synopsisRu);
             return (
               <article key={item.id} className={`release-card ${watched ? 'is-watched' : ''}`}>
                 <button
                   type="button"
                   className="release-cover-wrap release-cover-clickable"
                   onClick={() => setSelectedItem(item)}
-                  aria-label={`${item.title} - ${isEn ? 'Expand details' : 'Expandir detalhes'}`}
+                  aria-label={t.viewDetailsAria(item.title)}
                 >
                   <ReleaseCover item={item} lang={lang} />
                   <span className={`release-countdown tone-${countdown.tone}`}>
-                    <Calendar size={11} /> {countdown.text}
+                    <Calendar size={11} aria-hidden="true" /> {countdown.text}
                   </span>
                   {item.wishlistRank && (
                     <span className="release-wish-rank">
-                      <Sparkles size={11} /> #{item.wishlistRank}
+                      <Sparkles size={11} aria-hidden="true" /> #{item.wishlistRank}
                     </span>
                   )}
                 </button>
@@ -400,63 +409,57 @@ export function ReleasesView({
                 <div className="release-body">
                   <div className="release-top-row">
                     <div>
-                      <button type="button" className="grid-title-btn" onClick={() => setSelectedItem(item)}>
-                        <h3 className="release-title">{item.title}</h3>
-                      </button>
+                      <h3 className="release-title">
+                        <button type="button" className="grid-title-btn" onClick={() => setSelectedItem(item)}>
+                          {item.title}
+                        </button>
+                      </h3>
                       <div className="game-meta-line">
                         <span>{formatGenres(item.genre, lang)}</span>
-                        {(item.developer || item.publisher) && (
-                          <span>· {item.developer || item.publisher}</span>
-                        )}
+                        {(item.developer || item.publisher) && <span>· {item.developer || item.publisher}</span>}
                         <span>· {item.platforms.join(', ')}</span>
                       </div>
                     </div>
 
-                    <div style={{ display: 'flex', gap: '6px', flexShrink: 0 }}>
+                    <div style={{ display: 'flex', gap: '6px', flexShrink: 0, flexWrap: 'wrap' }}>
                       {item.kind === 'recent' && (
                         <button
                           type="button"
-                          className={`btn btn-sm ${isItemCompleted(item) ? 'btn-success-active' : ''}`}
+                          className={`btn btn-sm ${completed ? 'btn-success-active' : ''}`}
+                          aria-pressed={completed}
                           onClick={() => onToggleReleaseCompleted(item.id)}
                         >
-                          <Check size={14} />
-                          {isItemCompleted(item) ? (isEn ? 'Beaten' : 'Zerado') : isEn ? 'Beat it' : 'Zerei'}
+                          <Check size={14} aria-hidden="true" />
+                          {completed ? t.btnCompleted : t.btnMarkCompleted}
                         </button>
                       )}
                       <button
                         type="button"
                         className={`btn btn-sm ${watched ? 'btn-primary' : ''}`}
+                        aria-pressed={watched}
                         onClick={() => onToggleWatchlist(item.id)}
                       >
-                        {watched ? <BookmarkCheck size={14} /> : <Bookmark size={14} />}
-                        {watched ? (isEn ? 'Watching' : 'Na mira') : isEn ? 'Watch' : 'Quero jogar'}
+                        {watched ? <BookmarkCheck size={14} aria-hidden="true" /> : <Bookmark size={14} aria-hidden="true" />}
+                        {watched ? r.watching : r.watch}
                       </button>
                     </div>
                   </div>
 
                   <div className="score-badges" style={{ marginTop: '6px' }}>
-                    <span className="badge badge-source">
-                      {isEn ? `Release: ${item.releaseLabelEn}` : `Lançamento: ${item.releaseLabelPt}`}
-                    </span>
+                    <span className="badge badge-source">{r.releasePrefix(getReleaseDateLabel(item))}</span>
                     {item.metascore !== null && (
                       <span className="badge badge-meta">
-                        {isEn ? 'Critics' : 'Críticos'} {item.metascore}
+                        {t.scoreCritics} {item.metascore}
                       </span>
                     )}
-                    {Boolean(item.userScore) && (
+                    {Boolean(item.userScore) && item.userScore !== null && (
                       <span className="badge badge-user">
-                        {isEn ? 'Users' : 'Usuários'} {item.userScore?.toFixed(1)}
+                        {t.scoreUsers} {formatScore(item.userScore, lang)}
                       </span>
                     )}
                     {item.ptBr && (
                       <span className="badge badge-ptbr">
-                        {item.ptBr === 'dubbed'
-                          ? isEn
-                            ? 'PT-BR Audio & Sub'
-                            : 'PT-BR Dublado'
-                          : isEn
-                            ? 'PT-BR Subtitles'
-                            : 'PT-BR Legendas'}
+                        {item.ptBr === 'dubbed' ? t.ptBrDubbed : t.ptBrSubtitled}
                       </span>
                     )}
                   </div>
@@ -465,15 +468,15 @@ export function ReleasesView({
 
                   <div className="quick-links-list" style={{ marginTop: 'auto', paddingTop: '8px' }}>
                     <a href={item.storeUrl} target="_blank" rel="noreferrer" className="quick-link-pill kind-store">
-                      {item.steamAppId ? 'Steam' : 'Metacritic'} <ExternalLink size={11} />
+                      {item.steamAppId ? 'Steam' : 'Metacritic'} <ExternalLink size={11} aria-hidden="true" />
                     </a>
                     {item.itadUrl && (
                       <a href={item.itadUrl} target="_blank" rel="noreferrer" className="quick-link-pill kind-store">
-                        IsThereAnyDeal <ExternalLink size={11} />
+                        IsThereAnyDeal <ExternalLink size={11} aria-hidden="true" />
                       </a>
                     )}
                     <a href={item.trailerUrl} target="_blank" rel="noreferrer" className="quick-link-pill kind-emulator">
-                      <Play size={11} /> Trailer
+                      <Play size={11} aria-hidden="true" /> Trailer
                     </a>
                     <button
                       type="button"
@@ -481,8 +484,8 @@ export function ReleasesView({
                       style={{ marginLeft: 'auto' }}
                       onClick={() => setSelectedItem(item)}
                     >
-                      <Info size={13} />
-                      {isEn ? 'Expand' : 'Expandir'}
+                      <Info size={13} aria-hidden="true" />
+                      {t.expandLabel}
                     </button>
                   </div>
                 </div>
@@ -492,26 +495,20 @@ export function ReleasesView({
         </div>
       )}
 
-      {selectedItem && (
-        <div
-          className="modal-backdrop"
-          role="dialog"
-          aria-modal="true"
-          aria-label={selectedItem.title}
-          onClick={(e) => {
-            if (e.target === e.currentTarget) setSelectedItem(null);
-          }}
-        >
-          <div className="modal-card" style={{ width: 'min(780px, 100%)' }}>
+      <Modal
+        open={Boolean(selectedItem)}
+        onClose={() => setSelectedItem(null)}
+        labelledBy="release-modal-title"
+        cardStyle={{ width: 'min(780px, 100%)' }}
+      >
+        {selectedItem && (
+          <>
             <div className="modal-header">
-              <h3 style={{ margin: 0 }}>{selectedItem.title}</h3>
-              <button
-                type="button"
-                className="btn btn-sm"
-                onClick={() => setSelectedItem(null)}
-                aria-label={isEn ? 'Close' : 'Fechar'}
-              >
-                <X size={16} />
+              <h3 id="release-modal-title" style={{ margin: 0 }}>
+                {selectedItem.title}
+              </h3>
+              <button type="button" className="btn btn-sm" onClick={() => setSelectedItem(null)} aria-label={t.close}>
+                <X size={16} aria-hidden="true" />
               </button>
             </div>
 
@@ -523,45 +520,38 @@ export function ReleasesView({
               <div className="edition-body">
                 <div className="score-badges" style={{ marginBottom: '10px' }}>
                   <span className="badge badge-combined">
-                    <Calendar size={12} />{' '}
-                    {isEn ? selectedItem.releaseLabelEn : selectedItem.releaseLabelPt}
+                    <Calendar size={12} aria-hidden="true" /> {getReleaseDateLabel(selectedItem)}
                   </span>
                   {selectedItem.wishlistRank && (
                     <span className="badge badge-recomp">
-                      <Sparkles size={12} /> #{selectedItem.wishlistRank} Steam Wishlist
+                      <Sparkles size={12} aria-hidden="true" /> #{selectedItem.wishlistRank} Steam Wishlist
                     </span>
                   )}
                   {selectedItem.metascore !== null && (
                     <span className="badge badge-meta">
-                      {isEn ? 'Critics' : 'Críticos'} {selectedItem.metascore}
+                      {t.scoreCritics} {selectedItem.metascore}
                     </span>
                   )}
-                  {Boolean(selectedItem.userScore) && (
+                  {Boolean(selectedItem.userScore) && selectedItem.userScore !== null && (
                     <span className="badge badge-user">
-                      {isEn ? 'Users' : 'Usuários'} {selectedItem.userScore?.toFixed(1)}
+                      {t.scoreUsers} {formatScore(selectedItem.userScore, lang)}
                     </span>
                   )}
                   {selectedItem.ptBr && (
                     <span className="badge badge-ptbr">
-                      {selectedItem.ptBr === 'dubbed'
-                        ? isEn
-                          ? 'PT-BR Audio & Sub'
-                          : 'PT-BR Dublado'
-                        : isEn
-                          ? 'PT-BR Subtitles'
-                          : 'PT-BR Legendas'}
+                      {selectedItem.ptBr === 'dubbed' ? t.ptBrDubbed : t.ptBrSubtitled}
                     </span>
                   )}
                 </div>
 
                 <dl className="game-origin-dl">
-                  <dt>{isEn ? 'Platforms' : 'Plataformas'}</dt>
+                  <dt>{t.platforms}</dt>
                   <dd>{selectedItem.platforms.join(', ')}</dd>
-                  <dt>{isEn ? 'Genre' : 'Gênero'}</dt>
+                  <dt>{r.genreLabel}</dt>
                   <dd>{formatGenres(selectedItem.genre, lang)}</dd>
                   {(selectedItem.developer || selectedItem.publisher) && (
                     <>
-                      <dt>{isEn ? 'Studio' : 'Estúdio'}</dt>
+                      <dt>{r.studioLabel}</dt>
                       <dd>
                         {selectedItem.developer && selectedItem.publisher && selectedItem.developer !== selectedItem.publisher
                           ? `${selectedItem.developer} / ${selectedItem.publisher}`
@@ -569,10 +559,10 @@ export function ReleasesView({
                       </dd>
                     </>
                   )}
-                  {(selectedItem.synopsis || selectedItem.synopsisEn) && (
+                  {(selectedItem.synopsis || selectedItem.synopsisEn || selectedItem.synopsisRu) && (
                     <>
-                      <dt>{isEn ? 'Synopsis' : 'Sinopse'}</dt>
-                      <dd>{isEn && selectedItem.synopsisEn ? selectedItem.synopsisEn : selectedItem.synopsis}</dd>
+                      <dt>{t.synopsis}</dt>
+                      <dd>{pickLocalized(lang, selectedItem.synopsis, selectedItem.synopsisEn, selectedItem.synopsisRu)}</dd>
                     </>
                   )}
                 </dl>
@@ -581,39 +571,38 @@ export function ReleasesView({
                   <button
                     type="button"
                     className={`btn btn-sm ${watchSet.has(selectedItem.id) ? 'btn-primary' : ''}`}
+                    aria-pressed={watchSet.has(selectedItem.id)}
                     onClick={() => onToggleWatchlist(selectedItem.id)}
                   >
-                    {watchSet.has(selectedItem.id) ? <BookmarkCheck size={14} /> : <Bookmark size={14} />}
-                    {watchSet.has(selectedItem.id)
-                      ? isEn
-                        ? 'In Watchlist'
-                        : 'Na minha mira'
-                      : isEn
-                        ? 'Add to Watchlist'
-                        : 'Quero jogar'}
+                    {watchSet.has(selectedItem.id) ? (
+                      <BookmarkCheck size={14} aria-hidden="true" />
+                    ) : (
+                      <Bookmark size={14} aria-hidden="true" />
+                    )}
+                    {watchSet.has(selectedItem.id) ? r.inWatchlist : r.addToWatchlist}
                   </button>
                   <a href={selectedItem.storeUrl} target="_blank" rel="noreferrer" className="quick-link-pill kind-store">
-                    {selectedItem.steamAppId ? 'Steam' : 'Metacritic'} <ExternalLink size={11} />
+                    {selectedItem.steamAppId ? 'Steam' : 'Metacritic'} <ExternalLink size={11} aria-hidden="true" />
                   </a>
                   {selectedItem.itadUrl && (
                     <a href={selectedItem.itadUrl} target="_blank" rel="noreferrer" className="quick-link-pill kind-store">
-                      IsThereAnyDeal <ExternalLink size={11} />
+                      IsThereAnyDeal <ExternalLink size={11} aria-hidden="true" />
                     </a>
                   )}
                   {selectedItem.metacriticUrl && selectedItem.steamAppId && (
                     <a href={selectedItem.metacriticUrl} target="_blank" rel="noreferrer" className="quick-link-pill">
-                      Metacritic <ExternalLink size={11} />
+                      Metacritic <ExternalLink size={11} aria-hidden="true" />
                     </a>
                   )}
                   <a href={selectedItem.trailerUrl} target="_blank" rel="noreferrer" className="quick-link-pill kind-emulator">
-                    <Play size={11} /> {isEn ? 'Watch Trailer' : 'Ver Trailer'}
+                    <Play size={11} aria-hidden="true" /> {r.trailerLabel}
                   </a>
                 </div>
               </div>
             </div>
-          </div>
-        </div>
-      )}
+          </>
+        )}
+      </Modal>
     </section>
   );
 }

@@ -8,30 +8,30 @@
 import type { Language } from './i18n';
 
 const LABELS = {
-  jrpg: { pt: 'RPG japonês', en: 'JRPG' },
-  rpg: { pt: 'RPG', en: 'RPG' },
-  metroidvania: { pt: 'Metroidvania', en: 'Metroidvania' },
-  horror: { pt: 'Terror', en: 'Horror' },
-  stealth: { pt: 'Furtividade', en: 'Stealth' },
-  fps: { pt: 'Tiro em primeira pessoa', en: 'First-person shooter' },
-  shooter: { pt: 'Tiro', en: 'Shooter' },
-  openWorld: { pt: 'Mundo aberto', en: 'Open world' },
-  hackAndSlash: { pt: 'Hack and slash', en: 'Hack and slash' },
-  platformer: { pt: 'Plataforma', en: 'Platformer' },
-  fighting: { pt: 'Luta', en: 'Fighting' },
-  racing: { pt: 'Corrida', en: 'Racing' },
-  sports: { pt: 'Esportes', en: 'Sports' },
-  rhythm: { pt: 'Ritmo e música', en: 'Rhythm & music' },
-  flight: { pt: 'Voo e combate aéreo', en: 'Flight & air combat' },
-  strategy: { pt: 'Estratégia', en: 'Strategy' },
-  simulation: { pt: 'Simulação e construção', en: 'Simulation & building' },
-  puzzle: { pt: 'Quebra-cabeça', en: 'Puzzle' },
-  visualNovel: { pt: 'Visual novel', en: 'Visual novel' },
-  roguelike: { pt: 'Roguelike', en: 'Roguelike' },
-  party: { pt: 'Festa e minijogos', en: 'Party' },
-  adventure: { pt: 'Aventura', en: 'Adventure' },
-  action: { pt: 'Ação e aventura', en: 'Action-adventure' },
-  other: { pt: 'Outros', en: 'Other' },
+  jrpg: { pt: 'RPG japonês', en: 'JRPG', ru: 'Японская RPG (JRPG)' },
+  rpg: { pt: 'RPG', en: 'RPG', ru: 'RPG' },
+  metroidvania: { pt: 'Metroidvania', en: 'Metroidvania', ru: 'Метроидвания' },
+  horror: { pt: 'Terror', en: 'Horror', ru: 'Хоррор' },
+  stealth: { pt: 'Furtividade', en: 'Stealth', ru: 'Стелс' },
+  fps: { pt: 'Tiro em primeira pessoa', en: 'First-person shooter', ru: 'Шутер от первого лица' },
+  shooter: { pt: 'Tiro', en: 'Shooter', ru: 'Шутер' },
+  openWorld: { pt: 'Mundo aberto', en: 'Open world', ru: 'Открытый мир' },
+  hackAndSlash: { pt: 'Hack and slash', en: 'Hack and slash', ru: 'Слэшер' },
+  platformer: { pt: 'Plataforma', en: 'Platformer', ru: 'Платформер' },
+  fighting: { pt: 'Luta', en: 'Fighting', ru: 'Файтинг' },
+  racing: { pt: 'Corrida', en: 'Racing', ru: 'Гонки' },
+  sports: { pt: 'Esportes', en: 'Sports', ru: 'Спорт' },
+  rhythm: { pt: 'Ritmo e música', en: 'Rhythm & music', ru: 'Ритм и музыка' },
+  flight: { pt: 'Voo e combate aéreo', en: 'Flight & air combat', ru: 'Авиасимулятор и космосим' },
+  strategy: { pt: 'Estratégia', en: 'Strategy', ru: 'Стратегия' },
+  simulation: { pt: 'Simulação e construção', en: 'Simulation & building', ru: 'Симулятор и строительство' },
+  puzzle: { pt: 'Quebra-cabeça', en: 'Puzzle', ru: 'Головоломка' },
+  visualNovel: { pt: 'Visual novel', en: 'Visual novel', ru: 'Визуальная новелла' },
+  roguelike: { pt: 'Roguelike', en: 'Roguelike', ru: 'Рогалик (roguelike)' },
+  party: { pt: 'Festa e minijogos', en: 'Party', ru: 'Вечеринка и мини-игры' },
+  adventure: { pt: 'Aventura', en: 'Adventure', ru: 'Приключение' },
+  action: { pt: 'Ação e aventura', en: 'Action-adventure', ru: 'Экшен-приключение' },
+  other: { pt: 'Outros', en: 'Other', ru: 'Другое' },
 } as const;
 
 export type GenreId = keyof typeof LABELS;
@@ -93,7 +93,9 @@ export function isGenreId(value: string): value is GenreId {
 }
 
 export function genreLabel(id: GenreId, lang: Language): string {
-  return LABELS[id][lang === 'en' ? 'en' : 'pt'];
+  if (lang === 'en') return LABELS[id].en;
+  if (lang === 'ru') return LABELS[id].ru;
+  return LABELS[id].pt;
 }
 
 /** Gêneros de um jogo por extenso, no idioma do site (até três). */
@@ -107,9 +109,9 @@ export function formatGenres(rawGenre: string, lang: Language): string {
     .join(', ');
 }
 
-/** Texto para a busca: o original e os nomes nos dois idiomas. */
+/** Texto para a busca: o original e os nomes nos três idiomas. */
 export function genreSearchText(rawGenre: string): string {
-  const names = getGenreIds(rawGenre).flatMap((id) => [LABELS[id].pt, LABELS[id].en]);
+  const names = getGenreIds(rawGenre).flatMap((id) => [LABELS[id].pt, LABELS[id].en, LABELS[id].ru]);
   return [rawGenre, ...names].join(' ').toLowerCase();
 }
 

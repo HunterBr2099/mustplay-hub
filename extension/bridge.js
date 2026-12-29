@@ -43,7 +43,7 @@ window.addEventListener('message', (event) => {
             {
               type: 'MUSTPLAY_EXOPHASE_SYNC_RESPONSE',
               ok: false,
-              error: 'A extensão não respondeu. Atualize a extensão para a versão 0.1.3 e recarregue a página.',
+              error: 'A extensão não respondeu. Atualize a extensão para a versão 0.1.4 e recarregue a página.',
             },
             TARGET_ORIGIN,
           );

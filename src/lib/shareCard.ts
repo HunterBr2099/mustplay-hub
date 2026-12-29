@@ -1,5 +1,5 @@
 import { buildSiteTheme, gameTone, largeCover, onTone, type GameArt } from './gameArt';
-import type { Language } from './i18n';
+import { formatHoursCompact, pluralRu, type Language } from './i18n';
 
 export interface ShareCardGame {
   title: string;
@@ -23,8 +23,8 @@ export interface ShareCardStats {
 const W = 1200;
 const H = 630;
 const LEFT = 64;
-const DISPLAY = "Archivo, 'Arial Black', sans-serif";
-const BODY = "'Familjen Grotesk', system-ui, sans-serif";
+const DISPLAY = "Archivo, 'Unbounded', 'Arial Black', sans-serif";
+const BODY = "'Familjen Grotesk', 'Golos Text', system-ui, sans-serif";
 
 const imageCache = new Map<string, Promise<ImageBitmap | null>>();
 
@@ -78,13 +78,17 @@ export async function renderProgressCardDataUrl(stats: ShareCardStats): Promise<
   if (!ctx) return null;
 
   const isEn = stats.lang === 'en';
+  const isRu = stats.lang === 'ru';
   const candidates = [...stats.highlights, ...(stats.fallbackGame ? [stats.fallbackGame] : [])];
 
   const [backdrop, thumbs] = await Promise.all([
     findBackdrop(candidates),
     Promise.all(stats.highlights.map((game) => loadImage(game.coverUrl))),
     // Sem a fonte carregada, o canvas desenharia com a letra padrão
-    Promise.allSettled([document.fonts.load(`800 100px ${DISPLAY}`), document.fonts.load(`700 30px ${BODY}`)]),
+    Promise.allSettled([
+      document.fonts.load(`800 100px ${isRu ? 'Unbounded' : 'Archivo'}`),
+      document.fonts.load(`700 30px ${isRu ? "'Golos Text'" : "'Familjen Grotesk'"}`),
+    ]),
   ]);
   const theme = buildSiteTheme((backdrop?.game ?? candidates[0])?.art, 'dark');
 
@@ -117,15 +121,26 @@ export async function renderProgressCardDataUrl(stats: ShareCardStats): Promise<
   const headline = name
     ? isEn
       ? `${name}'s Must-Play journey`
-      : `Jornada Must-Play de ${name}`
+      : isRu
+        ? `Путь Must-Play: ${name}`
+        : `Jornada Must-Play de ${name}`
     : isEn
       ? 'My Must-Play journey'
-      : 'Minha jornada Must-Play';
+      : isRu
+        ? 'Мой путь Must-Play'
+        : 'Minha jornada Must-Play';
   ctx.fillStyle = theme.text;
   fitFont(ctx, headline, BODY, 700, 36, 640);
   ctx.fillText(headline, LEFT, 92);
 
-  const hours = `${Math.round(stats.completedHours).toLocaleString(stats.lang)}h`;
+  const hours =
+    stats.completedHours > 0
+      ? formatHoursCompact(stats.completedHours, stats.lang)
+      : isRu
+        ? '0\u00A0ч'
+        : isEn
+          ? '0h'
+          : '0\u00A0h';
   ctx.fillStyle = theme.accent;
   if ('letterSpacing' in ctx) ctx.letterSpacing = '-7px';
   fitFont(ctx, hours, DISPLAY, 800, 200, 600);
@@ -137,8 +152,10 @@ export async function renderProgressCardDataUrl(stats: ShareCardStats): Promise<
   ctx.font = `600 30px ${BODY}`;
   ctx.fillText(
     isEn
-      ? `of story, across ${count} beaten ${count === 1 ? 'game' : 'games'}`
-      : `de história, em ${count} ${count === 1 ? 'jogo zerado' : 'jogos zerados'}`,
+      ? `of main story across ${count} ${count === 1 ? 'game' : 'games'} beaten`
+      : isRu
+        ? `сюжета — ${count}\u00A0${pluralRu(count, 'пройденная игра', 'пройденные игры', 'пройденных игр')}`
+        : `de história, em ${count} ${count === 1 ? 'jogo zerado' : 'jogos zerados'}`,
     LEFT,
     318,
   );
@@ -147,7 +164,15 @@ export async function renderProgressCardDataUrl(stats: ShareCardStats): Promise<
   const barY = 398;
   const barW = W - LEFT * 2;
   ctx.font = `600 24px ${BODY}`;
-  ctx.fillText(isEn ? `${stats.completedTop100} of the Top 100` : `${stats.completedTop100} do Top 100`, LEFT, barY - 14);
+  ctx.fillText(
+    isEn
+      ? `${stats.completedTop100} of the Top 100`
+      : isRu
+        ? `${stats.completedTop100} из Топ-100`
+        : `${stats.completedTop100} do Top 100`,
+    LEFT,
+    barY - 14,
+  );
   ctx.fillStyle = theme.surface3;
   ctx.fillRect(LEFT, barY, barW, 8);
   ctx.fillStyle = theme.accent;
@@ -181,7 +206,11 @@ export async function renderProgressCardDataUrl(stats: ShareCardStats): Promise<
     ctx.fillStyle = theme.muted;
     ctx.font = `400 26px ${BODY}`;
     ctx.fillText(
-      isEn ? 'Mark the games you beat and they show up here.' : 'Marque os jogos que você zerou e eles aparecem aqui.',
+      isEn
+        ? 'Mark the games you beat and they show up here.'
+        : isRu
+          ? 'Отметьте пройденные игры — они появятся здесь.'
+          : 'Marque os jogos que você zerou e eles aparecem aqui.',
       LEFT,
       490,
     );

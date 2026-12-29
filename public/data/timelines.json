@@ -25,19 +25,31 @@
           "emulators": "Port nativo de PC (Steam). Clássico: PCSX2 (PS2), RPCS3 (PS3), Azahar (3DS).",
           "retroAchievements": "Versão de PS2 suportada nativamente no PCSX2 e via RetroArch. Não aplicável ao PC/Delta.",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co5ei5.jpg",
-          "trailerUrl": "https://www.youtube.com/watch?v=mdVhZvq-mKk"
+          "trailerUrl": "https://www.youtube.com/watch?v=mdVhZvq-mKk",
+          "statusEn": "Remake (2025): Metal Gear Solid Delta: Snake Eater visually replaces the original 2004 PS2 release.",
+          "statusRu": "Ремейк (2025): Metal Gear Solid Delta: Snake Eater визуально заменяет оригинал 2004 года с PS2.",
+          "emulatorsEn": "Native PC port (Steam). Classic: PCSX2 (PS2), RPCS3 (PS3), Azahar (3DS).",
+          "emulatorsRu": "Нативный ПК-порт (Steam). Классика: PCSX2 (PS2), RPCS3 (PS3), Azahar (3DS).",
+          "retroAchievementsEn": "PS2 version supported natively in PCSX2 and RetroArch. Not applicable to PC/Delta.",
+          "retroAchievementsRu": "Версия для PS2 поддерживается в PCSX2 и RetroArch. Неприменимо к ПК/Delta."
         },
         {
           "id": "1970-metal-gear-solid-portable-ops",
           "orderLabel": "1970",
           "title": "Metal Gear Solid: Portable Ops",
           "mediaKind": "game",
-          "status": "Spin-off Semi-Canônico (eventos centrais de San Hieronymo aceitos na linha do tempo).",
+          "status": "Spin-off semicanônico (eventos centrais de San Hieronymo aceitos na linha do tempo).",
           "platforms": "PSP",
           "emulators": "PPSSPP (PSP).",
           "retroAchievements": "Suportado nativamente no PPSSPP e via RetroArch.",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2qok.jpg",
-          "trailerUrl": "https://www.youtube.com/watch?v=16DQ3xyO3Hc"
+          "trailerUrl": "https://www.youtube.com/watch?v=16DQ3xyO3Hc",
+          "statusEn": "Semi-canonical spin-off (core San Hieronymo events accepted in the timeline).",
+          "statusRu": "Полуканонический спин-офф (ключевые события в Сан-Иеронимо учтены в хронологии).",
+          "emulatorsEn": "PPSSPP (PSP).",
+          "emulatorsRu": "PPSSPP (PSP).",
+          "retroAchievementsEn": "Supported natively in PPSSPP and RetroArch.",
+          "retroAchievementsRu": "Поддерживается в PPSSPP и RetroArch."
         },
         {
           "id": "1974-metal-gear-solid-peace-walker",
@@ -49,17 +61,29 @@
           "emulators": "Port nativo de PC (Steam via Master Collection Vol. 2). Clássico: PPSSPP (PSP) ou RPCS3 (PS3).",
           "retroAchievements": "Versão de PSP suportada nativamente no PPSSPP e via RetroArch. Sem suporte no RPCS3/PC.",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coawb5.jpg",
-          "trailerUrl": "https://www.youtube.com/watch?v=0chmJjO8xT4"
+          "trailerUrl": "https://www.youtube.com/watch?v=0chmJjO8xT4",
+          "statusEn": "Original game (100% canonical).",
+          "statusRu": "Оригинальная игра (100% канон).",
+          "emulatorsEn": "Native PC port (Steam via Master Collection Vol. 2). Classic: PPSSPP (PSP) or RPCS3 (PS3).",
+          "emulatorsRu": "Нативный ПК-порт (Steam, Master Collection Vol. 2). Классика: PPSSPP (PSP) или RPCS3 (PS3).",
+          "retroAchievementsEn": "PSP version supported natively in PPSSPP and RetroArch. No support on RPCS3/PC.",
+          "retroAchievementsRu": "Версия для PSP поддерживается в PPSSPP и RetroArch. На RPCS3 и ПК не поддерживается."
         },
         {
           "id": "1974-metal-gear-solid-peace-walker-heiwa-to-kazuhira-no-blues",
           "orderLabel": "1974",
           "title": "Metal Gear Solid: Peace Walker - Heiwa to Kazuhira no Blues",
           "mediaKind": "other",
-          "status": "Transmídia Canônica (Áudio Drama japonês que expande o cotidiano na Mother Base).",
+          "status": "Transmídia Canônica (Audiodrama japonês que expande o cotidiano na Mother Base).",
           "platforms": "CD / Áudio Digital (YouTube/Traduções)",
           "emulators": "Não aplicável.",
-          "retroAchievements": "Não aplicável."
+          "retroAchievements": "Não aplicável.",
+          "statusEn": "Canonical transmedia (Japanese audio drama expanding daily life on Mother Base).",
+          "statusRu": "Каноническая трансмедиа (японская аудиодрама о повседневной жизни на базе Mother Base).",
+          "emulatorsEn": "Not applicable.",
+          "emulatorsRu": "Неприменимо.",
+          "retroAchievementsEn": "Not applicable.",
+          "retroAchievementsRu": "Неприменимо."
         },
         {
           "id": "1975-metal-gear-solid-v-ground-zeroes",
@@ -71,7 +95,13 @@
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1v88.jpg",
-          "trailerUrl": "https://www.youtube.com/watch?v=D-afMxILwxM"
+          "trailerUrl": "https://www.youtube.com/watch?v=D-afMxILwxM",
+          "statusEn": "Original game (prologue to The Phantom Pain).",
+          "statusRu": "Оригинальная игра (пролог к The Phantom Pain).",
+          "emulatorsEn": "Native PC port (Steam).",
+          "emulatorsRu": "Нативный ПК-порт (Steam).",
+          "retroAchievementsEn": "Not applicable.",
+          "retroAchievementsRu": "Неприменимо."
         },
         {
           "id": "1984-metal-gear-solid-v-the-phantom-pain",
@@ -83,7 +113,13 @@
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1v85.jpg",
-          "trailerUrl": "https://www.youtube.com/watch?v=b2x4qz_rjts"
+          "trailerUrl": "https://www.youtube.com/watch?v=b2x4qz_rjts",
+          "statusEn": "Original game (included in The Definitive Experience alongside Ground Zeroes).",
+          "statusRu": "Оригинальная игра (входит в The Definitive Experience вместе с Ground Zeroes).",
+          "emulatorsEn": "Native PC port (Steam).",
+          "emulatorsRu": "Нативный ПК-порт (Steam).",
+          "retroAchievementsEn": "Not applicable.",
+          "retroAchievementsRu": "Неприменимо."
         },
         {
           "id": "1995-metal-gear-versao-msx2",
@@ -95,7 +131,13 @@
           "emulators": "Port nativo de PC (Master Collection Vol. 1). Clássico: openMSX / blueMSX.",
           "retroAchievements": "Suportado via RetroArch (núcleos blueMSX ou fmsx).",
           "trailerUrl": "https://www.youtube.com/watch?v=HvA-0JfbHOQ",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co3p0n.jpg"
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co3p0n.jpg",
+          "statusEn": "Original game (the 1987 NES version is non-canonical).",
+          "statusRu": "Оригинальная игра (версия для NES 1987 года не канонична).",
+          "emulatorsEn": "Native PC port (Master Collection Vol. 1). Classic: openMSX / blueMSX.",
+          "emulatorsRu": "Нативный ПК-порт (Master Collection Vol. 1). Классика: openMSX / blueMSX.",
+          "retroAchievementsEn": "Supported via RetroArch (blueMSX or fmsx cores).",
+          "retroAchievementsRu": "Поддерживается через RetroArch (ядра blueMSX или fmsx)."
         },
         {
           "id": "1999-metal-gear-2-solid-snake-msx2",
@@ -107,7 +149,13 @@
           "emulators": "Port nativo de PC (Master Collection Vol. 1). Clássico: openMSX / blueMSX.",
           "retroAchievements": "Suportado via RetroArch (núcleos blueMSX ou fmsx).",
           "trailerUrl": "https://www.youtube.com/results?search_query=Metal+Gear+2%3A+Solid+Snake+official+game+trailer",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co8fux.jpg"
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co8fux.jpg",
+          "statusEn": "Original game (the Western NES sequel Snake’s Revenge is non-canonical).",
+          "statusRu": "Оригинальная игра (западный сиквел Snake’s Revenge для NES не каноничен).",
+          "emulatorsEn": "Native PC port (Master Collection Vol. 1). Classic: openMSX / blueMSX.",
+          "emulatorsRu": "Нативный ПК-порт (Master Collection Vol. 1). Классика: openMSX / blueMSX.",
+          "retroAchievementsEn": "Supported via RetroArch (blueMSX or fmsx cores).",
+          "retroAchievementsRu": "Поддерживается через RetroArch (ядра blueMSX или fmsx)."
         },
         {
           "id": "2005-metal-gear-solid",
@@ -119,7 +167,13 @@
           "emulators": "Port nativo de PC (Master Collection Vol. 1 / GOG). Clássico: DuckStation (PS1) ou Dolphin (Twin Snakes).",
           "retroAchievements": "PS1 suportado nativamente no DuckStation e via RetroArch. Twin Snakes suportado no Dolphin.",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cobpao.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Metal+Gear+Solid+1998+official+trailer"
+          "trailerUrl": "https://www.youtube.com/results?search_query=Metal+Gear+Solid+1998+official+trailer",
+          "statusEn": "Original game (2004 GameCube remake The Twin Snakes is treated as a stylized parallel retelling).",
+          "statusRu": "Оригинальная игра (ремейк The Twin Snakes 2004 года для GameCube считается альтернативным пересказом).",
+          "emulatorsEn": "Native PC port (Master Collection Vol. 1 / GOG). Classic: DuckStation (PS1) or Dolphin (Twin Snakes).",
+          "emulatorsRu": "Нативный ПК-порт (Master Collection Vol. 1 / GOG). Классика: DuckStation (PS1) или Dolphin (Twin Snakes).",
+          "retroAchievementsEn": "PS1 supported natively in DuckStation and RetroArch. Twin Snakes supported in Dolphin.",
+          "retroAchievementsRu": "PS1 поддерживается в DuckStation и RetroArch. Twin Snakes — в Dolphin."
         },
         {
           "id": "2005-2007-metal-gear-solid-digital-graphic-novel-1-2",
@@ -130,7 +184,13 @@
           "platforms": "PSP, PS3, PC, Consoles Atuais (Master Collection Vol. 1)",
           "emulators": "Incluso nativamente na Master Collection Vol. 1.",
           "retroAchievements": "Não aplicável.",
-          "coverUrl": "https://upload.wikimedia.org/wikipedia/en/3/33/Metal_Gear_Solid_cover_art.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+          "coverUrl": "https://upload.wikimedia.org/wikipedia/en/3/33/Metal_Gear_Solid_cover_art.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "statusEn": "Transmedia (official narrated graphic novels included in Master Collection Vol. 1).",
+          "statusRu": "Трансмедиа (официальные озвученные графические романы; входят в Master Collection Vol. 1).",
+          "emulatorsEn": "Included natively in Master Collection Vol. 1.",
+          "emulatorsRu": "Встроены в Master Collection Vol. 1.",
+          "retroAchievementsEn": "Not applicable.",
+          "retroAchievementsRu": "Неприменимо."
         },
         {
           "id": "2005-2007-metal-gear-solid-mobile",
@@ -142,7 +202,13 @@
           "emulators": "EKA2L1 (emulador Symbian/N-Gage 2.0).",
           "retroAchievements": "Sem suporte.",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co3dmn.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Metal+Gear+Solid%3A+Mobile+official+game+trailer"
+          "trailerUrl": "https://www.youtube.com/results?search_query=Metal+Gear+Solid%3A+Mobile+official+game+trailer",
+          "statusEn": "Soft-canon spin-off (depicts the founding of Philanthropy between MGS1 and MGS2).",
+          "statusRu": "Полуканонический спин-офф (основание организации Philanthropy между MGS1 и MGS2).",
+          "emulatorsEn": "EKA2L1 (Symbian / N-Gage 2.0 emulator).",
+          "emulatorsRu": "EKA2L1 (эмулятор Symbian / N-Gage 2.0).",
+          "retroAchievementsEn": "Not supported.",
+          "retroAchievementsRu": "Нет поддержки."
         },
         {
           "id": "2007-2009-metal-gear-solid-2-sons-of-liberty",
@@ -154,7 +220,13 @@
           "emulators": "Port nativo de PC (Master Collection Vol. 1). Clássico: PCSX2 (PS2).",
           "retroAchievements": "Versão de PS2 suportada nativamente no PCSX2 e via RetroArch.",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co5e1c.jpg",
-          "trailerUrl": "https://www.youtube.com/watch?v=cq6L1HV5gz4"
+          "trailerUrl": "https://www.youtube.com/watch?v=cq6L1HV5gz4",
+          "statusEn": "Original game (expanded Substance edition included in collections).",
+          "statusRu": "Оригинальная игра (расширенная версия Substance включена в сборники).",
+          "emulatorsEn": "Native PC port (Master Collection Vol. 1). Classic: PCSX2 (PS2).",
+          "emulatorsRu": "Нативный ПК-порт (Master Collection Vol. 1). Классика: PCSX2 (PS2).",
+          "retroAchievementsEn": "PS2 version supported natively in PCSX2 and RetroArch.",
+          "retroAchievementsRu": "Версия для PS2 поддерживается в PCSX2 и RetroArch."
         },
         {
           "id": "2014-metal-gear-solid-4-guns-of-the-patriots",
@@ -166,7 +238,13 @@
           "emulators": "Port nativo de PC (Master Collection Vol. 2). Clássico: RPCS3 (PS3).",
           "retroAchievements": "Sem suporte atual no RPCS3 ou PC.",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co5eju.jpg",
-          "trailerUrl": "https://www.youtube.com/watch?v=RRDc68wpbIQ"
+          "trailerUrl": "https://www.youtube.com/watch?v=RRDc68wpbIQ",
+          "statusEn": "Original game (conclusion of Solid Snake’s saga).",
+          "statusRu": "Оригинальная игра (финал саги Солида Снейка).",
+          "emulatorsEn": "Native PC port (Master Collection Vol. 2). Classic: RPCS3 (PS3).",
+          "emulatorsRu": "Нативный ПК-порт (Master Collection Vol. 2). Классика: RPCS3 (PS3).",
+          "retroAchievementsEn": "Currently unsupported on RPCS3 or PC.",
+          "retroAchievementsRu": "На данный момент не поддерживается на RPCS3 и ПК."
         },
         {
           "id": "2018-metal-gear-rising-revengeance",
@@ -178,9 +256,17 @@
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2l1t.jpg",
-          "trailerUrl": "https://www.youtube.com/watch?v=EMCkbDnaTDM"
+          "trailerUrl": "https://www.youtube.com/watch?v=EMCkbDnaTDM",
+          "statusEn": "Canonical spin-off (epilogue focused on Raiden).",
+          "statusRu": "Канонический спин-офф (эпилог, посвящённый Райдену).",
+          "emulatorsEn": "Native PC port (Steam).",
+          "emulatorsRu": "Нативный ПК-порт (Steam).",
+          "retroAchievementsEn": "Not applicable.",
+          "retroAchievementsRu": "Неприменимо."
         }
-      ]
+      ],
+      "summaryEn": "Canonical timeline of the Kojima saga (Big Boss Era, Solid Snake Era, and Cyborg epilogue), updated with Metal Gear Solid Delta (2025) and Master Collection Vol. 2.",
+      "summaryRu": "Каноническая хронология саги Кодзимы (эра Биг Босса, эра Солида Снейка и эпилог о киборге), обновлённая с учётом Metal Gear Solid Delta (2025) и Master Collection Vol. 2."
     },
     {
       "id": "resident-evil",
@@ -550,7 +636,9 @@
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cocl9w.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=2WtMjZkwdCE"
         }
-      ]
+      ],
+      "summaryEn": "Unified Capcom canon (games + RE Engine remakes superseding classics + CGI films + Netflix series + manga + stage plays + Resident Evil Requiem).",
+      "summaryRu": "Единый канон Capcom: игры, ремейки на RE Engine, CGI-фильмы, сериал Netflix, манга, спектакли и Resident Evil Requiem."
     },
     {
       "id": "silent-hill",
@@ -704,7 +792,9 @@
           "coverUrl": "https://upload.wikimedia.org/wikipedia/en/9/95/Silent_Hill_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
           "trailerUrl": "https://www.youtube.com/results?search_query=Silent+Hill%3A+Ascension+official+series+trailer"
         }
-      ]
+      ],
+      "summaryEn": "Full canonical timeline from 1960s Japan (Silent Hill f) to the modern era, including manga, comics, and Silent Hill 2 Remake.",
+      "summaryRu": "Полная каноническая хронология от Японии 1960-х (Silent Hill f) до наших дней, включая мангу, комиксы и ремейк Silent Hill 2."
     },
     {
       "id": "god-of-war",
@@ -868,7 +958,9 @@
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coba3d.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=EE-4GvjKcfs"
         }
-      ]
+      ],
+      "summaryEn": "Kratos’s full journey from the Greek Era to the Norse Era, including the canonical mobile game Betrayal, Atreus’s text adventure, and official bridging comics.",
+      "summaryRu": "Полный путь Кратоса от греческой эры к скандинавской, включая каноническую игру Betrayal, текстовое приключение Атрея и официальные комиксы."
     },
     {
       "id": "zelda",
@@ -1138,7 +1230,9 @@
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co8d9b.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=Sh0l78KD7mA"
         }
-      ]
+      ],
+      "summaryEn": "Official Hyrule Historia timeline covering the Unified Timeline, the 3 post-Ocarina splits, and the Era of the Wilds, prioritizing native PC recomps.",
+      "summaryRu": "Официальная хронология Hyrule Historia: единая линия, 3 ветвления после Ocarina of Time и Эра Дикой природы, с приоритетом нативных ПК-рекомпиляций."
     },
     {
       "id": "drakengard-nier",
@@ -1214,7 +1308,7 @@
           "orderLabel": "2003 (Evento)",
           "title": "Grimoire NieR / The Space War",
           "mediaKind": "book",
-          "status": "Transmídia Canônica (Livro + Áudio Drama sobre a queda de Tóquio pós-Final E).",
+          "status": "Transmídia Canônica (Livro + Audiodrama sobre a queda de Tóquio pós-Final E).",
           "platforms": "Livro / Áudio",
           "emulators": "Não aplicável.",
           "retroAchievements": "Não aplicável.",
@@ -1318,7 +1412,9 @@
           "coverUrl": "https://cdn2.steamgriddb.com/grid/1f421f506b7fa4b8ecdf751f6abb8176.png",
           "trailerUrl": "https://www.youtube.com/results?search_query=NieR+Re%5Bin%5Dcarnation+%28+official+game+trailer"
         }
-      ]
+      ],
+      "summaryEn": "Gaming’s most transmedia timeline: manga, novels, stage plays, drama CDs, anime, and every Drakengard and NieR game (including SINoALICE via The Cage).",
+      "summaryRu": "Самая трансмедийная хронология в играх: манга, романы, спектакли, аудиодрамы, аниме и все части Drakengard и NieR."
     },
     {
       "id": "final-fantasy-vii",
@@ -1435,7 +1531,9 @@
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co205e.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=vhWbHrUmzJg"
         }
-      ]
+      ],
+      "summaryEn": "Complete Final Fantasy VII canon: games, essential novels (Traces of Two Pasts, On the Way to a Smile, The Kids Are Alright), and Advent Children Complete.",
+      "summaryRu": "Полный канон Final Fantasy VII: игры, ключевые книги (Traces of Two Pasts, On the Way to a Smile, The Kids Are Alright) и фильм Advent Children Complete."
     },
     {
       "id": "final-fantasy-xv",
@@ -1529,7 +1627,9 @@
           "retroAchievements": "Não aplicável.",
           "coverUrl": "https://upload.wikimedia.org/wikipedia/en/b/b8/FFXV_DotF_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
         }
-      ]
+      ],
+      "summaryEn": "Full FFXV multimedia universe: prologue novel, Kingsglaive film, Brotherhood anime, Episode Ardyn short, main game, and The Dawn of the Future novel.",
+      "summaryRu": "Полная мультимедийная вселенная FFXV: роман-пролог, фильм Kingsglaive, аниме Brotherhood, короткометражка Episode Ardyn, основная игра и книга The Dawn of the Future."
     },
     {
       "id": "devil-may-cry",
@@ -1669,7 +1769,9 @@
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1rb4.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=NiC5aCJKifs"
         }
-      ]
+      ],
+      "summaryEn": "Official Capcom Sons of Sparda timeline featuring novels, canonical manga, the 2007 anime, and every mainline game.",
+      "summaryRu": "Официальная хронология Capcom Sons of Sparda: книги, каноническая манга, аниме 2007 года и все основные игры."
     },
     {
       "id": "batman-arkham",
@@ -1856,7 +1958,9 @@
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co40fu.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=FlwgE8YrDqg"
         }
-      ]
+      ],
+      "summaryEn": "Complete Arkhamverse timeline including official comics, canonical novel, story DLCs, Arkham Shadow (VR), and Suicide Squad.",
+      "summaryRu": "Полная хронология Arkhamverse: официальные комиксы, канонический роман, сюжетные DLC, Arkham Shadow (VR) и Suicide Squad."
     },
     {
       "id": "half-life-portal",
@@ -1999,7 +2103,9 @@
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1rs4.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=mC_u9ZwlIUc"
         }
-      ]
+      ],
+      "summaryEn": "Unified Valve universe (Black Mesa and Aperture Science), highlighting the modern remakes Black Mesa and Black Mesa: Blue Shift.",
+      "summaryRu": "Единая вселенная Valve (Black Mesa и Aperture Science) с акцентом на современные ремейки Black Mesa и Blue Shift."
     },
     {
       "id": "gta-rdr",
@@ -2205,7 +2311,9 @@
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cocv1v.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=QdBZY2fkU-0"
         }
-      ]
+      ],
+      "summaryEn": "Official Rockstar timelines separated by universe: Red Dead, GTA 2D Universe, 3D Universe (with The Introduction), and HD Universe up to GTA VI.",
+      "summaryRu": "Официальные хронологии Rockstar по вселенным: Red Dead, GTA 2D, 3D (с короткометражкой The Introduction) и HD вплоть до GTA VI."
     },
     {
       "id": "remedy-universe",
@@ -2323,7 +2431,9 @@
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co6jar.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=zyJvCq4HvQ4"
         }
-      ]
+      ],
+      "summaryEn": "Connected Remedy Entertainment universe covering the Bright Falls web series, Max Payne, Quantum Break, Control, and Alan Wake 2.",
+      "summaryRu": "Связанная вселенная Remedy Entertainment: веб-сериал Bright Falls, Max Payne, Quantum Break, Control и Alan Wake 2."
     },
     {
       "id": "doom",
@@ -2453,7 +2563,9 @@
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1v3n.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=j8NaZZa54cs"
         }
-      ]
+      ],
+      "summaryEn": "Continuous saga of Doomguy / Doom Slayer uniting the Classic Era (Doom 1, 2, 64, and the 1996 comic) with the Modern Era (The Dark Ages, 2016, Eternal).",
+      "summaryRu": "Непрерывная сага Думгая / Палача Рока от классической эры (Doom 1, 2, 64 и комикс 1996 года) до современной (The Dark Ages, 2016, Eternal)."
     },
     {
       "id": "metroid",
@@ -2583,7 +2695,9 @@
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coba9g.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=8NjCICl7dDo"
         }
-      ]
+      ],
+      "summaryEn": "Full timeline of Samus Aran with official remakes replacing the NES and Game Boy originals, plus PrimeHack and RetroAchievements notes.",
+      "summaryRu": "Полная хронология Самус Аран с официальными ремейками классических частей для NES и Game Boy, поддержкой PrimeHack и RetroAchievements."
     },
     {
       "id": "bayonetta",
@@ -2654,7 +2768,9 @@
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co4z2i.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=XPU7HOmU8uU"
         }
-      ]
+      ],
+      "summaryEn": "Saga of the Umbra Witches and its multiverse, including the anime film Bloody Fate.",
+      "summaryRu": "Сага о Ведьмах Умбры и их мультивселенной, включая анимационный фильм Bloody Fate."
     },
     {
       "id": "gravity-rush",
@@ -2713,7 +2829,9 @@
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coaxyt.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=fMwmaxZc8WE"
         }
-      ]
+      ],
+      "summaryEn": "Complete saga of Kat and Raven integrating the Raven’s Choice DLC and the essential Overture anime between 1 and 2.",
+      "summaryRu": "Полная история Кэт и Рэйвен с DLC Raven’s Choice и обязательным аниме Overture между первой и второй частями."
     },
     {
       "id": "fatal-frame",
@@ -2819,7 +2937,9 @@
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2zcv.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=4lDC5wC3OMw"
         }
-      ]
+      ],
+      "summaryEn": "Canonical timeline of the rituals and Hinasaki family, including the Shadow Priestess manga and the Gekijōban Zero film/novel.",
+      "summaryRu": "Каноническая хронология ритуалов и семьи Хинасаки, включая мангу Shadow Priestess и фильм/роман Gekijōban Zero."
     },
     {
       "id": "call-of-duty",
@@ -3064,7 +3184,9 @@
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1wkn.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=1xjCdN_rWCE"
         }
-      ]
+      ],
+      "summaryEn": "Split across Activision’s official timelines: Unified Timeline (Vanguard + Black Ops + MW Reboot) and the Classic Modern Warfare Trilogy (with Operation Kingfish and Ghost comic).",
+      "summaryRu": "Разделена на официальные линии Activision: единую (Vanguard + Black Ops + перезапуск MW) и классическую трилогию Modern Warfare."
     },
     {
       "id": "far-cry",
@@ -3210,7 +3332,9 @@
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2npg.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=BtUq-XSv3w0"
         }
-      ]
+      ],
+      "summaryEn": "From prehistory (Primal) to the post-Far Cry 5 branch (New Dawn vs. Far Cry 6), including the live-action miniseries, Absolution novel, and Rite of Passage comic.",
+      "summaryRu": "От доисторической эпохи (Primal) до развилки после Far Cry 5 (New Dawn / Far Cry 6), включая сериал, роман Absolution и комикс Rite of Passage."
     },
     {
       "id": "super-mario",
@@ -3363,7 +3487,9 @@
           "trailerUrl": "https://www.youtube.com/watch?v=mZU9sbtU0mc",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cob9xy.jpg"
         }
-      ]
+      ],
+      "summaryEn": "Chronological journey from the childhood era (Yoshi’s Island) through 2D/3D classics, Mario & Luigi RPGs, and the parallel Paper Mario book universe.",
+      "summaryRu": "Хронология от Yoshi’s Island до классических 2D/3D-игр, ролевых серий Mario & Luigi и параллельной книжной вселенной Paper Mario."
     },
     {
       "id": "alice-american-mcgee",
@@ -3442,7 +3568,9 @@
           "coverUrl": "https://upload.wikimedia.org/wikipedia/en/d/d8/AliceMadnessReturns.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
           "trailerUrl": "https://www.youtube.com/results?search_query=Alice%3A+Otherlands+official+anime+trailer"
         }
-      ]
+      ],
+      "summaryEn": "From Lewis Carroll’s literary origin to Wilson’s Diary, the canonical Alice: Asylum script, both classic games, and the Otherlands shorts.",
+      "summaryRu": "От книг Льюиса Кэрролла до дневника Уилсона, сценария Alice: Asylum, обеих классических игр и короткометражек Otherlands."
     },
     {
       "id": "zone-of-the-enders",
@@ -3523,7 +3651,9 @@
           "trailerUrl": "https://www.youtube.com/watch?v=ctlefthn6H8",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2gzx.jpg"
         }
-      ]
+      ],
+      "summaryEn": "Saga produced by Hideo Kojima (directed by Noriaki Okamura and Shuyo Murata), uniting the 2167 Idolo OVA, Dolores, i series, and games.",
+      "summaryRu": "Сага продюсера Хидэо Кодзимы, объединяющая OVA 2167 Idolo, сериал Dolores, i и все игры серии."
     },
     {
       "id": "ninja-gaiden",
@@ -3606,7 +3736,9 @@
           "trailerUrl": "https://www.youtube.com/results?search_query=Ninja+Gaiden+official+anime+trailer",
           "coverUrl": "https://upload.wikimedia.org/wikipedia/en/1/1d/Ninja_Gaiden_%282004_video_game%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
         }
-      ]
+      ],
+      "summaryEn": "Shared Team Ninja universe linking Nioh (ancestor Jin Hayabusa), Ryu Hayabusa’s modern 3D trilogy, Dead or Alive, and the classic NES trilogy (with 1991 OVA).",
+      "summaryRu": "Общая вселенная Team Ninja: Nioh, современная 3D-трилогия Рю Хаябусы, Dead or Alive и классические части для NES с OVA 1991 года."
     },
     {
       "id": "armored-core",
@@ -3707,7 +3839,9 @@
           "trailerUrl": "https://www.youtube.com/watch?v=_px40TUf6zQ",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coc408.jpg"
         }
-      ]
+      ],
+      "summaryEn": "All 6 official FromSoftware continuities from PS1 to Armored Core VI: Fires of Rubicon, with emulator and RetroAchievements support notes.",
+      "summaryRu": "Все 6 официальных сюжетных линий FromSoftware от PS1 до Armored Core VI: Fires of Rubicon с поддержкой эмуляторов и RetroAchievements."
     },
     {
       "id": "donkey-kong",
@@ -3813,7 +3947,9 @@
           "trailerUrl": "https://www.youtube.com/watch?v=5sPwqplxHXc",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co4prx.jpg"
         }
-      ]
+      ],
+      "summaryEn": "From the Arcade era (Cranky Kong) through the SNES Country trilogy, DK64, Returns HD, and Tropical Freeze.",
+      "summaryRu": "От аркадной эпохи (Крэнки Конг) к трилогии Country на SNES, DK64, Returns HD и Tropical Freeze."
     },
     {
       "id": "kirby",
@@ -3931,7 +4067,9 @@
           "trailerUrl": "https://www.youtube.com/watch?v=1vNmTih9IXI",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co8ezz.jpg"
         }
-      ]
+      ],
+      "summaryEn": "Mainline Kirby series with official remakes replacing the originals where they add essential epilogues and cosmic lore campaigns.",
+      "summaryRu": "Основная серия Kirby с официальными ремейками, расширяющими оригиналы важными эпилогами и сюжетными кампаниями."
     },
     {
       "id": "killzone-ratchet-sly",
@@ -4019,7 +4157,9 @@
           "trailerUrl": "https://www.youtube.com/results?search_query=Sly+Cooper%3A+Thieves+in+Time+official+movie+trailer",
           "coverUrl": "https://upload.wikimedia.org/wikipedia/en/4/40/Sly_Cooper_-_Thieves_in_Time_Cover_Art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
         }
-      ]
+      ],
+      "summaryEn": "Three major Sony sagas in chronological order with canonical extras (Killzone: Ascendancy novel, Ratchet & Clank and Sly Cooper comics, and Timing is Everything short).",
+      "summaryRu": "Три знаковые серии Sony в хронологическом порядке вместе с каноническими книгами, комиксами и короткометражкой Timing is Everything."
     }
   ]
 }

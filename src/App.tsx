@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowUp, X } from 'lucide-react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { ArrowUp, Link as LinkIcon, X } from 'lucide-react';
 import { FeedbackModal } from './components/FeedbackModal';
 import { FilterBar } from './components/FilterBar';
 import { GameCard } from './components/GameCard';
@@ -7,6 +7,8 @@ import { GameGridCard } from './components/GameGridCard';
 import { GameRow } from './components/GameRow';
 import { HowItWorks } from './components/HowItWorks';
 import { MatchReviewDrawer } from './components/MatchReviewDrawer';
+import { Modal } from './components/Modal';
+import { NotFoundView } from './components/NotFoundView';
 import { PersonalStatsModal } from './components/PersonalStatsModal';
 import { Podium } from './components/Podium';
 import { RandomRouletteModal } from './components/RandomRouletteModal';
@@ -18,9 +20,10 @@ import { Spotlight } from './components/Spotlight';
 import { SyncModal } from './components/SyncModal';
 import { TimelinesView, type TimelinesData } from './components/TimelinesView';
 import { readSyncPayloadFromHash } from './lib/bookmarklet';
+import { getFeatureFlags } from './lib/flags';
 import { buildSiteTheme, gameTone, onTone, type GameArtMap } from './lib/gameArt';
 import { getGenreIds, isGenreId, listGenres } from './lib/genres';
-import { getTranslations, type Language } from './lib/i18n';
+import { detectInitialLanguage, formatHoursCompact, formatScore, getTranslations, type Language } from './lib/i18n';
 import {
   expandCanonicalAliases,
   isAmbiguousRebootTitle,
@@ -30,6 +33,7 @@ import {
   normalizeTitle,
 } from './lib/matching';
 import { filterRankedGames, isLimitedToTop100, mergeGameVersions, sortGamesByMode, type RankedGame } from './lib/ranking';
+import { buildRouteUrl, parseRoute, type AppRoute } from './lib/router';
 import { applySteamLibrary, type SteamLibraryPayload } from './lib/steamLibrary';
 import { buildSpotlight, pickAnother, type SpotlightSlotId } from './lib/spotlight';
 import { loadUserState, saveUserState, setGameReviewInState, setGameStatusInState } from './lib/storage';
@@ -65,6 +69,10 @@ const DEFAULT_FILTERS: FilterState = {
 
 const PAGE_SIZE = 30;
 const PODIUM_SIZE = 3;
+const FILTERS_STORAGE_KEY = 'mustplay_hub_filters_v2';
+const CYRILLIC_FONT_LINK_ID = 'mustplay-cyrillic-fonts';
+const CYRILLIC_FONT_URL =
+  'https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;700&family=Unbounded:wght@800&display=swap&subset=cyrillic';
 
 /** Sem busca nem filtros: é quando o pódio do top 3 aparece. */
 function isBrowsing(f: FilterState): boolean {
@@ -83,14 +91,24 @@ function isBrowsing(f: FilterState): boolean {
   );
 }
 
-const FILTERS_STORAGE_KEY = 'mustplay_hub_filters_v2';
+function hasSecondaryFilter(f: FilterState): boolean {
+  return (
+    f.genre !== 'all' ||
+    f.platform !== 'all' ||
+    f.maxHours !== null ||
+    (f.decade ?? 'all') !== 'all' ||
+    f.statusFilter !== 'all' ||
+    f.onlyRecomp ||
+    Boolean(f.onlyPtBr) ||
+    f.onlyOfficialMustPlay
+  );
+}
 
 function loadSavedFilters(): FilterState {
   try {
     const raw = localStorage.getItem(FILTERS_STORAGE_KEY);
     if (!raw) return DEFAULT_FILTERS;
     const saved = { ...DEFAULT_FILTERS, ...(JSON.parse(raw) as Partial<FilterState>) };
-    // Filtros salvos antes da lista única guardavam o texto original (ex.: "FPS")
     if (saved.genre !== 'all' && !isGenreId(saved.genre)) saved.genre = getGenreIds(saved.genre)[0];
     return saved;
   } catch {
@@ -99,20 +117,25 @@ function loadSavedFilters(): FilterState {
 }
 
 export function App() {
+  const flags = useMemo(() => getFeatureFlags(), []);
+  const initialRoute = useMemo<AppRoute>(() => {
+    if (!flags.urlRouting || typeof window === 'undefined') return { kind: 'ranking' };
+    return parseRoute(window.location.pathname);
+  }, [flags.urlRouting]);
+
   const [catalog, setCatalog] = useState<CatalogData | null>(null);
-  const [loadError, setLoadError] = useState<string | null>(null);
+  const [loadError, setLoadError] = useState<boolean>(false);
   const [userState, setUserState] = useState<UserState>(() => loadUserState());
-  // "Sincronizar todas" termina uma plataforma por vez: a ref evita decidir com um estado antigo
   const userStateRef = useRef(userState);
   userStateRef.current = userState;
   const [filters, setFilters] = useState<FilterState>(() => loadSavedFilters());
   const [art, setArt] = useState<GameArtMap | null>(null);
   const [spotlightId, setSpotlightId] = useState<SpotlightSlotId>('now');
   const [spotlightPicks, setSpotlightPicks] = useState<Partial<Record<SpotlightSlotId, string>>>({});
-  // Jogos zerados agora há pouco continuam na lista até o filtro mudar, em vez de sumir no clique
   const [justBeaten, setJustBeaten] = useState<string[]>([]);
   const [visibleLimit, setVisibleLimit] = useState(PAGE_SIZE);
   const loadMoreRef = useRef<HTMLDivElement | null>(null);
+  const toastRef = useRef<HTMLDivElement | null>(null);
   const [syncOpen, setSyncOpen] = useState(false);
   const [statsOpen, setStatsOpen] = useState(false);
   const [rouletteOpen, setRouletteOpen] = useState(false);
@@ -121,17 +144,34 @@ export function App() {
   const [syncReport, setSyncReport] = useState<SyncMatchReport | null>(null);
   const [toast, setToast] = useState<string | null>(null);
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
-    return (localStorage.getItem('mustplay_theme') as 'dark' | 'light') || 'dark';
+    const saved = localStorage.getItem('mustplay_theme');
+    if (saved === 'dark' || saved === 'light') return saved;
+    return window.matchMedia?.('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
   });
-  const [lang, setLang] = useState<Language>(() => {
-    return (localStorage.getItem('mustplay_lang') as Language) || 'pt-BR';
-  });
+  const [lang, setLang] = useState<Language>(() => detectInitialLanguage());
   const [viewMode, setViewMode] = useState<'list' | 'grid'>(() => {
     return (localStorage.getItem('mustplay_view_mode') as 'list' | 'grid') || 'list';
   });
-  const [activeSection, setActiveSection] = useState<SiteSection>('ranking');
+  const [activeSection, setActiveSection] = useState<SiteSection>(() => {
+    if (initialRoute.kind === 'releases') return 'releases';
+    if (initialRoute.kind === 'timelines') return 'timelines';
+    return 'ranking';
+  });
+  const [selectedFranchiseId, setSelectedFranchiseId] = useState<string | null>(() =>
+    initialRoute.kind === 'timelines' ? (initialRoute.franchiseId ?? null) : null,
+  );
+  const [notFoundPath, setNotFoundPath] = useState<string | null>(() =>
+    initialRoute.kind === 'not-found' ? initialRoute.path : null,
+  );
+  const [pendingGameId, setPendingGameId] = useState<string | null>(() =>
+    initialRoute.kind === 'game' ? initialRoute.gameId : null,
+  );
   const [releasesData, setReleasesData] = useState<ReleasesData | null>(null);
+  const [releasesError, setReleasesError] = useState(false);
+  const [releasesAttempt, setReleasesAttempt] = useState(0);
   const [timelinesData, setTimelinesData] = useState<TimelinesData | null>(null);
+  const [timelinesError, setTimelinesError] = useState(false);
+  const [timelinesAttempt, setTimelinesAttempt] = useState(0);
   const [timelineDoneIds, setTimelineDoneIds] = useState<string[]>(() => {
     try {
       const raw = localStorage.getItem('mustplay_timeline_done_v1');
@@ -167,6 +207,47 @@ export function App() {
   const [detailGame, setDetailGame] = useState<{ game: CatalogGame; rank: number } | null>(null);
   const [showScrollTop, setShowScrollTop] = useState(false);
   const t = getTranslations(lang);
+
+  const navigate = useCallback(
+    (route: AppRoute, replace = false) => {
+      if (!flags.urlRouting) return;
+      const targetUrl = buildRouteUrl(route, lang, window.location.hash);
+      const currentUrl = `${window.location.pathname}${window.location.search}${
+        window.location.hash.startsWith('#sync=') ? window.location.hash : ''
+      }`;
+      if (targetUrl === currentUrl) return;
+      if (replace) {
+        window.history.replaceState(null, '', targetUrl);
+      } else {
+        window.history.pushState(null, '', targetUrl);
+      }
+    },
+    [flags.urlRouting, lang],
+  );
+
+  // Carrega fontes cirílicas sob demanda apenas quando RU está ativo (0 KB extras para PT/EN)
+  useEffect(() => {
+    if (lang !== 'ru') return;
+    if (document.getElementById(CYRILLIC_FONT_LINK_ID)) return;
+    const link = document.createElement('link');
+    link.id = CYRILLIC_FONT_LINK_ID;
+    link.rel = 'stylesheet';
+    link.href = CYRILLIC_FONT_URL;
+    document.head.appendChild(link);
+  }, [lang]);
+
+  // Exibe toast na top-layer quando suportado (acima de <dialog>)
+  useEffect(() => {
+    const el = toastRef.current;
+    if (!el || !toast) return;
+    if (typeof (el as HTMLElement & { showPopover?: () => void }).showPopover === 'function') {
+      try {
+        (el as HTMLElement & { showPopover: () => void }).showPopover();
+      } catch {
+        // Ignora se já aberto
+      }
+    }
+  }, [toast]);
 
   useEffect(() => {
     const onScroll = () => setShowScrollTop(window.scrollY > 450);
@@ -232,8 +313,6 @@ export function App() {
         }
       }
     }
-    // Sincronização unificada: títulos zerados vindos de YGP/Steam/Xbox/RA/Recomp valem também para
-    // Grandes Lançamentos e Ordem Cronológica mesmo quando o jogo não está no Top 437 do Ranking Must-Play.
     const syncedTitles = [...(userState.syncedTitles ?? []), ...Object.values(userState.syncedBySource ?? {}).flat()];
     for (const rawTitle of syncedTitles) {
       if (isMultiGameCollectionTitle(rawTitle) || isAmbiguousRebootTitle(rawTitle)) continue;
@@ -242,58 +321,60 @@ export function App() {
     return keys;
   }, [catalog, userState.entries, userState.syncedTitles, userState.syncedBySource]);
 
-  const catalogByNormTitle = useMemo(() => {
-    const map = new Map<string, CatalogGame>();
-    if (!catalog) return map;
-    for (const g of catalog.games) {
-      const k = normalizeTitle(g.title);
-      if (k && !map.has(k)) map.set(k, g);
-    }
-    return map;
-  }, [catalog]);
-
   useEffect(() => {
     let active = true;
     fetch(`/data/game-art.json?v=${__BUILD_ID__}`)
       .then((r) => (r.ok ? (r.json() as Promise<GameArtMap>) : {}))
       .catch(() => ({}))
       .then((data) => {
-        if (active) setArt(data); // sem as cores, o site usa o tema padrão
+        if (active) setArt(data);
       });
     return () => {
       active = false;
     };
   }, []);
 
+  // Lazy-load de releases.json apenas quando a seção Lançamentos é aberta
   useEffect(() => {
+    if (activeSection !== 'releases' || releasesData) return;
     let active = true;
+    setReleasesError(false);
     fetch(`/data/releases.json?v=${__BUILD_ID__}`)
-      .then((r) => (r.ok ? (r.json() as Promise<ReleasesData>) : null))
+      .then((r) => {
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        return r.json() as Promise<ReleasesData>;
+      })
       .then((data) => {
-        if (active && data) setReleasesData(data);
+        if (active) setReleasesData(data);
       })
       .catch(() => {
-        // Optional radar data
+        if (active) setReleasesError(true);
       });
     return () => {
       active = false;
     };
-  }, []);
+  }, [activeSection, releasesData, releasesAttempt]);
 
+  // Lazy-load de timelines.json apenas quando a seção Cronologia é aberta
   useEffect(() => {
+    if (activeSection !== 'timelines' || timelinesData) return;
     let active = true;
+    setTimelinesError(false);
     fetch(`/data/timelines.json?v=${__BUILD_ID__}`)
-      .then((r) => (r.ok ? (r.json() as Promise<TimelinesData>) : null))
+      .then((r) => {
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        return r.json() as Promise<TimelinesData>;
+      })
       .then((data) => {
-        if (active && data) setTimelinesData(data);
+        if (active) setTimelinesData(data);
       })
       .catch(() => {
-        // Optional timelines data
+        if (active) setTimelinesError(true);
       });
     return () => {
       active = false;
     };
-  }, []);
+  }, [activeSection, timelinesData, timelinesAttempt]);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -328,7 +409,7 @@ export function App() {
         if (active) setCatalog(data);
       })
       .catch(() => {
-        if (active) setLoadError('Não foi possível carregar o catálogo de jogos.');
+        if (active) setLoadError(true);
       });
     return () => {
       active = false;
@@ -357,14 +438,13 @@ export function App() {
     setUserState((prev) => {
       let next = prev;
       for (const m of report.autoMatched) {
-        // Preserva marcações manuais existentes; atualiza não jogados
         const existing = next.entries[m.gameId];
         if (!existing || existing.source !== 'manual') {
           next = setGameStatusInState(next, m.gameId, 'completed', source, m.externalTitle);
         }
       }
       const mergedSynced = Array.from(
-        new Set([...(next.syncedBySource?.[source] ?? []), ...titles.map((t) => t.trim()).filter((t) => t.length >= 2)]),
+        new Set([...(next.syncedBySource?.[source] ?? []), ...titles.map((title) => title.trim()).filter((title) => title.length >= 2)]),
       );
       return {
         ...next,
@@ -389,24 +469,15 @@ export function App() {
 
   function openReport(filteredReport: SyncMatchReport) {
     const { source } = filteredReport;
-    // Soma às confirmações pendentes de outra plataforma em vez de substituí-las
     const hasReview = filteredReport.needsReview.length > 0;
     setSyncReport((prev) => (prev || hasReview ? mergeSyncReports(prev, filteredReport) : null));
 
     if (hasReview) {
       setSyncOpen(false);
     } else if (filteredReport.ownedCount !== undefined) {
-      showToast(
-        lang === 'en'
-          ? `Steam: you own ${filteredReport.ownedCount} games from the ranking.`
-          : `Steam: você já tem ${filteredReport.ownedCount} jogos do ranking.`,
-      );
+      showToast(t.sync.review.toastSteamOwned(filteredReport.ownedCount));
     } else {
-      showToast(
-        lang === 'en'
-          ? `Sync complete (${source.toUpperCase()}): ${filteredReport.autoMatched.length} games matched!`
-          : `Sincronização (${source.toUpperCase()}): ${filteredReport.autoMatched.length} jogos reconhecidos!`,
-      );
+      showToast(t.sync.review.toastMatched(source.toUpperCase(), filteredReport.autoMatched.length));
     }
   }
 
@@ -417,6 +488,7 @@ export function App() {
     if (!payload) return;
     handleImportTitles(payload.titles, payload.source);
     window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [catalog]);
 
   const genres = useMemo(() => (catalog ? listGenres(catalog.games, lang) : []), [catalog, lang]);
@@ -426,6 +498,86 @@ export function App() {
     const baseGames = mergeGameVersions(catalog.games, filters.rankingMode);
     return sortGamesByMode(baseGames, filters.rankingMode);
   }, [catalog, filters.rankingMode]);
+
+  const rankedByNormTitle = useMemo(() => {
+    const map = new Map<string, RankedGame>();
+    for (const r of rankedAll) {
+      const k = normalizeTitle(r.game.title);
+      if (k && !map.has(k)) map.set(k, r);
+    }
+    return map;
+  }, [rankedAll]);
+
+  // Abre deep-link /game/:id assim que o catálogo carregar
+  useEffect(() => {
+    if (!pendingGameId || rankedAll.length === 0) return;
+    const match = rankedAll.find(
+      (r) => r.game.id === pendingGameId || (r.game.mergedIds ?? []).includes(pendingGameId),
+    );
+    if (match) {
+      setDetailGame({ game: match.game, rank: match.rank });
+      setNotFoundPath(null);
+    } else {
+      setNotFoundPath(`/game/${pendingGameId}`);
+    }
+    setPendingGameId(null);
+  }, [pendingGameId, rankedAll]);
+
+  // Sincroniza botão Voltar / Avançar do navegador
+  useEffect(() => {
+    if (!flags.urlRouting) return;
+    const onPopState = () => {
+      const route = parseRoute(window.location.pathname);
+      if (route.kind === 'not-found') {
+        setNotFoundPath(route.path);
+        setDetailGame(null);
+        return;
+      }
+      setNotFoundPath(null);
+      if (route.kind === 'ranking') {
+        setActiveSection('ranking');
+        setSelectedFranchiseId(null);
+        setDetailGame(null);
+      } else if (route.kind === 'releases') {
+        setActiveSection('releases');
+        setDetailGame(null);
+      } else if (route.kind === 'timelines') {
+        setActiveSection('timelines');
+        setSelectedFranchiseId(route.franchiseId ?? null);
+        setDetailGame(null);
+      } else if (route.kind === 'game') {
+        setActiveSection('ranking');
+        const match = rankedAll.find(
+          (r) => r.game.id === route.gameId || (r.game.mergedIds ?? []).includes(route.gameId),
+        );
+        if (match) setDetailGame({ game: match.game, rank: match.rank });
+        else setNotFoundPath(`/game/${route.gameId}`);
+      }
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, [flags.urlRouting, rankedAll]);
+
+  // Atualiza <title> e <meta description> por rota e idioma
+  useEffect(() => {
+    let title = t.meta.rankingTitle;
+    let desc = t.meta.rankingDesc;
+    if (notFoundPath) {
+      title = t.meta.notFoundTitle;
+    } else if (detailGame) {
+      title = `${detailGame.game.title} | Must-Play Hub`;
+      desc = t.meta.rankingDesc;
+    } else if (activeSection === 'releases') {
+      title = t.meta.releasesTitle;
+      desc = t.meta.releasesDesc;
+    } else if (activeSection === 'timelines') {
+      const franchise = timelinesData?.franchises.find((f) => f.id === selectedFranchiseId);
+      title = franchise ? `${franchise.name} — ${t.navTimelines} | Must-Play Hub` : t.meta.timelinesTitle;
+      desc = t.meta.timelinesDesc;
+    }
+    document.title = title;
+    document.querySelector('meta[name="description"]')?.setAttribute('content', desc);
+  }, [t, notFoundPath, detailGame, activeSection, timelinesData, selectedFranchiseId]);
 
   const filteredGames = useMemo(() => {
     if (justBeaten.length === 0 || filters.statusFilter !== 'all') {
@@ -453,10 +605,13 @@ export function App() {
     root.style.setProperty('--surface-2', colors.surface2);
     root.style.setProperty('--surface-3', colors.surface3);
     root.style.setProperty('--border', colors.border);
+    root.style.setProperty('--border-strong', colors.borderStrong);
     root.style.setProperty('--text', colors.text);
     root.style.setProperty('--muted', colors.muted);
     root.style.setProperty('--accent', colors.accent);
     root.style.setProperty('--on-accent', colors.onAccent);
+    root.style.setProperty('--hero-bg', colors.heroBg);
+    root.style.setProperty('--hero-accent', colors.heroAccent);
     root.style.setProperty('--on-tone', onTone(theme));
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', colors.bg);
   }, [art, spotlightGameId, theme]);
@@ -467,13 +622,11 @@ export function App() {
     return map;
   }, [art, theme]);
 
-  // Reset pagination when filters change
   useEffect(() => {
     setVisibleLimit(PAGE_SIZE);
     setJustBeaten([]);
   }, [filters]);
 
-  // Rolagem infinita automática (sem botão "Carregar mais")
   useEffect(() => {
     const el = loadMoreRef.current;
     if (!el || visibleLimit >= filteredGames.length) return;
@@ -503,6 +656,19 @@ export function App() {
     return { completed, completedHours };
   }, [catalog, userState]);
 
+  const filteredRemainingHours = useMemo(() => {
+    let total = 0;
+    let hasAny = false;
+    for (const { game } of filteredGames) {
+      if (userState.entries[game.id]?.status === 'completed') continue;
+      if (game.mainHours !== null) {
+        total += game.mainHours;
+        hasAny = true;
+      }
+    }
+    return hasAny ? total : null;
+  }, [filteredGames, userState.entries]);
+
   function handleSetStatus(gameId: string, status: GameStatus) {
     setUserState((prev) => setGameStatusInState(prev, gameId, status, 'manual'));
     setJustBeaten((prev) =>
@@ -516,7 +682,6 @@ export function App() {
 
   function handleApproveReview(cand: SyncMatchCandidate) {
     if (!syncReport) return;
-    // Marca como 'manual' pois foi confirmado explicitamente pelo usuário na revisão
     setUserState((prev) => setGameStatusInState(prev, cand.gameId, 'completed', 'manual', cand.externalTitle));
     setSyncReport((prev) =>
       prev ? { ...prev, needsReview: prev.needsReview.filter((item) => item.gameId !== cand.gameId) } : null,
@@ -546,17 +711,28 @@ export function App() {
     );
   }
 
-  const rouletteGamesPool = useMemo(() => {
-    return filteredGames.map((item) => item.game);
-  }, [filteredGames]);
+  const rouletteGamesPool = useMemo(() => filteredGames.map((item) => item.game), [filteredGames]);
 
-  function handlePickRandom() {
-    setRouletteOpen(true);
+  function openGameDetails(game: CatalogGame, rank: number) {
+    setDetailGame({ game, rank });
+    if (flags.urlRouting && activeSection === 'ranking') {
+      navigate({ kind: 'game', gameId: game.id });
+    }
   }
 
-  function handleGoToGame(gameId: string) {
-    const ranked = rankedAll.find((r) => r.game.id === gameId);
-    if (ranked) setDetailGame({ game: ranked.game, rank: ranked.rank });
+  function closeGameDetails() {
+    setDetailGame(null);
+    if (flags.urlRouting && window.location.pathname.startsWith('/game/')) {
+      navigate({ kind: 'ranking' }, true);
+    }
+  }
+
+  function handleCopyRouteUrl(route: AppRoute) {
+    const fullUrl = `${window.location.origin}${buildRouteUrl(route, lang)}`;
+    navigator.clipboard.writeText(fullUrl).then(
+      () => showToast(t.linkCopied),
+      () => showToast(t.linkCopyFailed),
+    );
   }
 
   function handleSaveProfile(platform: keyof UserState['profiles'], value: string) {
@@ -579,11 +755,7 @@ export function App() {
     if (extras.completedReleaseIds) setCompletedReleaseIds(extras.completedReleaseIds);
     if (extras.timelineDoneIds) setTimelineDoneIds(extras.timelineDoneIds);
     if (extras.timelineDismissedIds) setTimelineDismissedIds(extras.timelineDismissedIds);
-    showToast('Progresso restaurado com sucesso!');
-  }
-
-  function handleDownloadShareCard() {
-    setShareCardOpen(true);
+    showToast(t.progressRestored);
   }
 
   const shareCardStats = useMemo(() => {
@@ -615,26 +787,56 @@ export function App() {
   function handleCopyMarkdown() {
     const modeLabel =
       filters.rankingMode === 'critics'
-        ? 'Só Críticos (Metascore)'
+        ? t.roulette.modeCritics
         : filters.rankingMode === 'users'
-          ? 'Só Usuários (User Score)'
-          : 'Média Críticos + Usuários';
-    const topLines = filteredGames.slice(0, 100).map(({ game, rank }) => {
-      const meta = game.scores.metascore !== null ? `Metascore ${game.scores.metascore}` : 's/ Metascore';
-      const usr = game.scores.userScore !== null ? `Usuários ${game.scores.userScore.toFixed(1)}` : 's/ User Score';
-      return `${rank}. **${game.title}**${game.year ? ` (${game.year})` : ''} - ${meta} | ${usr}`;
+          ? t.roulette.modeUsers
+          : t.roulette.modeCombined;
+    const slice = filteredGames.slice(0, 100);
+    const topLines = slice.map(({ game, rank }) => {
+      const meta = game.scores.metascore !== null ? `Metascore ${game.scores.metascore}` : t.markdownNoMeta;
+      const usr =
+        game.scores.userScore !== null
+          ? `${t.scoreUsers} ${formatScore(game.scores.userScore, lang)}`
+          : t.markdownNoUser;
+      return `${rank}. **${game.title}**${game.year ? ` (${game.year})` : ''} — ${meta} | ${usr}`;
     });
-    const text = `### Must-Play Hub (${modeLabel}) - ${filteredGames.length} jogos\n\n${topLines.join('\n')}`;
+    const text = `${t.markdownTitle(modeLabel, filteredGames.length)}\n\n${topLines.join('\n')}`;
     navigator.clipboard.writeText(text).then(
-      () => showToast(`Top ${Math.min(100, filteredGames.length)} copiado em Markdown para o Discord!`),
-      () => showToast('Não foi possível copiar para a área de transferência.'),
+      () => showToast(t.markdownCopied(slice.length)),
+      () => showToast(t.linkCopyFailed),
     );
+  }
+
+  function handleChangeSection(next: SiteSection) {
+    setNotFoundPath(null);
+    setDetailGame(null);
+    setActiveSection(next);
+    if (next !== 'timelines') setSelectedFranchiseId(null);
+    navigate(next === 'ranking' ? { kind: 'ranking' } : next === 'releases' ? { kind: 'releases' } : { kind: 'timelines' });
+    window.scrollTo({ top: 0 });
+  }
+
+  function handleChangeLang(nextLang: Language) {
+    setLang(nextLang);
+    if (flags.urlRouting) {
+      const currentRoute: AppRoute = notFoundPath
+        ? { kind: 'ranking' }
+        : detailGame
+          ? { kind: 'game', gameId: detailGame.game.id }
+          : activeSection === 'releases'
+            ? { kind: 'releases' }
+            : activeSection === 'timelines'
+              ? { kind: 'timelines', franchiseId: selectedFranchiseId ?? undefined }
+              : { kind: 'ranking' };
+      const targetUrl = buildRouteUrl(currentRoute, nextLang, window.location.hash);
+      window.history.replaceState(null, '', targetUrl);
+    }
   }
 
   if (loadError) {
     return (
       <main className="app-shell">
-        <div className="alert-box alert-error">{loadError}</div>
+        <div className="alert-box alert-error">{t.catalogLoadError}</div>
       </main>
     );
   }
@@ -642,38 +844,36 @@ export function App() {
   if (!catalog || !art) {
     return (
       <main className="app-shell">
-        <p style={{ color: 'var(--muted)' }}>Carregando catálogo Must-Play...</p>
+        <p style={{ color: 'var(--muted)' }}>{t.loadingCatalog}</p>
       </main>
     );
   }
 
-  const podium = isBrowsing(filters) ? rankedAll.slice(0, PODIUM_SIZE) : [];
+  const podium = !notFoundPath && isBrowsing(filters) ? rankedAll.slice(0, PODIUM_SIZE) : [];
   const podiumIds = new Set(podium.map((r) => r.game.id));
   const listedGames = filteredGames.filter((r) => !podiumIds.has(r.game.id));
   const visibleSlice = listedGames.slice(0, visibleLimit);
-  const openDetails = (game: CatalogGame, rank: number) => setDetailGame({ game, rank });
+  const showTop100Notice = isLimitedToTop100(filters) && hasSecondaryFilter(filters) && rankedAll.length > 100;
+  const showHidingBeatenChip = filters.hideCompleted && filters.statusFilter === 'all' && stats.completed > 0;
 
   return (
-    <div className={`site ${activeSection === 'ranking' && activeSpotlight ? 'has-spotlight' : ''}`}>
+    <div className={`site ${!notFoundPath && activeSection === 'ranking' && activeSpotlight ? 'has-spotlight' : ''}`}>
       <SiteHeader
         section={activeSection}
         watchlistCount={watchlist.length}
-        onChangeSection={(next) => {
-          setActiveSection(next);
-          window.scrollTo({ top: 0 });
-        }}
+        onChangeSection={handleChangeSection}
         theme={theme}
         lang={lang}
         onToggleTheme={() => setTheme((cur) => (cur === 'dark' ? 'light' : 'dark'))}
-        onToggleLang={() => setLang((cur) => (cur === 'pt-BR' ? 'en' : 'pt-BR'))}
+        onChangeLang={handleChangeLang}
         onOpenSync={() => setSyncOpen(true)}
         onOpenStats={() => setStatsOpen(true)}
         onOpenFeedback={() => setFeedbackOpen(true)}
         onCopyMarkdown={handleCopyMarkdown}
-        onDownloadShareCard={handleDownloadShareCard}
+        onDownloadShareCard={() => setShareCardOpen(true)}
       />
 
-      {activeSection === 'ranking' && activeSpotlight && (
+      {!notFoundPath && activeSection === 'ranking' && activeSpotlight && (
         <Spotlight
           slots={spotlight}
           active={activeSpotlight}
@@ -683,129 +883,204 @@ export function App() {
           onAnother={(slot) =>
             setSpotlightPicks((prev) => ({ ...prev, [slot.id]: pickAnother(slot, rankedAll, userState) }))
           }
-          onOpenDetails={openDetails}
+          onOpenDetails={openGameDetails}
         />
       )}
 
       <main className="app-shell">
-      {activeSection === 'timelines' ? (
-        <TimelinesView
-          data={timelinesData}
-          lang={lang}
-          completedTitleKeys={completedTitleKeys}
-          catalogByNormTitle={catalogByNormTitle}
-          doneEntryIds={timelineDoneIds}
-          dismissedEntryIds={timelineDismissedIds}
-          onToggleEntryDone={(compositeKey, currentlyDone) => {
-            if (currentlyDone) {
-              setTimelineDoneIds((prev) => prev.filter((x) => x !== compositeKey));
-              setTimelineDismissedIds((prev) => (prev.includes(compositeKey) ? prev : [...prev, compositeKey]));
-            } else {
-              setTimelineDismissedIds((prev) => prev.filter((x) => x !== compositeKey));
-              setTimelineDoneIds((prev) => (prev.includes(compositeKey) ? prev : [...prev, compositeKey]));
+        {notFoundPath ? (
+          <NotFoundView
+            path={notFoundPath}
+            lang={lang}
+            onGoHome={() => handleChangeSection('ranking')}
+          />
+        ) : activeSection === 'timelines' ? (
+          <TimelinesView
+            data={timelinesData}
+            loadError={timelinesError}
+            onRetry={() => setTimelinesAttempt((n) => n + 1)}
+            lang={lang}
+            selectedFranchiseId={selectedFranchiseId}
+            onSelectFranchise={(id) => {
+              setSelectedFranchiseId(id);
+              navigate({ kind: 'timelines', franchiseId: id ?? undefined });
+              window.scrollTo({ top: 0 });
+            }}
+            onCopyFranchiseLink={(id) => handleCopyRouteUrl({ kind: 'timelines', franchiseId: id })}
+            completedTitleKeys={completedTitleKeys}
+            rankedByNormTitle={rankedByNormTitle}
+            showCatalogLink={flags.timelineCatalogLink}
+            onOpenGameDetails={openGameDetails}
+            doneEntryIds={timelineDoneIds}
+            dismissedEntryIds={timelineDismissedIds}
+            onToggleEntryDone={(compositeKey, currentlyDone) => {
+              if (currentlyDone) {
+                setTimelineDoneIds((prev) => prev.filter((x) => x !== compositeKey));
+                setTimelineDismissedIds((prev) => (prev.includes(compositeKey) ? prev : [...prev, compositeKey]));
+              } else {
+                setTimelineDismissedIds((prev) => prev.filter((x) => x !== compositeKey));
+                setTimelineDoneIds((prev) => (prev.includes(compositeKey) ? prev : [...prev, compositeKey]));
+              }
+            }}
+          />
+        ) : activeSection === 'releases' ? (
+          <ReleasesView
+            data={releasesData}
+            loadError={releasesError}
+            onRetry={() => setReleasesAttempt((n) => n + 1)}
+            lang={lang}
+            watchlist={watchlist}
+            completedTitleKeys={completedTitleKeys}
+            completedReleaseIds={completedReleaseIds}
+            onToggleWatchlist={(id) =>
+              setWatchlist((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]))
             }
-          }}
-        />
-      ) : activeSection === 'releases' ? (
-        <ReleasesView
-          data={releasesData}
-          lang={lang}
-          watchlist={watchlist}
-          completedTitleKeys={completedTitleKeys}
-          completedReleaseIds={completedReleaseIds}
-          onToggleWatchlist={(id) =>
-            setWatchlist((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]))
-          }
-          onToggleReleaseCompleted={(id) =>
-            setCompletedReleaseIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]))
-          }
-        />
-      ) : (
-        <>
-          <RankingHeading
-            mode={filters.rankingMode}
-            completedCount={stats.completed}
-            completedHours={stats.completedHours}
-            lang={lang}
-            onChangeMode={(rankingMode) => setFilters((prev) => ({ ...prev, rankingMode }))}
+            onToggleReleaseCompleted={(id) =>
+              setCompletedReleaseIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]))
+            }
           />
+        ) : (
+          <>
+            <RankingHeading
+              mode={filters.rankingMode}
+              completedCount={stats.completed}
+              completedHours={stats.completedHours}
+              lang={lang}
+              onChangeMode={(rankingMode) => setFilters((prev) => ({ ...prev, rankingMode }))}
+            />
 
-          {podium.length > 0 && <Podium games={podium} userState={userState} lang={lang} onOpenDetails={openDetails} />}
+            {podium.length > 0 && (
+              <Podium games={podium} userState={userState} lang={lang} onOpenDetails={openGameDetails} />
+            )}
 
-          <FilterBar
-            filters={filters}
-            genres={genres}
-            lang={lang}
-            viewMode={viewMode}
-            onChangeViewMode={setViewMode}
-            onChange={setFilters}
-            onReset={() => setFilters(DEFAULT_FILTERS)}
-            onPickRandom={handlePickRandom}
-          />
+            <FilterBar
+              filters={filters}
+              genres={genres}
+              lang={lang}
+              viewMode={viewMode}
+              onChangeViewMode={setViewMode}
+              onChange={setFilters}
+              onReset={() => setFilters(DEFAULT_FILTERS)}
+              onPickRandom={() => setRouletteOpen(true)}
+            />
 
-          {visibleSlice.length === 0 ? (
-            <p className="empty-note">{t.noGamesFound}</p>
-          ) : viewMode === 'grid' ? (
-            <section className="game-grid" aria-label="Grade de jogos">
-              {visibleSlice.map(({ game, rank }) => (
-                <GameGridCard
-                  key={game.id}
-                  game={game}
-                  rank={rank}
-                  rankingMode={filters.rankingMode}
-                  lang={lang}
-                  entry={userState.entries[game.id]}
-                  owned={userState.library?.[game.id]}
-                  onSetStatus={handleSetStatus}
-                  tone={tones.get(game.id)}
-                  onOpenDetails={openDetails}
-                />
-              ))}
-            </section>
-          ) : (
-            <ol className="game-list" aria-label={t.navRanking}>
-              {visibleSlice.map(({ game, rank }) => (
-                <GameRow
-                  key={game.id}
-                  game={game}
-                  rank={rank}
-                  lang={lang}
-                  art={art[game.id]}
-                  tone={tones.get(game.id)}
-                  entry={userState.entries[game.id]}
-                  owned={userState.library?.[game.id]}
-                  onSetStatus={handleSetStatus}
-                  onSetReview={handleSetReview}
-                />
-              ))}
-            </ol>
-          )}
+            {flags.backlogCalc && (filteredGames.length > 0 || showTop100Notice || showHidingBeatenChip) && (
+              <div className="backlog-summary" role="status">
+                <span>
+                  {filteredGames.length > 0 && (
+                    <>
+                      <strong>{t.backlogSummaryGames(filteredGames.length)}</strong>
+                      {filteredRemainingHours !== null && (
+                        <> · {t.backlogSummaryHours(formatHoursCompact(filteredRemainingHours, lang))}</>
+                      )}
+                    </>
+                  )}
+                  {showTop100Notice && <> · {t.backlogTop100Notice}</>}
+                </span>
+                <div className="backlog-summary-actions">
+                  {showTop100Notice && (
+                    <button
+                      type="button"
+                      className="btn btn-sm"
+                      onClick={() => setFilters((prev) => ({ ...prev, topLimit: 'all' }))}
+                    >
+                      {t.backlogShowAllGames(rankedAll.length)}
+                    </button>
+                  )}
+                  {showHidingBeatenChip && (
+                    <button
+                      type="button"
+                      className="btn btn-sm"
+                      onClick={() => setFilters((prev) => ({ ...prev, hideCompleted: false }))}
+                    >
+                      {t.backlogHidingBeaten(stats.completed)} · {t.backlogShowBeaten}
+                    </button>
+                  )}
+                </div>
+              </div>
+            )}
 
-          {visibleLimit < listedGames.length && (
-            <div ref={loadMoreRef} className="load-more-wrap" style={{ color: 'var(--muted)' }}>
-              {t.loadingMore}
-            </div>
-          )}
+            {visibleSlice.length === 0 ? (
+              <div className="empty-note">
+                <p style={{ margin: 0 }}>{t.noGamesFound}</p>
+                <div className="empty-note-actions" style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+                  <button type="button" className="btn btn-sm" onClick={() => setFilters(DEFAULT_FILTERS)}>
+                    {t.clearFilters}
+                  </button>
+                  {isLimitedToTop100(filters) && rankedAll.length > 100 && (
+                    <button
+                      type="button"
+                      className="btn btn-sm btn-primary"
+                      onClick={() => setFilters((prev) => ({ ...prev, topLimit: 'all' }))}
+                    >
+                      {t.backlogShowAllGames(rankedAll.length)}
+                    </button>
+                  )}
+                </div>
+              </div>
+            ) : viewMode === 'grid' ? (
+              <section className="game-grid" aria-label={t.gameGridLabel}>
+                {visibleSlice.map(({ game, rank }) => (
+                  <GameGridCard
+                    key={game.id}
+                    game={game}
+                    rank={rank}
+                    rankingMode={filters.rankingMode}
+                    lang={lang}
+                    entry={userState.entries[game.id]}
+                    owned={userState.library?.[game.id]}
+                    onSetStatus={handleSetStatus}
+                    tone={tones.get(game.id)}
+                    onOpenDetails={openGameDetails}
+                  />
+                ))}
+              </section>
+            ) : (
+              <ol className="game-list" aria-label={t.navRanking}>
+                {visibleSlice.map(({ game, rank }) => (
+                  <GameRow
+                    key={game.id}
+                    game={game}
+                    rank={rank}
+                    lang={lang}
+                    art={art[game.id]}
+                    tone={tones.get(game.id)}
+                    entry={userState.entries[game.id]}
+                    owned={userState.library?.[game.id]}
+                    onSetStatus={handleSetStatus}
+                    onSetReview={handleSetReview}
+                  />
+                ))}
+              </ol>
+            )}
 
-          {visibleLimit >= listedGames.length && isLimitedToTop100(filters) && rankedAll.length > 100 && (
-            <div className="load-more-wrap">
-              <button
-                type="button"
-                className="btn btn-primary"
-                onClick={() => setFilters((prev) => ({ ...prev, topLimit: 'all' }))}
-              >
-                {t.expandBeyondTop100(rankedAll.length - 100)}
-              </button>
-            </div>
-          )}
+            {visibleLimit < listedGames.length && (
+              <div ref={loadMoreRef} className="load-more-wrap" style={{ color: 'var(--muted)' }}>
+                {t.loadingMore}
+              </div>
+            )}
 
-          <HowItWorks lang={lang} />
-        </>
-      )}
+            {visibleLimit >= listedGames.length && isLimitedToTop100(filters) && rankedAll.length > 100 && (
+              <div className="load-more-wrap">
+                <button
+                  type="button"
+                  className="btn btn-primary"
+                  onClick={() => setFilters((prev) => ({ ...prev, topLimit: 'all' }))}
+                >
+                  {t.expandBeyondTop100(rankedAll.length - 100)}
+                </button>
+              </div>
+            )}
+
+            <HowItWorks lang={lang} />
+          </>
+        )}
       </main>
 
       <SyncModal
         open={syncOpen}
+        lang={lang}
+        showBookmarklet={flags.bookmarkletSync}
         userState={userState}
         backupExtras={backupExtras}
         onClose={() => setSyncOpen(false)}
@@ -817,27 +1092,31 @@ export function App() {
 
       <RandomRouletteModal
         open={rouletteOpen}
+        lang={lang}
         allGames={catalog.games}
         gamesPool={rouletteGamesPool}
         initialMode={filters.rankingMode}
         userState={userState}
         onClose={() => setRouletteOpen(false)}
-        onGoToGame={handleGoToGame}
+        onGoToGame={(gameId) => {
+          const ranked = rankedAll.find((r) => r.game.id === gameId);
+          if (ranked) openGameDetails(ranked.game, ranked.rank);
+        }}
         onSetStatus={(gameId, status) => {
           handleSetStatus(gameId, status);
           const label =
             status === 'completed'
-              ? 'Zerado'
+              ? t.btnCompleted
               : status === 'playing'
-                ? 'Jogando agora'
+                ? t.playing
                 : status === 'hidden'
-                  ? 'Oculto'
-                  : 'Não jogado';
-          showToast(`Status atualizado para "${label}"!`);
+                  ? t.btnHidden
+                  : t.statusUnplayedLabel;
+          showToast(t.statusUpdated(label));
         }}
       />
 
-      <FeedbackModal open={feedbackOpen} onClose={() => setFeedbackOpen(false)} />
+      <FeedbackModal open={feedbackOpen} lang={lang} onClose={() => setFeedbackOpen(false)} />
 
       <PersonalStatsModal
         open={statsOpen}
@@ -855,27 +1134,31 @@ export function App() {
         onClose={() => setShareCardOpen(false)}
       />
 
-      {detailGame && (
-        <div
-          className="modal-backdrop"
-          role="dialog"
-          aria-modal="true"
-          aria-label={detailGame.game.title}
-          onClick={(e) => {
-            if (e.target === e.currentTarget) setDetailGame(null);
-          }}
-        >
-          <div className="game-detail-modal">
+      <Modal
+        open={Boolean(detailGame)}
+        onClose={closeGameDetails}
+        ariaLabel={detailGame?.game.title}
+        cardClassName="game-detail-modal"
+      >
+        {detailGame && (
+          <>
             <div className="game-detail-modal-bar">
-              <span>{lang === 'en' ? 'Full Game Sheet' : 'Ficha completa do jogo'}</span>
-              <button
-                type="button"
-                className="btn btn-sm"
-                onClick={() => setDetailGame(null)}
-                aria-label={lang === 'en' ? 'Close' : 'Fechar'}
-              >
-                <X size={16} />
-              </button>
+              <span>{t.fullGameSheet}</span>
+              <div style={{ display: 'flex', gap: '6px' }}>
+                {flags.urlRouting && (
+                  <button
+                    type="button"
+                    className="btn btn-sm"
+                    onClick={() => handleCopyRouteUrl({ kind: 'game', gameId: detailGame.game.id })}
+                  >
+                    <LinkIcon size={14} aria-hidden="true" />
+                    {t.copyLink}
+                  </button>
+                )}
+                <button type="button" className="btn btn-sm" onClick={closeGameDetails} aria-label={t.close}>
+                  <X size={16} aria-hidden="true" />
+                </button>
+              </div>
             </div>
             <GameCard
               game={detailGame.game}
@@ -887,92 +1170,64 @@ export function App() {
               onSetStatus={handleSetStatus}
               onSetReview={handleSetReview}
             />
-          </div>
-        </div>
-      )}
+          </>
+        )}
+      </Modal>
 
       <MatchReviewDrawer
         report={syncReport}
+        lang={lang}
         onApprove={handleApproveReview}
         onApproveAll={handleApproveAllReviews}
         onDismiss={handleDismissReview}
         onClose={() => setSyncReport(null)}
       />
 
-      {toast && <div className="toast" role="status">{toast}</div>}
+      {toast && (
+        <div ref={toastRef} className="toast" role="status" popover="manual">
+          {toast}
+        </div>
+      )}
 
       {showScrollTop && (
         <button
           type="button"
           className="scroll-top-btn"
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          aria-label={lang === 'en' ? 'Back to top' : 'Voltar ao topo'}
-          title={lang === 'en' ? 'Back to top' : 'Voltar ao topo'}
+          aria-label={t.backToTop}
+          title={t.backToTop}
         >
-          <ArrowUp size={18} />
-          <span>{lang === 'en' ? 'Top' : 'Topo'}</span>
+          <ArrowUp size={18} aria-hidden="true" />
+          <span>{t.topShort}</span>
         </button>
       )}
 
       <footer className="site-footer">
+        <p>{t.heroSub(new Date(catalog.meta.updatedAt).toLocaleDateString(lang))}</p>
         <p>
-          {t.heroSub(new Date(catalog.meta.updatedAt).toLocaleDateString(lang))}
+          <strong>Must-Play Hub</strong> · {t.footer.openSourceBy}{' '}
+          <a href="https://github.com/HunterBr2099/mustplay-hub" target="_blank" rel="noreferrer">
+            HunterBr2099 (GitHub)
+          </a>{' '}
+          · {t.footer.contributor}{' '}
+          <a href="https://github.com/gabrielrizzoo" target="_blank" rel="noreferrer">
+            gabrielrizzoo
+          </a>{' '}
+          · {t.footer.formula} <code>{t.footer.formulaExpr}</code>.
         </p>
-        {lang === 'en' ? (
-          <>
-            <p>
-              <strong>Must-Play Hub</strong> · Open-source project by{' '}
-              <a href="https://github.com/HunterBr2099/mustplay-hub" target="_blank" rel="noreferrer">
-                HunterBr2099 (GitHub)
-              </a>{' '}
-              · Contributor:{' '}
-              <a href="https://github.com/gabrielrizzoo" target="_blank" rel="noreferrer">
-                gabrielrizzoo
-              </a>{' '}
-              · Combined score formula: <code>(Metascore + User Score × 10) / 2</code>.
-            </p>
-            <p>
-              Independent, non-commercial fan project. Not affiliated with or endorsed by Metacritic, HowLongToBeat, Valve Corporation (Steam), Sony, Microsoft (Xbox), Nintendo, RetroAchievements, Your Gamer Profile, or RecompAchievements. Powered by Steam Web API.
-            </p>
-            <p>
-              This site does not host or distribute ROMs, ISOs, BIOS files, or copyrighted game assets; all links point strictly to official stores, emulators, and open-source community projects. Your backlog and connected profile links are stored locally in your browser (<code>localStorage</code>). The optional YGP browser extension only reads your public <code>yourgamerprofile.com</code> profile directly in your browser and never sends your data to external servers.
-            </p>
-            <p>
-              Copyright holders or platform owners may request immediate content or link removal via{' '}
-              <button type="button" className="footer-link-btn" onClick={() => setFeedbackOpen(true)}>
-                Feedback / Contact
-              </button>
-              .
-            </p>
-          </>
-        ) : (
-          <>
-            <p>
-              <strong>Must-Play Hub</strong> · Projeto open-source criado por{' '}
-              <a href="https://github.com/HunterBr2099/mustplay-hub" target="_blank" rel="noreferrer">
-                HunterBr2099 (GitHub)
-              </a>{' '}
-              · Contribuidor:{' '}
-              <a href="https://github.com/gabrielrizzoo" target="_blank" rel="noreferrer">
-                gabrielrizzoo
-              </a>{' '}
-              · Fórmula da média combinada: <code>(Críticos + Usuários × 10) / 2</code>.
-            </p>
-            <p>
-              Projeto independente e sem fins lucrativos. Não possui afiliação nem endosso de Metacritic, HowLongToBeat, Valve Corporation (Steam), Sony, Microsoft (Xbox), Nintendo, RetroAchievements, Your Gamer Profile ou RecompAchievements. Integração Steam via Steam Web API.
-            </p>
-            <p>
-              Este site não hospeda nem distribui ROMs, ISOs, BIOS ou arquivos protegidos por direitos autorais; os links são apenas informativos para lojas oficiais, emuladores e projetos open-source. Seu backlog e perfis salvos ficam armazenados apenas localmente no seu navegador (<code>localStorage</code>). A extensão opcional do YGP lê apenas seu perfil público em <code>yourgamerprofile.com</code> direto no navegador, sem enviar seus dados para servidores externos.
-            </p>
-            <p>
-              Titulares de direitos autorais ou responsáveis por plataformas podem solicitar remoção imediata de qualquer conteúdo ou link pelo canal de{' '}
-              <button type="button" className="footer-link-btn" onClick={() => setFeedbackOpen(true)}>
-                Feedback / Contato
-              </button>
-              .
-            </p>
-          </>
-        )}
+        <p>{t.footer.independent}</p>
+        <p>{t.footer.noRoms}</p>
+        <p>
+          {t.footer.rightsPrefix}{' '}
+          <button type="button" className="footer-link-btn" onClick={() => setFeedbackOpen(true)}>
+            {t.footer.rightsBtn}
+          </button>{' '}
+          {t.footer.rightsOr}{' '}
+          <a href="https://github.com/HunterBr2099/mustplay-hub/issues" target="_blank" rel="noreferrer">
+            {t.footer.rightsIssues}
+          </a>
+          .
+        </p>
       </footer>
     </div>
   );

@@ -179,6 +179,35 @@ export function sortGamesByMode(games: CatalogGame[], mode: RankingMode): Ranked
   }));
 }
 
+function escapeRegex(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+/**
+ * Compara plataforma com fronteiras precisas para evitar colisões como
+ * "DS" casar "3DS", "Switch" casar "Switch 2" ou "Xbox" misturar 4 gerações.
+ */
+export function matchesPlatform(haystack: string, platform: string): boolean {
+  const key = platform.trim().toLowerCase();
+  if (!key || key === 'all') return true;
+  if (key === 'ds') return /(?:nintendo\s+ds\b|(?<!3)\bds\b)/i.test(haystack);
+  if (key === '3ds') return /\b3ds\b/i.test(haystack);
+  if (key === 'switch') return /\bswitch(?!\s*2)\b/i.test(haystack);
+  if (key === 'switch 2') return /\bswitch\s*2\b/i.test(haystack);
+  if (key === 'wii') return /\bwii(?!\s*u)\b/i.test(haystack);
+  if (key === 'wii u') return /\bwii\s*u\b/i.test(haystack);
+  if (key === 'xbox') return /\bxbox(?!\s*(?:360|one|series|live))\b/i.test(haystack);
+  if (key === 'xbox 360') return /\bxbox\s*360\b/i.test(haystack);
+  if (key === 'xbox one') return /\bxbox\s*one\b/i.test(haystack);
+  if (key === 'xbox series' || key === 'xbox series x|s') return /\bxbox\s*series\b/i.test(haystack);
+  if (key === 'ps1') return /\b(?:ps1|psx|playstation\s*1|playstation(?=\s*[,.)/-]|$))\b/i.test(haystack);
+  if (key === 'ps vita') return /\b(?:ps\s*vita|playstation\s*vita|vita)\b/i.test(haystack);
+  if (key === 'psp') return /\b(?:psp|playstation\s*portable)\b/i.test(haystack);
+  if (key === 'gba') return /\b(?:gba|game\s*boy\s*advance)\b/i.test(haystack);
+  if (key === 'pc') return /\b(?:pc|windows|steam|gog|epic)\b/i.test(haystack);
+  return new RegExp(`\\b${escapeRegex(key)}\\b`, 'i').test(haystack);
+}
+
 /** O corte do Top 100 vale para navegar; quem busca um jogo ou olha a própria biblioteca quer o catálogo todo. */
 export function isLimitedToTop100(filters: FilterState): boolean {
   return filters.topLimit === 100 && !filters.search.trim() && !filters.onlyOwned;
@@ -234,8 +263,8 @@ export function filterRankedGames(
     }
 
     if (filters.platform !== 'all') {
-      const haystack = `${game.officialPlatforms} ${game.scores.criticPlatform ?? ''} ${game.scores.userPlatform ?? ''}`.toLowerCase();
-      if (!haystack.includes(filters.platform.toLowerCase())) return false;
+      const haystack = `${game.officialPlatforms} ${game.scores.criticPlatform ?? ''} ${game.scores.userPlatform ?? ''}`;
+      if (!matchesPlatform(haystack, filters.platform)) return false;
     }
 
     if (filters.maxHours !== null) {

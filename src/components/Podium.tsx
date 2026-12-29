@@ -1,5 +1,5 @@
 import { largeCover } from '../lib/gameArt';
-import { getTranslations, type Language } from '../lib/i18n';
+import { formatHoursCompact, getTranslations, type Language } from '../lib/i18n';
 import type { RankedGame } from '../lib/ranking';
 import type { CatalogGame, UserState } from '../types/catalog';
 
@@ -22,7 +22,7 @@ export function Podium({ games, userState, lang, onOpenDetails }: PodiumProps) {
         const facts = [
           game.scores.criticPlatform ?? game.scores.userPlatform,
           game.year,
-          game.mainHours !== null ? `${Math.round(game.mainHours)} h` : null,
+          game.mainHours !== null ? formatHoursCompact(game.mainHours, lang) : null,
           userState.library?.[game.id] ? t.owned.toLowerCase() : null,
         ].filter(Boolean);
         return (

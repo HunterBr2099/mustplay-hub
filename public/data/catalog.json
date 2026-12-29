@@ -71,7 +71,9 @@
             {
               "name": "Ship of Harkinian",
               "url": "https://github.com/HarbourMasters/Shipwright/releases/tag/9.3.1",
-              "description": "Port nativo do Nintendo 64. Release publicada."
+              "description": "Port nativo do Nintendo 64. Release publicada.",
+              "descriptionEn": "Native Nintendo 64 PC port with released builds.",
+              "descriptionRu": "Нативный ПК-порт с Nintendo 64 (есть готовые сборки)."
             }
           ],
           "hltb": {
@@ -92,7 +94,11 @@
             "title": "The Legend of Zelda: Ocarina of Time (Nintendo 64)",
             "summary": "Ver comercial japonês de 1998",
             "sourceUrl": "https://www.tokyvideo.com/video/the-legend-of-zelda-ocarina-of-time-commercial-japan"
-          }
+          },
+          "synopsisEn": "Link travels across Hyrule and between childhood and adulthood to stop Ganondorf from claiming the Triforce.",
+          "synopsisRu": "Линк путешествует по Хайрулу между детством и юностью, чтобы помешать Ганондорфу завладеть Трифорсом.",
+          "howToPlayEn": "Ship of Harkinian is a native PC recompilation; for the original N64 edition, use Project64.",
+          "howToPlayRu": "Ship of Harkinian — нативная ПК-рекомпиляция; для оригинальной версии N64 используйте Project64."
         },
         {
           "type": "Remake",
@@ -171,7 +177,8 @@
           "year": 2003,
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co3nnx.jpg",
           "coverAlt": "Capa de The Legend of Zelda: Ocarina of Time / Master Quest",
-          "synopsis": "The Legend of Zelda: Ocarina of Time Master Quest is a special version of Ocarina of Time that wasn't released for the N64 in North America. Both games were exclusively available for the Nintendo GameCube to those who preordered The Legend of Zelda: The Wind Waker at a participating retailer. The Master Quest version of Ocarina of Time contains the same overall storyline as the original Ocarina of Time adventure. However, the dungeons have been upgraded to be truly challenging, even to a Zelda master.",
+          "synopsis": "Versão especial de Ocarina of Time originalmente inédita para o Nintendo 64 na América do Norte, lançada para Nintendo GameCube como bônus de pré-venda de The Wind Waker. Mantém a mesma história do jogo original, mas remodela os calabouços para oferecer um desafio muito maior até para veteranos de Zelda.",
+          "synopsisEn": "The Legend of Zelda: Ocarina of Time Master Quest is a special version of Ocarina of Time that wasn't released for the N64 in North America. Both games were exclusively available for the Nintendo GameCube to those who preordered The Legend of Zelda: The Wind Waker at a participating retailer. The Master Quest version of Ocarina of Time contains the same overall storyline as the original Ocarina of Time adventure. However, the dungeons have been upgraded to be truly challenging, even to a Zelda master.",
           "howToPlay": "Disponível oficialmente em: GameCube.",
           "sourceUrl": "https://www.metacritic.com/game/the-legend-of-zelda-ocarina-of-time-master-quest-2002/",
           "communityProjects": [],
@@ -201,7 +208,9 @@
         "The Legend of Zelda: Ocarina of Time / Master Quest"
       ],
       "developer": "Nintendo",
-      "publisher": "Nintendo"
+      "publisher": "Nintendo",
+      "officialPlatformsEn": "Nintendo 64 and 3DS. Today: Switch and Switch 2 via Nintendo Classics. The remake has its own Switch 2 listing.",
+      "officialPlatformsRu": "Nintendo 64 и 3DS. Сейчас: Switch и Switch 2 через Nintendo Classics. У ремейка отдельная карточка для Switch 2."
     },
     {
       "id": "castlevania-symphony-of-the-night",
@@ -283,7 +292,11 @@
             "title": "Castlevania: Symphony of the Night (PlayStation)",
             "summary": "Ver comercial japonês de 1997",
             "sourceUrl": "https://www.bilibili.com/video/BV1y3411P7HZ/"
-          }
+          },
+          "synopsisEn": "Alucard infiltrates Dracula’s ever-changing castle to stop his father’s resurrection in the genre-defining Metroidvania classic.",
+          "synopsisRu": "Алукард проникает в изменчивый замок Дракулы, чтобы остановить воскрешение отца в эталонной метроидвании.",
+          "howToPlayEn": "DuckStation is the recommended PS1 emulator; Castlevania Requiem is the modern official PS4 release.",
+          "howToPlayRu": "DuckStation — лучший эмулятор PS1; Castlevania Requiem — современное официальное издание для PS4."
         },
         {
           "type": "Port",
@@ -312,7 +325,9 @@
       ],
       "source": "curated-legacy",
       "developer": "Digital Eclipse",
-      "publisher": "Konami"
+      "publisher": "Konami",
+      "officialPlatformsEn": "PS1, Saturn, Xbox 360, PSP, PS4 (Requiem), iOS, and Android.",
+      "officialPlatformsRu": "PS1, Saturn, Xbox 360, PSP, PS4 (Requiem), iOS и Android."
     },
     {
       "id": "the-legend-of-zelda-majora-s-mask",
@@ -368,12 +383,16 @@
             {
               "name": "Zelda 64: Recompiled",
               "url": "https://github.com/Zelda64Recomp/Zelda64Recomp/releases/tag/v1.2.2",
-              "description": "Recompilação do Nintendo 64. Release publicada."
+              "description": "Recompilação do Nintendo 64. Release publicada.",
+              "descriptionEn": "Native Nintendo 64 PC recompilation.",
+              "descriptionRu": "Нативная ПК-рекомпиляция с Nintendo 64."
             },
             {
               "name": "2 Ship 2 Harkinian",
               "url": "https://github.com/2ship2harkinian/2ship2harkinian/releases/tag/5.0.1",
-              "description": "Port nativo do Nintendo 64. Release publicada."
+              "description": "Port nativo do Nintendo 64. Release publicada.",
+              "descriptionEn": "Native Nintendo 64 PC recompilation.",
+              "descriptionRu": "Нативная ПК-рекомпиляция с Nintendo 64."
             }
           ],
           "hltb": {
@@ -394,7 +413,11 @@
             "title": "The Legend of Zelda: Majora's Mask - Trailer Oficial",
             "summary": "Assistir ao trailer oficial",
             "sourceUrl": "https://www.youtube.com/watch?v=a2t6LmOXXIM"
-          }
+          },
+          "synopsisEn": "Link relives the final three days of Termina over and over to stop the Moon from destroying the land.",
+          "synopsisRu": "Линк вновь и вновь проживает последние три дня Термины, чтобы не дать Луне обрушиться на мир.",
+          "howToPlayEn": "Zelda64Recomp recompiles the N64 edition natively for PC; for classic emulation, use Project64.",
+          "howToPlayRu": "Zelda64Recomp рекомпилирует версию N64 для ПК; для классической эмуляции используйте Project64."
         },
         {
           "type": "Remake",
@@ -435,7 +458,9 @@
       ],
       "source": "curated-legacy",
       "developer": "Nintendo",
-      "publisher": "Nintendo"
+      "publisher": "Nintendo",
+      "officialPlatformsEn": "Nintendo 64 and 3DS. Today: Switch and Switch 2 via Nintendo Classics.",
+      "officialPlatformsRu": "Nintendo 64 и 3DS. Сейчас: Switch и Switch 2 через Nintendo Classics."
     },
     {
       "id": "soulcalibur",
@@ -504,12 +529,18 @@
             "title": "SoulCalibur",
             "summary": "Buscar trailer oficial no YouTube",
             "sourceUrl": "https://www.youtube.com/results?search_query=SoulCalibur+1999+official+trailer"
-          }
+          },
+          "synopsisEn": "Weapon-based 3D fighting classic centered on the battle for the cursed sword Soul Edge.",
+          "synopsisRu": "Классический трёхмерный файтинг с холодным оружием, посвящённый борьбе за проклятый клинок Soul Edge.",
+          "howToPlayEn": "Flycast is the recommended Dreamcast emulator.",
+          "howToPlayRu": "Flycast — рекомендуемый эмулятор Dreamcast."
         }
       ],
       "source": "curated-legacy",
       "developer": "Namco",
-      "publisher": "Namco"
+      "publisher": "Namco",
+      "officialPlatformsEn": "Dreamcast, iOS, and Xbox 360. Current official digital store availability is unconfirmed.",
+      "officialPlatformsRu": "Dreamcast, iOS и Xbox 360. Актуальная доступность в цифровых магазинах не подтверждена."
     },
     {
       "id": "splatoon-raiders",
@@ -644,12 +675,18 @@
             "title": "Super Mario Odyssey",
             "summary": "Trailer de apresentação de Super Mario Odyssey (Nintendo Switch Presentation, 2017)",
             "sourceUrl": "https://www.youtube.com/watch?v=5kcdRBHM7kM"
-          }
+          },
+          "synopsisEn": "Mario teams up with Cappy to travel across diverse kingdoms and rescue Princess Peach from Bowser.",
+          "synopsisRu": "Марио объединяется с Кэппи, чтобы отправиться в путешествие по удивительным королевствам и спасти принцессу Пич.",
+          "howToPlayEn": "Available officially on Nintendo Switch and playable on Switch 2.",
+          "howToPlayRu": "Официально доступна на Nintendo Switch и совместима с Switch 2."
         }
       ],
       "source": "curated-legacy",
       "developer": "Nintendo",
-      "publisher": "Nintendo"
+      "publisher": "Nintendo",
+      "officialPlatformsEn": "Nintendo Switch, compatible with Nintendo Switch 2.",
+      "officialPlatformsRu": "Nintendo Switch (совместима с Nintendo Switch 2)."
     },
     {
       "id": "chrono-trigger",
@@ -716,7 +753,11 @@
             "title": "Chrono Trigger - Trailer Oficial",
             "summary": "Assistir ao trailer oficial",
             "sourceUrl": "https://www.youtube.com/watch?v=IYq_NFkZajY"
-          }
+          },
+          "synopsisEn": "Crono and his allies travel across multiple eras of time to prevent a looming apocalypse.",
+          "synopsisRu": "Хроно и его спутники путешествуют сквозь эпохи, чтобы предотвратить грядущую катастрофу.",
+          "howToPlayEn": "Use Snes9x for the SNES edition, or play natively on PC via Steam.",
+          "howToPlayRu": "Используйте Snes9x для версии SNES или играйте нативно на ПК в Steam."
         },
         {
           "type": "Edição expandida",
@@ -787,7 +828,9 @@
       ],
       "source": "curated-legacy",
       "developer": "TOSE",
-      "publisher": "Square Enix"
+      "publisher": "Square Enix",
+      "officialPlatformsEn": "SNES, PS1, Nintendo DS, iOS, Android, and PC.",
+      "officialPlatformsRu": "SNES, PS1, Nintendo DS, iOS, Android и ПК."
     },
     {
       "id": "the-legend-of-zelda-breath-of-the-wild",
@@ -856,7 +899,11 @@
             "title": "The Legend of Zelda: Breath of the Wild (Wii U)",
             "summary": "Trailer oficial de Breath of the Wild (Nintendo, E3 2016; edição Wii U/Switch)",
             "sourceUrl": "https://www.youtube.com/watch?v=1rPxiXXxftE"
-          }
+          },
+          "synopsisEn": "Link awakens after a century to explore a vast, open-ended Hyrule and defeat Calamity Ganon.",
+          "synopsisRu": "Линк пробуждается спустя сто лет, чтобы исследовать огромный открытый Хайрул и одолеть Бедствие Ганон.",
+          "howToPlayEn": "Cemu is the dedicated Wii U emulator; official editions exist for Switch and Switch 2.",
+          "howToPlayRu": "Cemu — рекомендуемый эмулятор Wii U; официальные издания доступны на Switch и Switch 2."
         },
         {
           "type": "Original",
@@ -927,7 +974,9 @@
       ],
       "source": "curated-legacy",
       "developer": "Nintendo",
-      "publisher": "Nintendo"
+      "publisher": "Nintendo",
+      "officialPlatformsEn": "Wii U, Nintendo Switch, and Switch 2.",
+      "officialPlatformsRu": "Wii U, Nintendo Switch и Switch 2."
     },
     {
       "id": "super-mario-galaxy",
@@ -996,12 +1045,18 @@
             "title": "Super Mario Galaxy",
             "summary": "Ver trailer da E3 2007",
             "sourceUrl": "https://www.youtube.com/watch?v=49nsrugEMW4"
-          }
+          },
+          "synopsisEn": "Mario leaps across gravity-defying planetoids alongside Rosalina to reclaim the Power Stars from Bowser.",
+          "synopsisRu": "Марио прыгает по планетоидам с собственной гравитацией, чтобы вернуть Звёзды Силы, похищенные Боузером.",
+          "howToPlayEn": "Dolphin is the dedicated Wii emulator; official editions are available for Switch and Switch 2.",
+          "howToPlayRu": "Dolphin — рекомендуемый эмулятор Wii; официальные версии вышли на Switch и Switch 2."
         }
       ],
       "source": "curated-legacy",
       "developer": "Nintendo",
-      "publisher": "Nintendo"
+      "publisher": "Nintendo",
+      "officialPlatformsEn": "Wii, Nintendo Switch, and Switch 2.",
+      "officialPlatformsRu": "Wii, Nintendo Switch и Switch 2."
     },
     {
       "id": "the-witcher-3-wild-hunt",
@@ -1072,7 +1127,11 @@
             "title": "The Witcher 3: Wild Hunt",
             "summary": "Assistir ao trailer aqui",
             "sourceUrl": "https://www.youtube.com/watch?v=nYwe_WHARdc"
-          }
+          },
+          "synopsisEn": "Geralt of Rivia searches war-torn kingdoms for Ciri while hunting monsters and navigating political intrigue.",
+          "synopsisRu": "Геральт из Ривии разыскивает Цири в охваченных войной королевствах, охотясь на чудовищ и решая судьбы мира.",
+          "howToPlayEn": "Native PC port available on Steam, GOG, Epic Games Store, and Battle.net (Steam App 292030).",
+          "howToPlayRu": "Нативный ПК-порт доступен в Steam, GOG, Epic Games Store и Battle.net (Steam App 292030)."
         },
         {
           "type": "Edição expandida",
@@ -1137,7 +1196,9 @@
       ],
       "source": "curated-legacy",
       "developer": "CD Projekt Red Studio",
-      "publisher": "CD Projekt Red Studio"
+      "publisher": "CD Projekt Red Studio",
+      "officialPlatformsEn": "PC (Steam, GOG, Epic, Battle.net), PS4, PS5, Xbox One, Xbox Series X|S, and Nintendo Switch.",
+      "officialPlatformsRu": "ПК (Steam, GOG, Epic, Battle.net), PS4, PS5, Xbox One, Xbox Series X|S и Nintendo Switch."
     },
     {
       "id": "metroid-prime",
@@ -1200,7 +1261,11 @@
             "title": "Metroid Prime - Trailer Oficial",
             "summary": "Assistir ao trailer oficial",
             "sourceUrl": "https://www.youtube.com/watch?v=e7Tn8dJvnAg"
-          }
+          },
+          "synopsisEn": "Samus Aran investigates a Space Pirate facility and the mysterious substance Phazon on Tallon IV.",
+          "synopsisRu": "Самус Аран исследует базу космических пиратов и загадочный фазон на планете Таллон IV.",
+          "howToPlayEn": "Dolphin is the dedicated GameCube/Wii emulator; official Remastered edition is on Nintendo Switch.",
+          "howToPlayRu": "Dolphin — рекомендуемый эмулятор GameCube/Wii; официальный ремастер доступен на Nintendo Switch."
         },
         {
           "type": "Remaster",
@@ -1235,7 +1300,9 @@
       ],
       "source": "curated-legacy",
       "developer": "Retro Studios",
-      "publisher": "Nintendo"
+      "publisher": "Nintendo",
+      "officialPlatformsEn": "GameCube, Wii (Trilogy), and Nintendo Switch (Remastered).",
+      "officialPlatformsRu": "GameCube, Wii (Trilogy) и Nintendo Switch (Remastered)."
     },
     {
       "id": "half-life-alyx",
@@ -7484,7 +7551,7 @@
           "year": 2018,
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1y5o.jpg",
           "coverAlt": "Capa de Divinity: Original Sin II - Definitive Edition",
-          "synopsis": "Stick Man is running!\n\nStick Man is running and he needs your help!\n\nSwipe away anything that gets in his path or shoots at him.\n\nWill you get him to where he&#39;s running too?\n\nWill you figure out what he is running from?\n\nStick Man HD! features updated HD graphics, new and improved sounds and additional enemies and hazards for Stick Man to avoid.",
+          "synopsis": "A edição definitiva revisa atos finais, diálogos e balanceamento e reúne o conteúdo de história lançado para o jogo.",
           "howToPlay": "Edição original de PlayStation 4 (2018).",
           "sourceUrl": "https://www.metacritic.com/game/divinity-original-sin-ii-definitive-edition/",
           "communityProjects": [],
@@ -7514,7 +7581,7 @@
           "year": 2021,
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1y5o.jpg",
           "coverAlt": "Capa de Divinity: Original Sin II - Definitive Edition (iOS (iPhone/iPad))",
-          "synopsis": "Stick Man is running!\n\nStick Man is running and he needs your help!\n\nSwipe away anything that gets in his path or shoots at him.\n\nWill you get him to where he&#39;s running too?\n\nWill you figure out what he is running from?\n\nStick Man HD! features updated HD graphics, new and improved sounds and additional enemies and hazards for Stick Man to avoid.",
+          "synopsis": "A edição definitiva revisa atos finais, diálogos e balanceamento e reúne o conteúdo de história lançado para o jogo.",
           "howToPlay": "Versão oficial lançada para iOS (iPhone/iPad) em 2021.",
           "sourceUrl": "https://www.metacritic.com/game/divinity-original-sin-ii-definitive-edition/critic-reviews/?platform=ios-iphoneipad",
           "communityProjects": [],
@@ -7544,7 +7611,7 @@
           "year": 2025,
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1y5v.jpg",
           "coverAlt": "Capa de Divinity: Original Sin II - Definitive Edition (Xbox Series X|S)",
-          "synopsis": "Stick Man is running!\n\nStick Man is running and he needs your help!\n\nSwipe away anything that gets in his path or shoots at him.\n\nWill you get him to where he&#39;s running too?\n\nWill you figure out what he is running from?\n\nStick Man HD! features updated HD graphics, new and improved sounds and additional enemies and hazards for Stick Man to avoid.",
+          "synopsis": "A edição definitiva revisa atos finais, diálogos e balanceamento e reúne o conteúdo de história lançado para o jogo.",
           "howToPlay": "Versão oficial lançada para Xbox Series X|S, PlayStation 5, Nintendo Switch 2 em 2025.",
           "sourceUrl": "https://www.metacritic.com/game/divinity-original-sin-ii-definitive-edition/critic-reviews/?platform=xbox-series-x",
           "communityProjects": [],

@@ -57,11 +57,18 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
 
   const webhookUrl = process.env.DISCORD_FEEDBACK_WEBHOOK_URL;
   if (!webhookUrl) {
-    // Em modo beta/local sem webhook configurado, confirma recebimento local sem falhar
+    if (process.env.VERCEL === '1' || process.env.NODE_ENV === 'production') {
+      sendJson(res, 503, {
+        ok: false,
+        error:
+          'O envio direto está indisponível no momento. Abra uma issue diretamente em https://github.com/HunterBr2099/mustplay-hub/issues.',
+      });
+      return;
+    }
     sendJson(res, 200, {
       ok: true,
-      deliveredTo: 'local-beta',
-      note: 'Feedback registrado localmente! No deploy público, configure DISCORD_FEEDBACK_WEBHOOK_URL para receber tudo direto no seu Discord.',
+      deliveredTo: 'local-dev',
+      note: 'Modo desenvolvimento local: mensagem registrada apenas no histórico deste navegador.',
     });
     return;
   }

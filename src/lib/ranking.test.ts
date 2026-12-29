@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildRoulettePool, filterRankedGames, sortGamesByMode } from './ranking';
+import { buildRoulettePool, filterRankedGames, matchesPlatform, sortGamesByMode } from './ranking';
 import type { CatalogGame, FilterState, UserState } from '../types/catalog';
 
 function makeGame(id: string, title: string, metascore: number, userScore: number, criticCount = 30): CatalogGame {
@@ -143,5 +143,21 @@ describe('buildRoulettePool', () => {
     const many = Array.from({ length: 60 }, (_, i) => makeGame(`g${i}`, `Jogo Numero ${i}`, 99, 9.9 - i * 0.01));
     const pool = buildRoulettePool(many, many.slice(45), 'combined', 50, { entries: {}, profiles: {} });
     expect(pool.map((r) => r.rank)).toEqual([46, 47, 48, 49, 50]);
+  });
+});
+
+describe('matchesPlatform', () => {
+  it('não confunde DS com 3DS, Switch com Switch 2 nem gerações de Xbox', () => {
+    expect(matchesPlatform('Nintendo 3DS', 'DS')).toBe(false);
+    expect(matchesPlatform('Nintendo DS', 'DS')).toBe(true);
+    expect(matchesPlatform('Switch 2', 'Switch')).toBe(false);
+    expect(matchesPlatform('Nintendo Switch / PC', 'Switch')).toBe(true);
+    expect(matchesPlatform('Switch 2', 'Switch 2')).toBe(true);
+    expect(matchesPlatform('Xbox 360 / Xbox Series X|S', 'Xbox')).toBe(false);
+    expect(matchesPlatform('Xbox', 'Xbox')).toBe(true);
+    expect(matchesPlatform('Xbox 360', 'Xbox 360')).toBe(true);
+    expect(matchesPlatform('Xbox Series X|S', 'Xbox Series X|S')).toBe(true);
+    expect(matchesPlatform('Wii U', 'Wii')).toBe(false);
+    expect(matchesPlatform('Wii', 'Wii')).toBe(true);
   });
 });

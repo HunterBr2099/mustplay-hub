@@ -2,8 +2,8 @@ import { useState } from 'react';
 import { Check, ExternalLink, EyeOff, Gamepad2, Play, ShoppingCart, Sparkles, Star } from 'lucide-react';
 import { useEditions } from '../lib/editions';
 import { formatGenres } from '../lib/genres';
-import { getTranslations, type Language } from '../lib/i18n';
-import { buildEditionLinks } from '../lib/whereToPlay';
+import { formatScore, getTranslations, pickLocalized, type Language, type Translations } from '../lib/i18n';
+import { buildEditionLinks, inferStoreLabel } from '../lib/whereToPlay';
 import type { CatalogGame, GameEdition, GameStatus, LibraryEntry, RankingMode, UserGameEntry } from '../types/catalog';
 
 interface GameCardProps {
@@ -17,27 +17,17 @@ interface GameCardProps {
   onSetReview?: (gameId: string, rating: number | null, note: string) => void;
 }
 
-const SOURCE_LABELS: Record<string, string> = {
-  manual: 'Manual',
-  ygp: 'YGP',
-  exophase: 'Exophase',
-  recompachievements: 'RecompLauncher',
-  steam: 'Steam',
-  retroachievements: 'RetroAchievements',
-  psn: 'PlayStation',
-  xbox: 'Xbox',
-  text: 'Importado',
-};
-
 function EditionBlock({ game, edition, lang }: { game: CatalogGame; edition: GameEdition; lang: Language }) {
   const t = getTranslations(lang);
   const [trailerOpen, setTrailerOpen] = useState(false);
   const [imgSrc, setImgSrc] = useState<string | null>(edition.coverUrl || game.coverUrl || null);
-  const edLinks = buildEditionLinks(game, edition);
+  const edLinks = buildEditionLinks(game, edition, lang);
   const recompLinks = edLinks.filter((l) => l.kind === 'recomp');
   const emuLinks = edLinks.filter((l) => l.kind === 'emulator');
   const storeLinks = edLinks.filter((l) => l.kind === 'store');
-  const synopsisText = lang === 'en' && edition.synopsisEn ? edition.synopsisEn : edition.synopsis;
+  const synopsisText = pickLocalized(lang, edition.synopsis, edition.synopsisEn, edition.synopsisRu);
+  const howToPlayText = pickLocalized(lang, edition.howToPlay, edition.howToPlayEn, edition.howToPlayRu);
+  const editionType = classifyEditionKind(edition, t);
 
   const handleImgError = () => {
     if (imgSrc && game.coverUrl && imgSrc !== game.coverUrl) {
@@ -64,17 +54,17 @@ function EditionBlock({ game, edition, lang }: { game: CatalogGame; edition: Gam
             loading="lazy"
             referrerPolicy="no-referrer"
             src={imgSrc}
-            alt={edition.coverAlt || `Capa de ${edition.title}`}
+            alt={lang === 'pt-BR' ? edition.coverAlt || edition.title : edition.title}
             onError={handleImgError}
           />
         </div>
       ) : (
-        <div className="cover-placeholder">{lang === 'en' ? 'No cover available' : 'Sem capa disponível'}</div>
+        <div className="cover-placeholder">{t.noCoverAvailable}</div>
       )}
 
       <div className="edition-body">
         <h3>
-          {edition.type} · {edition.title}
+          {editionType} · {edition.title}
           {edition.year && !edition.title.includes(`(${edition.year})`) ? ` (${edition.year})` : ''}
         </h3>
 
@@ -85,10 +75,10 @@ function EditionBlock({ game, edition, lang }: { game: CatalogGame; edition: Gam
               <dd>{synopsisText}</dd>
             </>
           )}
-          {edition.howToPlay && (
+          {howToPlayText && (
             <>
               <dt>{t.howToPlay}</dt>
-              <dd>{edition.howToPlay}</dd>
+              <dd>{howToPlayText}</dd>
             </>
           )}
           {edition.sourceUrl && (
@@ -106,22 +96,29 @@ function EditionBlock({ game, edition, lang }: { game: CatalogGame; edition: Gam
               <dt>{t.communityProjects}</dt>
               <dd>
                 <ul className="community-projects">
-                  {edition.communityProjects.map((proj) => (
-                    <li key={`${proj.name}-${proj.url}`}>
-                      {proj.url ? (
-                        <a href={proj.url} target="_blank" rel="noreferrer">
-                          {proj.name} (GitHub)
+                  {edition.communityProjects.map((proj) => {
+                    const desc = pickLocalized(lang, proj.description, proj.descriptionEn, proj.descriptionRu);
+                    return (
+                      <li key={`${proj.name}-${proj.url}`}>
+                        {proj.url ? (
+                          <a href={proj.url} target="_blank" rel="noreferrer">
+                            {proj.name} (GitHub)
+                          </a>
+                        ) : (
+                          <strong>{proj.name}</strong>
+                        )}{' '}
+                        ·{' '}
+                        <a
+                          href={`https://recomplauncher.com/?lang=${lang === 'pt-BR' ? 'pt-BR' : 'en'}`}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          RecompLauncher
                         </a>
-                      ) : (
-                        <strong>{proj.name}</strong>
-                      )}{' '}
-                      ·{' '}
-                      <a href="https://recomplauncher.com/?lang=pt-BR" target="_blank" rel="noreferrer">
-                        RecompLauncher
-                      </a>{' '}
-                      · {proj.description}
-                    </li>
-                  ))}
+                        {desc ? ` · ${desc}` : ''}
+                      </li>
+                    );
+                  })}
                 </ul>
               </dd>
             </>
@@ -136,7 +133,7 @@ function EditionBlock({ game, edition, lang }: { game: CatalogGame; edition: Gam
                 <div className="quick-links-list">
                   {recompLinks.map((lk) => (
                     <a key={lk.url} href={lk.url} target="_blank" rel="noreferrer" className="quick-link-pill kind-recomp">
-                      {lk.label} <ExternalLink size={11} />
+                      {lk.label} <ExternalLink size={11} aria-hidden="true" />
                     </a>
                   ))}
                 </div>
@@ -148,7 +145,7 @@ function EditionBlock({ game, edition, lang }: { game: CatalogGame; edition: Gam
                 <div className="quick-links-list">
                   {emuLinks.map((lk) => (
                     <a key={lk.url} href={lk.url} target="_blank" rel="noreferrer" className="quick-link-pill kind-emulator">
-                      {lk.label} <ExternalLink size={11} />
+                      {lk.label} <ExternalLink size={11} aria-hidden="true" />
                     </a>
                   ))}
                 </div>
@@ -157,12 +154,12 @@ function EditionBlock({ game, edition, lang }: { game: CatalogGame; edition: Gam
             {storeLinks.length > 0 && (
               <div className="quick-links-group">
                 <span className="quick-links-label">
-                  <ShoppingCart size={12} /> {t.whereToBuy}
+                  <ShoppingCart size={12} aria-hidden="true" /> {t.whereToBuy}
                 </span>
                 <div className="quick-links-list">
                   {storeLinks.map((lk) => (
                     <a key={lk.url} href={lk.url} target="_blank" rel="noreferrer" className="quick-link-pill kind-store">
-                      {lk.label} <ExternalLink size={11} />
+                      {lk.label} <ExternalLink size={11} aria-hidden="true" />
                     </a>
                   ))}
                 </div>
@@ -176,26 +173,29 @@ function EditionBlock({ game, edition, lang }: { game: CatalogGame; edition: Gam
           <div className="playtime-grid">
             {(
               [
-                ['Main Story', edition.hltb.main, edition.hltb.mainHours],
-                ['Main + Sides', edition.hltb.mainSides, edition.hltb.mainSidesHours],
-                ['Completionist', edition.hltb.completionist, edition.hltb.completionistHours],
-                ['All PlayStyles', edition.hltb.allPlayStyles, edition.hltb.allPlayStylesHours],
-              ] as const
-            ).map(([label, time, hours]) => (
-              <div key={label} className="playtime-cell">
-                <span>{label}</span>
-                <strong>{time}</strong>
-                <span className="playtime-bar" aria-hidden="true">
-                  <span style={{ width: `${Math.min(100, hours ?? 0)}%` }} />
-                </span>
-              </div>
-            ))}
+                [t.hltbLabels[0], edition.hltb.main, edition.hltb.mainHours],
+                [t.hltbLabels[1], edition.hltb.mainSides, edition.hltb.mainSidesHours],
+                [t.hltbLabels[2], edition.hltb.completionist, edition.hltb.completionistHours],
+                [t.hltbLabels[3], edition.hltb.allPlayStyles, edition.hltb.allPlayStylesHours],
+              ] as ReadonlyArray<readonly [string, string, number | null]>
+            ).map(([label, time, hours]) => {
+              const displayTime = time.trim().toLowerCase() === 'sem dado' ? t.noData : time;
+              return (
+                <div key={label} className="playtime-cell">
+                  <span>{label}</span>
+                  <strong>{displayTime}</strong>
+                  <span className="playtime-bar" aria-hidden="true">
+                    <span style={{ width: `${Math.min(100, hours ?? 0)}%` }} />
+                  </span>
+                </div>
+              );
+            })}
           </div>
           {edition.hltb.url && (
             <p style={{ margin: '7px 0 0', color: 'var(--muted)' }}>
-              {edition.hltb.note ? `${edition.hltb.note} · ` : ''}
+              {lang === 'pt-BR' && edition.hltb.note ? `${edition.hltb.note} · ` : ''}
               <a href={edition.hltb.url} target="_blank" rel="noreferrer">
-                Abrir no HowLongToBeat
+                {t.openOnHltb}
               </a>
             </p>
           )}
@@ -209,7 +209,7 @@ function EditionBlock({ game, edition, lang }: { game: CatalogGame; edition: Gam
               className="trailer-details"
               onToggle={(e) => setTrailerOpen((e.currentTarget as HTMLDetailsElement).open)}
             >
-              <summary>{edition.trailer.summary || (lang === 'en' ? 'Watch trailer' : 'Assistir ao trailer')}</summary>
+              <summary>{lang === 'pt-BR' ? edition.trailer.summary || t.watchTrailer : t.watchTrailer}</summary>
               {trailerOpen && (
                 <div className="trailer-frame">
                   {edition.trailer.mode === 'iframe' && (
@@ -225,9 +225,9 @@ function EditionBlock({ game, edition, lang }: { game: CatalogGame; edition: Gam
                     <video controls preload="metadata" src={edition.trailer.src} />
                   )}
                   <p style={{ margin: '6px 0 0', color: 'var(--muted)' }}>
-                    {lang === 'en' ? 'If the player fails to load, ' : 'Se o player não carregar, '}
+                    {t.playerLoadFailPrefix}
                     <a href={edition.trailer.sourceUrl || edition.trailer.src} target="_blank" rel="noreferrer">
-                      {lang === 'en' ? 'open directly on YouTube' : 'abra direto na fonte'}
+                      {t.openSourceLink}
                     </a>
                     .
                   </p>
@@ -242,9 +242,9 @@ function EditionBlock({ game, edition, lang }: { game: CatalogGame; edition: Gam
                 rel="noreferrer"
                 className="quick-link-pill kind-emulator"
               >
-                <Play size={12} />
-                {lang === 'en' ? 'Search official trailer on YouTube' : 'Buscar trailer oficial no YouTube'}
-                <ExternalLink size={11} />
+                <Play size={12} aria-hidden="true" />
+                {t.searchTrailerYt}
+                <ExternalLink size={11} aria-hidden="true" />
               </a>
             </div>
           )
@@ -254,43 +254,41 @@ function EditionBlock({ game, edition, lang }: { game: CatalogGame; edition: Gam
   );
 }
 
-function classifyEditionKind(ed: GameEdition): string {
+function classifyEditionKind(ed: GameEdition, t: Translations): string {
   const raw = `${ed.type} ${ed.title}`.toLowerCase();
-  if (/\bremake\b|part i\b|\b3d\b/.test(raw)) return 'Remake';
-  if (/\bremaster|definitive edition|anniversary|hd\b/.test(raw)) return 'Remaster';
-  if (/\bport\b/.test(raw)) return 'Port';
-  if (/expandida|complete edition|royal|golden|director/.test(raw)) return 'Edição expandida';
-  return ed.type || 'Edição';
+  if (/\bremake\b|part i\b|\b3d\b/.test(raw)) return t.editionKinds.remake;
+  if (/\bremaster|definitive edition|anniversary|hd\b/.test(raw)) return t.editionKinds.remaster;
+  if (/\bport\b/.test(raw)) return t.editionKinds.port;
+  if (/expandida|complete edition|royal|golden|director/.test(raw)) return t.editionKinds.expanded;
+  return ed.type === 'Original' ? 'Original' : t.editionKinds.edition;
 }
 
-function isSimplePort(ed: GameEdition, primary: GameEdition | undefined): boolean {
+function isSimplePort(ed: GameEdition, primary: GameEdition | undefined, t: Translations): boolean {
   if (!primary) return false;
-  const kind = classifyEditionKind(ed);
-  if (kind !== 'Port') return false;
+  if (classifyEditionKind(ed, t) !== t.editionKinds.port) return false;
   if (ed.communityProjects.length > 0) return false;
-  // Se tem sinopse própria diferente da principal ou capa própria diferente, trata como edição completa
   const sameSynopsis = !ed.synopsis || ed.synopsis.trim() === (primary.synopsis || '').trim();
   const sameCover = !ed.coverUrl || ed.coverUrl === primary.coverUrl;
   return sameSynopsis && sameCover;
 }
 
 function CompactPortsBox({ game, ports, lang }: { game: CatalogGame; ports: GameEdition[]; lang: Language }) {
-  const titleLabel = lang === 'en' ? 'Other official ports' : 'Outros ports oficiais';
+  const t = getTranslations(lang);
   return (
     <section className="compact-ports-box">
       <h4>
-        {titleLabel} ({ports.length})
+        {t.otherOfficialPorts} ({ports.length})
       </h4>
       <ul className="compact-ports-list">
         {ports.map((port, idx) => {
-          const links = buildEditionLinks(game, port);
+          const links = buildEditionLinks(game, port, lang);
           return (
             <li key={`${port.title}-${idx}`} className="compact-port-row">
               <div className="compact-port-title">
                 <strong>{port.title}</strong>
                 {port.sourceUrl && (
                   <a href={port.sourceUrl} target="_blank" rel="noreferrer">
-                    {lang === 'en' ? 'Source' : 'Ficha'}
+                    {t.sourceShort}
                   </a>
                 )}
               </div>
@@ -304,7 +302,7 @@ function CompactPortsBox({ game, ports, lang }: { game: CatalogGame; ports: Game
                       rel="noreferrer"
                       className={`quick-link-pill kind-${lk.kind}`}
                     >
-                      {lk.label} <ExternalLink size={11} />
+                      {lk.label} <ExternalLink size={11} aria-hidden="true" />
                     </a>
                   ))}
                 </div>
@@ -343,25 +341,28 @@ export function StatusActions({
       <button
         type="button"
         className={`btn btn-sm ${status === 'completed' ? 'btn-success-active' : ''}`}
+        aria-pressed={status === 'completed'}
         onClick={() => toggleStatus('completed')}
       >
-        <Check size={14} />
+        <Check size={14} aria-hidden="true" />
         {status === 'completed' ? t.btnCompleted : t.btnMarkCompleted}
       </button>
       <button
         type="button"
         className={`btn btn-sm ${status === 'playing' ? 'btn-blue-active' : ''}`}
+        aria-pressed={status === 'playing'}
         onClick={() => toggleStatus('playing')}
       >
-        <Gamepad2 size={14} />
+        <Gamepad2 size={14} aria-hidden="true" />
         {t.btnPlaying}
       </button>
       <button
         type="button"
         className={`btn btn-sm ${status === 'hidden' ? 'btn-danger-active' : ''}`}
+        aria-pressed={status === 'hidden'}
         onClick={() => toggleStatus('hidden')}
       >
-        <EyeOff size={14} />
+        <EyeOff size={14} aria-hidden="true" />
         {status === 'hidden' ? t.btnHidden : t.btnHide}
       </button>
     </div>
@@ -376,7 +377,7 @@ export function GameFacts({ game, lang, entry, owned, rankingMode }: GameSheetPr
       <div className="score-badges">
         {game.scores.combinedScore !== null && (
           <span className="badge badge-combined" data-active={rankingMode === 'combined'}>
-            {t.scoreAverage} {game.scores.combinedScore.toFixed(1)}
+            {t.scoreAverage} {formatScore(game.scores.combinedScore, lang)}
           </span>
         )}
         {game.scores.metascore !== null && (
@@ -387,31 +388,25 @@ export function GameFacts({ game, lang, entry, owned, rankingMode }: GameSheetPr
         )}
         {game.scores.userScore !== null && (
           <span className="badge badge-user" data-active={rankingMode === 'users'}>
-            {t.scoreUsers} {game.scores.userScore.toFixed(1)}
-            {game.scores.userCount ? ` (${game.scores.userCount.toLocaleString(lang === 'en' ? 'en-US' : 'pt-BR')})` : ''}
+            {t.scoreUsers} {formatScore(game.scores.userScore, lang)}
+            {game.scores.userCount ? ` (${game.scores.userCount.toLocaleString(lang)})` : ''}
           </span>
         )}
         {game.hasRecomp && (
           <span className="badge badge-recomp">
-            <Sparkles size={13} />
-            {game.recompCount} Recomp/Decomp PC
+            <Sparkles size={13} aria-hidden="true" />
+            {t.recompCountLabel(game.recompCount)}
           </span>
         )}
         {game.ptBr && (
           <span className="badge badge-ptbr">
-            {game.ptBr === 'dubbed'
-              ? lang === 'en'
-                ? 'PT-BR Audio & Sub'
-                : 'PT-BR Dublado'
-              : lang === 'en'
-                ? 'PT-BR Subtitles'
-                : 'PT-BR Legendas'}
+            {game.ptBr === 'dubbed' ? t.ptBrDubbed : t.ptBrSubtitled}
           </span>
         )}
         {owned && <span className="badge">{t.ownedOnSteam(owned.hours)}</span>}
         {entry && (
           <span className="badge badge-source">
-            {t.markedVia(SOURCE_LABELS[entry.source] ?? entry.source)}
+            {t.markedVia(t.sourceLabels[entry.source] ?? entry.source)}
           </span>
         )}
       </div>
@@ -453,28 +448,36 @@ export function GameDetails({
   const { editions, failed, retry } = useEditions(game);
   const primaryEdition = editions?.[0];
   const extraEditions = editions?.slice(1) ?? [];
-  const simplePorts = extraEditions.filter((ed) => isSimplePort(ed, primaryEdition));
-  const richEditions = extraEditions.filter((ed) => !isSimplePort(ed, primaryEdition));
-  const extraKinds = Array.from(new Set(extraEditions.map(classifyEditionKind)));
+  const simplePorts = extraEditions.filter((ed) => isSimplePort(ed, primaryEdition, t));
+  const richEditions = extraEditions.filter((ed) => !isSimplePort(ed, primaryEdition, t));
+  const extraKinds = Array.from(new Set(extraEditions.map((ed) => classifyEditionKind(ed, t))));
+  const platformsText = pickLocalized(
+    lang,
+    game.officialPlatforms,
+    game.officialPlatformsEn,
+    game.officialPlatformsRu,
+  );
 
   return (
     <>
-      {game.officialPlatforms && (
+      {platformsText && (
         <dl className="game-origin-dl">
           <dt>{t.platforms}</dt>
           <dd>
-            {game.officialPlatforms}
+            {platformsText}
             {game.officialLinks.length > 0 && (
               <>
                 {' · '}
-                {game.officialLinks.slice(0, 4).map((lk, i) => (
-                  <span key={`${lk.url}-${i}`}>
-                    {i > 0 ? ' · ' : ''}
-                    <a href={lk.url} target="_blank" rel="noreferrer">
-                      {lk.label}
-                    </a>
-                  </span>
-                ))}
+                {Array.from(new Map(game.officialLinks.map((lk) => [lk.url, lk])).values())
+                  .slice(0, 4)
+                  .map((lk, i) => (
+                    <span key={lk.url}>
+                      {i > 0 ? ' · ' : ''}
+                      <a href={lk.url} target="_blank" rel="noreferrer">
+                        {inferStoreLabel(lk.url, lk.label === 'Fonte' ? t.source : lk.label)}
+                      </a>
+                    </span>
+                  ))}
               </>
             )}
           </dd>
@@ -500,15 +503,11 @@ export function GameDetails({
 
       {extraEditions.length > 0 && (
         <details className="extra-editions-toggle">
-          <summary>
-            {t.otherVersions(extraEditions.length, extraKinds.join(' · '))}
-          </summary>
+          <summary>{t.otherVersions(extraEditions.length, extraKinds.join(' · '))}</summary>
           {richEditions.map((ed, idx) => (
             <EditionBlock key={`${game.id}-rich-${idx}`} game={game} edition={ed} lang={lang} />
           ))}
-          {simplePorts.length > 0 && (
-            <CompactPortsBox game={game} ports={simplePorts} lang={lang} />
-          )}
+          {simplePorts.length > 0 && <CompactPortsBox game={game} ports={simplePorts} lang={lang} />}
         </details>
       )}
 
@@ -516,9 +515,9 @@ export function GameDetails({
         <div className="personal-review-box">
           <div className="personal-review-rating">
             <span className="personal-review-label">
-              <Star size={13} /> {lang === 'en' ? 'My rating:' : 'Minha nota:'}
+              <Star size={13} aria-hidden="true" /> {t.myRating}
             </span>
-            <div className="rating-pills" role="group" aria-label={lang === 'en' ? 'Personal rating 1 to 10' : 'Nota pessoal de 1 a 10'}>
+            <div className="rating-pills" role="group" aria-label={t.personalRatingAria}>
               {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((val) => {
                 const active = entry?.personalRating === val;
                 return (
@@ -539,11 +538,8 @@ export function GameDetails({
             type="text"
             className="input personal-note-input"
             maxLength={180}
-            placeholder={
-              lang === 'en'
-                ? 'Quick personal note (saved locally)...'
-                : 'Comentário rápido pessoal (salvo neste navegador)...'
-            }
+            aria-label={t.personalNotePlaceholder}
+            placeholder={t.personalNotePlaceholder}
             value={entry?.personalNote ?? ''}
             onChange={(e) => onSetReview(game.id, entry?.personalRating ?? null, e.target.value)}
           />

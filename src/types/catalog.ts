@@ -22,6 +22,8 @@ export interface CommunityProject {
   name: string;
   url: string;
   description: string;
+  descriptionEn?: string;
+  descriptionRu?: string;
 }
 
 export interface HltbData {
@@ -52,6 +54,8 @@ export interface EditionSummary {
   year: number | null;
   coverUrl: string | null;
   howToPlay: string;
+  howToPlayEn?: string;
+  howToPlayRu?: string;
   sourceUrl: string | null;
   communityProjects: Array<Pick<CommunityProject, 'name' | 'url'>>;
 }
@@ -61,6 +65,7 @@ export interface GameEdition extends EditionSummary {
   coverAlt: string;
   synopsis: string;
   synopsisEn?: string;
+  synopsisRu?: string;
   communityProjects: CommunityProject[];
   hltb: HltbData;
   trailer: TrailerData | null;
@@ -93,6 +98,8 @@ export interface CatalogGame {
   ptBr?: 'dubbed' | 'subtitled';
   statusNote?: string;
   officialPlatforms: string;
+  officialPlatformsEn?: string;
+  officialPlatformsRu?: string;
   officialLinks: ExternalLink[];
   coverUrl: string | null;
   scores: GameScores;

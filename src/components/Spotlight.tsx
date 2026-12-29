@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
 import { largeCover, type GameArtMap } from '../lib/gameArt';
-import { getTranslations, type Language } from '../lib/i18n';
+import { formatHoursCompact, getTranslations, type Language } from '../lib/i18n';
 import type { SpotlightSlot, SpotlightSlotId } from '../lib/spotlight';
 import type { CatalogGame } from '../types/catalog';
 
@@ -18,7 +18,7 @@ export function Spotlight({ slots, active, art, lang, onSelect, onAnother, onOpe
   const t = getTranslations(lang);
   const { game, rank } = active.item;
   const gameArt = art[game.id];
-  const hours = game.mainHours !== null ? Math.max(1, Math.round(game.mainHours)) : null;
+  const hoursText = game.mainHours !== null ? formatHoursCompact(game.mainHours, lang) : null;
   const cover = largeCover(game.coverUrl);
 
   const slotLabel = (slot: SpotlightSlot) => {
@@ -49,7 +49,13 @@ export function Spotlight({ slots, active, art, lang, onSelect, onAnother, onOpe
 
       <div className="spotlight-body">
         <div className="spotlight-text" aria-live="polite">
-          {hours !== null && <p className="spotlight-hours display">{hours}h</p>}
+          <p className="spotlight-kicker">{t.spotTagline}</p>
+          {hoursText !== null && (
+            <p className="spotlight-hours-wrap">
+              <span className="spotlight-hours display">{hoursText}</span>
+              <span className="spotlight-hours-unit">{t.spotHoursUnit}</span>
+            </p>
+          )}
           <h2 className="spotlight-title display">{game.title}</h2>
           <p className="spotlight-note">
             {active.isPlaying ? t.spotNotePlaying(rank) : t.spotNote(rank, game.year)}

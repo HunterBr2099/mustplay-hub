@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { BarChart3, ChevronDown, Copy, Globe, ImageDown, MessageSquarePlus, Moon, Sun } from 'lucide-react';
+import { BarChart3, ChevronDown, Copy, ImageDown, MessageSquarePlus, Moon, Sun } from 'lucide-react';
 import { getTranslations, type Language } from '../lib/i18n';
 
 export type SiteSection = 'ranking' | 'releases' | 'timelines';
@@ -11,7 +11,7 @@ interface SiteHeaderProps {
   lang: Language;
   onChangeSection: (section: SiteSection) => void;
   onToggleTheme: () => void;
-  onToggleLang: () => void;
+  onChangeLang: (lang: Language) => void;
   onOpenSync: () => void;
   onOpenStats: () => void;
   onOpenFeedback: () => void;
@@ -26,7 +26,7 @@ export function SiteHeader({
   lang,
   onChangeSection,
   onToggleTheme,
-  onToggleLang,
+  onChangeLang,
   onOpenSync,
   onOpenStats,
   onOpenFeedback,
@@ -35,6 +35,14 @@ export function SiteHeader({
 }: SiteHeaderProps) {
   const t = getTranslations(lang);
   const menuRef = useRef<HTMLDetailsElement | null>(null);
+  const langMenuRef = useRef<HTMLDetailsElement | null>(null);
+
+  const langOptions: Array<{ code: Language; short: string; label: string }> = [
+    { code: 'pt-BR', short: 'PT', label: 'Português' },
+    { code: 'en', short: 'EN', label: 'English' },
+    { code: 'ru', short: 'RU', label: 'Русский' },
+  ];
+  const currentLangShort = langOptions.find((o) => o.code === lang)?.short ?? 'PT';
 
   const sections: Array<{ id: SiteSection; label: string; count?: number }> = [
     { id: 'ranking', label: t.navRanking },
@@ -47,13 +55,19 @@ export function SiteHeader({
     { icon: ImageDown, label: t.menuShareCard, run: onDownloadShareCard },
     { icon: Copy, label: t.menuMarkdown, run: onCopyMarkdown },
     { icon: MessageSquarePlus, label: t.feedback, run: onOpenFeedback },
-    { icon: Globe, label: t.menuLanguage, run: onToggleLang },
-    { icon: theme === 'dark' ? Sun : Moon, label: theme === 'dark' ? t.menuLight : t.menuDark, run: onToggleTheme },
   ];
 
   return (
     <header className="site-header">
-      <h1 className="site-name display">Must-Play Hub</h1>
+      <h1 className="site-name display">
+        <button
+          type="button"
+          className="site-name-btn"
+          onClick={() => onChangeSection('ranking')}
+        >
+          Must-Play Hub
+        </button>
+      </h1>
 
       <nav className="site-nav" aria-label={t.navLabel}>
         {sections.map((item) => (
@@ -71,6 +85,43 @@ export function SiteHeader({
       </nav>
 
       <div className="site-header-actions">
+        <details
+          ref={langMenuRef}
+          className="site-menu header-lang-menu"
+          onBlur={(e) => {
+            if (!e.currentTarget.contains(e.relatedTarget)) e.currentTarget.open = false;
+          }}
+        >
+          <summary className="btn header-lang-btn" aria-label={t.langSelectLabel}>
+            {currentLangShort} <ChevronDown size={14} aria-hidden="true" />
+          </summary>
+          <div className="site-menu-list header-lang-list">
+            {langOptions.map((opt) => (
+              <button
+                key={opt.code}
+                type="button"
+                aria-current={lang === opt.code ? 'true' : undefined}
+                onClick={() => {
+                  if (langMenuRef.current) langMenuRef.current.open = false;
+                  onChangeLang(opt.code);
+                }}
+              >
+                <strong>{opt.short}</strong> <span>{opt.label}</span>
+              </button>
+            ))}
+          </div>
+        </details>
+
+        <button
+          type="button"
+          className="btn header-theme-btn"
+          onClick={onToggleTheme}
+          aria-label={theme === 'dark' ? t.menuLight : t.menuDark}
+          title={theme === 'dark' ? t.menuLight : t.menuDark}
+        >
+          {theme === 'dark' ? <Sun size={17} aria-hidden="true" /> : <Moon size={17} aria-hidden="true" />}
+        </button>
+
         <details
           ref={menuRef}
           className="site-menu"
@@ -96,7 +147,7 @@ export function SiteHeader({
             ))}
           </div>
         </details>
-        <button type="button" className="btn btn-primary" onClick={onOpenSync}>
+        <button type="button" className="btn btn-primary header-sync-btn" onClick={onOpenSync}>
           <span className="only-wide">{t.syncBacklog}</span>
           <span className="only-narrow">{t.syncShort}</span>
         </button>
