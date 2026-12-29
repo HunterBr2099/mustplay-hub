@@ -78,9 +78,9 @@ function isMuddyLightHue(h: number): boolean {
 /** Refina matiz e saturação no tema claro para evitar cores apagadas ou terrosas demais. */
 function refineLightHue(h: number, s: number): { h: number; s: number } {
   if (s <= 12) return { h: 218, s: 62 };
-  if (h >= 26 && h < 66) return { h: 16, s: Math.max(s, 76) };
-  if (h >= 66 && h <= 92) return { h: 150, s: Math.max(s, 68) };
-  return { h, s: Math.max(s, 66) };
+  if (h >= 26 && h < 66) return { h: 14, s: Math.max(s, 78) };
+  if (h >= 66 && h <= 92) return { h: 152, s: Math.max(s, 68) };
+  return { h, s: Math.max(s, 68) };
 }
 
 /** Clareia (no escuro) ou escurece (no claro) a cor até ela ser legível sobre o fundo. */
@@ -137,15 +137,14 @@ export function buildSiteTheme(art: GameArt | undefined, scheme: ColorScheme): S
   const accentSource = art?.accent ?? FALLBACK_ART.accent;
 
   if (scheme === 'light') {
-    const surfH = h >= 185 && h <= 265 ? h : 220;
-    const bg = hslToHex({ h: surfH, s: 16, l: 93.5 });
-    const surface = hslToHex({ h: surfH, s: 18, l: 99 });
-    const surface2 = hslToHex({ h: surfH, s: 16, l: 90 });
-    const surface3 = hslToHex({ h: surfH, s: 15, l: 85.5 });
-    const border = hslToHex({ h: surfH, s: 17, l: 81.5 });
-    const borderStrong = adjustToContrast({ h: surfH, s: 15, l: 48 }, surface2, -2, 3);
-    const text = hslToHex({ h: surfH, s: 24, l: 10.5 });
-    const muted = adjustToContrast({ h: surfH, s: 15, l: 34 }, surface3, -2, 4.5);
+    const bg = '#f4f2ed';
+    const surface = '#fbfaf7';
+    const surface2 = '#eae6de';
+    const surface3 = '#dfdad0';
+    const border = '#d5cfc4';
+    const borderStrong = '#6c665c';
+    const text = '#181715';
+    const muted = '#544f47';
 
     const accentHsl = hexToHsl(accentSource);
     const chosenAccent =
@@ -199,7 +198,7 @@ export function buildSiteTheme(art: GameArt | undefined, scheme: ColorScheme): S
 export function gameTone(art: GameArt | undefined, scheme: ColorScheme): string | undefined {
   if (!art?.accent) return undefined; // sem cor própria: o CSS usa o destaque do site
   if (scheme === 'light') {
-    let tone = makeReadable(art.accent, '#d6dce6', 'light');
+    let tone = makeReadable(art.accent, '#dfdad0', 'light');
     if (contrastRatio('#ffffff', tone) < MIN_CONTRAST) {
       tone = adjustToContrast(hexToHsl(tone), '#ffffff', -2, MIN_CONTRAST);
     }

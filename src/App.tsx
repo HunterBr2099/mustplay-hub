@@ -849,7 +849,18 @@ export function App() {
     );
   }
 
-  const podium = !notFoundPath && isBrowsing(filters) ? rankedAll.slice(0, PODIUM_SIZE) : [];
+  const showFilteredPodium =
+    !notFoundPath &&
+    !filters.search.trim() &&
+    filters.statusFilter === 'all' &&
+    filteredGames.length >= PODIUM_SIZE;
+  const podium = notFoundPath
+    ? []
+    : isBrowsing(filters)
+      ? rankedAll.slice(0, PODIUM_SIZE)
+      : showFilteredPodium
+        ? filteredGames.slice(0, PODIUM_SIZE)
+        : [];
   const podiumIds = new Set(podium.map((r) => r.game.id));
   const listedGames = filteredGames.filter((r) => !podiumIds.has(r.game.id));
   const visibleSlice = listedGames.slice(0, visibleLimit);
@@ -1000,7 +1011,7 @@ export function App() {
               </div>
             )}
 
-            {visibleSlice.length === 0 ? (
+            {filteredGames.length === 0 ? (
               <div className="empty-note">
                 <p style={{ margin: 0 }}>{t.noGamesFound}</p>
                 <div className="empty-note-actions" style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
@@ -1018,7 +1029,7 @@ export function App() {
                   )}
                 </div>
               </div>
-            ) : viewMode === 'grid' ? (
+            ) : visibleSlice.length === 0 ? null : viewMode === 'grid' ? (
               <section className="game-grid" aria-label={t.gameGridLabel}>
                 {visibleSlice.map(({ game, rank }) => (
                   <GameGridCard
