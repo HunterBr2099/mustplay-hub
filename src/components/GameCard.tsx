@@ -1,8 +1,9 @@
-import { useState } from 'react';
-import { Check, ExternalLink, EyeOff, Gamepad2, Play, ShoppingCart, Sparkles, Star } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Check, CheckCircle2, ExternalLink, EyeOff, Gamepad2, Play, ShoppingCart, Sparkles, Star } from 'lucide-react';
 import { useEditions } from '../lib/editions';
 import { formatGenres } from '../lib/genres';
 import { formatScore, getTranslations, pickLocalized, type Language, type Translations } from '../lib/i18n';
+import { isCurrentYearCatalogGame } from '../lib/releases';
 import { buildEditionLinks, inferStoreLabel } from '../lib/whereToPlay';
 import type { CatalogGame, GameEdition, GameStatus, LibraryEntry, RankingMode, UserGameEntry } from '../types/catalog';
 
@@ -20,7 +21,12 @@ interface GameCardProps {
 function EditionBlock({ game, edition, lang }: { game: CatalogGame; edition: GameEdition; lang: Language }) {
   const t = getTranslations(lang);
   const [trailerOpen, setTrailerOpen] = useState(false);
-  const [imgSrc, setImgSrc] = useState<string | null>(edition.coverUrl || game.coverUrl || null);
+  const resolvedCover = edition.coverUrl || game.coverUrl || null;
+  const [imgSrc, setImgSrc] = useState<string | null>(resolvedCover);
+
+  useEffect(() => {
+    setImgSrc(resolvedCover);
+  }, [resolvedCover]);
   const edLinks = buildEditionLinks(game, edition, lang);
   const recompLinks = edLinks.filter((l) => l.kind === 'recomp');
   const emuLinks = edLinks.filter((l) => l.kind === 'emulator');
@@ -390,6 +396,12 @@ export function GameFacts({ game, lang, entry, owned, rankingMode }: GameSheetPr
           <span className="badge badge-user" data-active={rankingMode === 'users'}>
             {t.scoreUsers} {formatScore(game.scores.userScore, lang)}
             {game.scores.userCount ? ` (${game.scores.userCount.toLocaleString(lang)})` : ''}
+          </span>
+        )}
+        {isCurrentYearCatalogGame(game.year) && game.year && (
+          <span className="badge badge-new-release">
+            <CheckCircle2 size={12} aria-hidden="true" />
+            {t.catalogReleasedYear(game.year)}
           </span>
         )}
         {game.hasRecomp && (

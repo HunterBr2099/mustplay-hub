@@ -20,6 +20,51 @@ const DISTINCT_REBOOT_TITLES = new Set([
   'call of duty modern warfare 3',
 ]);
 
+const searchIndexCache = new WeakMap<CatalogGame, string>();
+const platformHaystackCache = new WeakMap<CatalogGame, string>();
+const genreIdsCache = new WeakMap<CatalogGame, ReturnType<typeof getGenreIds>>();
+
+function getCachedGenreIds(game: CatalogGame): ReturnType<typeof getGenreIds> {
+  let ids = genreIdsCache.get(game);
+  if (!ids) {
+    ids = getGenreIds(game.genre);
+    genreIdsCache.set(game, ids);
+  }
+  return ids;
+}
+
+function getCachedPlatformHaystack(game: CatalogGame): string {
+  let hay = platformHaystackCache.get(game);
+  if (hay === undefined) {
+    hay = `${game.officialPlatforms} ${game.scores.criticPlatform ?? ''} ${game.scores.userPlatform ?? ''}`;
+    platformHaystackCache.set(game, hay);
+  }
+  return hay;
+}
+
+function getCachedSearchIndex(game: CatalogGame): string {
+  let idx = searchIndexCache.get(game);
+  if (idx === undefined) {
+    const parts: string[] = [
+      game.title,
+      genreSearchText(game.genre),
+      game.developer ?? '',
+      game.publisher ?? '',
+      game.officialPlatforms,
+      ...getEmulatorNamesForGame(game),
+    ];
+    for (const ed of game.editions) {
+      parts.push(ed.title, ed.howToPlay);
+      for (const proj of ed.communityProjects) {
+        parts.push(proj.name);
+      }
+    }
+    idx = parts.join('\n').toLowerCase();
+    searchIndexCache.set(game, idx);
+  }
+  return idx;
+}
+
 /**
  * Unifica entradas da mesma obra (versões de plataformas diferentes, remakes e remasters)
  * em um único card, mantendo a melhor nota no modo atual e juntando as edições.
@@ -259,12 +304,11 @@ export function filterRankedGames(
     }
 
     if (filters.genre !== 'all') {
-      if (!getGenreIds(game.genre).some((id) => id === filters.genre)) return false;
+      if (!getCachedGenreIds(game).some((id) => id === filters.genre)) return false;
     }
 
     if (filters.platform !== 'all') {
-      const haystack = `${game.officialPlatforms} ${game.scores.criticPlatform ?? ''} ${game.scores.userPlatform ?? ''}`;
-      if (!matchesPlatform(haystack, filters.platform)) return false;
+      if (!matchesPlatform(getCachedPlatformHaystack(game), filters.platform)) return false;
     }
 
     if (filters.maxHours !== null) {
@@ -272,18 +316,7 @@ export function filterRankedGames(
     }
 
     if (q) {
-      const inTitle = game.title.toLowerCase().includes(q);
-      const inGenre = genreSearchText(game.genre).includes(q);
-      const inDev = `${game.developer ?? ''} ${game.publisher ?? ''}`.toLowerCase().includes(q);
-      const inPlat = game.officialPlatforms.toLowerCase().includes(q);
-      const inEmulators = getEmulatorNamesForGame(game).some((e) => e.toLowerCase().includes(q));
-      const inEditions = game.editions.some(
-        (ed) =>
-          ed.title.toLowerCase().includes(q) ||
-          ed.howToPlay.toLowerCase().includes(q) ||
-          ed.communityProjects.some((p) => p.name.toLowerCase().includes(q)),
-      );
-      if (!inTitle && !inGenre && !inDev && !inPlat && !inEmulators && !inEditions) return false;
+      if (!getCachedSearchIndex(game).includes(q)) return false;
     }
 
     return true;

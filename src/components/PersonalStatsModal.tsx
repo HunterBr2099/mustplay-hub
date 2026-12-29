@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, type CSSProperties } from 'react';
 import { BarChart3, Clock, Gamepad2, Star, Trophy, X } from 'lucide-react';
 import { genreLabel, getGenreIds } from '../lib/genres';
 import { formatHoursCompact, formatScore, getTranslations, type Language } from '../lib/i18n';
@@ -109,7 +109,7 @@ export function PersonalStatsModal({
       </div>
 
       <div className="personal-kpi-grid">
-        <div className="personal-kpi">
+        <div className="personal-kpi" style={{ '--i': 0 } as CSSProperties}>
           <span className="personal-kpi-label">
             <Trophy size={13} aria-hidden="true" /> {s.beatenCatalog}
           </span>
@@ -118,21 +118,21 @@ export function PersonalStatsModal({
             {games.length > 0 ? Math.round((stats.completedCount / games.length) * 100) : 0}% {s.ofTotal(games.length)}
           </small>
         </div>
-        <div className="personal-kpi">
+        <div className="personal-kpi" style={{ '--i': 1 } as CSSProperties}>
           <span className="personal-kpi-label">
             <Gamepad2 size={13} aria-hidden="true" /> Top 100
           </span>
           <strong>{stats.completedTop100}%</strong>
           <small>{stats.completedTop100} / 100</small>
         </div>
-        <div className="personal-kpi">
+        <div className="personal-kpi" style={{ '--i': 2 } as CSSProperties}>
           <span className="personal-kpi-label">
             <Clock size={13} aria-hidden="true" /> {s.hoursCompleted}
           </span>
           <strong>{stats.totalHours > 0 ? formatHoursCompact(stats.totalHours, lang) : lang === 'ru' ? '0\u00A0ч' : '0 h'}</strong>
           <small>HowLongToBeat</small>
         </div>
-        <div className="personal-kpi">
+        <div className="personal-kpi" style={{ '--i': 3 } as CSSProperties}>
           <span className="personal-kpi-label">
             <Star size={13} aria-hidden="true" /> {s.avgRating}
           </span>
@@ -145,10 +145,10 @@ export function PersonalStatsModal({
         <section className="personal-chart-box">
           <h4>{s.byDecade}</h4>
           <div className="bar-list">
-            {stats.decades.map((d) => {
+            {stats.decades.map((d, idx) => {
               const pct = d.total > 0 ? Math.round((d.done / d.total) * 100) : 0;
               return (
-                <div key={d.label} className="bar-row">
+                <div key={d.label} className="bar-row" style={{ '--i': idx } as CSSProperties}>
                   <div className="bar-row-head">
                     <span>{d.label}</span>
                     <strong>
@@ -156,7 +156,7 @@ export function PersonalStatsModal({
                     </strong>
                   </div>
                   <div className="bar-track">
-                    <div className="bar-fill tone-blue" style={{ width: `${pct}%` }} />
+                    <div className="bar-fill stats-bar-fill tone-blue" style={{ width: `${pct}%` }} />
                   </div>
                 </div>
               );
@@ -170,16 +170,16 @@ export function PersonalStatsModal({
             <p className="personal-empty">{s.emptyGenres}</p>
           ) : (
             <div className="bar-list">
-              {stats.topGenres.map(([genre, count]) => {
+              {stats.topGenres.map(([genre, count], idx) => {
                 const pct = Math.round((count / stats.maxGenre) * 100);
                 return (
-                  <div key={genre} className="bar-row">
+                  <div key={genre} className="bar-row" style={{ '--i': idx } as CSSProperties}>
                     <div className="bar-row-head">
                       <span>{genre}</span>
                       <strong>{count}</strong>
                     </div>
                     <div className="bar-track">
-                      <div className="bar-fill tone-green" style={{ width: `${pct}%` }} />
+                      <div className="bar-fill stats-bar-fill tone-green" style={{ width: `${pct}%` }} />
                     </div>
                   </div>
                 );

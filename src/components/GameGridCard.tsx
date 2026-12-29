@@ -1,7 +1,8 @@
-import { useState, type CSSProperties } from 'react';
+import { memo, useEffect, useState, type CSSProperties } from 'react';
 import { Check, Clock, EyeOff, Gamepad2, Info, Sparkles } from 'lucide-react';
 import { formatGenres } from '../lib/genres';
 import { formatHoursCompact, formatScore, getTranslations, type Language } from '../lib/i18n';
+import { isCurrentYearCatalogGame } from '../lib/releases';
 import type { CatalogGame, GameStatus, LibraryEntry, RankingMode, UserGameEntry } from '../types/catalog';
 
 interface GameGridCardProps {
@@ -17,7 +18,7 @@ interface GameGridCardProps {
   onOpenDetails: (game: CatalogGame, rank: number) => void;
 }
 
-export function GameGridCard({
+export const GameGridCard = memo(function GameGridCard({
   game,
   rank,
   rankingMode,
@@ -31,7 +32,12 @@ export function GameGridCard({
   const t = getTranslations(lang);
   const status: GameStatus = entry?.status ?? 'unplayed';
   const primaryEdition = game.editions[0];
-  const [imgSrc, setImgSrc] = useState<string | null>(primaryEdition?.coverUrl || game.coverUrl || null);
+  const resolvedCover = primaryEdition?.coverUrl || game.coverUrl || null;
+  const [imgSrc, setImgSrc] = useState<string | null>(resolvedCover);
+
+  useEffect(() => {
+    setImgSrc(resolvedCover);
+  }, [resolvedCover]);
 
   const toggleStatus = (target: GameStatus) => {
     onSetStatus(game.id, status === target ? 'unplayed' : target);
@@ -42,6 +48,8 @@ export function GameGridCard({
   return (
     <article
       id={`game-${game.id}`}
+      data-flip-id={game.id}
+      data-glow-card
       className={`grid-card is-${status}`}
       style={tone ? ({ '--tone': tone } as CSSProperties) : undefined}
     >
@@ -58,6 +66,7 @@ export function GameGridCard({
                 className="cover-backdrop"
                 aria-hidden="true"
                 loading="lazy"
+                decoding="async"
                 referrerPolicy="no-referrer"
                 src={imgSrc}
                 alt=""
@@ -65,6 +74,7 @@ export function GameGridCard({
               <img
                 className="edition-cover"
                 loading="lazy"
+                decoding="async"
                 referrerPolicy="no-referrer"
                 src={imgSrc}
                 alt=""
@@ -124,6 +134,9 @@ export function GameGridCard({
             <span className="badge badge-user" data-active={rankingMode === 'users'}>
               {formatScore(game.scores.userScore, lang)}
             </span>
+          )}
+          {isCurrentYearCatalogGame(game.year) && game.year && (
+            <span className="badge badge-new-release">{t.catalogReleasedYear(game.year)}</span>
           )}
           {owned && (
             <span className="badge" title={t.ownedOnSteam(owned.hours)}>
@@ -186,4 +199,4 @@ export function GameGridCard({
       />
     </article>
   );
-}
+});

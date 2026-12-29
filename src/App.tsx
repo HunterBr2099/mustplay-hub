@@ -1,24 +1,19 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { ArrowUp, Link as LinkIcon, X } from 'lucide-react';
-import { FeedbackModal } from './components/FeedbackModal';
 import { FilterBar } from './components/FilterBar';
 import { GameCard } from './components/GameCard';
 import { GameGridCard } from './components/GameGridCard';
 import { GameRow } from './components/GameRow';
 import { HowItWorks } from './components/HowItWorks';
-import { MatchReviewDrawer } from './components/MatchReviewDrawer';
 import { Modal } from './components/Modal';
 import { NotFoundView } from './components/NotFoundView';
-import { PersonalStatsModal } from './components/PersonalStatsModal';
 import { Podium } from './components/Podium';
-import { RandomRouletteModal } from './components/RandomRouletteModal';
 import { RankingHeading } from './components/RankingHeading';
-import { ReleasesView, type ReleasesData } from './components/ReleasesView';
-import { ShareCardModal } from './components/ShareCardModal';
+import type { ReleasesData } from './components/ReleasesView';
 import { SiteHeader, type SiteSection } from './components/SiteHeader';
 import { Spotlight } from './components/Spotlight';
-import { SyncModal } from './components/SyncModal';
-import { TimelinesView, type TimelinesData } from './components/TimelinesView';
+import type { TimelinesData } from './components/TimelinesView';
 import { readSyncPayloadFromHash } from './lib/bookmarklet';
 import { getFeatureFlags } from './lib/flags';
 import { buildSiteTheme, gameTone, onTone, type GameArtMap } from './lib/gameArt';
@@ -32,6 +27,47 @@ import {
   mergeSyncReports,
   normalizeTitle,
 } from './lib/matching';
+import {
+  MOTION,
+  runThemeTransition,
+  useExitPresence,
+  useFlipList,
+  usePointerGlow,
+  useRetainedValue,
+  useScrollProgress,
+  useScrollReveal,
+} from './lib/motion';
+
+const loadReleasesView = () =>
+  import('./components/ReleasesView').then((m) => ({ default: m.ReleasesView }));
+const loadTimelinesView = () =>
+  import('./components/TimelinesView').then((m) => ({ default: m.TimelinesView }));
+const loadSyncModal = () => import('./components/SyncModal').then((m) => ({ default: m.SyncModal }));
+const loadRandomRouletteModal = () =>
+  import('./components/RandomRouletteModal').then((m) => ({ default: m.RandomRouletteModal }));
+const loadFeedbackModal = () =>
+  import('./components/FeedbackModal').then((m) => ({ default: m.FeedbackModal }));
+const loadPersonalStatsModal = () =>
+  import('./components/PersonalStatsModal').then((m) => ({ default: m.PersonalStatsModal }));
+const loadShareCardModal = () =>
+  import('./components/ShareCardModal').then((m) => ({ default: m.ShareCardModal }));
+const loadMatchReviewDrawer = () =>
+  import('./components/MatchReviewDrawer').then((m) => ({ default: m.MatchReviewDrawer }));
+
+const ReleasesView = lazy(loadReleasesView);
+const TimelinesView = lazy(loadTimelinesView);
+const SyncModal = lazy(loadSyncModal);
+const RandomRouletteModal = lazy(loadRandomRouletteModal);
+const FeedbackModal = lazy(loadFeedbackModal);
+const PersonalStatsModal = lazy(loadPersonalStatsModal);
+const ShareCardModal = lazy(loadShareCardModal);
+const MatchReviewDrawer = lazy(loadMatchReviewDrawer);
+
+const SECTION_ORDER: Record<SiteSection, number> = {
+  ranking: 0,
+  releases: 1,
+  timelines: 2,
+};
 import { filterRankedGames, isLimitedToTop100, mergeGameVersions, sortGamesByMode, type RankedGame } from './lib/ranking';
 import { buildRouteUrl, parseRoute, type AppRoute } from './lib/router';
 import { applySteamLibrary, type SteamLibraryPayload } from './lib/steamLibrary';
@@ -116,6 +152,30 @@ function loadSavedFilters(): FilterState {
   }
 }
 
+function applySiteThemeVars(
+  artMap: GameArtMap | null,
+  gameId: string | undefined,
+  scheme: 'dark' | 'light',
+) {
+  if (!artMap) return;
+  const colors = buildSiteTheme(gameId ? artMap[gameId] : undefined, scheme);
+  const root = document.documentElement;
+  root.style.setProperty('--bg', colors.bg);
+  root.style.setProperty('--surface', colors.surface);
+  root.style.setProperty('--surface-2', colors.surface2);
+  root.style.setProperty('--surface-3', colors.surface3);
+  root.style.setProperty('--border', colors.border);
+  root.style.setProperty('--border-strong', colors.borderStrong);
+  root.style.setProperty('--text', colors.text);
+  root.style.setProperty('--muted', colors.muted);
+  root.style.setProperty('--accent', colors.accent);
+  root.style.setProperty('--on-accent', colors.onAccent);
+  root.style.setProperty('--hero-bg', colors.heroBg);
+  root.style.setProperty('--hero-accent', colors.heroAccent);
+  root.style.setProperty('--on-tone', onTone(scheme));
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', colors.bg);
+}
+
 export function App() {
   const flags = useMemo(() => getFeatureFlags(), []);
   const initialRoute = useMemo<AppRoute>(() => {
@@ -134,8 +194,21 @@ export function App() {
   const [spotlightPicks, setSpotlightPicks] = useState<Partial<Record<SpotlightSlotId, string>>>({});
   const [justBeaten, setJustBeaten] = useState<string[]>([]);
   const [visibleLimit, setVisibleLimit] = useState(PAGE_SIZE);
-  const loadMoreRef = useRef<HTMLDivElement | null>(null);
+  const [loadMoreEl, setLoadMoreEl] = useState<HTMLDivElement | null>(null);
+  const [rankingContainerEl, setRankingContainerEl] = useState<HTMLElement | null>(null);
+  const [navDirection, setNavDirection] = useState<'right' | 'left' | 'neutral'>('neutral');
+  const [loadedModals, setLoadedModals] = useState({
+    sync: false,
+    stats: false,
+    roulette: false,
+    feedback: false,
+    shareCard: false,
+    reviewDrawer: false,
+  });
+  const mainRef = useRef<HTMLElement | null>(null);
   const toastRef = useRef<HTMLDivElement | null>(null);
+  const toastTimerRef = useRef<number | null>(null);
+  const rankingGlow = usePointerGlow();
   const [syncOpen, setSyncOpen] = useState(false);
   const [statsOpen, setStatsOpen] = useState(false);
   const [rouletteOpen, setRouletteOpen] = useState(false);
@@ -205,7 +278,10 @@ export function App() {
     }
   });
   const [detailGame, setDetailGame] = useState<{ game: CatalogGame; rank: number } | null>(null);
-  const [showScrollTop, setShowScrollTop] = useState(false);
+  const { showTop: showScrollTop, progress: scrollProgress } = useScrollProgress(450);
+  const scrollTopPresence = useExitPresence(showScrollTop, MOTION.exitFast);
+  const toastPresence = useExitPresence(Boolean(toast), MOTION.exitFast);
+  const displayedToast = useRetainedValue(toast, toastPresence.mounted);
   const t = getTranslations(lang);
 
   const navigate = useCallback(
@@ -239,7 +315,7 @@ export function App() {
   // Exibe toast na top-layer quando suportado (acima de <dialog>)
   useEffect(() => {
     const el = toastRef.current;
-    if (!el || !toast) return;
+    if (!el || !toastPresence.mounted) return;
     if (typeof (el as HTMLElement & { showPopover?: () => void }).showPopover === 'function') {
       try {
         (el as HTMLElement & { showPopover: () => void }).showPopover();
@@ -247,14 +323,7 @@ export function App() {
         // Ignora se já aberto
       }
     }
-  }, [toast]);
-
-  useEffect(() => {
-    const onScroll = () => setShowScrollTop(window.scrollY > 450);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  }, [toastPresence.mounted, displayedToast]);
 
   useEffect(() => {
     localStorage.setItem('mustplay_view_mode', viewMode);
@@ -416,10 +485,22 @@ export function App() {
     };
   }, []);
 
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current !== null) {
+        window.clearTimeout(toastTimerRef.current);
+      }
+    };
+  }, []);
+
   function showToast(msg: string) {
     setToast(msg);
-    window.setTimeout(() => {
+    if (toastTimerRef.current !== null) {
+      window.clearTimeout(toastTimerRef.current);
+    }
+    toastTimerRef.current = window.setTimeout(() => {
       setToast((cur) => (cur === msg ? null : cur));
+      toastTimerRef.current = null;
     }, 4000);
   }
 
@@ -579,14 +660,16 @@ export function App() {
     document.querySelector('meta[name="description"]')?.setAttribute('content', desc);
   }, [t, notFoundPath, detailGame, activeSection, timelinesData, selectedFranchiseId]);
 
+  const deferredFilters = useDeferredValue(filters);
+
   const filteredGames = useMemo(() => {
-    if (justBeaten.length === 0 || filters.statusFilter !== 'all') {
-      return filterRankedGames(rankedAll, filters, userState);
+    if (justBeaten.length === 0 || deferredFilters.statusFilter !== 'all') {
+      return filterRankedGames(rankedAll, deferredFilters, userState);
     }
     const entries = { ...userState.entries };
     for (const id of justBeaten) delete entries[id];
-    return filterRankedGames(rankedAll, filters, { ...userState, entries });
-  }, [rankedAll, filters, userState, justBeaten]);
+    return filterRankedGames(rankedAll, deferredFilters, { ...userState, entries });
+  }, [rankedAll, deferredFilters, userState, justBeaten]);
 
   const spotlight = useMemo(
     () => buildSpotlight(rankedAll, userState, art ?? {}, spotlightPicks),
@@ -597,24 +680,10 @@ export function App() {
 
   // O jogo em destaque dá as cores do site inteiro
   useEffect(() => {
-    if (!art) return;
-    const colors = buildSiteTheme(spotlightGameId ? art[spotlightGameId] : undefined, theme);
-    const root = document.documentElement;
-    root.style.setProperty('--bg', colors.bg);
-    root.style.setProperty('--surface', colors.surface);
-    root.style.setProperty('--surface-2', colors.surface2);
-    root.style.setProperty('--surface-3', colors.surface3);
-    root.style.setProperty('--border', colors.border);
-    root.style.setProperty('--border-strong', colors.borderStrong);
-    root.style.setProperty('--text', colors.text);
-    root.style.setProperty('--muted', colors.muted);
-    root.style.setProperty('--accent', colors.accent);
-    root.style.setProperty('--on-accent', colors.onAccent);
-    root.style.setProperty('--hero-bg', colors.heroBg);
-    root.style.setProperty('--hero-accent', colors.heroAccent);
-    root.style.setProperty('--on-tone', onTone(theme));
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', colors.bg);
+    applySiteThemeVars(art, spotlightGameId, theme);
   }, [art, spotlightGameId, theme]);
+
+  useScrollReveal(mainRef, [notFoundPath, activeSection, selectedFranchiseId, Boolean(catalog)]);
 
   const tones = useMemo(() => {
     const map = new Map<string, string | undefined>();
@@ -622,25 +691,63 @@ export function App() {
     return map;
   }, [art, theme]);
 
+  const showFilteredPodium =
+    !notFoundPath &&
+    !deferredFilters.search.trim() &&
+    deferredFilters.statusFilter === 'all' &&
+    filteredGames.length >= PODIUM_SIZE;
+  const podium = useMemo(
+    () =>
+      notFoundPath
+        ? []
+        : isBrowsing(deferredFilters)
+          ? rankedAll.slice(0, PODIUM_SIZE)
+          : showFilteredPodium
+            ? filteredGames.slice(0, PODIUM_SIZE)
+            : [],
+    [notFoundPath, deferredFilters, rankedAll, showFilteredPodium, filteredGames],
+  );
+  const listedGames = useMemo(() => {
+    const podiumIds = new Set(podium.map((r) => r.game.id));
+    return filteredGames.filter((r) => !podiumIds.has(r.game.id));
+  }, [filteredGames, podium]);
+
+  const topFlipKey = useMemo(
+    () =>
+      listedGames
+        .slice(0, 16)
+        .map((r) => r.game.id)
+        .join('|'),
+    [listedGames],
+  );
+  useFlipList(rankingContainerEl, [topFlipKey, viewMode], 16);
+
+  const top100Ids = useMemo(() => new Set(rankedAll.slice(0, 100).map((r) => r.game.id)), [rankedAll]);
+
+  useEffect(() => {
+    if (syncReport) {
+      setLoadedModals((prev) => (prev.reviewDrawer ? prev : { ...prev, reviewDrawer: true }));
+    }
+  }, [syncReport]);
+
   useEffect(() => {
     setVisibleLimit(PAGE_SIZE);
     setJustBeaten([]);
   }, [filters]);
 
   useEffect(() => {
-    const el = loadMoreRef.current;
-    if (!el || visibleLimit >= filteredGames.length) return;
+    if (!loadMoreEl || visibleLimit >= listedGames.length) return;
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries[0]?.isIntersecting) {
-          setVisibleLimit((v) => Math.min(filteredGames.length, v + PAGE_SIZE));
+          setVisibleLimit((v) => Math.min(listedGames.length, v + PAGE_SIZE));
         }
       },
       { rootMargin: '600px' },
     );
-    observer.observe(el);
+    observer.observe(loadMoreEl);
     return () => observer.disconnect();
-  }, [visibleLimit, filteredGames.length]);
+  }, [loadMoreEl, visibleLimit, listedGames.length]);
 
   const stats = useMemo(() => {
     if (!catalog) return { completed: 0, completedHours: 0 };
@@ -669,16 +776,16 @@ export function App() {
     return hasAny ? total : null;
   }, [filteredGames, userState.entries]);
 
-  function handleSetStatus(gameId: string, status: GameStatus) {
+  const handleSetStatus = useCallback((gameId: string, status: GameStatus) => {
     setUserState((prev) => setGameStatusInState(prev, gameId, status, 'manual'));
     setJustBeaten((prev) =>
       status === 'completed' ? [...prev.filter((id) => id !== gameId), gameId] : prev.filter((id) => id !== gameId),
     );
-  }
+  }, []);
 
-  function handleSetReview(gameId: string, rating: number | null, note: string) {
+  const handleSetReview = useCallback((gameId: string, rating: number | null, note: string) => {
     setUserState((prev) => setGameReviewInState(prev, gameId, rating, note));
-  }
+  }, []);
 
   function handleApproveReview(cand: SyncMatchCandidate) {
     if (!syncReport) return;
@@ -713,12 +820,15 @@ export function App() {
 
   const rouletteGamesPool = useMemo(() => filteredGames.map((item) => item.game), [filteredGames]);
 
-  function openGameDetails(game: CatalogGame, rank: number) {
-    setDetailGame({ game, rank });
-    if (flags.urlRouting && activeSection === 'ranking') {
-      navigate({ kind: 'game', gameId: game.id });
-    }
-  }
+  const openGameDetails = useCallback(
+    (game: CatalogGame, rank: number) => {
+      setDetailGame({ game, rank });
+      if (flags.urlRouting && activeSection === 'ranking') {
+        navigate({ kind: 'game', gameId: game.id });
+      }
+    },
+    [flags.urlRouting, activeSection, navigate],
+  );
 
   function closeGameDetails() {
     setDetailGame(null);
@@ -807,7 +917,31 @@ export function App() {
     );
   }
 
+  const handlePreloadSection = useCallback(
+    (target: SiteSection) => {
+      if (target === 'releases') {
+        void loadReleasesView();
+        if (!releasesData) {
+          fetch(`/data/releases.json?v=${__BUILD_ID__}`).catch(() => {});
+        }
+      } else if (target === 'timelines') {
+        void loadTimelinesView();
+        if (!timelinesData) {
+          fetch(`/data/timelines.json?v=${__BUILD_ID__}`).catch(() => {});
+        }
+      }
+    },
+    [releasesData, timelinesData],
+  );
+
   function handleChangeSection(next: SiteSection) {
+    if (next !== activeSection) {
+      setNavDirection(SECTION_ORDER[next] > SECTION_ORDER[activeSection] ? 'right' : 'left');
+    } else if (next === 'timelines' && selectedFranchiseId) {
+      setNavDirection('left');
+    } else {
+      setNavDirection('neutral');
+    }
     setNotFoundPath(null);
     setDetailGame(null);
     setActiveSection(next);
@@ -849,23 +983,14 @@ export function App() {
     );
   }
 
-  const showFilteredPodium =
-    !notFoundPath &&
-    !filters.search.trim() &&
-    filters.statusFilter === 'all' &&
-    filteredGames.length >= PODIUM_SIZE;
-  const podium = notFoundPath
-    ? []
-    : isBrowsing(filters)
-      ? rankedAll.slice(0, PODIUM_SIZE)
-      : showFilteredPodium
-        ? filteredGames.slice(0, PODIUM_SIZE)
-        : [];
-  const podiumIds = new Set(podium.map((r) => r.game.id));
-  const listedGames = filteredGames.filter((r) => !podiumIds.has(r.game.id));
   const visibleSlice = listedGames.slice(0, visibleLimit);
   const showTop100Notice = isLimitedToTop100(filters) && hasSecondaryFilter(filters) && rankedAll.length > 100;
   const showHidingBeatenChip = filters.hideCompleted && filters.statusFilter === 'all' && stats.completed > 0;
+  const viewKey = notFoundPath
+    ? '404'
+    : activeSection === 'timelines'
+      ? `timelines-${selectedFranchiseId ?? 'index'}`
+      : activeSection;
 
   return (
     <div className={`site ${!notFoundPath && activeSection === 'ranking' && activeSpotlight ? 'has-spotlight' : ''}`}>
@@ -873,15 +998,38 @@ export function App() {
         section={activeSection}
         watchlistCount={watchlist.length}
         onChangeSection={handleChangeSection}
+        onPreloadSection={handlePreloadSection}
+        onPreloadSync={() => void loadSyncModal()}
         theme={theme}
         lang={lang}
-        onToggleTheme={() => setTheme((cur) => (cur === 'dark' ? 'light' : 'dark'))}
+        onToggleTheme={(e) => {
+          const next = theme === 'dark' ? 'light' : 'dark';
+          runThemeTransition(() => {
+            document.documentElement.dataset.theme = next;
+            applySiteThemeVars(art, spotlightGameId, next);
+            flushSync(() => {
+              setTheme(next);
+            });
+          }, e);
+        }}
         onChangeLang={handleChangeLang}
-        onOpenSync={() => setSyncOpen(true)}
-        onOpenStats={() => setStatsOpen(true)}
-        onOpenFeedback={() => setFeedbackOpen(true)}
+        onOpenSync={() => {
+          setLoadedModals((prev) => (prev.sync ? prev : { ...prev, sync: true }));
+          setSyncOpen(true);
+        }}
+        onOpenStats={() => {
+          setLoadedModals((prev) => (prev.stats ? prev : { ...prev, stats: true }));
+          setStatsOpen(true);
+        }}
+        onOpenFeedback={() => {
+          setLoadedModals((prev) => (prev.feedback ? prev : { ...prev, feedback: true }));
+          setFeedbackOpen(true);
+        }}
         onCopyMarkdown={handleCopyMarkdown}
-        onDownloadShareCard={() => setShareCardOpen(true)}
+        onDownloadShareCard={() => {
+          setLoadedModals((prev) => (prev.shareCard ? prev : { ...prev, shareCard: true }));
+          setShareCardOpen(true);
+        }}
       />
 
       {!notFoundPath && activeSection === 'ranking' && activeSpotlight && (
@@ -898,7 +1046,8 @@ export function App() {
         />
       )}
 
-      <main className="app-shell">
+      <main ref={mainRef} className="app-shell">
+        <div key={viewKey} className="view-enter" data-dir={navDirection}>
         {notFoundPath ? (
           <NotFoundView
             path={notFoundPath}
@@ -906,50 +1055,55 @@ export function App() {
             onGoHome={() => handleChangeSection('ranking')}
           />
         ) : activeSection === 'timelines' ? (
-          <TimelinesView
-            data={timelinesData}
-            loadError={timelinesError}
-            onRetry={() => setTimelinesAttempt((n) => n + 1)}
-            lang={lang}
-            selectedFranchiseId={selectedFranchiseId}
-            onSelectFranchise={(id) => {
-              setSelectedFranchiseId(id);
-              navigate({ kind: 'timelines', franchiseId: id ?? undefined });
-              window.scrollTo({ top: 0 });
-            }}
-            onCopyFranchiseLink={(id) => handleCopyRouteUrl({ kind: 'timelines', franchiseId: id })}
-            completedTitleKeys={completedTitleKeys}
-            rankedByNormTitle={rankedByNormTitle}
-            showCatalogLink={flags.timelineCatalogLink}
-            onOpenGameDetails={openGameDetails}
-            doneEntryIds={timelineDoneIds}
-            dismissedEntryIds={timelineDismissedIds}
-            onToggleEntryDone={(compositeKey, currentlyDone) => {
-              if (currentlyDone) {
-                setTimelineDoneIds((prev) => prev.filter((x) => x !== compositeKey));
-                setTimelineDismissedIds((prev) => (prev.includes(compositeKey) ? prev : [...prev, compositeKey]));
-              } else {
-                setTimelineDismissedIds((prev) => prev.filter((x) => x !== compositeKey));
-                setTimelineDoneIds((prev) => (prev.includes(compositeKey) ? prev : [...prev, compositeKey]));
-              }
-            }}
-          />
+          <Suspense fallback={<div className="empty-note">{t.loadingCatalog}</div>}>
+            <TimelinesView
+              data={timelinesData}
+              loadError={timelinesError}
+              onRetry={() => setTimelinesAttempt((n) => n + 1)}
+              lang={lang}
+              selectedFranchiseId={selectedFranchiseId}
+              onSelectFranchise={(id) => {
+                setNavDirection(id ? 'right' : 'left');
+                setSelectedFranchiseId(id);
+                navigate({ kind: 'timelines', franchiseId: id ?? undefined });
+                window.scrollTo({ top: 0 });
+              }}
+              onCopyFranchiseLink={(id) => handleCopyRouteUrl({ kind: 'timelines', franchiseId: id })}
+              completedTitleKeys={completedTitleKeys}
+              rankedByNormTitle={rankedByNormTitle}
+              showCatalogLink={flags.timelineCatalogLink}
+              onOpenGameDetails={openGameDetails}
+              doneEntryIds={timelineDoneIds}
+              dismissedEntryIds={timelineDismissedIds}
+              onToggleEntryDone={(compositeKey, currentlyDone) => {
+                if (currentlyDone) {
+                  setTimelineDoneIds((prev) => prev.filter((x) => x !== compositeKey));
+                  setTimelineDismissedIds((prev) => (prev.includes(compositeKey) ? prev : [...prev, compositeKey]));
+                } else {
+                  setTimelineDismissedIds((prev) => prev.filter((x) => x !== compositeKey));
+                  setTimelineDoneIds((prev) => (prev.includes(compositeKey) ? prev : [...prev, compositeKey]));
+                }
+              }}
+            />
+          </Suspense>
         ) : activeSection === 'releases' ? (
-          <ReleasesView
-            data={releasesData}
-            loadError={releasesError}
-            onRetry={() => setReleasesAttempt((n) => n + 1)}
-            lang={lang}
-            watchlist={watchlist}
-            completedTitleKeys={completedTitleKeys}
-            completedReleaseIds={completedReleaseIds}
-            onToggleWatchlist={(id) =>
-              setWatchlist((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]))
-            }
-            onToggleReleaseCompleted={(id) =>
-              setCompletedReleaseIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]))
-            }
-          />
+          <Suspense fallback={<div className="empty-note">{t.loadingReleases}</div>}>
+            <ReleasesView
+              data={releasesData}
+              loadError={releasesError}
+              onRetry={() => setReleasesAttempt((n) => n + 1)}
+              lang={lang}
+              watchlist={watchlist}
+              completedTitleKeys={completedTitleKeys}
+              completedReleaseIds={completedReleaseIds}
+              onToggleWatchlist={(id) =>
+                setWatchlist((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]))
+              }
+              onToggleReleaseCompleted={(id) =>
+                setCompletedReleaseIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]))
+              }
+            />
+          </Suspense>
         ) : (
           <>
             <RankingHeading
@@ -972,7 +1126,10 @@ export function App() {
               onChangeViewMode={setViewMode}
               onChange={setFilters}
               onReset={() => setFilters(DEFAULT_FILTERS)}
-              onPickRandom={() => setRouletteOpen(true)}
+              onPickRandom={() => {
+                setLoadedModals((prev) => (prev.roulette ? prev : { ...prev, roulette: true }));
+                setRouletteOpen(true);
+              }}
             />
 
             {flags.backlogCalc && (filteredGames.length > 0 || showTop100Notice || showHidingBeatenChip) && (
@@ -1030,7 +1187,13 @@ export function App() {
                 </div>
               </div>
             ) : visibleSlice.length === 0 ? null : viewMode === 'grid' ? (
-              <section className="game-grid" aria-label={t.gameGridLabel}>
+              <section
+                ref={setRankingContainerEl}
+                className="game-grid"
+                aria-label={t.gameGridLabel}
+                onPointerMove={rankingGlow.onPointerMove}
+                onPointerLeave={rankingGlow.onPointerLeave}
+              >
                 {visibleSlice.map(({ game, rank }) => (
                   <GameGridCard
                     key={game.id}
@@ -1047,7 +1210,7 @@ export function App() {
                 ))}
               </section>
             ) : (
-              <ol className="game-list" aria-label={t.navRanking}>
+              <ol ref={setRankingContainerEl} className="game-list" aria-label={t.navRanking}>
                 {visibleSlice.map(({ game, rank }) => (
                   <GameRow
                     key={game.id}
@@ -1066,8 +1229,19 @@ export function App() {
             )}
 
             {visibleLimit < listedGames.length && (
-              <div ref={loadMoreRef} className="load-more-wrap" style={{ color: 'var(--muted)' }}>
-                {t.loadingMore}
+              <div ref={setLoadMoreEl} className="load-more-wrap">
+                <button
+                  type="button"
+                  className="load-more-btn"
+                  onClick={() => setVisibleLimit((v) => Math.min(listedGames.length, v + PAGE_SIZE))}
+                >
+                  <span className="load-more-dots" aria-hidden="true">
+                    <span className="load-more-dot" />
+                    <span className="load-more-dot" />
+                    <span className="load-more-dot" />
+                  </span>
+                  {t.loadingMore}
+                </button>
               </div>
             )}
 
@@ -1086,64 +1260,88 @@ export function App() {
             <HowItWorks lang={lang} />
           </>
         )}
+        </div>
       </main>
 
-      <SyncModal
-        open={syncOpen}
-        lang={lang}
-        showBookmarklet={flags.bookmarkletSync}
-        userState={userState}
-        backupExtras={backupExtras}
-        onClose={() => setSyncOpen(false)}
-        onImportTitles={handleImportTitles}
-        onImportSteam={handleImportSteam}
-        onSaveProfile={handleSaveProfile}
-        onRestoreBackup={handleRestoreBackup}
-      />
+      <Suspense fallback={null}>
+        {loadedModals.sync && (
+          <SyncModal
+            open={syncOpen}
+            lang={lang}
+            showBookmarklet={flags.bookmarkletSync}
+            userState={userState}
+            backupExtras={backupExtras}
+            onClose={() => setSyncOpen(false)}
+            onImportTitles={handleImportTitles}
+            onImportSteam={handleImportSteam}
+            onSaveProfile={handleSaveProfile}
+            onRestoreBackup={handleRestoreBackup}
+          />
+        )}
 
-      <RandomRouletteModal
-        open={rouletteOpen}
-        lang={lang}
-        allGames={catalog.games}
-        gamesPool={rouletteGamesPool}
-        initialMode={filters.rankingMode}
-        userState={userState}
-        onClose={() => setRouletteOpen(false)}
-        onGoToGame={(gameId) => {
-          const ranked = rankedAll.find((r) => r.game.id === gameId);
-          if (ranked) openGameDetails(ranked.game, ranked.rank);
-        }}
-        onSetStatus={(gameId, status) => {
-          handleSetStatus(gameId, status);
-          const label =
-            status === 'completed'
-              ? t.btnCompleted
-              : status === 'playing'
-                ? t.playing
-                : status === 'hidden'
-                  ? t.btnHidden
-                  : t.statusUnplayedLabel;
-          showToast(t.statusUpdated(label));
-        }}
-      />
+        {loadedModals.roulette && (
+          <RandomRouletteModal
+            open={rouletteOpen}
+            lang={lang}
+            allGames={catalog.games}
+            gamesPool={rouletteGamesPool}
+            initialMode={filters.rankingMode}
+            userState={userState}
+            onClose={() => setRouletteOpen(false)}
+            onGoToGame={(gameId) => {
+              const ranked = rankedAll.find((r) => r.game.id === gameId);
+              if (ranked) openGameDetails(ranked.game, ranked.rank);
+            }}
+            onSetStatus={(gameId, status) => {
+              handleSetStatus(gameId, status);
+              const label =
+                status === 'completed'
+                  ? t.btnCompleted
+                  : status === 'playing'
+                    ? t.playing
+                    : status === 'hidden'
+                      ? t.btnHidden
+                      : t.statusUnplayedLabel;
+              showToast(t.statusUpdated(label));
+            }}
+          />
+        )}
 
-      <FeedbackModal open={feedbackOpen} lang={lang} onClose={() => setFeedbackOpen(false)} />
+        {loadedModals.feedback && (
+          <FeedbackModal open={feedbackOpen} lang={lang} onClose={() => setFeedbackOpen(false)} />
+        )}
 
-      <PersonalStatsModal
-        open={statsOpen}
-        games={catalog.games}
-        top100Ids={new Set(rankedAll.slice(0, 100).map((r) => r.game.id))}
-        userState={userState}
-        lang={lang}
-        onClose={() => setStatsOpen(false)}
-      />
+        {loadedModals.stats && (
+          <PersonalStatsModal
+            open={statsOpen}
+            games={catalog.games}
+            top100Ids={top100Ids}
+            userState={userState}
+            lang={lang}
+            onClose={() => setStatsOpen(false)}
+          />
+        )}
 
-      <ShareCardModal
-        open={shareCardOpen}
-        stats={shareCardStats}
-        defaultName={defaultPlayerName}
-        onClose={() => setShareCardOpen(false)}
-      />
+        {loadedModals.shareCard && (
+          <ShareCardModal
+            open={shareCardOpen}
+            stats={shareCardStats}
+            defaultName={defaultPlayerName}
+            onClose={() => setShareCardOpen(false)}
+          />
+        )}
+
+        {loadedModals.reviewDrawer && (
+          <MatchReviewDrawer
+            report={syncReport}
+            lang={lang}
+            onApprove={handleApproveReview}
+            onApproveAll={handleApproveAllReviews}
+            onDismiss={handleDismissReview}
+            onClose={() => setSyncReport(null)}
+          />
+        )}
+      </Suspense>
 
       <Modal
         open={Boolean(detailGame)}
@@ -1185,33 +1383,48 @@ export function App() {
         )}
       </Modal>
 
-      <MatchReviewDrawer
-        report={syncReport}
-        lang={lang}
-        onApprove={handleApproveReview}
-        onApproveAll={handleApproveAllReviews}
-        onDismiss={handleDismissReview}
-        onClose={() => setSyncReport(null)}
-      />
-
-      {toast && (
-        <div ref={toastRef} className="toast" role="status" popover="manual">
-          {toast}
+      {toastPresence.mounted && displayedToast && (
+        <div
+          ref={toastRef}
+          className="toast"
+          data-state={toastPresence.state}
+          role="status"
+          popover="manual"
+        >
+          {displayedToast}
         </div>
       )}
 
-      {showScrollTop && (
-        <button
-          type="button"
-          className="scroll-top-btn"
-          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          aria-label={t.backToTop}
-          title={t.backToTop}
-        >
-          <ArrowUp size={18} aria-hidden="true" />
-          <span>{t.topShort}</span>
-        </button>
-      )}
+      {scrollTopPresence.mounted && (() => {
+        const ringRadius = 15.5;
+        const ringCircumference = 2 * Math.PI * ringRadius;
+        return (
+          <button
+            type="button"
+            className="scroll-top-btn"
+            data-state={scrollTopPresence.state}
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            aria-label={t.backToTop}
+            title={t.backToTop}
+          >
+            <span className="scroll-top-icon-wrap" aria-hidden="true">
+              <svg className="scroll-top-ring" viewBox="0 0 36 36">
+                <circle className="scroll-top-ring-track" cx="18" cy="18" r={ringRadius} />
+                <circle
+                  className="scroll-top-ring-fill"
+                  cx="18"
+                  cy="18"
+                  r={ringRadius}
+                  strokeDasharray={ringCircumference}
+                  strokeDashoffset={ringCircumference * (1 - scrollProgress)}
+                />
+              </svg>
+              <ArrowUp size={15} />
+            </span>
+            <span>{t.topShort}</span>
+          </button>
+        );
+      })()}
 
       <footer className="site-footer">
         <p>{t.heroSub(new Date(catalog.meta.updatedAt).toLocaleDateString(lang))}</p>

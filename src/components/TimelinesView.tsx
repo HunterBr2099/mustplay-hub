@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
   BookOpen,
@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { formatHoursCompact, formatScore, getTranslations, pickLocalized, type Language } from '../lib/i18n';
 import { getTimelineMatchKeys } from '../lib/matching';
+import { usePointerGlow, useScrollReveal, useSlidingIndicator } from '../lib/motion';
 import type { RankedGame } from '../lib/ranking';
 import { buildTimelineLinks } from '../lib/whereToPlay';
 import type { CatalogGame } from '../types/catalog';
@@ -147,6 +148,7 @@ function TimelineCover({ entry }: { entry: TimelineEntry }) {
         className="cover-backdrop"
         aria-hidden="true"
         loading="lazy"
+        decoding="async"
         referrerPolicy="no-referrer"
         src={entry.coverUrl}
         alt=""
@@ -154,6 +156,7 @@ function TimelineCover({ entry }: { entry: TimelineEntry }) {
       <img
         className="edition-cover"
         loading="lazy"
+        decoding="async"
         referrerPolicy="no-referrer"
         src={entry.coverUrl}
         alt={entry.title}
@@ -186,6 +189,17 @@ export function TimelinesView({
   const [entrySearch, setEntrySearch] = useState('');
   const [mediaGroup, setMediaGroup] = useState<MediaGroupFilter>('all');
   const [hideDone, setHideDone] = useState(false);
+  const detailSectionRef = useRef<HTMLElement | null>(null);
+  const mediaTabsRef = useRef<HTMLDivElement | null>(null);
+  const glow = usePointerGlow();
+
+  useScrollReveal(detailSectionRef, [selectedFranchiseId, mediaGroup, hideDone, entrySearch, Boolean(data)]);
+  const mediaTabsIndicator = useSlidingIndicator(mediaTabsRef, "[aria-selected='true']", [
+    mediaGroup,
+    selectedFranchiseId,
+    lang,
+    Boolean(data),
+  ]);
 
   const doneSet = useMemo(() => new Set(doneEntryIds), [doneEntryIds]);
   const dismissedSet = useMemo(() => new Set(dismissedEntryIds), [dismissedEntryIds]);
@@ -324,7 +338,7 @@ export function TimelinesView({
     ];
 
     return (
-      <section aria-label={activeFranchise.name}>
+      <section ref={detailSectionRef} aria-label={activeFranchise.name}>
         <div className="filter-panel">
           <div className="timeline-detail-top">
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center' }}>
@@ -395,7 +409,25 @@ export function TimelinesView({
           </div>
 
           <div className="toggles-row" style={{ marginTop: 0 }}>
-            <div className="sync-tabs" role="tablist" aria-label={activeFranchise.name} style={{ marginBottom: 0 }}>
+            <div
+              ref={mediaTabsRef}
+              className={`sync-tabs ${mediaTabsIndicator.visible ? 'has-indicator' : ''}`}
+              role="tablist"
+              aria-label={activeFranchise.name}
+              style={{ marginBottom: 0 }}
+            >
+              {mediaTabsIndicator.visible && (
+                <span
+                  className="sync-tabs-indicator"
+                  data-animated={mediaTabsIndicator.animated}
+                  style={{
+                    transform: `translate3d(${mediaTabsIndicator.x}px, ${mediaTabsIndicator.y}px, 0)`,
+                    width: `${mediaTabsIndicator.width}px`,
+                    height: `${mediaTabsIndicator.height}px`,
+                  }}
+                  aria-hidden="true"
+                />
+              )}
               {mediaTabs.map((item) => (
                 <button
                   key={item.id}
@@ -467,7 +499,11 @@ export function TimelinesView({
               const showRa = !isNotApplicable(raText);
 
               return (
-                <li key={entry.id} className={`timeline-item ${done ? 'is-done' : ''}`}>
+                <li
+                  key={entry.id}
+                  className={`timeline-item ${done ? 'is-done' : ''}`}
+                  {...(idx >= 6 ? { 'data-scroll-reveal': '' } : {})}
+                >
                   <div className="timeline-rail" aria-hidden="true">
                     <span className={`timeline-dot ${done ? 'is-done' : ''}`}>
                       {done ? <Check size={12} /> : idx + 1}
@@ -714,7 +750,11 @@ export function TimelinesView({
       {filteredFranchises.length === 0 ? (
         <div className="empty-note">{tl.emptyFranchise}</div>
       ) : (
-        <div className="timelines-franchise-grid">
+        <div
+          className="timelines-franchise-grid"
+          onPointerMove={glow.onPointerMove}
+          onPointerLeave={glow.onPointerLeave}
+        >
           {filteredFranchises.map((franchise) => {
             const st = franchiseStats.get(franchise.id) ?? { done: 0, total: franchise.entries.length, pct: 0 };
             const previewCovers = Array.from(
@@ -725,6 +765,7 @@ export function TimelinesView({
               <button
                 key={franchise.id}
                 type="button"
+                data-glow-card
                 className="franchise-card"
                 onClick={() => onSelectFranchise(franchise.id)}
               >

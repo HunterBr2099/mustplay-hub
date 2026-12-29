@@ -60,6 +60,21 @@ export default defineConfig(({ mode }) => {
   return {
     plugins: [react(), localApiPlugin()],
     define: { __BUILD_ID__: JSON.stringify(Date.now().toString(36)) },
+    build: {
+      rollupOptions: {
+        output: {
+          manualChunks(id) {
+            if (id.includes('node_modules/react-dom') || id.includes('node_modules/react/')) {
+              return 'react-vendor';
+            }
+            if (id.includes('node_modules/lucide-react')) {
+              return 'icons-vendor';
+            }
+            return undefined;
+          },
+        },
+      },
+    },
     server: {
       host: '127.0.0.1',
       port: 5173,

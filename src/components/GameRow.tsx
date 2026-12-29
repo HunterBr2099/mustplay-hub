@@ -1,7 +1,9 @@
-import { useState, type CSSProperties } from 'react';
+import { memo, useEffect, useState, type CSSProperties } from 'react';
 import { ChevronDown, EyeOff, Gamepad2 } from 'lucide-react';
 import type { GameArt } from '../lib/gameArt';
 import { formatHoursCompact, getTranslations, type Language } from '../lib/i18n';
+import { MOTION, useExitPresence } from '../lib/motion';
+import { isCurrentYearCatalogGame } from '../lib/releases';
 import type { CatalogGame, GameStatus, LibraryEntry, UserGameEntry } from '../types/catalog';
 import { GameDetails, GameFacts, StatusActions } from './GameCard';
 
@@ -22,10 +24,25 @@ interface GameRowProps {
  * Linha do ranking. A barra embaixo é o tempo para zerar: a largura toda vale 100 horas,
  * a mesma escala do controle de tempo dos filtros.
  */
-export function GameRow({ game, rank, lang, entry, owned, art, tone, onSetStatus, onSetReview }: GameRowProps) {
+export const GameRow = memo(function GameRow({
+  game,
+  rank,
+  lang,
+  entry,
+  owned,
+  art,
+  tone,
+  onSetStatus,
+  onSetReview,
+}: GameRowProps) {
   const t = getTranslations(lang);
   const [open, setOpen] = useState(false);
   const [coverFailed, setCoverFailed] = useState(false);
+  const { mounted: detailsMounted, state: detailsState } = useExitPresence(open, MOTION.accordion);
+
+  useEffect(() => {
+    setCoverFailed(false);
+  }, [game.coverUrl]);
   const status: GameStatus = entry?.status ?? 'unplayed';
   const platform = game.scores.criticPlatform ?? game.scores.userPlatform;
   const detailsId = `details-${game.id}`;
@@ -35,22 +52,26 @@ export function GameRow({ game, rank, lang, entry, owned, art, tone, onSetStatus
   return (
     <li
       id={`game-${game.id}`}
+      data-flip-id={game.id}
       className={`game-row is-${status} ${open ? 'is-open' : ''}`}
       style={tone ? ({ '--tone': tone } as CSSProperties) : undefined}
     >
       <div className="game-row-main">
-        {game.coverUrl && !coverFailed ? (
-          <img
-            className="game-row-cover"
-            src={game.coverUrl}
-            alt=""
-            loading="lazy"
-            referrerPolicy="no-referrer"
-            onError={() => setCoverFailed(true)}
-          />
-        ) : (
-          <span className="game-row-cover" aria-hidden="true" />
-        )}
+        <span className="game-row-cover-frame">
+          {game.coverUrl && !coverFailed ? (
+            <img
+              className="game-row-cover"
+              src={game.coverUrl}
+              alt=""
+              loading="lazy"
+              decoding="async"
+              referrerPolicy="no-referrer"
+              onError={() => setCoverFailed(true)}
+            />
+          ) : (
+            <span className="game-row-cover" aria-hidden="true" />
+          )}
+        </span>
         <span className="game-row-rank display">{rank}</span>
         <div className="game-row-title">
           <h3>
@@ -61,6 +82,9 @@ export function GameRow({ game, rank, lang, entry, owned, art, tone, onSetStatus
           </h3>
           <p>
             {[platform, game.year].filter(Boolean).join(', ')}
+            {isCurrentYearCatalogGame(game.year) && game.year && (
+              <span className="badge badge-new-release game-row-new">{t.catalogReleasedYear(game.year)}</span>
+            )}
             {owned && (
               <span className="game-row-owned" title={t.ownedOnSteam(owned.hours)}>
                 {t.owned}
@@ -116,23 +140,27 @@ export function GameRow({ game, rank, lang, entry, owned, art, tone, onSetStatus
         style={{ '--hours': Math.min(100, game.mainHours ?? 0) } as CSSProperties}
         aria-hidden="true"
       />
-      {open && (
-        <div id={detailsId} className="game-row-details">
-          {art?.wide && (
-            <div
-              className="game-row-band"
-              style={{ backgroundImage: `url(${art.wide})`, backgroundPositionX: `${(art.focus ?? 0.5) * 100}%` }}
-              aria-hidden="true"
-            />
-          )}
-          {/* Em telas estreitas a linha só tem "Zerei"; aqui ficam os outros status */}
-          <div className="game-row-status">
-            <StatusActions game={game} lang={lang} entry={entry} onSetStatus={onSetStatus} />
+      {detailsMounted && (
+        <div id={detailsId} className="accordion-collapse" data-state={detailsState}>
+          <div className="accordion-collapse-inner">
+            <div className="game-row-details">
+              {art?.wide && (
+                <div
+                  className="game-row-band"
+                  style={{ backgroundImage: `url(${art.wide})`, backgroundPositionX: `${(art.focus ?? 0.5) * 100}%` }}
+                  aria-hidden="true"
+                />
+              )}
+              {/* Em telas estreitas a linha só tem "Zerei"; aqui ficam os outros status */}
+              <div className="game-row-status">
+                <StatusActions game={game} lang={lang} entry={entry} onSetStatus={onSetStatus} />
+              </div>
+              <GameFacts game={game} lang={lang} entry={entry} owned={owned} />
+              <GameDetails game={game} lang={lang} entry={entry} onSetReview={onSetReview} />
+            </div>
           </div>
-          <GameFacts game={game} lang={lang} entry={entry} owned={owned} />
-          <GameDetails game={game} lang={lang} entry={entry} onSetReview={onSetReview} />
         </div>
       )}
     </li>
   );
-}
+});

@@ -3,7 +3,7 @@ import type { Language } from '../lib/i18n';
 export function HowItWorks({ lang }: { lang: Language }) {
   if (lang === 'en') {
     return (
-      <details className="how-it-works">
+      <details className="how-it-works" data-scroll-reveal>
         <summary>How does it work? (Quick 3-step guide &amp; scoring formula)</summary>
         <div className="how-it-works-body">
           <ol>
@@ -24,7 +24,7 @@ export function HowItWorks({ lang }: { lang: Language }) {
 
   if (lang === 'ru') {
     return (
-      <details className="how-it-works">
+      <details className="how-it-works" data-scroll-reveal>
         <summary>Как это работает? (Краткий гид в 3 шага и формула оценки)</summary>
         <div className="how-it-works-body">
           <ol>
@@ -44,7 +44,7 @@ export function HowItWorks({ lang }: { lang: Language }) {
   }
 
   return (
-    <details className="how-it-works">
+    <details className="how-it-works" data-scroll-reveal>
       <summary>Como funciona? (Guia rápido em 3 passos e fórmula da nota)</summary>
       <div className="how-it-works-body">
         <ol>

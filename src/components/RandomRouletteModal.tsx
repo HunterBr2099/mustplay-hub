@@ -167,7 +167,10 @@ export function RandomRouletteModal({
 
           <div className={`roulette-stage ${spinning ? 'is-spinning' : 'is-settled'}`}>
             {activeItem && (
-              <div className="roulette-card">
+              <div
+                key={spinning ? `spin-${currentIndex}` : `win-${activeItem.game.id}`}
+                className="roulette-card"
+              >
                 <div className="roulette-cover-wrap">
                   {activeItem.game.coverUrl ? (
                     <img src={activeItem.game.coverUrl} alt={activeItem.game.title} className="roulette-cover" />
@@ -223,7 +226,10 @@ export function RandomRouletteModal({
             )}
 
             {quickLinks.length > 0 && (
-              <div className="quick-links-bar" style={{ marginTop: '14px', paddingTop: '12px', borderTop: '1px solid var(--border)' }}>
+              <div
+                className="quick-links-bar roulette-winner-links"
+                style={{ marginTop: '14px', paddingTop: '12px', borderTop: '1px solid var(--border)' }}
+              >
                 <span className="quick-links-label">
                   <ShoppingCart size={13} aria-hidden="true" /> {r.whereToPlay}
                 </span>
@@ -251,7 +257,7 @@ export function RandomRouletteModal({
             </button>
 
             {winner && !spinning && (
-              <>
+              <div className="roulette-winner-actions">
                 <button
                   type="button"
                   className={`btn btn-sm ${activeStatus === 'completed' ? 'btn-success-active' : ''}`}
@@ -290,7 +296,7 @@ export function RandomRouletteModal({
                   <ExternalLink size={15} aria-hidden="true" />
                   {r.viewSheet}
                 </button>
-              </>
+              </div>
             )}
           </div>
         </>

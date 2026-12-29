@@ -1,4 +1,5 @@
 import { useEffect, useRef, type CSSProperties, type ReactNode } from 'react';
+import { MOTION, useExitPresence } from '../lib/motion';
 
 interface ModalProps {
   open: boolean;
@@ -12,8 +13,8 @@ interface ModalProps {
 }
 
 /**
- * Diálogo acessível baseado em <dialog> nativo (Escape, focus trap, backdrop e
- * restauração automática do foco ao elemento que abriu a janela).
+ * Diálogo acessível baseado em <dialog> nativo (Escape, focus trap, backdrop,
+ * saída animada suave e restauração automática do foco ao elemento de origem).
  */
 export function Modal({
   open,
@@ -27,9 +28,17 @@ export function Modal({
 }: ModalProps) {
   const dialogRef = useRef<HTMLDialogElement | null>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
+  const retainedChildrenRef = useRef<ReactNode>(null);
+  const { mounted, state } = useExitPresence(open, MOTION.modalExit);
+
+  if (open) {
+    retainedChildrenRef.current = children;
+  } else if (!mounted) {
+    retainedChildrenRef.current = null;
+  }
 
   useEffect(() => {
-    if (!open) return;
+    if (!mounted) return;
     previousFocusRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const dialog = dialogRef.current;
     if (dialog && !dialog.open) {
@@ -53,14 +62,15 @@ export function Modal({
         prev.focus();
       }
     };
-  }, [open]);
+  }, [mounted]);
 
-  if (!open) return null;
+  if (!mounted) return null;
 
   return (
     <dialog
       ref={dialogRef}
       className="modal-dialog"
+      data-state={state}
       aria-labelledby={labelledBy}
       aria-label={labelledBy ? undefined : ariaLabel}
       onCancel={(e) => {
@@ -74,7 +84,7 @@ export function Modal({
       }}
     >
       <div className={cardClassName} style={cardStyle}>
-        {children}
+        {open ? children : retainedChildrenRef.current}
       </div>
     </dialog>
   );

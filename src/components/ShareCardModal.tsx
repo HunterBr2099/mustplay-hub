@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Check, Copy, Download, ImageDown, X } from 'lucide-react';
 import { getTranslations } from '../lib/i18n';
 import { downloadDataUrlPng, renderProgressCardDataUrl, type ShareCardStats } from '../lib/shareCard';
@@ -15,6 +15,7 @@ export function ShareCardModal({ open, stats, defaultName, onClose }: ShareCardM
   const [playerName, setPlayerName] = useState(defaultName);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+  const copiedTimerRef = useRef<number | null>(null);
   const t = getTranslations(stats.lang);
   const s = t.shareCard;
 
@@ -35,6 +36,14 @@ export function ShareCardModal({ open, stats, defaultName, onClose }: ShareCardM
     };
   }, [open, stats, playerName]);
 
+  useEffect(() => {
+    return () => {
+      if (copiedTimerRef.current !== null) {
+        window.clearTimeout(copiedTimerRef.current);
+      }
+    };
+  }, []);
+
   async function handleCopyImage() {
     if (!previewUrl) return;
     try {
@@ -42,7 +51,11 @@ export function ShareCardModal({ open, stats, defaultName, onClose }: ShareCardM
       const blob = await resp.blob();
       await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
       setCopied(true);
-      window.setTimeout(() => setCopied(false), 2500);
+      if (copiedTimerRef.current !== null) window.clearTimeout(copiedTimerRef.current);
+      copiedTimerRef.current = window.setTimeout(() => {
+        setCopied(false);
+        copiedTimerRef.current = null;
+      }, 2500);
     } catch {
       downloadDataUrlPng(previewUrl);
     }

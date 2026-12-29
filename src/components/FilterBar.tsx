@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Dices, RotateCcw, Search, SlidersHorizontal } from 'lucide-react';
 import type { GenreId } from '../lib/genres';
 import { getTranslations, type Language } from '../lib/i18n';
+import { MOTION, useExitPresence } from '../lib/motion';
 import type { DecadeOption, FilterState, SortByOption } from '../types/catalog';
 import { ViewModeToggle } from './ViewModeToggle';
 
@@ -57,6 +58,7 @@ export function FilterBar({
 }: FilterBarProps) {
   const t = getTranslations(lang);
   const [open, setOpen] = useState(false);
+  const { mounted: moreMounted, state: moreState } = useExitPresence(open, MOTION.accordion);
   const update = <K extends keyof FilterState>(key: K, value: FilterState[K]) => {
     onChange({ ...filters, [key]: value });
   };
@@ -93,7 +95,12 @@ export function FilterBar({
         <button type="button" className="btn" onClick={onPickRandom}>
           <Dices size={16} aria-hidden="true" /> {t.randomPick}
         </button>
-        <button type="button" className="btn" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
+        <button
+          type="button"
+          className={`btn ${open ? 'is-open' : ''}`}
+          aria-expanded={open}
+          onClick={() => setOpen((v) => !v)}
+        >
           <SlidersHorizontal size={16} aria-hidden="true" /> {t.filters}
           {activeFilterCount > 0 ? ` (${activeFilterCount})` : ''}
         </button>
@@ -127,88 +134,92 @@ export function FilterBar({
         />
       </label>
 
-      {open && (
-        <div className="filters-more">
-          <div className="filter-row">
-            <select
-              className="select"
-              value={filters.genre}
-              onChange={(e) => update('genre', e.target.value)}
-              aria-label={t.allGenres}
-            >
-              <option value="all">{t.allGenres}</option>
-              {genres.map((g) => (
-                <option key={g.id} value={g.id}>
-                  {g.label}
-                </option>
-              ))}
-            </select>
+      {moreMounted && (
+        <div className="accordion-collapse" data-state={moreState}>
+          <div className="accordion-collapse-inner">
+            <div className="filters-more">
+              <div className="filter-row">
+                <select
+                  className="select"
+                  value={filters.genre}
+                  onChange={(e) => update('genre', e.target.value)}
+                  aria-label={t.allGenres}
+                >
+                  <option value="all">{t.allGenres}</option>
+                  {genres.map((g) => (
+                    <option key={g.id} value={g.id}>
+                      {g.label}
+                    </option>
+                  ))}
+                </select>
 
-            <select
-              className="select"
-              value={filters.platform}
-              onChange={(e) => update('platform', e.target.value)}
-              aria-label={t.allPlatforms}
-            >
-              <option value="all">{t.allPlatforms}</option>
-              {PLATFORM_OPTIONS.map((p) => (
-                <option key={p} value={p}>
-                  {p}
-                </option>
-              ))}
-            </select>
+                <select
+                  className="select"
+                  value={filters.platform}
+                  onChange={(e) => update('platform', e.target.value)}
+                  aria-label={t.allPlatforms}
+                >
+                  <option value="all">{t.allPlatforms}</option>
+                  {PLATFORM_OPTIONS.map((p) => (
+                    <option key={p} value={p}>
+                      {p}
+                    </option>
+                  ))}
+                </select>
 
-            <select
-              className="select"
-              value={filters.decade ?? 'all'}
-              onChange={(e) => update('decade', e.target.value as DecadeOption)}
-              aria-label={t.decadeLabels.aria}
-            >
-              <option value="all">{t.decadeLabels.all}</option>
-              <option value="1990s">{t.decadeLabels.d1990s}</option>
-              <option value="2000s">{t.decadeLabels.d2000s}</option>
-              <option value="2010s">{t.decadeLabels.d2010s}</option>
-              <option value="2020s">{t.decadeLabels.d2020s}</option>
-            </select>
+                <select
+                  className="select"
+                  value={filters.decade ?? 'all'}
+                  onChange={(e) => update('decade', e.target.value as DecadeOption)}
+                  aria-label={t.decadeLabels.aria}
+                >
+                  <option value="all">{t.decadeLabels.all}</option>
+                  <option value="1990s">{t.decadeLabels.d1990s}</option>
+                  <option value="2000s">{t.decadeLabels.d2000s}</option>
+                  <option value="2010s">{t.decadeLabels.d2010s}</option>
+                  <option value="2020s">{t.decadeLabels.d2020s}</option>
+                </select>
 
-            <select
-              className="select"
-              value={filters.sortBy ?? 'score'}
-              onChange={(e) => update('sortBy', e.target.value as SortByOption)}
-              aria-label={t.sortLabels.aria}
-            >
-              <option value="score">{t.sortLabels.score}</option>
-              <option value="most_reviewed">{t.sortLabels.mostReviewed}</option>
-              <option value="shortest">{t.sortLabels.shortest}</option>
-              <option value="newest">{t.sortLabels.newest}</option>
-              <option value="oldest">{t.sortLabels.oldest}</option>
-            </select>
+                <select
+                  className="select"
+                  value={filters.sortBy ?? 'score'}
+                  onChange={(e) => update('sortBy', e.target.value as SortByOption)}
+                  aria-label={t.sortLabels.aria}
+                >
+                  <option value="score">{t.sortLabels.score}</option>
+                  <option value="most_reviewed">{t.sortLabels.mostReviewed}</option>
+                  <option value="shortest">{t.sortLabels.shortest}</option>
+                  <option value="newest">{t.sortLabels.newest}</option>
+                  <option value="oldest">{t.sortLabels.oldest}</option>
+                </select>
 
-            <select
-              className="select"
-              value={filters.statusFilter}
-              onChange={(e) => update('statusFilter', e.target.value as FilterState['statusFilter'])}
-              aria-label={t.anyStatus}
-            >
-              <option value="all">{t.anyStatus}</option>
-              <option value="unplayed">{t.unplayed}</option>
-              <option value="playing">{t.playing}</option>
-              <option value="completed">{t.completed}</option>
-              <option value="hidden">{t.hidden}</option>
-              <option value="completed_or_hidden">{t.statusCompletedOrHidden}</option>
-            </select>
-          </div>
+                <select
+                  className="select"
+                  value={filters.statusFilter}
+                  onChange={(e) => update('statusFilter', e.target.value as FilterState['statusFilter'])}
+                  aria-label={t.anyStatus}
+                >
+                  <option value="all">{t.anyStatus}</option>
+                  <option value="unplayed">{t.unplayed}</option>
+                  <option value="playing">{t.playing}</option>
+                  <option value="completed">{t.completed}</option>
+                  <option value="hidden">{t.hidden}</option>
+                  <option value="completed_or_hidden">{t.statusCompletedOrHidden}</option>
+                </select>
+              </div>
 
-          <div className="toggle-group">
-            {toggles.map((item) => (
-              <label key={item.label} className="toggle-chip">
-                <input type="checkbox" checked={item.checked} onChange={(e) => item.set(e.target.checked)} />
-                {item.label}
-              </label>
-            ))}
-            <button type="button" className="btn btn-sm" onClick={onReset}>
-              <RotateCcw size={14} aria-hidden="true" /> {t.clearFilters}
-            </button>
+              <div className="toggle-group">
+                {toggles.map((item) => (
+                  <label key={item.label} className="toggle-chip">
+                    <input type="checkbox" checked={item.checked} onChange={(e) => item.set(e.target.checked)} />
+                    {item.label}
+                  </label>
+                ))}
+                <button type="button" className="btn btn-sm" onClick={onReset}>
+                  <RotateCcw size={14} aria-hidden="true" /> {t.clearFilters}
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       )}

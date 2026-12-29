@@ -286,6 +286,7 @@ export interface Translations {
   otherOfficialPorts: string;
   sourceShort: string;
   recompCountLabel: (count: number) => string;
+  catalogReleasedYear: (year: number) => string;
   viewDetailsAria: (title: string) => string;
   sourceLabels: Record<string, string>;
   editionKinds: {
@@ -524,6 +525,16 @@ export interface Translations {
     tabUpcoming: (n: number) => string;
     tabRecent: (n: number) => string;
     tabWatchlist: (n: number) => string;
+    sectionReleasedTitle: (year: number) => string;
+    sectionReleasedSub: string;
+    sectionUpcomingTitle: string;
+    sectionUpcomingSub: string;
+    badgeReleasedYear: (year: number) => string;
+    badgeReleasedToday: (year: number) => string;
+    badgeReleased: string;
+    badgeUpcomingLabel: (label: string) => string;
+    statusReleasedNote: (year: number | null) => string;
+    statusUpcomingNote: (label: string) => string;
     hideBeaten: string;
     searchPlaceholder: string;
     searchAria: string;
@@ -728,6 +739,7 @@ const PT_BR: Translations = {
   otherOfficialPorts: 'Outros ports oficiais',
   sourceShort: 'Ficha',
   recompCountLabel: (count) => `${count} Recomp/Decomp PC`,
+  catalogReleasedYear: (year) => `Lançado em ${year}`,
   viewDetailsAria: (title) => `${title} — Ver detalhes`,
   sourceLabels: {
     manual: 'Manual',
@@ -1007,11 +1019,21 @@ const PT_BR: Translations = {
     sectionAria: 'Radar de grandes lançamentos',
     title: 'Radar de grandes lançamentos',
     intro:
-      'Jogos mais aguardados (Steam Wishlist), grandes exclusivos de consoles (PS5, Switch 2, Xbox) e destaques recém-lançados (Metacritic 82+).',
+      'Próximos lançamentos mais aguardados no PC e nos consoles, separados com clareza dos jogos já lançados nos últimos 12 meses (Metacritic 82+).',
     tabAll: (n) => `Todos (${n})`,
     tabUpcoming: (n) => `Em breve (${n})`,
-    tabRecent: (n) => `Recém-lançados (${n})`,
+    tabRecent: (n) => `Já lançados (${n})`,
     tabWatchlist: (n) => `Na minha mira (${n})`,
+    sectionReleasedTitle: (year) => `Já lançados · ${year}`,
+    sectionReleasedSub: 'Lançados nos últimos 12 meses — já disponíveis para jogar',
+    sectionUpcomingTitle: 'Próximos lançamentos',
+    sectionUpcomingSub: 'Ainda não lançados — mais aguardados no PC e nos consoles',
+    badgeReleasedYear: (year) => `Já lançado · ${year}`,
+    badgeReleasedToday: (year) => `Lançou hoje · ${year}`,
+    badgeReleased: 'Já lançado',
+    badgeUpcomingLabel: (label) => `Em breve · ${label}`,
+    statusReleasedNote: (year) => (year ? `Lançado em ${year} · Já disponível` : 'Já lançado · Disponível'),
+    statusUpcomingNote: (label) => `Previsto: ${label}`,
     hideBeaten: 'Ocultar já zerados',
     searchPlaceholder: 'Buscar lançamento, estúdio, gênero...',
     searchAria: 'Buscar lançamentos',
@@ -1229,6 +1251,7 @@ const EN: Translations = {
   otherOfficialPorts: 'Other official ports',
   sourceShort: 'Source',
   recompCountLabel: (count) => `${count} PC Recomp/Decomp`,
+  catalogReleasedYear: (year) => `Released ${year}`,
   viewDetailsAria: (title) => `${title} — View details`,
   sourceLabels: {
     manual: 'Manual',
@@ -1500,11 +1523,21 @@ const EN: Translations = {
     sectionAria: 'Big releases radar',
     title: 'Big releases radar',
     intro:
-      'Top wishlisted PC games (Steam), major console exclusives (PS5, Switch 2, Xbox) & critically acclaimed recent hits (Metacritic 82+).',
+      'Most anticipated upcoming PC & console games, clearly separated from critically acclaimed titles released within the last 12 months (Metacritic 82+).',
     tabAll: (n) => `All (${n})`,
     tabUpcoming: (n) => `Upcoming (${n})`,
-    tabRecent: (n) => `Recent hits (${n})`,
+    tabRecent: (n) => `Out now (${n})`,
     tabWatchlist: (n) => `Watchlist (${n})`,
+    sectionReleasedTitle: (year) => `Out now · ${year}`,
+    sectionReleasedSub: 'Released within the last 12 months — available to play now',
+    sectionUpcomingTitle: 'Upcoming releases',
+    sectionUpcomingSub: 'Not yet released — most anticipated on PC and consoles',
+    badgeReleasedYear: (year) => `Out now · ${year}`,
+    badgeReleasedToday: (year) => `Out today · ${year}`,
+    badgeReleased: 'Out now',
+    badgeUpcomingLabel: (label) => `Upcoming · ${label}`,
+    statusReleasedNote: (year) => (year ? `Released in ${year} · Available now` : 'Out now · Available'),
+    statusUpcomingNote: (label) => `Expected: ${label}`,
     hideBeaten: 'Hide beaten',
     searchPlaceholder: 'Search upcoming or recent game, studio, genre...',
     searchAria: 'Search releases',
@@ -1725,6 +1758,7 @@ const RU: Translations = {
   sourceShort: 'Источник',
   recompCountLabel: (count) =>
     `${count}\u00A0${pluralRu(count, 'ПК-порт', 'ПК-порта', 'ПК-портов')}`,
+  catalogReleasedYear: (year) => `Новинка ${year}`,
   viewDetailsAria: (title) => `${title} — Подробнее`,
   sourceLabels: {
     manual: 'Вручную',
@@ -1999,11 +2033,21 @@ const RU: Translations = {
     sectionAria: 'Радар крупных релизов',
     title: 'Радар крупных релизов',
     intro:
-      'Самые ожидаемые игры (Steam Wishlist), главные эксклюзивы консолей (PS5, Switch 2, Xbox) и высоко оценённые новинки (Metacritic 82+).',
+      'Самые ожидаемые новинки для ПК и консолей чётко отделены от высоко оценённых игр, вышедших за последние 12 месяцев (Metacritic 82+).',
     tabAll: (n) => `Все (${n})`,
     tabUpcoming: (n) => `Скоро (${n})`,
-    tabRecent: (n) => `Новинки (${n})`,
+    tabRecent: (n) => `Уже вышли (${n})`,
     tabWatchlist: (n) => `Отслеживаемые (${n})`,
+    sectionReleasedTitle: (year) => `Уже вышли · ${year}`,
+    sectionReleasedSub: 'Вышли за последние 12 месяцев — уже можно играть',
+    sectionUpcomingTitle: 'Скоро выйдут',
+    sectionUpcomingSub: 'Ещё не вышли — самые ожидаемые на ПК и консолях',
+    badgeReleasedYear: (year) => `Уже вышла · ${year}`,
+    badgeReleasedToday: (year) => `Вышла сегодня · ${year}`,
+    badgeReleased: 'Уже вышла',
+    badgeUpcomingLabel: (label) => `Скоро · ${label}`,
+    statusReleasedNote: (year) => (year ? `Вышла в ${year} · Уже доступна` : 'Уже вышла · Доступна'),
+    statusUpcomingNote: (label) => `Ожидается: ${label}`,
     hideBeaten: 'Скрыть пройденные',
     searchPlaceholder: 'Поиск релиза, студии, жанра...',
     searchAria: 'Поиск релизов',

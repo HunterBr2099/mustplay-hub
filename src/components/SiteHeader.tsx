@@ -1,6 +1,7 @@
-import { useRef } from 'react';
+import { useRef, type MouseEvent } from 'react';
 import { BarChart3, ChevronDown, Copy, ImageDown, MessageSquarePlus, Moon, Sun } from 'lucide-react';
 import { getTranslations, type Language } from '../lib/i18n';
+import { useSlidingIndicator } from '../lib/motion';
 
 export type SiteSection = 'ranking' | 'releases' | 'timelines';
 
@@ -10,7 +11,9 @@ interface SiteHeaderProps {
   theme: 'dark' | 'light';
   lang: Language;
   onChangeSection: (section: SiteSection) => void;
-  onToggleTheme: () => void;
+  onPreloadSection?: (section: SiteSection) => void;
+  onPreloadSync?: () => void;
+  onToggleTheme: (event?: MouseEvent<HTMLButtonElement>) => void;
   onChangeLang: (lang: Language) => void;
   onOpenSync: () => void;
   onOpenStats: () => void;
@@ -25,6 +28,8 @@ export function SiteHeader({
   theme,
   lang,
   onChangeSection,
+  onPreloadSection,
+  onPreloadSync,
   onToggleTheme,
   onChangeLang,
   onOpenSync,
@@ -36,6 +41,8 @@ export function SiteHeader({
   const t = getTranslations(lang);
   const menuRef = useRef<HTMLDetailsElement | null>(null);
   const langMenuRef = useRef<HTMLDetailsElement | null>(null);
+  const navRef = useRef<HTMLElement | null>(null);
+  const navIndicator = useSlidingIndicator(navRef, "[aria-current='page']", [section, lang, watchlistCount]);
 
   const langOptions: Array<{ code: Language; short: string; label: string }> = [
     { code: 'pt-BR', short: 'PT', label: 'Português' },
@@ -69,19 +76,32 @@ export function SiteHeader({
         </button>
       </h1>
 
-      <nav className="site-nav" aria-label={t.navLabel}>
+      <nav ref={navRef} className={`site-nav ${navIndicator.visible ? 'has-indicator' : ''}`} aria-label={t.navLabel}>
         {sections.map((item) => (
           <button
             key={item.id}
             type="button"
             className="site-nav-link"
             aria-current={section === item.id ? 'page' : undefined}
+            onPointerEnter={() => onPreloadSection?.(item.id)}
+            onFocus={() => onPreloadSection?.(item.id)}
             onClick={() => onChangeSection(item.id)}
           >
             {item.label}
             {item.count ? <span className="site-nav-count">{item.count}</span> : null}
           </button>
         ))}
+        {navIndicator.visible && (
+          <span
+            className="site-nav-indicator"
+            data-animated={navIndicator.animated}
+            style={{
+              transform: `translate3d(${navIndicator.x}px, 0, 0)`,
+              width: `${navIndicator.width}px`,
+            }}
+            aria-hidden="true"
+          />
+        )}
       </nav>
 
       <div className="site-header-actions">
@@ -93,7 +113,7 @@ export function SiteHeader({
           }}
         >
           <summary className="btn header-lang-btn" aria-label={t.langSelectLabel}>
-            {currentLangShort} <ChevronDown size={14} aria-hidden="true" />
+            {currentLangShort} <ChevronDown className="menu-chevron" size={14} aria-hidden="true" />
           </summary>
           <div className="site-menu-list header-lang-list">
             {langOptions.map((opt) => (
@@ -115,11 +135,13 @@ export function SiteHeader({
         <button
           type="button"
           className="btn header-theme-btn"
-          onClick={onToggleTheme}
+          onClick={(e) => onToggleTheme(e)}
           aria-label={theme === 'dark' ? t.menuLight : t.menuDark}
           title={theme === 'dark' ? t.menuLight : t.menuDark}
         >
-          {theme === 'dark' ? <Sun size={17} aria-hidden="true" /> : <Moon size={17} aria-hidden="true" />}
+          <span key={theme} className="theme-icon-swap">
+            {theme === 'dark' ? <Sun size={17} aria-hidden="true" /> : <Moon size={17} aria-hidden="true" />}
+          </span>
         </button>
 
         <details
@@ -130,7 +152,7 @@ export function SiteHeader({
           }}
         >
           <summary className="btn">
-            {t.menuMore} <ChevronDown size={15} aria-hidden="true" />
+            {t.menuMore} <ChevronDown className="menu-chevron" size={15} aria-hidden="true" />
           </summary>
           <div className="site-menu-list">
             {menuItems.map(({ icon: Icon, label, run }) => (
@@ -147,7 +169,13 @@ export function SiteHeader({
             ))}
           </div>
         </details>
-        <button type="button" className="btn btn-primary header-sync-btn" onClick={onOpenSync}>
+        <button
+          type="button"
+          className="btn btn-primary header-sync-btn"
+          onPointerEnter={onPreloadSync}
+          onFocus={onPreloadSync}
+          onClick={onOpenSync}
+        >
           <span className="only-wide">{t.syncBacklog}</span>
           <span className="only-narrow">{t.syncShort}</span>
         </button>

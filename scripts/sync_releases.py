@@ -10,7 +10,7 @@ import unicodedata
 import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -275,7 +275,9 @@ def fetch_steam_top_wishlisted(limit: int = 45) -> list[dict[str, Any]]:
 
 
 def fetch_major_console_upcoming() -> list[dict[str, Any]]:
-    today_iso = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    now_utc = datetime.now(timezone.utc)
+    today_iso = now_utc.strftime("%Y-%m-%d")
+    cutoff_iso = (now_utc - timedelta(days=365)).strftime("%Y-%m-%d")
     results: list[dict[str, Any]] = []
     with ThreadPoolExecutor(max_workers=8) as pool:
         futs = [pool.submit(fetch_mc_full_item, slug) for slug in MAJOR_CONSOLE_UPCOMING_SLUGS]
@@ -283,9 +285,12 @@ def fetch_major_console_upcoming() -> list[dict[str, Any]]:
             det = fut.result()
             if not det or not det["coverUrl"]:
                 continue
-            is_future = not det["releaseDate"] or det["releaseDate"] >= today_iso
-            if not is_future and (det["metascore"] is None or det["metascore"] < 80):
-                continue
+            is_future = not det["releaseDate"] or det["releaseDate"] > today_iso
+            if not is_future:
+                if det["releaseDate"] and det["releaseDate"] < cutoff_iso:
+                    continue
+                if det["metascore"] is None or det["metascore"] < 80:
+                    continue
             label_pt = det["releaseDate"] or "Em breve (TBA)"
             label_en = det["releaseDate"] or "Coming soon (TBA)"
             results.append({
@@ -345,10 +350,14 @@ def fetch_metacritic_recent_highlights() -> list[dict[str, Any]]:
         if len(slugs) >= 24:
             break
 
+    now_utc = datetime.now(timezone.utc)
+    cutoff_iso = (now_utc - timedelta(days=365)).strftime("%Y-%m-%d")
     results: list[dict[str, Any]] = []
     with ThreadPoolExecutor(max_workers=10) as pool:
         for det in pool.map(fetch_mc_full_item, slugs):
             if not det or not det["coverUrl"]:
+                continue
+            if det["releaseDate"] and det["releaseDate"] < cutoff_iso:
                 continue
             results.append({
                 "id": f"mc-{det['slug']}",

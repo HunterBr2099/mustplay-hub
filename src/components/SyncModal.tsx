@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { buildUniversalSyncBookmarklet } from '../lib/bookmarklet';
 import { getTranslations, translateApiError, type Language } from '../lib/i18n';
+import { useSlidingIndicator } from '../lib/motion';
 import { exportUserStateJson, parseImportedBackup } from '../lib/storage';
 import type { SteamLibraryPayload } from '../lib/steamLibrary';
 import type { BackupExtras, ImportedBackup, SyncSource, UserState } from '../types/catalog';
@@ -100,6 +101,8 @@ export function SyncModal({
   const [apiStatus, setApiStatus] = useState<SyncStatusResponse | null>(null);
   const [feedback, setFeedback] = useState<{ kind: 'info' | 'error' | 'success'; text: string } | null>(null);
   const [bookmarkletFallback, setBookmarkletFallback] = useState(false);
+  const [tabsEl, setTabsEl] = useState<HTMLDivElement | null>(null);
+  const tabsIndicator = useSlidingIndicator(tabsEl, "[aria-selected='true']", [tab, lang, open]);
   const [syncResults, setSyncResults] = useState<
     Array<{ label: string; ok: boolean; count: number; owned?: boolean; error?: string }> | null
   >(null);
@@ -462,7 +465,24 @@ export function SyncModal({
         </button>
       </div>
 
-      <div className="sync-tabs" role="tablist" aria-label={s.title}>
+      <div
+        ref={setTabsEl}
+        className={`sync-tabs ${tabsIndicator.visible ? 'has-indicator' : ''}`}
+        role="tablist"
+        aria-label={s.title}
+      >
+        {tabsIndicator.visible && (
+          <span
+            className="sync-tabs-indicator"
+            data-animated={tabsIndicator.animated}
+            style={{
+              transform: `translate3d(${tabsIndicator.x}px, ${tabsIndicator.y}px, 0)`,
+              width: `${tabsIndicator.width}px`,
+              height: `${tabsIndicator.height}px`,
+            }}
+            aria-hidden="true"
+          />
+        )}
         {tabs.map((item) => (
           <button
             key={item.id}
