@@ -807,7 +807,7 @@ const PT_BR: Translations = {
   },
   footer: {
     openSourceBy: 'Projeto open-source criado por',
-    contributor: 'Contribuidor:',
+    contributor: 'Contribuidores:',
     formula: 'Fórmula da média combinada:',
     formulaExpr: '(Críticos + Usuários × 10) / 2',
     independent:
@@ -1318,7 +1318,7 @@ const EN: Translations = {
   },
   footer: {
     openSourceBy: 'Open-source project by',
-    contributor: 'Contributor:',
+    contributor: 'Contributors:',
     formula: 'Combined score formula:',
     formulaExpr: '(Metascore + User Score × 10) / 2',
     independent:
@@ -1825,7 +1825,7 @@ const RU: Translations = {
   },
   footer: {
     openSourceBy: 'Проект с открытым кодом, автор:',
-    contributor: 'Участник:',
+    contributor: 'Участники:',
     formula: 'Формула средней оценки:',
     formulaExpr: '(Metascore + User Score × 10) / 2',
     independent:

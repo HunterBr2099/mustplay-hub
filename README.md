@@ -29,4 +29,4 @@ npm run dev # vai executar o site localmente
 ## Créditos e Contribuidores
 
 - **Criador:** [HunterBr2099](https://github.com/HunterBr2099)
-- **Contribuidor:** [gabrielrizzoo](https://github.com/gabrielrizzoo)
+- **Contribuidores:** [gabrielrizzoo](https://github.com/gabrielrizzoo), [Sccar-ps](https://github.com/Sccar-ps)

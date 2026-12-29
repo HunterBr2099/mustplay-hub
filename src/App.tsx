@@ -1436,6 +1436,10 @@ export function App() {
           · {t.footer.contributor}{' '}
           <a href="https://github.com/gabrielrizzoo" target="_blank" rel="noreferrer">
             gabrielrizzoo
+          </a>
+          ,{' '}
+          <a href="https://github.com/Sccar-ps" target="_blank" rel="noreferrer">
+            Sccar-ps
           </a>{' '}
           · {t.footer.formula} <code>{t.footer.formulaExpr}</code>.
         </p>
