@@ -8,6 +8,7 @@ export type SyncSource =
   | 'exophase'
   | 'recompachievements'
   | 'steam'
+  | 'gog'
   | 'retroachievements'
   | 'psn'
   | 'xbox'
@@ -151,6 +152,7 @@ export interface UserState {
     exophase?: string;
     recompachievements?: string;
     steam?: string;
+    gog?: string;
     retroachievements?: string;
     psn?: string;
     xbox?: string;

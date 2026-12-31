@@ -5778,3 +5778,153 @@ dialog.modal-dialog[data-state='exiting'] .game-detail-modal {
     transform: none !important;
   }
 }
+
+
+/* ==================== GUIA DE PLATINA / 100% ==================== */
+.trophy-guide-box {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--surface-2, #161b22) 85%, transparent);
+}
+
+.trophy-guide-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+
+.trophy-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+  gap: 8px;
+}
+
+.trophy-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface, #0d1117);
+  font-size: 0.78rem;
+}
+
+.trophy-metric span {
+  color: var(--muted);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.trophy-metric strong {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.trophy-metric.is-ok {
+  border-color: rgba(34, 197, 94, 0.35);
+}
+.trophy-metric.is-ok strong {
+  color: #4ade80;
+}
+
+.trophy-metric.is-warn {
+  border-color: rgba(245, 158, 11, 0.45);
+  background: rgba(245, 158, 11, 0.08);
+}
+.trophy-metric.is-warn strong {
+  color: #fbbf24;
+}
+
+.trophy-metric.is-danger {
+  border-color: rgba(239, 68, 68, 0.5);
+  background: rgba(239, 68, 68, 0.1);
+}
+.trophy-metric.is-danger strong {
+  color: #f87171;
+}
+
+.trophy-fallback-hours {
+  font-size: 0.84rem;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+/* ==================== RESULTADO DA SINCRONIZACAO (ALTO CONTRASTE) ==================== */
+.sync-results-box .sync-result-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  border-left-width: 4px;
+}
+
+.sync-results-box .sync-result-row.state-success {
+  border-color: rgba(34, 197, 94, 0.45);
+  border-left-color: #22c55e;
+  background: rgba(34, 197, 94, 0.12);
+}
+.sync-results-box .sync-result-row.state-success .sync-result-icon {
+  color: #22c55e;
+}
+
+.sync-results-box .sync-result-row.state-empty {
+  border-color: rgba(245, 158, 11, 0.45);
+  border-left-color: #f59e0b;
+  background: rgba(245, 158, 11, 0.12);
+}
+.sync-results-box .sync-result-row.state-empty .sync-result-icon {
+  color: #f59e0b;
+}
+
+.sync-results-box .sync-result-row.state-error {
+  border-color: rgba(239, 68, 68, 0.5);
+  border-left-color: #ef4444;
+  background: rgba(239, 68, 68, 0.14);
+}
+.sync-results-box .sync-result-row.state-error .sync-result-icon {
+  color: #ef4444;
+}
+
+.sync-result-badge {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+.sync-result-badge.state-success {
+  background: rgba(34, 197, 94, 0.22);
+  color: #4ade80;
+}
+.sync-result-badge.state-empty {
+  background: rgba(245, 158, 11, 0.22);
+  color: #fbbf24;
+}
+.sync-result-badge.state-error {
+  background: rgba(239, 68, 68, 0.24);
+  color: #f87171;
+}
+
+[data-theme='light'] .sync-result-badge.state-success,
+[data-theme='light'] .trophy-metric.is-ok strong {
+  color: #15803d;
+}
+[data-theme='light'] .sync-result-badge.state-empty,
+[data-theme='light'] .trophy-metric.is-warn strong {
+  color: #b45309;
+}
+[data-theme='light'] .sync-result-badge.state-error,
+[data-theme='light'] .trophy-metric.is-danger strong {
+  color: #b91c1c;
+}

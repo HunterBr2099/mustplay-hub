@@ -166,13 +166,13 @@ export function getModeScore(game: CatalogGame, mode: RankingMode): number | nul
  * Ordena e filtra elegibilidade dos jogos conforme o modo de ranking:
  * - 'critics': apenas jogos com Metascore >= 75 (faixa verde no Metacritic)
  * - 'users': apenas jogos com User Score >= 7.5 (faixa verde no Metacritic)
- * - 'combined': todos os jogos elegíveis ordenados pela média de Críticos + Usuários
+ * - 'combined': apenas jogos com média combinada >= 75 (faixa verde)
  */
 export function sortGamesByMode(games: CatalogGame[], mode: RankingMode): RankedGame[] {
   const eligible = games.filter((game) => {
     if (mode === 'critics') return (game.scores.metascore ?? 0) >= 75;
     if (mode === 'users') return (game.scores.userScore ?? 0) >= 7.5;
-    return true;
+    return (getModeScore(game, 'combined') ?? 0) >= 75;
   });
 
   const withScores = eligible.map((game) => ({

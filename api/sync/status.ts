@@ -14,5 +14,6 @@ export default function handler(_req: IncomingMessage, res: ServerResponse): voi
     xbox: Boolean(process.env.OPENXBL_API_KEY),
     psn: Boolean(process.env.PSN_NPSSO),
     recompachievements: true,
+    gog: true,
   });
 }

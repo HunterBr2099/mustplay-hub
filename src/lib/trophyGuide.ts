@@ -1,0 +1,474 @@
+import { normalizeTitle } from './matching';
+import type { CatalogGame, GameEdition } from '../types/catalog';
+
+export interface TrophyGuideLink {
+  label: string;
+  url: string;
+}
+
+export interface TrophyGuideData {
+  hasCuratedMetrics: boolean;
+  difficulty: string | null;
+  playthroughs: string | null;
+  hours: string | null;
+  missables: boolean | null;
+  online: boolean | null;
+  postLaunchAchvs: boolean | null;
+  paidDlcRequired: boolean | null;
+  difficultySpecific: boolean | null;
+  unobtainables: boolean | null;
+  condObtainables: boolean | null;
+  broken: boolean | null;
+  note?: string;
+  links: TrophyGuideLink[];
+}
+
+interface CuratedRoadmap {
+  difficulty: string;
+  playthroughs: string;
+  hours?: string;
+  missables: boolean;
+  online: boolean;
+  postLaunchAchvs?: boolean;
+  paidDlcRequired?: boolean;
+  difficultySpecific: boolean;
+  unobtainables?: boolean;
+  condObtainables?: boolean;
+  broken?: boolean;
+  psnpUrl?: string;
+  powerpyxUrl?: string;
+  steamAppId?: string;
+  note?: string;
+}
+
+const CURATED_ROADMAPS: Record<string, CuratedRoadmap> = {
+  'elden ring': {
+    difficulty: '6/10',
+    playthroughs: '1–3 (1 com backup de save)',
+    hours: '80–100 h',
+    missables: true,
+    online: false,
+    difficultySpecific: false,
+    psnpUrl: 'https://psnprofiles.com/guide/14008-elden-ring-trophy-guide',
+    powerpyxUrl: 'https://www.powerpyx.com/elden-ring-trophy-guide-roadmap/',
+    steamAppId: '1245620',
+  },
+  'baldurs gate 3': {
+    difficulty: '6/10',
+    playthroughs: '2+',
+    hours: '140–180 h',
+    missables: true,
+    online: false,
+    postLaunchAchvs: true,
+    difficultySpecific: true,
+    psnpUrl: 'https://psnprofiles.com/guide/17598-baldurs-gate-iii-trophy-guide',
+    powerpyxUrl: 'https://www.powerpyx.com/baldurs-gate-3-trophy-guide-roadmap/',
+    steamAppId: '1086940',
+  },
+  'god of war': {
+    difficulty: '4/10',
+    playthroughs: '1',
+    hours: '45–55 h',
+    missables: false,
+    online: false,
+    difficultySpecific: false,
+    psnpUrl: 'https://psnprofiles.com/guide/7347-god-of-war-trophy-guide',
+    powerpyxUrl: 'https://www.powerpyx.com/god-of-war-2018-trophy-guide-roadmap/',
+    steamAppId: '1593500',
+  },
+  'god of war ragnarok': {
+    difficulty: '4/10',
+    playthroughs: '1',
+    hours: '50–60 h',
+    missables: false,
+    online: false,
+    postLaunchAchvs: true,
+    paidDlcRequired: false,
+    difficultySpecific: false,
+    psnpUrl: 'https://psnprofiles.com/guide/15509-god-of-war-ragnarok-trophy-guide',
+    powerpyxUrl: 'https://www.powerpyx.com/god-of-war-ragnarok-trophy-guide-roadmap/',
+    steamAppId: '2322010',
+  },
+  'witcher 3 wild hunt': {
+    difficulty: '5/10',
+    playthroughs: '1',
+    hours: '120–160 h',
+    missables: true,
+    online: false,
+    paidDlcRequired: true,
+    difficultySpecific: true,
+    psnpUrl: 'https://psnprofiles.com/guide/2842-the-witcher-3-wild-hunt-trophy-guide',
+    powerpyxUrl: 'https://www.powerpyx.com/the-witcher-3-wild-hunt-trophy-guide-roadmap/',
+    steamAppId: '292030',
+  },
+  'red dead redemption 2': {
+    difficulty: '6/10',
+    playthroughs: '1 + Online',
+    hours: '180–250 h',
+    missables: true,
+    online: true,
+    difficultySpecific: false,
+    psnpUrl: 'https://psnprofiles.com/guide/7962-red-dead-redemption-2-trophy-guide',
+    powerpyxUrl: 'https://www.powerpyx.com/red-dead-redemption-2-trophy-guide-roadmap/',
+    steamAppId: '1174180',
+  },
+  'sekiro shadows die twice': {
+    difficulty: '7/10',
+    playthroughs: '2–4',
+    hours: '50–70 h',
+    missables: true,
+    online: false,
+    difficultySpecific: false,
+    psnpUrl: 'https://psnprofiles.com/guide/8525-sekiro-shadows-die-twice-trophy-guide',
+    powerpyxUrl: 'https://www.powerpyx.com/sekiro-shadows-die-twice-trophy-guide-roadmap/',
+    steamAppId: '814380',
+  },
+  bloodborne: {
+    difficulty: '7/10',
+    playthroughs: '1–3',
+    hours: '45–65 h',
+    missables: true,
+    online: false,
+    paidDlcRequired: true,
+    difficultySpecific: false,
+    psnpUrl: 'https://psnprofiles.com/guide/2669-bloodborne-trophy-guide',
+    powerpyxUrl: 'https://www.powerpyx.com/bloodborne-trophy-guide-roadmap/',
+  },
+  'dark souls 3': {
+    difficulty: '7/10',
+    playthroughs: '3',
+    hours: '80–100 h',
+    missables: true,
+    online: true,
+    condObtainables: true,
+    difficultySpecific: false,
+    psnpUrl: 'https://psnprofiles.com/guide/4281-dark-souls-iii-trophy-guide',
+    powerpyxUrl: 'https://www.powerpyx.com/dark-souls-3-trophy-guide-roadmap/',
+    steamAppId: '374320',
+  },
+  'cyberpunk 2077': {
+    difficulty: '3/10',
+    playthroughs: '1',
+    hours: '70–95 h',
+    missables: true,
+    online: false,
+    paidDlcRequired: true,
+    difficultySpecific: false,
+    psnpUrl: 'https://psnprofiles.com/guide/11418-cyberpunk-2077-trophy-guide',
+    powerpyxUrl: 'https://www.powerpyx.com/cyberpunk-2077-trophy-guide-roadmap/',
+    steamAppId: '1091500',
+  },
+  'hollow knight': {
+    difficulty: '9/10',
+    playthroughs: '1–2',
+    hours: '65–100 h',
+    missables: false,
+    online: false,
+    postLaunchAchvs: true,
+    difficultySpecific: false,
+    psnpUrl: 'https://psnprofiles.com/guide/8080-hollow-knight-trophy-guide',
+    steamAppId: '367520',
+  },
+  hades: {
+    difficulty: '5/10',
+    playthroughs: 'Múltiplas runs',
+    hours: '70–95 h',
+    missables: false,
+    online: false,
+    difficultySpecific: false,
+    psnpUrl: 'https://psnprofiles.com/guide/13057-hades-trophy-guide',
+    powerpyxUrl: 'https://www.powerpyx.com/hades-trophy-guide-roadmap/',
+    steamAppId: '1145360',
+  },
+  'persona 5': {
+    difficulty: '3/10',
+    playthroughs: '1',
+    hours: '100–130 h',
+    missables: true,
+    online: false,
+    difficultySpecific: false,
+    psnpUrl: 'https://psnprofiles.com/guide/9920-persona-5-royal-trophy-guide',
+    powerpyxUrl: 'https://www.powerpyx.com/persona-5-royal-trophy-guide-roadmap/',
+    steamAppId: '1687950',
+  },
+  'resident evil 2': {
+    difficulty: '5/10',
+    playthroughs: '4–6',
+    hours: '25–35 h',
+    missables: true,
+    online: false,
+    postLaunchAchvs: true,
+    difficultySpecific: true,
+    psnpUrl: 'https://psnprofiles.com/guide/8293-resident-evil-2-trophy-guide',
+    powerpyxUrl: 'https://www.powerpyx.com/resident-evil-2-remake-trophy-guide-roadmap/',
+    steamAppId: '883710',
+  },
+  'resident evil 4': {
+    difficulty: '6/10',
+    playthroughs: '4–6',
+    hours: '45–60 h',
+    missables: true,
+    online: false,
+    paidDlcRequired: true,
+    difficultySpecific: true,
+    psnpUrl: 'https://psnprofiles.com/guide/16426-resident-evil-4-trophy-guide',
+    powerpyxUrl: 'https://www.powerpyx.com/resident-evil-4-remake-trophy-guide-roadmap/',
+    steamAppId: '2050650',
+  },
+  'resident evil village': {
+    difficulty: '6/10',
+    playthroughs: '3–4',
+    hours: '30–40 h',
+    missables: true,
+    online: false,
+    paidDlcRequired: true,
+    difficultySpecific: true,
+    psnpUrl: 'https://psnprofiles.com/guide/12237-resident-evil-village-trophy-guide',
+    powerpyxUrl: 'https://www.powerpyx.com/resident-evil-village-trophy-guide-roadmap/',
+    steamAppId: '1196590',
+  },
+  'last of us': {
+    difficulty: '4/10',
+    playthroughs: '1–2',
+    hours: '20–30 h',
+    missables: false,
+    online: false,
+    difficultySpecific: false,
+    psnpUrl: 'https://psnprofiles.com/guide/15177-the-last-of-us-part-i-trophy-guide',
+    powerpyxUrl: 'https://www.powerpyx.com/the-last-of-us-part-1-remake-trophy-guide-roadmap/',
+    steamAppId: '1888930',
+  },
+  'last of us part 2': {
+    difficulty: '3/10',
+    playthroughs: '1.5',
+    hours: '30–40 h',
+    missables: false,
+    online: false,
+    postLaunchAchvs: true,
+    difficultySpecific: false,
+    psnpUrl: 'https://psnprofiles.com/guide/10411-the-last-of-us-part-ii-trophy-guide',
+    powerpyxUrl: 'https://www.powerpyx.com/the-last-of-us-2-trophy-guide-roadmap/',
+  },
+  'uncharted 4 a thiefs end': {
+    difficulty: '5/10',
+    playthroughs: '2',
+    hours: '30–40 h',
+    missables: false,
+    online: true,
+    difficultySpecific: true,
+    psnpUrl: 'https://psnprofiles.com/guide/4401-uncharted-4-a-thiefs-end-trophy-guide',
+    powerpyxUrl: 'https://www.powerpyx.com/uncharted-4-trophy-guide-roadmap/',
+    steamAppId: '1659420',
+  },
+  'grand theft auto 5': {
+    difficulty: '6/10',
+    playthroughs: '1 + Online',
+    hours: '150–200 h',
+    missables: true,
+    online: true,
+    postLaunchAchvs: true,
+    difficultySpecific: false,
+    psnpUrl: 'https://psnprofiles.com/guide/400-grand-theft-auto-v-trophy-guide',
+    powerpyxUrl: 'https://www.powerpyx.com/gta-5-trophy-guide-roadmap/',
+    steamAppId: '271590',
+  },
+  'devil may cry 5': {
+    difficulty: '9/10',
+    playthroughs: '6+',
+    hours: '70–100 h',
+    missables: false,
+    online: false,
+    difficultySpecific: true,
+    psnpUrl: 'https://psnprofiles.com/guide/8989-devil-may-cry-5-trophy-guide',
+    powerpyxUrl: 'https://www.powerpyx.com/devil-may-cry-5-trophy-guide-roadmap/',
+    steamAppId: '601150',
+  },
+  'clair obscur expedition 33': {
+    difficulty: '4/10',
+    playthroughs: '1',
+    hours: '55–65 h',
+    missables: true,
+    online: false,
+    difficultySpecific: false,
+    psnpUrl: 'https://psnprofiles.com/guide/22179-clair-obscur-expedition-33-trophy-guide',
+    powerpyxUrl: 'https://www.powerpyx.com/clair-obscur-expedition-33-trophy-guide-roadmap/',
+    steamAppId: '1903340',
+  },
+  'silent hill 2': {
+    difficulty: '4/10',
+    playthroughs: '2',
+    hours: '25–35 h',
+    missables: true,
+    online: false,
+    difficultySpecific: false,
+    psnpUrl: 'https://psnprofiles.com/guide/20635-silent-hill-2-trophy-guide',
+    powerpyxUrl: 'https://www.powerpyx.com/silent-hill-2-remake-trophy-guide-roadmap/',
+    steamAppId: '2124490',
+  },
+  'alan wake 2': {
+    difficulty: '3/10',
+    playthroughs: '1',
+    hours: '22–30 h',
+    missables: true,
+    online: false,
+    paidDlcRequired: true,
+    difficultySpecific: false,
+    psnpUrl: 'https://psnprofiles.com/guide/17938-alan-wake-2-trophy-guide',
+    powerpyxUrl: 'https://www.powerpyx.com/alan-wake-2-trophy-guide-roadmap/',
+  },
+  'batman arkham knight': {
+    difficulty: '5/10',
+    playthroughs: '2',
+    hours: '50–70 h',
+    missables: false,
+    online: false,
+    paidDlcRequired: true,
+    difficultySpecific: false,
+    psnpUrl: 'https://psnprofiles.com/guide/3023-batman-arkham-knight-trophy-guide',
+    powerpyxUrl: 'https://www.powerpyx.com/batman-arkham-knight-trophy-guide-roadmap/',
+    steamAppId: '208650',
+  },
+  'ghost of tsushima': {
+    difficulty: '3/10',
+    playthroughs: '1',
+    hours: '45–60 h',
+    missables: false,
+    online: false,
+    postLaunchAchvs: true,
+    paidDlcRequired: true,
+    difficultySpecific: false,
+    psnpUrl: 'https://psnprofiles.com/guide/10531-ghost-of-tsushima-trophy-guide',
+    powerpyxUrl: 'https://www.powerpyx.com/ghost-of-tsushima-trophy-guide-roadmap/',
+    steamAppId: '2215430',
+  },
+  'half life 2': {
+    difficulty: '4/10',
+    playthroughs: '1',
+    hours: '25–35 h',
+    missables: true,
+    online: false,
+    difficultySpecific: false,
+    steamAppId: '220',
+  },
+  'portal 2': {
+    difficulty: '5/10',
+    playthroughs: '1 + Co-op',
+    hours: '20–30 h',
+    missables: false,
+    online: true,
+    difficultySpecific: false,
+    psnpUrl: 'https://psnprofiles.com/guide/1222-portal-2-trophy-guide',
+    steamAppId: '620',
+  },
+  'nier automata': {
+    difficulty: '3/10',
+    playthroughs: '1 (Finais A–E)',
+    hours: '45–60 h',
+    missables: false,
+    online: false,
+    difficultySpecific: false,
+    psnpUrl: 'https://psnprofiles.com/guide/5884-nier-automata-trophy-guide',
+    powerpyxUrl: 'https://www.powerpyx.com/nier-automata-trophy-guide-roadmap/',
+    steamAppId: '524220',
+  },
+  'metal gear solid 3 snake eater': {
+    difficulty: '5/10',
+    playthroughs: '1–2',
+    hours: '20–30 h',
+    missables: true,
+    online: false,
+    difficultySpecific: false,
+    psnpUrl: 'https://psnprofiles.com/guide/5496-metal-gear-solid-3-snake-eater-trophy-guide',
+    steamAppId: '2131650',
+  },
+};
+
+function extractSteamAppId(game: CatalogGame, edition?: GameEdition): string | null {
+  const urls = [
+    edition?.sourceUrl || '',
+    ...game.officialLinks.map((l) => l.url),
+  ];
+  for (const u of urls) {
+    const m = u.match(/steampowered\.com\/app\/(\d+)/i);
+    if (m?.[1]) return m[1];
+  }
+  return null;
+}
+
+export function getTrophyGuideData(game: CatalogGame, edition?: GameEdition): TrophyGuideData {
+  const norm = normalizeTitle(game.title);
+  const curated = CURATED_ROADMAPS[norm];
+  const cleanQ = game.title.replace(/\([^)]*\)/g, '').trim();
+  const q = encodeURIComponent(cleanQ);
+  const steamAppId = curated?.steamAppId || extractSteamAppId(game, edition);
+  const platLower = (game.officialPlatforms || '').toLowerCase();
+
+  const links: TrophyGuideLink[] = [];
+
+  links.push({
+    label: 'PSNProfiles Guide',
+    url: curated?.psnpUrl || `https://psnprofiles.com/search/guides?q=${q}`,
+  });
+  links.push({
+    label: 'PowerPyx Guide',
+    url: curated?.powerpyxUrl || `https://www.powerpyx.com/?s=${q}`,
+  });
+  links.push({
+    label: 'SteamHunters',
+    url: steamAppId
+      ? `https://steamhunters.com/apps/${steamAppId}/achievements`
+      : `https://steamhunters.com/games?q=${q}`,
+  });
+  links.push({
+    label: 'TrueAchievements',
+    url: `https://www.trueachievements.com/searchresults.aspx?search=${q}`,
+  });
+
+  if (/\b(nes|snes|n64|nintendo 64|ps1|playstation 1|ps2|playstation 2|gamecube|psp|gba|ds|dreamcast|saturn|mega drive|genesis)\b/i.test(platLower)) {
+    links.push({
+      label: 'RetroAchievements',
+      url: `https://retroachievements.org/searchresults.php?s=${q}`,
+    });
+  }
+
+  const hltbComp = edition?.hltb?.completionist;
+  const fallbackHours =
+    hltbComp && hltbComp !== '--' && hltbComp.toLowerCase() !== 'sem dado' && hltbComp !== 'N/A'
+      ? hltbComp
+      : null;
+
+  if (!curated) {
+    return {
+      hasCuratedMetrics: false,
+      difficulty: null,
+      playthroughs: null,
+      hours: fallbackHours,
+      missables: null,
+      online: null,
+      postLaunchAchvs: null,
+      paidDlcRequired: null,
+      difficultySpecific: null,
+      unobtainables: null,
+      condObtainables: null,
+      broken: null,
+      links,
+    };
+  }
+
+  return {
+    hasCuratedMetrics: true,
+    difficulty: curated.difficulty,
+    playthroughs: curated.playthroughs,
+    hours: curated.hours || fallbackHours,
+    missables: curated.missables,
+    online: curated.online,
+    postLaunchAchvs: curated.postLaunchAchvs ?? false,
+    paidDlcRequired: curated.paidDlcRequired ?? false,
+    difficultySpecific: curated.difficultySpecific,
+    unobtainables: curated.unobtainables ?? false,
+    condObtainables: curated.condObtainables ?? false,
+    broken: curated.broken ?? false,
+    note: curated.note,
+    links,
+  };
+}

@@ -1,9 +1,11 @@
 // Content script executado dentro da aba real do Exophase (exophase.com/user/*)
-// Lê os jogos concluídos (35%+ ou platinados) usando o contexto real da página, sem bloqueio 403.
+// Lê os jogos concluídos (20%+, 5+ conquistas ou platinados) usando o contexto real da página, sem bloqueio 403.
 
 function extractGamesFromDom() {
   const titles = new Set();
-  const items = document.querySelectorAll('li[data-gameid], li.game, .list-unordered-base > li, .game-item');
+  const items = document.querySelectorAll(
+    'li[data-gameid], li.game, .list-unordered-base > li, .game-item, tr[data-gameid], .games-list li',
+  );
 
   for (const el of items) {
     const titleEl =
@@ -17,15 +19,35 @@ function extractGamesFromDom() {
     const text = el.textContent || '';
     const pctMatch = text.match(/(\d{1,3})\s*%/);
     const pct = pctMatch ? Number(pctMatch[1]) : 0;
+    const awardsMatch = text.match(/(\d+)\s*\/\s*(\d+)/);
+    const earned = awardsMatch ? Number(awardsMatch[1]) : 0;
     const cls = (el.className || '').toLowerCase();
     const hasCompletedBadge =
       cls.includes('completed') ||
       cls.includes('mastered') ||
       cls.includes('platinum') ||
-      Boolean(el.querySelector('.completed, .mastered, .platinum, [title*="Completed"], [title*="Platinum"]'));
+      Boolean(
+        el.querySelector(
+          '.completed, .mastered, .platinum, [title*="Completed"], [title*="Platinum"], [title*="100%"]',
+        ),
+      );
 
-    if (hasCompletedBadge || pct >= 35) {
+    if (hasCompletedBadge || pct >= 20 || earned >= 5) {
       titles.add(title);
+    }
+  }
+
+  // Fallback amplo: qualquer link /game/ cujo contêiner pai tenha progresso >= 20%
+  if (titles.size === 0) {
+    const links = document.querySelectorAll('a[href*="/game/"]');
+    for (const a of links) {
+      const title = (a.textContent || '').replace(/\s+/g, ' ').trim();
+      if (!title || title.length < 2) continue;
+      const box = a.closest('li, tr, article, .row, div');
+      const boxText = box?.textContent || '';
+      const pctMatch = boxText.match(/(\d{1,3})\s*%/);
+      const pct = pctMatch ? Number(pctMatch[1]) : 0;
+      if (pct >= 20) titles.add(title);
     }
   }
 
@@ -36,15 +58,16 @@ async function readExophaseGamesInPage() {
   const titlesSet = new Set();
   const html = document.documentElement?.innerHTML || '';
 
-  // 1. Tenta ler via API pública paginada do Exophase usando o player_id da página atual
+  // 1. Tenta extrair player_id do HTML ou dos scripts inline do Exophase
   const playerIdMatch =
     html.match(/player_id["']?\s*[:=]\s*["']?(\d+)/i) ||
     html.match(/data-playerid=["'](\d+)["']/i) ||
-    html.match(/\/public\/player\/(\d+)\/games/i);
+    html.match(/\/public\/player\/(\d+)\/games/i) ||
+    html.match(/"playerid"\s*:\s*(\d+)/i);
 
   if (playerIdMatch?.[1]) {
     const pid = playerIdMatch[1];
-    for (let page = 1; page <= 15; page++) {
+    for (let page = 1; page <= 20; page++) {
       try {
         const resp = await fetch(
           `https://api.exophase.com/public/player/${pid}/games?page=${page}&environment=all&sort=added`,
@@ -59,7 +82,7 @@ async function readExophaseGamesInPage() {
           const title = String(item?.meta?.title || item?.title || item?.name || '').replace(/\s+/g, ' ').trim();
           const pct = Number(item?.percent ?? item?.progress ?? 0);
           const earned = Number(item?.earned_awards ?? item?.earned ?? 0);
-          const completed = Boolean(item?.completed || item?.mastered || pct >= 35 || earned >= 10);
+          const completed = Boolean(item?.completed || item?.mastered || pct >= 20 || earned >= 5);
           if (title && completed) {
             titlesSet.add(title);
           }

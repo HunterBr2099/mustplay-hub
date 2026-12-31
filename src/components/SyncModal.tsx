@@ -21,7 +21,7 @@ import type { SteamLibraryPayload } from '../lib/steamLibrary';
 import type { BackupExtras, ImportedBackup, SyncSource, UserState } from '../types/catalog';
 import { Modal } from './Modal';
 
-const MIN_EXTENSION_VERSION = '0.1.4';
+const MIN_EXTENSION_VERSION = '0.1.5';
 
 interface SyncModalProps {
   open: boolean;
@@ -93,6 +93,7 @@ export function SyncModal({
   const [exophaseLink, setExophaseLink] = useState(userState.profiles.exophase ?? '');
   const [recompUser, setRecompUser] = useState(userState.profiles.recompachievements ?? '');
   const [steamProfile, setSteamProfile] = useState(userState.profiles.steam ?? '');
+  const [gogUser, setGogUser] = useState(userState.profiles.gog ?? '');
   const [raUser, setRaUser] = useState(userState.profiles.retroachievements ?? '');
   const [xboxUser, setXboxUser] = useState(userState.profiles.xbox ?? '');
   const [pastedText, setPastedText] = useState('');
@@ -148,6 +149,7 @@ export function SyncModal({
     const labelMap: Record<string, string> = {
       ygp: 'YGP',
       steam: 'Steam',
+      gog: 'GOG',
       ra: 'RetroAchievements',
       recomp: 'RecompLauncher',
       xbox: 'Xbox',
@@ -267,7 +269,7 @@ export function SyncModal({
     await runServerSync('ygp', `/api/sync/ygp?profile=${encodeURIComponent(clean)}`, 'ygp');
   }
 
-  const filledCount = [ygpLink, exophaseLink, steamProfile, raUser, recompUser, xboxUser].filter(
+  const filledCount = [ygpLink, exophaseLink, steamProfile, gogUser, raUser, recompUser, xboxUser].filter(
     (v) => v.trim().length > 0,
   ).length;
 
@@ -352,6 +354,12 @@ export function SyncModal({
     if (steamClean) {
       onSaveProfile('steam', steamClean);
       tasks.push(runOne('Steam', `/api/sync/steam?profile=${encodeURIComponent(steamClean)}`, 'steam'));
+    }
+
+    const gogClean = gogUser.trim();
+    if (gogClean) {
+      onSaveProfile('gog', gogClean);
+      tasks.push(runOne('GOG', `/api/sync/gog?user=${encodeURIComponent(gogClean)}`, 'gog'));
     }
 
     const raClean = raUser.trim();
@@ -867,9 +875,59 @@ export function SyncModal({
             </div>
           </div>
 
-          {/* Demais plataformas via YGP */}
+          {/* GOG (direto por nick/link, sem extensão, funciona no celular) */}
+          <div className="connection-row">
+            <div style={{ flex: 1 }}>
+              <div className="connection-title">
+                GOG
+                <span className="badge badge-meta">Direto (PC e celular)</span>
+                <a
+                  href="https://www.gog.com/u"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="connection-open-link"
+                >
+                  {s.openMyProfile} <ExternalLink size={12} aria-hidden="true" />
+                </a>
+              </div>
+              <div className="connection-sub">
+                Sincroniza jogos públicos da GOG por usuário ou link (sem extensão e sem chave de API).
+              </div>
+              <div style={{ display: 'flex', gap: '8px', marginTop: '8px', flexWrap: 'wrap', alignItems: 'center' }}>
+                <input
+                  type="text"
+                  className="input"
+                  style={{ flex: 2, minWidth: '180px' }}
+                  autoCapitalize="none"
+                  autoCorrect="off"
+                  spellCheck={false}
+                  aria-label="Usuário ou link público da GOG"
+                  placeholder="seu_usuario ou https://www.gog.com/u/seu_usuario"
+                  value={gogUser}
+                  onChange={(e) => setGogUser(e.target.value)}
+                />
+                <button
+                  type="button"
+                  className="btn btn-sm btn-primary"
+                  disabled={loadingKey === 'gog' || !gogUser.trim()}
+                  onClick={() => {
+                    onSaveProfile('gog', gogUser.trim());
+                    void runServerSync('gog', `/api/sync/gog?user=${encodeURIComponent(gogUser.trim())}`, 'gog');
+                  }}
+                >
+                  <RefreshCw size={14} aria-hidden="true" />
+                  {loadingKey === 'gog' ? s.reading : s.syncBtn}
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {/* Demais plataformas via YGP / Celular */}
           <div className="connection-row" style={{ flexDirection: 'column', alignItems: 'flex-start', gap: '8px' }}>
             <div className="connection-title">{s.otherStoresTitle}</div>
+            <div className="connection-sub">
+              No celular (sem extensão), Steam, GOG, Xbox, RetroAchievements e Recomp funcionam direto pelo nick/link acima. Para Switch, PlayStation, Epic, Battle.net, Ubisoft e EA, use o seu perfil público do YGP acima ou cole a lista na aba Backup/Texto.
+            </div>
             <div className="platform-pill-grid">
               {YGP_BRIDGED_PLATFORMS.map((plat) => (
                 <span key={plat} className="badge badge-source">
@@ -1095,6 +1153,9 @@ export function SyncModal({
                     )}
                   </span>
                   <strong className="sync-result-label">{res.label}</strong>
+                  <span className={`sync-result-badge state-${state}`}>
+                    {state === 'success' ? 'OK' : state === 'empty' ? '0 JOGOS' : 'ERRO'}
+                  </span>
                   <span className="sync-result-detail">
                     {state === 'success'
                       ? res.owned

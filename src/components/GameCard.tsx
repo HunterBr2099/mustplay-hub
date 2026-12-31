@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
-import { Check, CheckCircle2, ExternalLink, EyeOff, Gamepad2, Play, ShoppingCart, Sparkles, Star } from 'lucide-react';
+import { Check, CheckCircle2, ExternalLink, EyeOff, Gamepad2, Play, ShoppingCart, Sparkles, Star, Trophy } from 'lucide-react';
 import { useEditions } from '../lib/editions';
 import { formatGenres } from '../lib/genres';
 import { formatScore, getTranslations, pickLocalized, type Language, type Translations } from '../lib/i18n';
 import { isCurrentYearCatalogGame } from '../lib/releases';
+import { getTrophyGuideData } from '../lib/trophyGuide';
 import { buildEditionLinks, inferStoreLabel } from '../lib/whereToPlay';
 import type { CatalogGame, GameEdition, GameStatus, LibraryEntry, RankingMode, UserGameEntry } from '../types/catalog';
 
@@ -206,6 +207,94 @@ function EditionBlock({ game, edition, lang }: { game: CatalogGame; edition: Gam
             </p>
           )}
         </div>
+
+        {(() => {
+          const guide = getTrophyGuideData(game, edition);
+          const isEn = lang === 'en';
+          const yesNo = (v: boolean | null) => (v === null ? null : v ? (isEn ? 'Yes' : 'Sim') : isEn ? 'No' : 'Não');
+          return (
+            <div className="trophy-guide-box">
+              <h4 className="trophy-guide-title">
+                <Trophy size={13} aria-hidden="true" />
+                {isEn ? 'Platinum / 100% Achievement Guide' : 'Platina / 100% Conquistas (Roadmap)'}
+              </h4>
+
+              {guide.hasCuratedMetrics ? (
+                <div className="trophy-metrics-grid">
+                  {guide.difficulty && (
+                    <div className="trophy-metric">
+                      <span>{isEn ? 'Difficulty' : 'Dificuldade'}</span>
+                      <strong>{guide.difficulty}</strong>
+                    </div>
+                  )}
+                  {guide.playthroughs && (
+                    <div className="trophy-metric">
+                      <span>{isEn ? 'Playthroughs' : 'Zeradas'}</span>
+                      <strong>{guide.playthroughs}</strong>
+                    </div>
+                  )}
+                  {guide.hours && (
+                    <div className="trophy-metric">
+                      <span>{isEn ? 'Hours (100%)' : 'Horas (100%)'}</span>
+                      <strong>{guide.hours}</strong>
+                    </div>
+                  )}
+                  <div className={`trophy-metric ${guide.missables ? 'is-warn' : 'is-ok'}`}>
+                    <span>{isEn ? 'Missables' : 'Perdíveis'}</span>
+                    <strong>{yesNo(guide.missables)}</strong>
+                  </div>
+                  <div className={`trophy-metric ${guide.online ? 'is-warn' : 'is-ok'}`}>
+                    <span>Online</span>
+                    <strong>{yesNo(guide.online)}</strong>
+                  </div>
+                  <div className={`trophy-metric ${guide.difficultySpecific ? 'is-warn' : 'is-ok'}`}>
+                    <span>{isEn ? 'Difficulty Specific' : 'Por Dificuldade'}</span>
+                    <strong>{yesNo(guide.difficultySpecific)}</strong>
+                  </div>
+                  <div className={`trophy-metric ${guide.paidDlcRequired ? 'is-warn' : 'is-ok'}`}>
+                    <span>{isEn ? 'Paid DLC Req.' : 'DLC Pago p/ 100%'}</span>
+                    <strong>{yesNo(guide.paidDlcRequired)}</strong>
+                  </div>
+                  <div className={`trophy-metric ${guide.postLaunchAchvs ? 'is-warn' : 'is-ok'}`}>
+                    <span>{isEn ? 'Post-Launch' : 'Pós-lançamento'}</span>
+                    <strong>{yesNo(guide.postLaunchAchvs)}</strong>
+                  </div>
+                  <div className={`trophy-metric ${guide.unobtainables ? 'is-danger' : 'is-ok'}`}>
+                    <span>{isEn ? 'Unobtainables' : 'Impossíveis'}</span>
+                    <strong>{yesNo(guide.unobtainables)}</strong>
+                  </div>
+                  <div className={`trophy-metric ${guide.condObtainables ? 'is-warn' : 'is-ok'}`}>
+                    <span>{isEn ? 'Cond. Obtainable' : 'Condicionais'}</span>
+                    <strong>{yesNo(guide.condObtainables)}</strong>
+                  </div>
+                  <div className={`trophy-metric ${guide.broken ? 'is-danger' : 'is-ok'}`}>
+                    <span>{isEn ? 'Broken' : 'Bugadas'}</span>
+                    <strong>{yesNo(guide.broken)}</strong>
+                  </div>
+                </div>
+              ) : guide.hours ? (
+                <p className="trophy-fallback-hours">
+                  {isEn ? 'Estimated 100% time (HLTB): ' : 'Tempo estimado para 100% (HLTB): '}
+                  <strong>{guide.hours}</strong>
+                </p>
+              ) : null}
+
+              <div className="quick-links-list" style={{ marginTop: '8px' }}>
+                {guide.links.map((lk) => (
+                  <a
+                    key={lk.url}
+                    href={lk.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="quick-link-pill kind-recomp"
+                  >
+                    {lk.label} <ExternalLink size={11} aria-hidden="true" />
+                  </a>
+                ))}
+              </div>
+            </div>
+          );
+        })()}
 
         {edition.trailer && (
           edition.trailer.mode === 'iframe' ||

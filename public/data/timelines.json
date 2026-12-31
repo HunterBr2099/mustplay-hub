@@ -1,8 +1,8 @@
 {
   "meta": {
-    "updatedAt": "2026-12-27T20:30:08.699037+00:00",
-    "totalFranchises": 28,
-    "totalEntries": 305
+    "updatedAt": "2026-12-31T23:43:03.468777+00:00",
+    "totalFranchises": 36,
+    "totalEntries": 357
   },
   "franchises": [
     {
@@ -1768,6 +1768,19 @@
           "retroAchievements": "Não aplicável.",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1rb4.jpg",
           "trailerUrl": "https://www.youtube.com/watch?v=NiC5aCJKifs"
+        },
+        {
+          "id": "2025-devil-may-cry-netflix-anime",
+          "orderLabel": "Adaptação 2025",
+          "title": "Devil May Cry (Série Anime Netflix - 2025)",
+          "mediaKind": "anime",
+          "status": "Universo Alternativo (série animada da Netflix por Adi Shankar / Studio Mir; distinta do anime canônico de 2007 da Madhouse).",
+          "platforms": "Netflix",
+          "emulators": "Não aplicável.",
+          "retroAchievements": "Não aplicável.",
+          "timelineBranch": "Universo Alternativo (Netflix)",
+          "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Video/24/3e/58/mzl.qpyhzvvb.jpg/600x600bb.jpg",
+          "trailerUrl": "https://www.youtube.com/results?search_query=Devil+May+Cry+Netflix+2025+official+trailer"
         }
       ],
       "summaryEn": "Official Capcom Sons of Sparda timeline featuring novels, canonical manga, the 2007 anime, and every mainline game.",
@@ -1829,8 +1842,8 @@
           "platforms": "PC, PS4, Xbox One",
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
-          "trailerUrl": "https://www.youtube.com/results?search_query=DLC+Batgirl%3A+A+Matter+of+Family+official+dlc+trailer",
-          "coverUrl": "https://cdn2.steamgriddb.com/grid/357c89f62ec8ad848ec78881a3aea3e6.png"
+          "trailerUrl": "https://www.youtube.com/watch?v=ayTWG4RSwvs",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2fw1.jpg"
         },
         {
           "id": "pre-asylum-batman-the-road-to-arkham-asylum",
@@ -2028,8 +2041,8 @@
           "platforms": "PC, PS3, Xbox 360, Switch",
           "emulators": "Port nativo de PC (Steam).",
           "retroAchievements": "Não aplicável.",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co4i78.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Portal+2007+official+trailer"
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coay61.jpg",
+          "trailerUrl": "https://www.youtube.com/watch?v=nA9ChSA6wV4"
         },
         {
           "id": "anos-2010-half-life-alyx",
@@ -2357,7 +2370,8 @@
           "platforms": "YouTube / Digital",
           "emulators": "Não aplicável.",
           "retroAchievements": "Não aplicável.",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Bright+Falls+official+series+trailer"
+          "trailerUrl": "https://www.youtube.com/results?search_query=Bright+Falls+official+series+trailer",
+          "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/09/3b/ab/093bab32-00df-3071-be19-86d9c65c4074/9637af2a-a26d-4ee8-b740-da5267b6bcbd_cover_image.jpg/600x600bb.jpg"
         },
         {
           "id": "2010-alan-wake-dlcs-the-signal-e-the-writer",
@@ -2416,8 +2430,8 @@
           "platforms": "PC, PS4, PS5, Xbox One, Xbox Series X|S, Switch (Cloud)",
           "emulators": "Port nativo de PC (Steam / Epic).",
           "retroAchievements": "Não aplicável.",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2j0h.jpg",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Control+%28+official+game+trailer"
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2evj.jpg",
+          "trailerUrl": "https://www.youtube.com/watch?v=8Idtqyx6gsU"
         },
         {
           "id": "2023-alan-wake-2-dlcs-night-springs-e-the-lake-house",
@@ -4160,6 +4174,699 @@
       ],
       "summaryEn": "Three major Sony sagas in chronological order with canonical extras (Killzone: Ascendancy novel, Ratchet & Clank and Sly Cooper comics, and Timing is Everything short).",
       "summaryRu": "Три знаковые серии Sony в хронологическом порядке вместе с каноническими книгами, комиксами и короткометражкой Timing is Everything."
+    },
+    {
+      "id": "the-witcher",
+      "name": "The Witcher",
+      "summary": "Cronologia completa do Continente: dos livros originais de Andrzej Sapkowski à trilogia de jogos da CD Projekt Red (com expansões) e adaptações animadas/live-action.",
+      "mediaTypes": [
+        "anime",
+        "book",
+        "game",
+        "series"
+      ],
+      "entries": [
+        {
+          "id": "witcher-books",
+          "orderLabel": "1230-1268",
+          "title": "Saga Literária The Witcher (8 Livros de Andrzej Sapkowski)",
+          "mediaKind": "book",
+          "status": "Obra Original Canônica (O Último Desejo até A Senhora do Lago + Tempo de Tempestade).",
+          "platforms": "Livros Físicos / Kindle / Audiobook",
+          "emulators": "Não aplicável.",
+          "retroAchievements": "Não aplicável.",
+          "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Publication126/v4/6f/95/44/6f9544a4-d234-7097-e2d5-57fabfb1ebc3/9780316055086.jpg/600x600bb.jpg"
+        },
+        {
+          "id": "witcher-nightmare",
+          "orderLabel": "1165",
+          "title": "The Witcher: Lenda do Lobo (Nightmare of the Wolf)",
+          "mediaKind": "anime",
+          "status": "Adaptação Netflix (origem de Vesemir; universo da série Netflix).",
+          "platforms": "Netflix",
+          "emulators": "Não aplicável.",
+          "retroAchievements": "Não aplicável.",
+          "timelineBranch": "Universo Netflix",
+          "trailerUrl": "https://www.youtube.com/results?search_query=The+Witcher%3A+Lenda+do+Lobo+%28Nightmare+of+the+Wolf%29+official+trailer"
+        },
+        {
+          "id": "witcher-1",
+          "orderLabel": "1270",
+          "title": "The Witcher (2007)",
+          "mediaKind": "game",
+          "status": "Jogo Original (continuação direta pós-livros; Remake oficial em desenvolvimento).",
+          "platforms": "PC (Steam / GOG)",
+          "emulators": "Port nativo de PC.",
+          "retroAchievements": "Não aplicável.",
+          "trailerUrl": "https://www.youtube.com/watch?v=B00E5f7-yz4",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1xrx.jpg"
+        },
+        {
+          "id": "witcher-2",
+          "orderLabel": "1271",
+          "title": "The Witcher 2: Assassins of Kings",
+          "mediaKind": "game",
+          "status": "Jogo Original.",
+          "platforms": "PC, Xbox 360, Xbox Series X|S (Retro)",
+          "emulators": "Port nativo de PC.",
+          "retroAchievements": "Não aplicável.",
+          "trailerUrl": "https://www.youtube.com/watch?v=wk95gU5vPJg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1wy4.jpg"
+        },
+        {
+          "id": "witcher-3",
+          "orderLabel": "1272",
+          "title": "The Witcher 3: Wild Hunt (+ Hearts of Stone & Blood and Wine)",
+          "mediaKind": "game",
+          "status": "Jogo Original (Edição Next-Gen 2022 + DLCs canônicos).",
+          "platforms": "PC, PS4, PS5, Xbox One, Xbox Series X|S, Switch",
+          "emulators": "Port nativo de PC.",
+          "retroAchievements": "Não aplicável.",
+          "trailerUrl": "https://www.youtube.com/watch?v=5nLipy-Z4yo",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coaarl.jpg"
+        },
+        {
+          "id": "witcher-netflix",
+          "orderLabel": "Adaptação",
+          "title": "The Witcher (Série Live-Action Netflix)",
+          "mediaKind": "series",
+          "status": "Adaptação dos livros (universo paralelo à cronologia dos jogos).",
+          "platforms": "Netflix",
+          "emulators": "Não aplicável.",
+          "retroAchievements": "Não aplicável.",
+          "timelineBranch": "Universo Netflix",
+          "trailerUrl": "https://www.youtube.com/results?search_query=The+Witcher+%28S%C3%A9rie+Live-Action+Netflix%29+official+trailer"
+        },
+        {
+          "id": "witcher-4",
+          "orderLabel": "Pós-1275",
+          "title": "The Witcher IV (Protagonista: Ciri)",
+          "mediaKind": "game",
+          "status": "Próximo capítulo canônico dos jogos (em desenvolvimento na Unreal Engine 5).",
+          "platforms": "PC, Consoles de Nova Geração",
+          "emulators": "Port nativo de PC.",
+          "retroAchievements": "Não aplicável.",
+          "trailerUrl": "https://www.youtube.com/watch?v=54dabgZJ5YA",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/codwj0.jpg"
+        }
+      ]
+    },
+    {
+      "id": "the-last-of-us",
+      "name": "The Last of Us",
+      "summary": "Linha do tempo completa da pandemia do Cordyceps: HQ prequela, DLC Left Behind, Part I, Part II e a série aclamada da HBO.",
+      "mediaTypes": [
+        "comic",
+        "dlc",
+        "game",
+        "series"
+      ],
+      "entries": [
+        {
+          "id": "tlou-american-dreams",
+          "orderLabel": "2033 (Pré-Part I)",
+          "title": "The Last of Us: American Dreams (HQ)",
+          "mediaKind": "comic",
+          "status": "Transmídia Canônica (Dark Horse; mostra como Ellie conheceu Riley).",
+          "platforms": "HQ Física / Digital",
+          "emulators": "Não aplicável.",
+          "retroAchievements": "Não aplicável.",
+          "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Publication41/v4/f2/9b/03/f29b03b1-de5e-39a4-d2f5-e4546bd6060b/mzm.zjgkzsjr.jpg/600x600bb.jpg"
+        },
+        {
+          "id": "tlou-left-behind",
+          "orderLabel": "2033",
+          "title": "The Last of Us: Left Behind (DLC)",
+          "mediaKind": "dlc",
+          "status": "DLC Canônico (incluso em The Last of Us Part I / Remastered).",
+          "platforms": "PS3, PS4, PS5, PC",
+          "emulators": "Port nativo de PC (Steam). Clássico: RPCS3 (PS3).",
+          "retroAchievements": "Não aplicável.",
+          "trailerUrl": "https://www.youtube.com/watch?v=yoKIprXeKiM",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co5xg8.jpg"
+        },
+        {
+          "id": "tlou-part-1",
+          "orderLabel": "2033-2034",
+          "title": "The Last of Us Part I",
+          "mediaKind": "game",
+          "status": "Remake (2022/2023) substitui o original de PS3 (2013).",
+          "platforms": "PS5, PC (Steam / Epic), PS4, PS3",
+          "emulators": "Port nativo de PC.",
+          "retroAchievements": "Não aplicável.",
+          "trailerUrl": "https://www.youtube.com/watch?v=JNrqyml09yA",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coa1gq.jpg"
+        },
+        {
+          "id": "tlou-part-2",
+          "orderLabel": "2038-2039",
+          "title": "The Last of Us Part II Remastered",
+          "mediaKind": "game",
+          "status": "Remaster (2024/2025) da continuação direta de 2020.",
+          "platforms": "PS5, PC, PS4",
+          "emulators": "Port nativo de PC.",
+          "retroAchievements": "Não aplicável.",
+          "trailerUrl": "https://www.youtube.com/watch?v=muniWyT4vTg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co5ziw.jpg"
+        },
+        {
+          "id": "tlou-hbo",
+          "orderLabel": "Adaptação",
+          "title": "The Last of Us (Série HBO / Max)",
+          "mediaKind": "series",
+          "status": "Adaptação Live-Action Oficial (Temporadas 1 e 2).",
+          "platforms": "Max / HBO",
+          "emulators": "Não aplicável.",
+          "retroAchievements": "Não aplicável.",
+          "timelineBranch": "Adaptação TV",
+          "trailerUrl": "https://www.youtube.com/results?search_query=The+Last+of+Us+%28S%C3%A9rie+HBO+%2F+Max%29+official+trailer",
+          "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Video123/v4/04/ec/2b/04ec2b7b-5a6e-32e5-258e-d3711fd943a8/pr_source.jpg/600x600bb.jpg"
+        }
+      ]
+    },
+    {
+      "id": "cyberpunk-2077",
+      "name": "Cyberpunk 2077",
+      "summary": "História de Night City: dos RPGs de mesa de Mike Pondsmith ao anime Cyberpunk: Edgerunners (2076) e Cyberpunk 2077 + Phantom Liberty (2077).",
+      "mediaTypes": [
+        "anime",
+        "book",
+        "comic",
+        "game"
+      ],
+      "entries": [
+        {
+          "id": "cp-red",
+          "orderLabel": "2020-2045",
+          "title": "Cyberpunk 2020 & Cyberpunk RED (RPG de Mesa)",
+          "mediaKind": "book",
+          "status": "Base Canônica (define a 4ª Guerra Corporativa e o ataque à Torre Arasaka por Johnny Silverhand em 2023).",
+          "platforms": "Livro Físico / PDF",
+          "emulators": "Não aplicável.",
+          "retroAchievements": "Não aplicável."
+        },
+        {
+          "id": "cp-edgerunners",
+          "orderLabel": "2076",
+          "title": "Cyberpunk: Edgerunners (Anime)",
+          "mediaKind": "anime",
+          "status": "Transmídia Canônica (Studio Trigger / Netflix; história de David Martinez um ano antes de V).",
+          "platforms": "Netflix",
+          "emulators": "Não aplicável.",
+          "retroAchievements": "Não aplicável.",
+          "trailerUrl": "https://www.youtube.com/results?search_query=Cyberpunk%3A+Edgerunners+%28Anime%29+official+trailer"
+        },
+        {
+          "id": "cp-trauma-team",
+          "orderLabel": "2076-2077",
+          "title": "Cyberpunk 2077: Trauma Team & HQs Dark Horse",
+          "mediaKind": "comic",
+          "status": "Transmídia Canônica (Dark Horse Comics).",
+          "platforms": "HQ Física / Digital",
+          "emulators": "Não aplicável.",
+          "retroAchievements": "Não aplicável.",
+          "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Publication124/v4/c7/bc/04/c7bc04f0-c03a-be4a-710a-208bce9bca5d/9781506716022.d.jpg/600x600bb.jpg"
+        },
+        {
+          "id": "cp-2077",
+          "orderLabel": "2077",
+          "title": "Cyberpunk 2077 (+ DLC Phantom Liberty)",
+          "mediaKind": "game",
+          "status": "Jogo Original (Versão 2.0+ e expansão Phantom Liberty).",
+          "platforms": "PC, PS5, Xbox Series X|S, Switch 2",
+          "emulators": "Port nativo de PC.",
+          "retroAchievements": "Não aplicável.",
+          "trailerUrl": "https://www.youtube.com/watch?v=qIcTM8WXFjk",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coaih8.jpg"
+        }
+      ]
+    },
+    {
+      "id": "halo",
+      "name": "Halo",
+      "summary": "Saga da guerra Humano-Covenant e dos Forerunners em ordem cronológica, dos livros de Eric Nylund até Halo Infinite.",
+      "mediaTypes": [
+        "book",
+        "game"
+      ],
+      "entries": [
+        {
+          "id": "halo-fall-of-reach",
+          "orderLabel": "2517-2552",
+          "title": "Halo: The Fall of Reach (Livro)",
+          "mediaKind": "book",
+          "status": "Transmídia Canônica (origem do Master Chief e do programa SPARTAN-II).",
+          "platforms": "Livro / Kindle",
+          "emulators": "Não aplicável.",
+          "retroAchievements": "Não aplicável.",
+          "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/86/45/6b/86456b92-bfdb-78d8-4704-e043caf2de9c/9781982111625.jpg/600x600bb.jpg"
+        },
+        {
+          "id": "halo-wars",
+          "orderLabel": "2531",
+          "title": "Halo Wars: Definitive Edition",
+          "mediaKind": "game",
+          "status": "Jogo Original (RTS canônico 21 anos antes de Combat Evolved).",
+          "platforms": "PC, Xbox One, Xbox 360",
+          "emulators": "Port nativo de PC.",
+          "retroAchievements": "Não aplicável.",
+          "trailerUrl": "https://www.youtube.com/watch?v=wg1kB2VmPE4",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1wc0.jpg"
+        },
+        {
+          "id": "halo-reach",
+          "orderLabel": "2552 (Jul-Ago)",
+          "title": "Halo: Reach",
+          "mediaKind": "game",
+          "status": "Jogo Original (incluso na Master Chief Collection).",
+          "platforms": "PC, Xbox One, Xbox Series X|S, Xbox 360",
+          "emulators": "Port nativo de PC (Steam).",
+          "retroAchievements": "Não aplicável.",
+          "trailerUrl": "https://www.youtube.com/watch?v=kbjavQHDwDw",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1xha.jpg"
+        },
+        {
+          "id": "halo-ce",
+          "orderLabel": "2552 (Set)",
+          "title": "Halo: Combat Evolved",
+          "mediaKind": "game",
+          "status": "Remaster Anniversary (incluso na Master Chief Collection).",
+          "platforms": "PC, Xbox, Xbox 360, Xbox One, Xbox Series X|S",
+          "emulators": "Port nativo de PC (Steam).",
+          "retroAchievements": "Não aplicável.",
+          "trailerUrl": "https://www.youtube.com/watch?v=v0kHiEME0Vk",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2r2r.jpg"
+        },
+        {
+          "id": "halo-2",
+          "orderLabel": "2552 (Out-Nov)",
+          "title": "Halo 2",
+          "mediaKind": "game",
+          "status": "Remaster Anniversary (incluso na Master Chief Collection).",
+          "platforms": "PC, Xbox, Xbox One, Xbox Series X|S",
+          "emulators": "Port nativo de PC (Steam).",
+          "retroAchievements": "Não aplicável.",
+          "trailerUrl": "https://www.youtube.com/watch?v=fkCgDIhUJmQ",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1x77.jpg"
+        },
+        {
+          "id": "halo-3-odst",
+          "orderLabel": "2552 (Out)",
+          "title": "Halo 3: ODST",
+          "mediaKind": "game",
+          "status": "Jogo Original (acontece durante a invasão de Nova Mombaça em Halo 2).",
+          "platforms": "PC, Xbox 360, Xbox One, Xbox Series X|S",
+          "emulators": "Port nativo de PC (Steam).",
+          "retroAchievements": "Não aplicável.",
+          "trailerUrl": "https://www.youtube.com/watch?v=WroxHMo6B_k",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1xhh.jpg"
+        },
+        {
+          "id": "halo-3",
+          "orderLabel": "2552 (Nov-Dez)",
+          "title": "Halo 3",
+          "mediaKind": "game",
+          "status": "Jogo Original (conclusão da trilogia original).",
+          "platforms": "PC, Xbox 360, Xbox One, Xbox Series X|S",
+          "emulators": "Port nativo de PC (Steam).",
+          "retroAchievements": "Não aplicável.",
+          "trailerUrl": "https://www.youtube.com/watch?v=vjhSp7xGsMc",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1xhc.jpg"
+        },
+        {
+          "id": "halo-4",
+          "orderLabel": "2557",
+          "title": "Halo 4",
+          "mediaKind": "game",
+          "status": "Jogo Original (início da Saga Reclaimer).",
+          "platforms": "PC, Xbox 360, Xbox One, Xbox Series X|S",
+          "emulators": "Port nativo de PC (Steam).",
+          "retroAchievements": "Não aplicável.",
+          "trailerUrl": "https://www.youtube.com/watch?v=3A785RkGfl0",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1xhf.jpg"
+        },
+        {
+          "id": "halo-5",
+          "orderLabel": "2558",
+          "title": "Halo 5: Guardians",
+          "mediaKind": "game",
+          "status": "Jogo Original.",
+          "platforms": "Xbox One, Xbox Series X|S",
+          "emulators": "Disponível via Xbox Cloud Gaming no PC.",
+          "retroAchievements": "Não aplicável.",
+          "trailerUrl": "https://www.youtube.com/watch?v=4uNzkrz4Crc",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1xhg.jpg"
+        },
+        {
+          "id": "halo-infinite",
+          "orderLabel": "2560",
+          "title": "Halo Infinite",
+          "mediaKind": "game",
+          "status": "Jogo Original.",
+          "platforms": "PC, Xbox One, Xbox Series X|S",
+          "emulators": "Port nativo de PC (Steam).",
+          "retroAchievements": "Não aplicável.",
+          "trailerUrl": "https://www.youtube.com/watch?v=ZtgzKBrU1GY",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2dto.jpg"
+        }
+      ]
+    },
+    {
+      "id": "mass-effect",
+      "name": "Mass Effect",
+      "summary": "A trilogia do Comandante Shepard contra os Reapers, o filme animado Paragon Lost e a expedição a Andrômeda.",
+      "mediaTypes": [
+        "anime",
+        "book",
+        "game"
+      ],
+      "entries": [
+        {
+          "id": "me-revelation",
+          "orderLabel": "2165",
+          "title": "Mass Effect: Revelation (Livro)",
+          "mediaKind": "book",
+          "status": "Transmídia Canônica (prequela escrita por Drew Karpyshyn sobre Saren e Anderson).",
+          "platforms": "Livro / Kindle",
+          "emulators": "Não aplicável.",
+          "retroAchievements": "Não aplicável.",
+          "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Publication/93/37/46/mzi.jhbwvrsz.jpg/600x600bb.jpg"
+        },
+        {
+          "id": "me-1",
+          "orderLabel": "2183",
+          "title": "Mass Effect",
+          "mediaKind": "game",
+          "status": "Remaster (2021): Mass Effect Legendary Edition substitui o original de 2007.",
+          "platforms": "PC, PS4, PS5, Xbox One, Xbox Series X|S",
+          "emulators": "Port nativo de PC (Steam / EA).",
+          "retroAchievements": "Não aplicável.",
+          "trailerUrl": "https://www.youtube.com/watch?v=-_6ZMr2bMco",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1x7o.jpg"
+        },
+        {
+          "id": "me-2",
+          "orderLabel": "2185",
+          "title": "Mass Effect 2",
+          "mediaKind": "game",
+          "status": "Remaster (2021): Incluso em Mass Effect Legendary Edition com todos os DLCs.",
+          "platforms": "PC, PS4, PS5, Xbox One, Xbox Series X|S",
+          "emulators": "Port nativo de PC (Steam / EA).",
+          "retroAchievements": "Não aplicável.",
+          "trailerUrl": "https://www.youtube.com/watch?v=Ugq9Iv7tFVc",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co20ac.jpg"
+        },
+        {
+          "id": "me-paragon-lost",
+          "orderLabel": "2185-2186",
+          "title": "Mass Effect: Paragon Lost (Filme Anime)",
+          "mediaKind": "anime",
+          "status": "Transmídia Canônica (Production I.G; passado de James Vega antes de ME3).",
+          "platforms": "Streaming / Digital",
+          "emulators": "Não aplicável.",
+          "retroAchievements": "Não aplicável.",
+          "trailerUrl": "https://www.youtube.com/results?search_query=Mass+Effect%3A+Paragon+Lost+%28Filme+Anime%29+official+trailer"
+        },
+        {
+          "id": "me-3",
+          "orderLabel": "2186",
+          "title": "Mass Effect 3",
+          "mediaKind": "game",
+          "status": "Remaster (2021): Incluso em Mass Effect Legendary Edition com todos os DLCs.",
+          "platforms": "PC, PS4, PS5, Xbox One, Xbox Series X|S",
+          "emulators": "Port nativo de PC (Steam / EA).",
+          "retroAchievements": "Não aplicável.",
+          "trailerUrl": "https://www.youtube.com/watch?v=ricv7YoBB8c",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1x7q.jpg"
+        },
+        {
+          "id": "me-andromeda",
+          "orderLabel": "2819",
+          "title": "Mass Effect: Andromeda",
+          "mediaKind": "game",
+          "status": "Spin-off Canônico (600 anos depois em outra galáxia).",
+          "platforms": "PC, PS4, Xbox One",
+          "emulators": "Port nativo de PC.",
+          "retroAchievements": "Não aplicável.",
+          "trailerUrl": "https://www.youtube.com/results?search_query=Mass+Effect%3A+Andromeda+official+trailer"
+        }
+      ]
+    },
+    {
+      "id": "bioshock",
+      "name": "BioShock",
+      "summary": "A cronologia entre Columbia (1912) e Rapture (1960–1968), incluindo o livro prequela e os DLCs Burial at Sea e Minerva's Den.",
+      "mediaTypes": [
+        "book",
+        "dlc",
+        "game"
+      ],
+      "entries": [
+        {
+          "id": "bioshock-infinite",
+          "orderLabel": "1912",
+          "title": "BioShock Infinite",
+          "mediaKind": "game",
+          "status": "Jogo Original (cidade flutuante de Columbia).",
+          "platforms": "PC, PS4, Xbox One, Switch",
+          "emulators": "Port nativo de PC.",
+          "retroAchievements": "Não aplicável.",
+          "trailerUrl": "https://www.youtube.com/watch?v=5gBVZj6ROV0",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2n12.jpg"
+        },
+        {
+          "id": "bioshock-rapture-book",
+          "orderLabel": "1945-1959",
+          "title": "BioShock: Rapture (Livro de John Shirley)",
+          "mediaKind": "book",
+          "status": "Transmídia Canônica (construção e queda da cidade subaquática de Rapture).",
+          "platforms": "Livro / Kindle",
+          "emulators": "Não aplicável.",
+          "retroAchievements": "Não aplicável.",
+          "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Publication/2b/73/d1/mzi.cnpoypkg.jpg/600x600bb.jpg"
+        },
+        {
+          "id": "bioshock-burial-at-sea",
+          "orderLabel": "1958-1959",
+          "title": "BioShock Infinite: Burial at Sea (Ep. 1 e 2)",
+          "mediaKind": "dlc",
+          "status": "DLC Canônico (conecta diretamente Infinite ao início de BioShock 1).",
+          "platforms": "PC, PS4, Xbox One, Switch",
+          "emulators": "Port nativo de PC.",
+          "retroAchievements": "Não aplicável.",
+          "trailerUrl": "https://www.youtube.com/results?search_query=BioShock+Infinite%3A+Burial+at+Sea+%28Ep.+1+e+2%29+official+trailer"
+        },
+        {
+          "id": "bioshock-1",
+          "orderLabel": "1960",
+          "title": "BioShock",
+          "mediaKind": "game",
+          "status": "Remaster (2016) de BioShock: The Collection substitui o original de 2007.",
+          "platforms": "PC, PS4, Xbox One, Switch",
+          "emulators": "Port nativo de PC.",
+          "retroAchievements": "Não aplicável.",
+          "trailerUrl": "https://www.youtube.com/watch?v=CoYorK3E4aM",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2mli.jpg"
+        },
+        {
+          "id": "bioshock-2",
+          "orderLabel": "1968",
+          "title": "BioShock 2 (+ DLC Minerva's Den)",
+          "mediaKind": "game",
+          "status": "Remaster (2016) de BioShock: The Collection.",
+          "platforms": "PC, PS4, Xbox One, Switch",
+          "emulators": "Port nativo de PC.",
+          "retroAchievements": "Não aplicável.",
+          "trailerUrl": "https://www.youtube.com/watch?v=tzWTcDydlpM",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2mlj.jpg"
+        }
+      ]
+    },
+    {
+      "id": "fallout",
+      "name": "Fallout",
+      "summary": "Cronologia pós-apocalíptica da Grande Guerra de 2077 até a série live-action canônica da Amazon Prime Video (2296).",
+      "mediaTypes": [
+        "game",
+        "series"
+      ],
+      "entries": [
+        {
+          "id": "fallout-76",
+          "orderLabel": "2102",
+          "title": "Fallout 76",
+          "mediaKind": "game",
+          "status": "Jogo Original (cronologicamente o primeiro jogo pós-bomba, na Virgínia Ocidental).",
+          "platforms": "PC, PS4, Xbox One",
+          "emulators": "Port nativo de PC.",
+          "retroAchievements": "Não aplicável.",
+          "trailerUrl": "https://www.youtube.com/watch?v=mUipXErjqAA",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1yc4.jpg"
+        },
+        {
+          "id": "fallout-1",
+          "orderLabel": "2161",
+          "title": "Fallout: A Post Nuclear Role Playing Game",
+          "mediaKind": "game",
+          "status": "Jogo Original (1997).",
+          "platforms": "PC (Steam / GOG)",
+          "emulators": "Port nativo de PC.",
+          "retroAchievements": "Não aplicável.",
+          "trailerUrl": "https://www.youtube.com/results?search_query=Fallout%3A+A+Post+Nuclear+Role+Playing+Game+official+trailer"
+        },
+        {
+          "id": "fallout-2",
+          "orderLabel": "2241",
+          "title": "Fallout 2",
+          "mediaKind": "game",
+          "status": "Jogo Original (1998).",
+          "platforms": "PC (Steam / GOG)",
+          "emulators": "Port nativo de PC.",
+          "retroAchievements": "Não aplicável.",
+          "trailerUrl": "https://www.youtube.com/watch?v=4KhM3jVehVo",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co8ado.jpg"
+        },
+        {
+          "id": "fallout-3",
+          "orderLabel": "2277",
+          "title": "Fallout 3",
+          "mediaKind": "game",
+          "status": "Jogo Original (2008).",
+          "platforms": "PC, PS3, Xbox 360, Xbox Series X|S",
+          "emulators": "Port nativo de PC (Steam / GOG).",
+          "retroAchievements": "Não aplicável.",
+          "trailerUrl": "https://www.youtube.com/watch?v=H5h-Q5RNzNU",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1ycw.jpg"
+        },
+        {
+          "id": "fallout-nv",
+          "orderLabel": "2281",
+          "title": "Fallout: New Vegas",
+          "mediaKind": "game",
+          "status": "Jogo Original (2010, Obsidian Entertainment).",
+          "platforms": "PC, PS3, Xbox 360, Xbox Series X|S",
+          "emulators": "Port nativo de PC (Steam / GOG).",
+          "retroAchievements": "Não aplicável.",
+          "trailerUrl": "https://www.youtube.com/watch?v=l-x-1fm2cq8",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1u60.jpg"
+        },
+        {
+          "id": "fallout-4",
+          "orderLabel": "2287",
+          "title": "Fallout 4",
+          "mediaKind": "game",
+          "status": "Jogo Original (2015).",
+          "platforms": "PC, PS4, PS5, Xbox One, Xbox Series X|S",
+          "emulators": "Port nativo de PC.",
+          "retroAchievements": "Não aplicável.",
+          "trailerUrl": "https://www.youtube.com/watch?v=X5aJfebzkrM",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1yc6.jpg"
+        },
+        {
+          "id": "fallout-tv",
+          "orderLabel": "2296",
+          "title": "Fallout (Série Amazon Prime Video)",
+          "mediaKind": "series",
+          "status": "Transmídia Canônica (confirmada pela Bethesda como continuação oficial pós-Fallout 4).",
+          "platforms": "Amazon Prime Video",
+          "emulators": "Não aplicável.",
+          "retroAchievements": "Não aplicável.",
+          "trailerUrl": "https://www.youtube.com/results?search_query=Fallout+%28S%C3%A9rie+Amazon+Prime+Video%29+official+trailer",
+          "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Video128/v4/00/fe/b3/00feb334-b52c-1954-e668-ade58798d6e3/mzl.rtmibnqg.lsr/600x600bb.jpg"
+        }
+      ]
+    },
+    {
+      "id": "uncharted",
+      "name": "Uncharted",
+      "summary": "Todas as aventuras de Nathan Drake e Chloe Frazer em ordem cronológica, do PS Vita até The Lost Legacy e o filme.",
+      "mediaTypes": [
+        "game",
+        "movie"
+      ],
+      "entries": [
+        {
+          "id": "uncharted-ga",
+          "orderLabel": "Pré-2007",
+          "title": "Uncharted: Golden Abyss",
+          "mediaKind": "game",
+          "status": "Jogo Original (prequela de PS Vita).",
+          "platforms": "PS Vita",
+          "emulators": "Vita3K (PS Vita).",
+          "retroAchievements": "Não aplicável.",
+          "trailerUrl": "https://www.youtube.com/watch?v=SVdoyJwBB6s",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1un0.jpg"
+        },
+        {
+          "id": "uncharted-1",
+          "orderLabel": "2007",
+          "title": "Uncharted: Drake's Fortune",
+          "mediaKind": "game",
+          "status": "Remaster (Nathan Drake Collection no PS4).",
+          "platforms": "PS3, PS4, PS5 (Retro)",
+          "emulators": "RPCS3 (PS3).",
+          "retroAchievements": "Não aplicável.",
+          "trailerUrl": "https://www.youtube.com/results?search_query=Uncharted%3A+Drake%27s+Fortune+official+trailer"
+        },
+        {
+          "id": "uncharted-2",
+          "orderLabel": "2009",
+          "title": "Uncharted 2: Among Thieves",
+          "mediaKind": "game",
+          "status": "Remaster (Nathan Drake Collection no PS4).",
+          "platforms": "PS3, PS4, PS5 (Retro)",
+          "emulators": "RPCS3 (PS3).",
+          "retroAchievements": "Não aplicável.",
+          "trailerUrl": "https://www.youtube.com/watch?v=GXlat34jGFk",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1tnb.jpg"
+        },
+        {
+          "id": "uncharted-3",
+          "orderLabel": "2011",
+          "title": "Uncharted 3: Drake's Deception",
+          "mediaKind": "game",
+          "status": "Remaster (Nathan Drake Collection no PS4).",
+          "platforms": "PS3, PS4, PS5 (Retro)",
+          "emulators": "RPCS3 (PS3).",
+          "retroAchievements": "Não aplicável.",
+          "trailerUrl": "https://www.youtube.com/results?search_query=Uncharted+3%3A+Drake%27s+Deception+official+trailer"
+        },
+        {
+          "id": "uncharted-4",
+          "orderLabel": "2015",
+          "title": "Uncharted 4: A Thief's End",
+          "mediaKind": "game",
+          "status": "Remaster (2022): UNCHARTED: Coleção Legado dos Ladrões (PS5 / PC).",
+          "platforms": "PS4, PS5, PC (Steam / Epic)",
+          "emulators": "Port nativo de PC.",
+          "retroAchievements": "Não aplicável.",
+          "trailerUrl": "https://www.youtube.com/results?search_query=Uncharted+4%3A+A+Thief%27s+End+official+trailer"
+        },
+        {
+          "id": "uncharted-ll",
+          "orderLabel": "2016",
+          "title": "Uncharted: The Lost Legacy",
+          "mediaKind": "game",
+          "status": "Remaster (2022): Incluso em UNCHARTED: Coleção Legado dos Ladrões.",
+          "platforms": "PS4, PS5, PC (Steam / Epic)",
+          "emulators": "Port nativo de PC.",
+          "retroAchievements": "Não aplicável.",
+          "trailerUrl": "https://www.youtube.com/watch?v=XXh8EfxL94o",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1tp9.jpg"
+        },
+        {
+          "id": "uncharted-movie",
+          "orderLabel": "Adaptação",
+          "title": "Uncharted: Fora do Mapa (Filme 2022)",
+          "mediaKind": "movie",
+          "status": "Adaptação Live-Action (universo alternativo com Tom Holland).",
+          "platforms": "Streaming / Digital",
+          "emulators": "Não aplicável.",
+          "retroAchievements": "Não aplicável.",
+          "timelineBranch": "Adaptação Cinema",
+          "trailerUrl": "https://www.youtube.com/results?search_query=Uncharted%3A+Fora+do+Mapa+%28Filme+2022%29+official+trailer"
+        }
+      ]
     }
   ]
 }

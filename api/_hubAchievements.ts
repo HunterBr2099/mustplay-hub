@@ -226,6 +226,109 @@ const FFXV_DLC_RULES: SubGameRule[] = [
   },
 ];
 
+const WITCHER3_DLC_RULES: SubGameRule[] = [
+  {
+    title: 'The Witcher 3: Wild Hunt - Hearts of Stone',
+    completionPatterns: [/\bpacta sunt servanda\b/i, /\bwhen it'?s many against one\b/i, /\bhearts of stone\b/i],
+    campaignPatterns: [/\bolgierd\b/i, /\bgaunter o'?dimm\b/i, /\btoad prince\b/i, /\bvon everec\b/i, /\brunewright\b/i],
+    minMatches: 2,
+  },
+  {
+    title: 'The Witcher 3: Wild Hunt - Blood and Wine',
+    completionPatterns: [/\bthe witcher'?s gone south\b/i, /\blast action hero\b/i, /\bkling of the clink\b/i, /\bblood and wine\b/i],
+    campaignPatterns: [/\btoussaint\b/i, /\bdettl?aff\b/i, /\bcorvo bianco\b/i, /\bregis\b/i, /\bknights of the five virtues\b/i],
+    minMatches: 2,
+  },
+];
+
+const CYBERPUNK_DLC_RULES: SubGameRule[] = [
+  {
+    title: 'Cyberpunk 2077: Phantom Liberty',
+    completionPatterns: [
+      /\bking of wands\b/i,
+      /\bking of swords\b/i,
+      /\bking of cups\b/i,
+      /\bking of pentacles\b/i,
+      /\bthe tower\b/i,
+      /\bphantom liberty\b/i,
+    ],
+    campaignPatterns: [/\bdogtown\b/i, /\bsongbird\b/i, /\bsolomon reed\b/i, /\bhansen\b/i, /\ball the president'?s men\b/i],
+    minMatches: 2,
+  },
+];
+
+const RE4_DLC_RULES: SubGameRule[] = [
+  {
+    title: 'Resident Evil 4: Separate Ways',
+    completionPatterns: [/\bseparate ways\b/i, /\bmission accomplished\b/i, /\bcaminhos distintos\b/i, /\bcapable agent\b/i],
+    campaignPatterns: [/\bseparate ways\b/i, /\bpesanta\b/i, /\bblack robe\b/i, /\bada\b.*\bsaddler\b/i],
+    minMatches: 2,
+  },
+];
+
+const RE7_DLC_RULES: SubGameRule[] = [
+  {
+    title: 'Resident Evil 7: Not a Hero',
+    completionPatterns: [/\bmission accomplished\b/i, /\bnot a hero\b/i, /\bher[oó]i por acaso\b/i],
+    campaignPatterns: [/\bnot a hero\b/i, /\bchris redfield\b/i, /\blucas baker\b/i],
+    minMatches: 2,
+  },
+  {
+    title: 'Resident Evil 7: End of Zoe',
+    completionPatterns: [/\bpromise kept\b/i, /\bend of zoe\b/i, /\bfim da zoe\b/i],
+    campaignPatterns: [/\bend of zoe\b/i, /\bjoe baker\b/i, /\bswamp man\b/i],
+    minMatches: 2,
+  },
+];
+
+const CONTROL_DLC_RULES: SubGameRule[] = [
+  {
+    title: 'Control: The Foundation',
+    completionPatterns: [/\bthe foundation\b/i, /\bsubterranean research\b/i, /\bformer\b.*\bfoundation\b/i],
+    campaignPatterns: [/\bastral collision\b/i, /\bmarshall\b/i, /\bshape\b.*\bfracture\b/i],
+    minMatches: 2,
+  },
+  {
+    title: 'Control: AWE',
+    completionPatterns: [/\bin-depth investigations\b/i, /\bhartman\b/i, /\bthird thing\b/i],
+    campaignPatterns: [/\binvestigations sector\b/i, /\bshum\b/i, /\bairborne ranger\b/i],
+    minMatches: 2,
+  },
+];
+
+const ALAN_WAKE_2_DLC_RULES: SubGameRule[] = [
+  {
+    title: 'Alan Wake 2: Night Springs',
+    completionPatterns: [/\bnight springs\b/i, /\bnumber one fan\b/i, /\bnorth star\b/i, /\btime breaker\b/i],
+    campaignPatterns: [/\bnight springs\b/i, /\brose marigold\b/i, /\bjesse faden\b/i, /\bshawn ashmore\b/i],
+    minMatches: 2,
+  },
+  {
+    title: 'Alan Wake 2: The Lake House',
+    completionPatterns: [/\bthe lake house\b/i, /\bkiran estevez\b/i, /\bmarmont\b/i],
+    campaignPatterns: [/\blake house\b/i, /\bpainted\b/i, /\bsublevel\b/i],
+    minMatches: 2,
+  },
+];
+
+const BIOSHOCK_INFINITE_DLC_RULES: SubGameRule[] = [
+  {
+    title: 'BioShock Infinite: Burial at Sea',
+    completionPatterns: [/\bburial at sea\b/i, /\bdown in the briney\b/i, /\bgoing places\b/i, /\bpaid in full\b/i],
+    campaignPatterns: [/\bburial at sea\b/i, /\bsally\b/i, /\batlas\b/i, /\bfontaine'?s department store\b/i],
+    minMatches: 2,
+  },
+];
+
+const DOOM_ETERNAL_DLC_RULES: SubGameRule[] = [
+  {
+    title: 'DOOM Eternal: The Ancient Gods',
+    completionPatterns: [/\bthe ancient gods\b/i, /\bdark lord\b/i, /\bimmora\b/i, /\bthe holt\b/i],
+    campaignPatterns: [/\buac atlantica\b/i, /\bblood swamps\b/i, /\bworld spear\b/i, /\breclaimed earth\b/i],
+    minMatches: 2,
+  },
+];
+
 function evaluateRules(achievements: UnlockedAchievement[], rules: SubGameRule[]): string[] {
   const texts = achievements.map((a) => `${a.apiName ?? ''} ${a.name ?? ''} ${a.description ?? ''}`);
   const detected: string[] = [];
@@ -282,6 +385,30 @@ export function detectHubGamesFromAchievements(
   if (low.includes('final fantasy xv')) {
     return evaluateRules(achievements, FFXV_DLC_RULES);
   }
+  if (low.includes('witcher 3')) {
+    return evaluateRules(achievements, WITCHER3_DLC_RULES);
+  }
+  if (low.includes('cyberpunk 2077')) {
+    return evaluateRules(achievements, CYBERPUNK_DLC_RULES);
+  }
+  if (/resident evil 4\b|biohazard re:4/i.test(low)) {
+    return evaluateRules(achievements, RE4_DLC_RULES);
+  }
+  if (/resident evil 7\b|biohazard 7\b/i.test(low)) {
+    return evaluateRules(achievements, RE7_DLC_RULES);
+  }
+  if (/^control\b/i.test(low.trim())) {
+    return evaluateRules(achievements, CONTROL_DLC_RULES);
+  }
+  if (low.includes('alan wake 2') || low.includes('alan wake ii')) {
+    return evaluateRules(achievements, ALAN_WAKE_2_DLC_RULES);
+  }
+  if (low.includes('bioshock infinite')) {
+    return evaluateRules(achievements, BIOSHOCK_INFINITE_DLC_RULES);
+  }
+  if (low.includes('doom eternal')) {
+    return evaluateRules(achievements, DOOM_ETERNAL_DLC_RULES);
+  }
   return [];
 }
 
@@ -297,6 +424,15 @@ export function isKnownAchievementHubTitle(title: string): boolean {
     low.includes('biohazard village') ||
     /resident evil 5\b|biohazard 5\b/i.test(low) ||
     low.includes('arkham knight') ||
-    low.includes('final fantasy xv')
+    low.includes('final fantasy xv') ||
+    low.includes('witcher 3') ||
+    low.includes('cyberpunk 2077') ||
+    /resident evil 4\b|biohazard re:4/i.test(low) ||
+    /resident evil 7\b|biohazard 7\b/i.test(low) ||
+    /^control\b/i.test(low) ||
+    low.includes('alan wake 2') ||
+    low.includes('alan wake ii') ||
+    low.includes('bioshock infinite') ||
+    low.includes('doom eternal')
   );
 }
