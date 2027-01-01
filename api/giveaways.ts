@@ -242,40 +242,34 @@ interface CheapSharkDeal {
   title: string;
   dealID: string;
   storeID: string;
+  steamAppID: string | null;
   salePrice: string;
   normalPrice: string;
   savings: string;
   thumb: string;
 }
 
-const CS_STORE_MAP: Record<string, string> = {
-  '1': 'Steam',
-  '7': 'GOG',
-  '11': 'Humble Store',
-  '25': 'Epic Games',
-};
-
 async function fetchCheapSharkFreebies(): Promise<GiveawayItem[]> {
   const rows = await fetchJson<CheapSharkDeal[]>(
-    'https://www.cheapshark.com/api/1.0/deals?storeID=1,7,11,25&upperPrice=0&pageSize=20',
+    'https://www.cheapshark.com/api/1.0/deals?storeID=1&upperPrice=0&pageSize=20',
   );
   if (!Array.isArray(rows)) return [];
   return rows
-    .filter((r) => Number(r.salePrice) === 0 && Number(r.normalPrice) >= 5)
+    .filter((r) => Number(r.salePrice) === 0 && Number(r.normalPrice) >= 5 && Boolean(r.steamAppID))
     .map((r) => ({
-      id: `cs-${r.dealID}`,
+      id: `steam-free-${r.steamAppID}`,
       title: r.title,
       kind: 'game' as const,
       status: 'active' as const,
-      store: CS_STORE_MAP[r.storeID] || 'PC',
-      platforms: `PC (${CS_STORE_MAP[r.storeID] || 'PC'})`,
+      store: 'Steam',
+      platforms: 'PC (Steam)',
       worth: `$${Number(r.normalPrice).toFixed(2)}`,
       worthUsd: Number(r.normalPrice),
       isFeaturedQuality: true,
-      thumbnail: r.thumb || null,
-      description: `Jogo pago com 100% de desconto temporário em ${CS_STORE_MAP[r.storeID] || 'PC'}.`,
-      instructions: 'Clique em "Resgatar grátis" para abrir a oferta 100% gratuita na loja oficial.',
-      claimUrl: `https://www.cheapshark.com/redirect?dealID=${encodeURIComponent(r.dealID)}`,
+      thumbnail: `https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/${r.steamAppID}/header.jpg`,
+      description: 'Jogo pago com 100% de desconto temporário direto na Steam.',
+      instructions: '1. Abra a página oficial na Steam. 2. Clique em "Adicionar à conta" antes da promoção encerrar.',
+      claimUrl: `https://store.steampowered.com/app/${encodeURIComponent(r.steamAppID!)}/`,
       startDate: null,
       endDate: null,
       source: 'cheapshark' as const,
