@@ -995,5 +995,12 @@
 "warcraft-ii-battle-net-edition":{"base":"#225495","accent":"#af3d31"},
 "valkyrie-profile-2-silmeria":{"base":"#8e7a61","accent":"#4b6caa"},
 "stronghold-crusader":{"base":"#4982a8","accent":"#4887b2"},
-"garrys-mod":{"base":"#015fe0","accent":"#0161e2","wide":"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4000/library_hero.jpg","focus":0.62}
+"garrys-mod":{"base":"#015fe0","accent":"#0161e2","wide":"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4000/library_hero.jpg","focus":0.62},
+"path-of-exile-2":{"base":"#1e0302","accent":"#750306","wide":"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/library_hero.jpg","focus":0.46},
+"nba-2k11":{"base":"#cd2832","accent":"#dd1d29"},
+"tropico":{"base":"#53a4d5","accent":"#c5b638"},
+"aliens-versus-predator-2":{"base":"#779054","accent":"#7ea843"},
+"super-paper-mario":{"base":"#42a6e2","accent":"#c2672e"},
+"valkyria-chronicles-4":{"base":"#734d3b","accent":"#346097"},
+"def-jam-fight-for-ny":{"base":"#55301d","accent":"#a16140"}
 }
