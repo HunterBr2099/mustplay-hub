@@ -6,6 +6,7 @@ export type AppRoute =
   | { kind: 'timelines'; franchiseId?: string }
   | { kind: 'coop' }
   | { kind: 'awards' }
+  | { kind: 'free' }
   | { kind: 'game'; gameId: string }
   | { kind: 'not-found'; path: string };
 
@@ -29,6 +30,9 @@ export function parseRoute(pathname: string): AppRoute {
   if (normalized === '/premiacoes' || normalized === '/awards') {
     return { kind: 'awards' };
   }
+  if (normalized === '/gratis' || normalized === '/free') {
+    return { kind: 'free' };
+  }
   const timelineMatch = normalized.match(/^\/timelines\/([^/]+)$/);
   if (timelineMatch) {
     return { kind: 'timelines', franchiseId: decodeURIComponent(timelineMatch[1]) };
@@ -45,6 +49,7 @@ export function buildRouteUrl(route: AppRoute, lang: Language, preserveHash?: st
   if (route.kind === 'releases') path = '/releases';
   else if (route.kind === 'coop') path = '/coop';
   else if (route.kind === 'awards') path = '/premiacoes';
+  else if (route.kind === 'free') path = '/gratis';
   else if (route.kind === 'timelines') {
     path = route.franchiseId ? `/timelines/${encodeURIComponent(route.franchiseId)}` : '/timelines';
   } else if (route.kind === 'game') {

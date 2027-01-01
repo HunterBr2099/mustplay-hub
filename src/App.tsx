@@ -48,6 +48,8 @@ const loadCoopView = () =>
   import('./components/CoopView').then((m) => ({ default: m.CoopView }));
 const loadAwardsView = () =>
   import('./components/AwardsView').then((m) => ({ default: m.AwardsView }));
+const loadFreeGamesView = () =>
+  import('./components/FreeGamesView').then((m) => ({ default: m.FreeGamesView }));
 const loadSyncModal = () => import('./components/SyncModal').then((m) => ({ default: m.SyncModal }));
 const loadRandomRouletteModal = () =>
   import('./components/RandomRouletteModal').then((m) => ({ default: m.RandomRouletteModal }));
@@ -64,6 +66,7 @@ const ReleasesView = lazy(loadReleasesView);
 const TimelinesView = lazy(loadTimelinesView);
 const CoopView = lazy(loadCoopView);
 const AwardsView = lazy(loadAwardsView);
+const FreeGamesView = lazy(loadFreeGamesView);
 const SyncModal = lazy(loadSyncModal);
 const RandomRouletteModal = lazy(loadRandomRouletteModal);
 const FeedbackModal = lazy(loadFeedbackModal);
@@ -77,6 +80,7 @@ const SECTION_ORDER: Record<SiteSection, number> = {
   timelines: 2,
   coop: 3,
   awards: 4,
+  free: 5,
 };
 import { filterRankedGames, isLimitedToTop100, mergeGameVersions, sortGamesByMode, type RankedGame } from './lib/ranking';
 import { buildRouteUrl, parseRoute, type AppRoute } from './lib/router';
@@ -240,6 +244,7 @@ export function App() {
     if (initialRoute.kind === 'timelines') return 'timelines';
     if (initialRoute.kind === 'coop') return 'coop';
     if (initialRoute.kind === 'awards') return 'awards';
+    if (initialRoute.kind === 'free') return 'free';
     return 'ranking';
   });
   const [selectedFranchiseId, setSelectedFranchiseId] = useState<string | null>(() =>
@@ -985,6 +990,8 @@ export function App() {
         void loadCoopView();
       } else if (target === 'awards') {
         void loadAwardsView();
+      } else if (target === 'free') {
+        void loadFreeGamesView();
       }
     },
     [releasesData, timelinesData],
@@ -1011,7 +1018,9 @@ export function App() {
             ? { kind: 'coop' }
             : next === 'awards'
               ? { kind: 'awards' }
-              : { kind: 'timelines' },
+              : next === 'free'
+                ? { kind: 'free' }
+                : { kind: 'timelines' },
     );
     window.scrollTo({ top: 0 });
   }
@@ -1029,7 +1038,9 @@ export function App() {
               ? { kind: 'coop' }
               : activeSection === 'awards'
                 ? { kind: 'awards' }
-                : activeSection === 'timelines'
+                : activeSection === 'free'
+                  ? { kind: 'free' }
+                  : activeSection === 'timelines'
               ? { kind: 'timelines', franchiseId: selectedFranchiseId ?? undefined }
               : { kind: 'ranking' };
       const targetUrl = buildRouteUrl(currentRoute, nextLang, window.location.hash);
@@ -1170,6 +1181,10 @@ export function App() {
               completedTitles={completedTitleKeys}
               onSetStatus={handleSetStatus}
             />
+          </Suspense>
+        ) : activeSection === 'free' ? (
+          <Suspense fallback={<div className="empty-note">Carregando jogos gratuitos...</div>}>
+            <FreeGamesView lang={lang} />
           </Suspense>
         ) : activeSection === 'releases' ? (
           <Suspense fallback={<div className="empty-note">{t.loadingReleases}</div>}>

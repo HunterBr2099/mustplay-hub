@@ -9,6 +9,7 @@ import { isCurrentYearCatalogGame } from '../lib/releases';
 import { getTrophyGuideData } from '../lib/trophyGuide';
 import { buildEditionLinks, inferStoreLabel } from '../lib/whereToPlay';
 import type { CatalogGame, GameEdition, GameStatus, LibraryEntry, RankingMode, UserGameEntry } from '../types/catalog';
+import { GameLiveExtras } from './GameLiveExtras';
 
 interface GameCardProps {
   game: CatalogGame;
@@ -637,6 +638,8 @@ export function GameDetails({
       )}
 
       {primaryEdition && <EditionBlock game={game} edition={primaryEdition} lang={lang} />}
+
+      <GameLiveExtras title={game.title} lang={lang} />
 
       {extraEditions.length > 0 && (
         <details className="extra-editions-toggle">
