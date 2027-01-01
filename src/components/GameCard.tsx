@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Check, CheckCircle2, ExternalLink, EyeOff, Gamepad2, Play, ShoppingCart, Sparkles, Star, Trophy } from 'lucide-react';
 import { getAchievementSupport } from '../lib/achievementsInfo';
-import { getAwardsForGame, getAwardShortLabel } from '../lib/awards';
+import { getAwardsForGame, getAwardShortLabel, translateAwardCategory } from '../lib/awards';
 import { useEditions } from '../lib/editions';
 import { formatGenres } from '../lib/genres';
 import { formatScore, getTranslations, pickLocalized, type Language, type Translations } from '../lib/i18n';
@@ -520,10 +520,10 @@ export function GameFacts({ game, lang, entry, owned, rankingMode }: GameSheetPr
           return (
             <span
               className="badge badge-goty"
-              title={awards.map((a) => `${a.eventName} ${a.year}: ${a.category}`).join(' · ')}
+              title={awards.map((a) => `${a.eventName} ${a.year}: ${translateAwardCategory(a.category, lang)}`).join(' · ')}
             >
               <Trophy size={11} aria-hidden="true" />
-              {getAwardShortLabel(primary)}
+              {getAwardShortLabel(primary, lang)}
               {awards.length > 1 ? ` (+${awards.length - 1})` : ''}
             </span>
           );

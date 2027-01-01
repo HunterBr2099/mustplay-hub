@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Check, ExternalLink, Gamepad2, Globe, Monitor, Sparkles, Trophy, Users, Wrench } from 'lucide-react';
 import { getAchievementSupport } from '../lib/achievementsInfo';
-import { getAwardsForGame, getAwardShortLabel } from '../lib/awards';
+import { getAwardsForGame, getAwardShortLabel, translateAwardCategory } from '../lib/awards';
 import { normalizeTitle } from '../lib/matching';
 import type { Language } from '../lib/i18n';
 
@@ -239,9 +239,9 @@ export function CoopView({ data, lang, completedTitleKeys }: CoopViewProps) {
                       return (
                         <span
                           className="badge badge-goty"
-                          title={awards.map((a) => `${a.eventName} ${a.year}: ${a.category}`).join(' · ')}
+                          title={awards.map((a) => `${a.eventName} ${a.year}: ${translateAwardCategory(a.category, lang)}`).join(' · ')}
                         >
-                          <Trophy size={11} /> {getAwardShortLabel(top)}
+                          <Trophy size={11} /> {getAwardShortLabel(top, lang)}
                         </span>
                       );
                     })()}

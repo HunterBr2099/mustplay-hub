@@ -1,6 +1,6 @@
 import { memo, useEffect, useState, type CSSProperties } from 'react';
 import { ChevronDown, EyeOff, Gamepad2, Trophy } from 'lucide-react';
-import { getAwardsForGame, getAwardShortLabel } from '../lib/awards';
+import { getAwardsForGame, getAwardShortLabel, translateAwardCategory } from '../lib/awards';
 import type { GameArt } from '../lib/gameArt';
 import { formatHoursCompact, getTranslations, type Language } from '../lib/i18n';
 import { MOTION, useExitPresence } from '../lib/motion';
@@ -93,9 +93,9 @@ export const GameRow = memo(function GameRow({
               return (
                 <span
                   className="badge badge-goty game-row-award"
-                  title={awards.map((a) => `${a.eventName} ${a.year}: ${a.category}`).join(' · ')}
+                  title={awards.map((a) => `${a.eventName} ${a.year}: ${translateAwardCategory(a.category, lang)}`).join(' · ')}
                 >
-                  <Trophy size={10} aria-hidden="true" /> {getAwardShortLabel(top)}
+                  <Trophy size={10} aria-hidden="true" /> {getAwardShortLabel(top, lang)}
                 </span>
               );
             })()}

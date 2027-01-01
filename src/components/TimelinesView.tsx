@@ -17,7 +17,7 @@ import {
   Tv,
 } from 'lucide-react';
 import { getAchievementSupport } from '../lib/achievementsInfo';
-import { getAwardsForGame, getAwardShortLabel } from '../lib/awards';
+import { getAwardsForGame, getAwardShortLabel, translateAwardCategory } from '../lib/awards';
 import { formatHoursCompact, formatScore, getTranslations, pickLocalized, type Language } from '../lib/i18n';
 import { getTimelineMatchKeys } from '../lib/matching';
 import { usePointerGlow, useScrollReveal, useSlidingIndicator } from '../lib/motion';
@@ -556,9 +556,9 @@ export function TimelinesView({
                                 return (
                                   <span
                                     className="badge badge-goty"
-                                    title={awards.map((a) => `${a.eventName} ${a.year}: ${a.category}`).join(' · ')}
+                                    title={awards.map((a) => `${a.eventName} ${a.year}: ${translateAwardCategory(a.category, lang)}`).join(' · ')}
                                   >
-                                    <Trophy size={11} aria-hidden="true" /> {getAwardShortLabel(top)}
+                                    <Trophy size={11} aria-hidden="true" /> {getAwardShortLabel(top, lang)}
                                   </span>
                                 );
                               })()}

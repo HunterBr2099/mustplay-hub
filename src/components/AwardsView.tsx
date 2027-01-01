@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Award, Check, LayoutGrid, List, Search, ShieldCheck, Star, Trophy } from 'lucide-react';
 import { getAchievementSupport } from '../lib/achievementsInfo';
-import type { AwardItem, AwardsCatalog } from '../lib/awards';
+import { translateAwardCategory, type AwardItem, type AwardsCatalog } from '../lib/awards';
 import type { Language } from '../lib/i18n';
 import { normalizeTitle } from '../lib/matching';
 import type { GameStatus, UserGameEntry } from '../types/catalog';
@@ -30,6 +30,7 @@ const PAGE_STEP = 40;
 export function AwardsView({
   data,
   loading,
+  lang,
   entries,
   completedTitles,
   onSetStatus,
@@ -51,14 +52,15 @@ export function AwardsView({
   }, [items]);
 
   const categories = useMemo(() => {
-    const s = new Set<string>();
+    const map = new Map<string, string>();
     for (const item of items) {
       if (eventFilter !== 'all' && item.eventId !== eventFilter) continue;
       if (yearFilter !== 'all' && String(item.year) !== yearFilter) continue;
-      s.add(item.category);
+      const label = translateAwardCategory(item.category, lang);
+      if (!map.has(label)) map.set(label, label);
     }
-    return Array.from(s).sort((a, b) => a.localeCompare(b));
-  }, [items, eventFilter, yearFilter]);
+    return Array.from(map.keys()).sort((a, b) => a.localeCompare(b, lang));
+  }, [items, eventFilter, yearFilter, lang]);
 
   const isTitleCompleted = (title: string, catalogId?: string | null): boolean => {
     if (catalogId && entries[catalogId]?.status === 'completed') return true;
@@ -71,11 +73,12 @@ export function AwardsView({
     return items.filter((item) => {
       if (eventFilter !== 'all' && item.eventId !== eventFilter) return false;
       if (yearFilter !== 'all' && String(item.year) !== yearFilter) return false;
-      if (categoryFilter !== 'all' && item.category !== categoryFilter) return false;
+      if (categoryFilter !== 'all' && translateAwardCategory(item.category, lang) !== categoryFilter) return false;
       if (onlyGoty && !item.isGoty) return false;
       if (q) {
         const nomText = (item.nominees ?? []).map((n) => `${n.gameTitle} ${n.display}`).join(' ');
-        const hay = `${item.gameTitle} ${item.winner?.display ?? ''} ${nomText} ${item.eventName} ${item.category} ${item.developer} ${item.publisher} ${item.year}`.toLowerCase();
+        const catLocalized = translateAwardCategory(item.category, lang);
+        const hay = `${item.gameTitle} ${item.winner?.display ?? ''} ${nomText} ${item.eventName} ${item.category} ${catLocalized} ${item.developer} ${item.publisher} ${item.year}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -306,7 +309,7 @@ export function AwardsView({
                       <span className={`badge ${item.isGoty ? 'badge-goty' : 'badge-combined'}`}>
                         <Trophy size={11} aria-hidden="true" /> {item.eventName}
                       </span>
-                      <span className="badge badge-source">{item.category}</span>
+                      <span className="badge badge-source">{translateAwardCategory(item.category, lang)}</span>
                     </div>
 
                     <div className="award-winner-block">
