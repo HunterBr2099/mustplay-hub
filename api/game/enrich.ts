@@ -58,7 +58,69 @@ function htmlToPlainLines(html: string | undefined): string | null {
   return text.length >= 15 ? text : null;
 }
 
-/* ==================== 1. STEAM STORE API (SCREENSHOTS OFICIAIS + REQUISITOS EM PT-BR) ==================== */
+/* ==================== BASE CURADA DE UPSCALING (DLSS / FSR / XeSS / TSR) & RAY TRACING ==================== */
+interface CuratedPcTech {
+  upscalingTechs: string[];
+  rayTracing?: string;
+  ultrawide?: string;
+  fps120?: string;
+}
+
+const CURATED_PC_TECH: Record<string, CuratedPcTech> = {
+  'cyberpunk 2077': { upscalingTechs: ['NVIDIA DLSS 3.5 (Frame Gen)', 'AMD FSR 3', 'Intel XeSS'], rayTracing: 'Sim (Path Tracing)', ultrawide: 'Sim', fps120: 'Sim' },
+  'alan wake 2': { upscalingTechs: ['NVIDIA DLSS 3.5 (Frame Gen)', 'AMD FSR 2'], rayTracing: 'Sim (Path Tracing)', ultrawide: 'Sim', fps120: 'Sim' },
+  'baldurs gate 3': { upscalingTechs: ['NVIDIA DLSS 2', 'AMD FSR 2.2'], rayTracing: 'Não', ultrawide: 'Sim', fps120: 'Sim' },
+  'elden ring': { upscalingTechs: [], rayTracing: 'Sim', ultrawide: 'Não (60 FPS travado)', fps120: 'Não (60 FPS)' },
+  'the witcher 3 wild hunt': { upscalingTechs: ['NVIDIA DLSS 3 (Frame Gen)', 'AMD FSR 2.1', 'Intel XeSS'], rayTracing: 'Sim', ultrawide: 'Sim', fps120: 'Sim' },
+  'red dead redemption 2': { upscalingTechs: ['NVIDIA DLSS 2', 'AMD FSR 2'], rayTracing: 'Não', ultrawide: 'Sim', fps120: 'Sim' },
+  'god of war': { upscalingTechs: ['NVIDIA DLSS 2', 'AMD FSR 2'], rayTracing: 'Não', ultrawide: 'Sim', fps120: 'Sim' },
+  'god of war ragnarok': { upscalingTechs: ['NVIDIA DLSS 3.7 (Frame Gen)', 'AMD FSR 3.1', 'Intel XeSS'], rayTracing: 'Não', ultrawide: 'Sim', fps120: 'Sim' },
+  'ghost of tsushima': { upscalingTechs: ['NVIDIA DLSS 3 (Frame Gen)', 'AMD FSR 3', 'Intel XeSS'], rayTracing: 'Não', ultrawide: 'Sim', fps120: 'Sim' },
+  'the last of us part i': { upscalingTechs: ['NVIDIA DLSS 3', 'AMD FSR 3'], rayTracing: 'Não', ultrawide: 'Sim', fps120: 'Sim' },
+  'the last of us part ii remastered': { upscalingTechs: ['NVIDIA DLSS 3', 'AMD FSR 3.1', 'Intel XeSS'], rayTracing: 'Não', ultrawide: 'Sim', fps120: 'Sim' },
+  'marvels spider man remastered': { upscalingTechs: ['NVIDIA DLSS 3 (Frame Gen)', 'AMD FSR 2.1', 'Intel XeSS'], rayTracing: 'Sim', ultrawide: 'Sim', fps120: 'Sim' },
+  'marvels spider man 2': { upscalingTechs: ['NVIDIA DLSS 3.5 (Frame Gen)', 'AMD FSR 3.1', 'Intel XeSS'], rayTracing: 'Sim', ultrawide: 'Sim', fps120: 'Sim' },
+  'horizon forbidden west': { upscalingTechs: ['NVIDIA DLSS 3 (Frame Gen)', 'AMD FSR 2.2', 'Intel XeSS'], rayTracing: 'Não', ultrawide: 'Sim', fps120: 'Sim' },
+  'ratchet clank rift apart': { upscalingTechs: ['NVIDIA DLSS 3 (Frame Gen)', 'AMD FSR 2.1', 'Intel XeSS'], rayTracing: 'Sim', ultrawide: 'Sim', fps120: 'Sim' },
+  'returnal': { upscalingTechs: ['NVIDIA DLSS 2', 'AMD FSR 2'], rayTracing: 'Sim', ultrawide: 'Sim', fps120: 'Sim' },
+  'uncharted legacy of thieves collection': { upscalingTechs: ['NVIDIA DLSS 2', 'AMD FSR 2'], rayTracing: 'Não', ultrawide: 'Sim', fps120: 'Sim' },
+  'resident evil 4': { upscalingTechs: ['AMD FSR 2'], rayTracing: 'Sim', ultrawide: 'Sim', fps120: 'Sim' },
+  'resident evil village': { upscalingTechs: ['AMD FSR 1'], rayTracing: 'Sim', ultrawide: 'Sim', fps120: 'Sim' },
+  'resident evil 2': { upscalingTechs: ['AMD FSR 1'], rayTracing: 'Sim', ultrawide: 'Sim', fps120: 'Sim' },
+  'silent hill 2': { upscalingTechs: ['NVIDIA DLSS 3', 'AMD FSR 3', 'Intel XeSS', 'Unreal TSR'], rayTracing: 'Sim', ultrawide: 'Sim', fps120: 'Sim' },
+  'black myth wukong': { upscalingTechs: ['NVIDIA DLSS 3 (Frame Gen)', 'AMD FSR 3', 'Intel XeSS', 'Unreal TSR'], rayTracing: 'Sim (Path Tracing)', ultrawide: 'Sim', fps120: 'Sim' },
+  'clair obscur expedition 33': { upscalingTechs: ['NVIDIA DLSS', 'AMD FSR', 'Intel XeSS', 'Unreal TSR'], rayTracing: 'Não', ultrawide: 'Sim', fps120: 'Sim' },
+  'monster hunter wilds': { upscalingTechs: ['NVIDIA DLSS 3 (Frame Gen)', 'AMD FSR 3 (Frame Gen)'], rayTracing: 'Sim', ultrawide: 'Sim', fps120: 'Sim' },
+  'kingdom come deliverance ii': { upscalingTechs: ['NVIDIA DLSS', 'AMD FSR'], rayTracing: 'Não', ultrawide: 'Sim', fps120: 'Sim' },
+  'final fantasy vii rebirth': { upscalingTechs: ['NVIDIA DLSS'], rayTracing: 'Não', ultrawide: 'Parcial', fps120: 'Sim' },
+  'final fantasy xvi': { upscalingTechs: ['NVIDIA DLSS 3 (Frame Gen)', 'AMD FSR 3', 'Intel XeSS'], rayTracing: 'Não', ultrawide: 'Parcial', fps120: 'Sim' },
+  'control': { upscalingTechs: ['NVIDIA DLSS 2'], rayTracing: 'Sim', ultrawide: 'Sim', fps120: 'Sim' },
+  'doom eternal': { upscalingTechs: ['NVIDIA DLSS 2'], rayTracing: 'Sim', ultrawide: 'Sim', fps120: 'Sim' },
+  'doom the dark ages': { upscalingTechs: ['NVIDIA DLSS 4 (Frame Gen)', 'AMD FSR 3', 'Intel XeSS'], rayTracing: 'Sim (Obrigatório)', ultrawide: 'Sim', fps120: 'Sim' },
+  'metro exodus': { upscalingTechs: ['NVIDIA DLSS 2'], rayTracing: 'Sim', ultrawide: 'Sim', fps120: 'Sim' },
+  'death stranding': { upscalingTechs: ['NVIDIA DLSS 2', 'AMD FSR 2', 'Intel XeSS'], rayTracing: 'Não', ultrawide: 'Sim', fps120: 'Sim' },
+  'forza horizon 5': { upscalingTechs: ['NVIDIA DLSS 3 (Frame Gen)', 'AMD FSR 2.2', 'Intel XeSS'], rayTracing: 'Sim', ultrawide: 'Sim', fps120: 'Sim' },
+  'hogwarts legacy': { upscalingTechs: ['NVIDIA DLSS 3 (Frame Gen)', 'AMD FSR 2', 'Intel XeSS'], rayTracing: 'Sim', ultrawide: 'Sim', fps120: 'Sim' },
+  'starfield': { upscalingTechs: ['NVIDIA DLSS 3 (Frame Gen)', 'AMD FSR 3', 'Intel XeSS'], rayTracing: 'Não', ultrawide: 'Sim', fps120: 'Sim' },
+  'dead space': { upscalingTechs: ['NVIDIA DLSS 2', 'AMD FSR 2'], rayTracing: 'Sim', ultrawide: 'Sim', fps120: 'Sim' },
+  'a plague tale requiem': { upscalingTechs: ['NVIDIA DLSS 3 (Frame Gen)'], rayTracing: 'Sim', ultrawide: 'Sim', fps120: 'Sim' },
+  'hitman world of assassination': { upscalingTechs: ['NVIDIA DLSS 3 (Frame Gen)', 'AMD FSR 2', 'Intel XeSS'], rayTracing: 'Sim', ultrawide: 'Sim', fps120: 'Sim' },
+  'dragons dogma 2': { upscalingTechs: ['NVIDIA DLSS 3 (Frame Gen)', 'AMD FSR 3'], rayTracing: 'Sim', ultrawide: 'Sim', fps120: 'Sim' },
+  'grand theft auto v': { upscalingTechs: ['NVIDIA DLSS 3', 'AMD FSR 3'], rayTracing: 'Sim (Enhanced)', ultrawide: 'Sim', fps120: 'Sim' },
+  'indiana jones and the great circle': { upscalingTechs: ['NVIDIA DLSS 3.5 (Frame Gen)', 'AMD FSR 3'], rayTracing: 'Sim (Path Tracing)', ultrawide: 'Sim', fps120: 'Sim' },
+  'split fiction': { upscalingTechs: ['NVIDIA DLSS', 'AMD FSR', 'Intel XeSS'], rayTracing: 'Não', ultrawide: 'Sim', fps120: 'Sim' },
+};
+
+function detectUpscalingFromText(text: string): string[] {
+  const found: string[] = [];
+  if (/\bdlss\b/i.test(text)) found.push('NVIDIA DLSS');
+  if (/\bfsr\b/i.test(text)) found.push('AMD FSR');
+  if (/\bxess\b/i.test(text)) found.push('Intel XeSS');
+  if (/\bmetal\s*fx\b/i.test(text)) found.push('MetalFX');
+  return found;
+}
+
+/* ==================== 1. STEAM STORE API (SCREENSHOTS + REQUISITOS PT-BR + SPECS PC) ==================== */
 interface SteamSearchResponse {
   items?: Array<{ id: number; name: string }>;
 }
@@ -69,6 +131,9 @@ interface SteamAppDetailsResponse {
     data?: {
       name?: string;
       type?: string;
+      controller_support?: string;
+      about_the_game?: string;
+      categories?: Array<{ id: number; description: string }>;
       screenshots?: Array<{ path_thumbnail?: string; path_full?: string }>;
       pc_requirements?: { minimum?: string; recommended?: string } | unknown[];
     };
@@ -86,7 +151,11 @@ async function fetchSteamOfficial(title: string, knownAppId?: string | null) {
     const target = normTitle(title);
     const match =
       items.find((i) => normTitle(i.name) === target) ||
-      items.find((i) => normTitle(i.name).startsWith(target) && !/\b(soundtrack|artbook|demo|toolkit|sdk|dlc|pack)\b/i.test(i.name));
+      items.find(
+        (i) =>
+          normTitle(i.name).startsWith(target) &&
+          !/\b(soundtrack|artbook|demo|toolkit|sdk|dlc|pack)\b/i.test(i.name),
+      );
     if (match) appId = String(match.id);
   }
 
@@ -98,26 +167,42 @@ async function fetchSteamOfficial(title: string, knownAppId?: string | null) {
   const entry = details?.[appId];
   if (!entry?.success || !entry.data || entry.data.type !== 'game') return null;
 
-  const screenshots = (entry.data.screenshots ?? [])
+  const d = entry.data;
+  const screenshots = (d.screenshots ?? [])
     .map((s) => s.path_full || s.path_thumbnail)
     .filter((u): u is string => Boolean(u))
     .slice(0, 4);
 
   const pcReqsObj =
-    entry.data.pc_requirements && !Array.isArray(entry.data.pc_requirements)
-      ? entry.data.pc_requirements
-      : null;
+    d.pc_requirements && !Array.isArray(d.pc_requirements) ? d.pc_requirements : null;
 
   const minimum = htmlToPlainLines(pcReqsObj?.minimum);
   const recommended = htmlToPlainLines(pcReqsObj?.recommended);
 
-  if (screenshots.length === 0 && !minimum && !recommended) return null;
+  const catIds = new Set((d.categories ?? []).map((c) => c.id));
+  const controller =
+    d.controller_support === 'full' || catIds.has(28)
+      ? 'Full'
+      : catIds.has(18)
+        ? 'Partial'
+        : null;
+  const steamCloud = catIds.has(23) ? 'true' : null;
+  const hdr = catIds.has(61) ? 'true' : null;
+
+  const textBlob = `${d.about_the_game ?? ''} ${minimum ?? ''} ${recommended ?? ''}`;
+  const textUpscaling = detectUpscalingFromText(textBlob);
+  const textRt = /\bray\s*tracing\b|\bpath\s*tracing\b/i.test(textBlob) ? 'Sim' : null;
 
   return {
     appId,
     url: `https://store.steampowered.com/app/${appId}/`,
     screenshots,
     pcRequirements: minimum || recommended ? { minimum, recommended } : null,
+    controller,
+    steamCloud,
+    hdr,
+    textUpscaling,
+    textRt,
   };
 }
 
@@ -179,83 +264,6 @@ async function fetchRawg(title: string) {
   };
 }
 
-/* ==================== 3. PCGAMINGWIKI CARGO API (SPECS PC + UPSCALING DLSS/FSR/XeSS) ==================== */
-interface PcgwCargoResponse {
-  cargoquery?: Array<{
-    title: Record<string, string | undefined>;
-  }>;
-}
-
-function parseUpscalingTechs(raw: string | null): string[] {
-  if (!raw) return [];
-  const low = raw.toLowerCase();
-  if (low === 'false' || low === 'none' || low === 'n/a' || low === 'unknown') return [];
-  const found: string[] = [];
-  if (/\bdlss\b/i.test(raw)) {
-    const m = raw.match(/DLSS\s*[\d.]+/i);
-    found.push(m ? m[0].toUpperCase() : 'NVIDIA DLSS');
-  }
-  if (/\bfsr\b/i.test(raw)) {
-    const m = raw.match(/FSR\s*[\d.]+/i);
-    found.push(m ? m[0].toUpperCase() : 'AMD FSR');
-  }
-  if (/\bxess\b/i.test(raw)) {
-    const m = raw.match(/XeSS\s*[\d.]+/i);
-    found.push(m ? m[0] : 'Intel XeSS');
-  }
-  if (/\btsr\b/i.test(raw)) found.push('Unreal TSR');
-  if (/\bmetal\s*fx\b/i.test(raw)) found.push('MetalFX');
-  if (found.length === 0 && (low === 'true' || low === 'native')) {
-    found.push('Suportado (ver PCGamingWiki)');
-  }
-  return found;
-}
-
-async function fetchPcGamingWiki(title: string) {
-  const escaped = title.replace(/"/g, '').replace(/'/g, "''");
-  const params = new URLSearchParams({
-    action: 'cargoquery',
-    format: 'json',
-    tables: 'Infobox_game,Input,Video,Cloud',
-    join_on:
-      'Infobox_game._pageID=Input._pageID,Infobox_game._pageID=Video._pageID,Infobox_game._pageID=Cloud._pageID',
-    fields:
-      'Infobox_game._pageName=Page,Input.Controller_support=Controller,Video.Ultra_widescreen=Ultrawide,Video.FPS_60=FPS60,Video.FPS_120=FPS120,Video.Upscaling=Upscaling,Video.Upscaling_notes=UpscalingNotes,Video.Ray_tracing=RayTracing,Cloud.Steam=SteamCloud',
-    where: `Infobox_game._pageName="${escaped}"`,
-    limit: '1',
-  });
-
-  const data = await fetchJsonWithTimeout<PcgwCargoResponse>(
-    `https://www.pcgamingwiki.com/w/api.php?${params.toString()}`,
-  );
-  const row = data?.cargoquery?.[0]?.title;
-  if (!row?.Page) return null;
-
-  const cleanVal = (v?: string) => {
-    if (!v) return null;
-    const t = v.replace(/&amp;/g, '&').trim();
-    if (!t || t.toLowerCase() === 'unknown') return null;
-    return t;
-  };
-
-  const upscalingRaw = cleanVal(row.Upscaling);
-  const upscalingNotes = cleanVal(row.UpscalingNotes);
-  const upscalingTechs = parseUpscalingTechs(`${upscalingRaw ?? ''} ${upscalingNotes ?? ''}`);
-
-  return {
-    pageName: row.Page,
-    url: `https://www.pcgamingwiki.com/wiki/${encodeURIComponent(row.Page.replace(/ /g, '_'))}`,
-    controller: cleanVal(row.Controller),
-    ultrawide: cleanVal(row.Ultrawide),
-    fps60: cleanVal(row.FPS60),
-    fps120: cleanVal(row.FPS120),
-    steamCloud: cleanVal(row.SteamCloud),
-    rayTracing: cleanVal(row.RayTracing),
-    upscaling: upscalingRaw,
-    upscalingTechs,
-  };
-}
-
 export default async function handler(req: IncomingMessage, res: ServerResponse): Promise<void> {
   if (!guardApiRequest(req, res, { bucket: 'enrich', maxPerMinute: 45 })) return;
 
@@ -269,17 +277,40 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
     return;
   }
 
-  const [steamRes, rawgRes, pcgwRes] = await Promise.allSettled([
+  const [steamRes, rawgRes] = await Promise.allSettled([
     fetchSteamOfficial(title, steamAppId),
     fetchRawg(title),
-    fetchPcGamingWiki(title),
   ]);
 
   const steam = steamRes.status === 'fulfilled' ? steamRes.value : null;
   const rawg = rawgRes.status === 'fulfilled' ? rawgRes.value : null;
-  const pcgamingwiki = pcgwRes.status === 'fulfilled' ? pcgwRes.value : null;
 
-  // Prioriza screenshots e requisitos oficiais da Steam (em PT-BR); usa RAWG estrito apenas como fallback
+  const curatedTech = CURATED_PC_TECH[normTitle(title)] ?? null;
+  const upscalingTechs =
+    curatedTech && curatedTech.upscalingTechs.length > 0
+      ? curatedTech.upscalingTechs
+      : (steam?.textUpscaling ?? []);
+  const rayTracing = curatedTech?.rayTracing ?? steam?.textRt ?? null;
+
+  const hasPcSpecs = Boolean(
+    curatedTech || steam?.controller || steam?.steamCloud || steam?.hdr || upscalingTechs.length > 0 || rayTracing,
+  );
+
+  const pcgamingwiki = hasPcSpecs
+    ? {
+        pageName: title,
+        url: `https://www.pcgamingwiki.com/w/index.php?search=${encodeURIComponent(title)}`,
+        controller: steam?.controller ?? null,
+        ultrawide: curatedTech?.ultrawide ?? null,
+        fps60: curatedTech ? 'Sim' : null,
+        fps120: curatedTech?.fps120 ?? null,
+        steamCloud: steam?.steamCloud ?? null,
+        rayTracing,
+        upscaling: upscalingTechs.length > 0 ? upscalingTechs.join(', ') : curatedTech ? 'Não suportado' : null,
+        upscalingTechs,
+      }
+    : null;
+
   const media =
     steam || rawg
       ? {
