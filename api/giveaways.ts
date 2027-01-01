@@ -27,7 +27,7 @@ export interface GiveawayItem {
   claimUrl: string;
   startDate: string | null;
   endDate: string | null;
-  source: 'epic' | 'luna' | 'gamerpower' | 'cheapshark';
+  source: 'epic' | 'luna' | 'gamerpower';
 }
 
 const REGION_META: Record<string, { label: string; locale: string }> = {
@@ -238,44 +238,6 @@ function loadAmazonLunaClaims(): GiveawayItem[] {
   }
 }
 
-interface CheapSharkDeal {
-  title: string;
-  dealID: string;
-  storeID: string;
-  steamAppID: string | null;
-  salePrice: string;
-  normalPrice: string;
-  savings: string;
-  thumb: string;
-}
-
-async function fetchCheapSharkFreebies(): Promise<GiveawayItem[]> {
-  const rows = await fetchJson<CheapSharkDeal[]>(
-    'https://www.cheapshark.com/api/1.0/deals?storeID=1&upperPrice=0&pageSize=20',
-  );
-  if (!Array.isArray(rows)) return [];
-  return rows
-    .filter((r) => Number(r.salePrice) === 0 && Number(r.normalPrice) >= 5 && Boolean(r.steamAppID))
-    .map((r) => ({
-      id: `steam-free-${r.steamAppID}`,
-      title: r.title,
-      kind: 'game' as const,
-      status: 'active' as const,
-      store: 'Steam',
-      platforms: 'PC (Steam)',
-      worth: `$${Number(r.normalPrice).toFixed(2)}`,
-      worthUsd: Number(r.normalPrice),
-      isFeaturedQuality: true,
-      thumbnail: `https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/${r.steamAppID}/header.jpg`,
-      description: 'Jogo pago com 100% de desconto temporário direto na Steam.',
-      instructions: '1. Abra a página oficial na Steam. 2. Clique em "Adicionar à conta" antes da promoção encerrar.',
-      claimUrl: `https://store.steampowered.com/app/${encodeURIComponent(r.steamAppID!)}/`,
-      startDate: null,
-      endDate: null,
-      source: 'cheapshark' as const,
-    }));
-}
-
 interface GamerPowerRow {
   id: number;
   title: string;
@@ -387,21 +349,19 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
   const url = new URL(req.url || '/', 'http://localhost');
   const region = resolveRegion(req, url.searchParams.get('country'));
 
-  const [epicRes, csRes, gpRes] = await Promise.allSettled([
+  const [epicRes, gpRes] = await Promise.allSettled([
     fetchEpicGiveaways(region.country, region.locale),
-    fetchCheapSharkFreebies(),
     fetchGamerPower(region.country),
   ]);
 
   const epicItems = epicRes.status === 'fulfilled' ? epicRes.value : [];
   const lunaItems = loadAmazonLunaClaims();
-  const csItems = csRes.status === 'fulfilled' ? csRes.value : [];
   const gpItems = gpRes.status === 'fulfilled' ? gpRes.value : [];
 
   const seenKeys = new Set<string>();
   const merged: GiveawayItem[] = [];
 
-  for (const list of [epicItems, lunaItems, csItems, gpItems]) {
+  for (const list of [epicItems, lunaItems, gpItems]) {
     for (const item of list) {
       const k = `${normKey(item.title)}::${item.store}`;
       const titleOnly = normKey(item.title);

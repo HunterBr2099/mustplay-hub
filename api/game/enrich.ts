@@ -36,73 +36,7 @@ function cleanGameTitle(raw: string): string {
     .trim();
 }
 
-/* ==================== 1. CHEAPSHARK API (GRÁTIS, SEM CHAVE) ==================== */
-const CHEAPSHARK_STORES: Record<string, string> = {
-  '1': 'Steam',
-  '2': 'GamersGate',
-  '3': 'GreenManGaming',
-  '7': 'GOG',
-  '8': 'EA App',
-  '11': 'Humble Store',
-  '13': 'Ubisoft Store',
-  '15': 'Fanatical',
-  '21': 'WinGameStore',
-  '23': 'GameBillet',
-  '25': 'Epic Games Store',
-  '27': 'Gamesplanet',
-  '31': 'Blizzard Shop',
-  '35': 'DreamGame',
-};
-
-interface CheapSharkSearchRow {
-  gameID: string;
-  external: string;
-  cheapest: string;
-  cheapestDealID: string;
-}
-
-interface CheapSharkLookup {
-  cheapestPriceEver?: { price: string; date: number };
-  deals?: Array<{
-    storeID: string;
-    dealID: string;
-    price: string;
-    retailPrice: string;
-    savings: string;
-  }>;
-}
-
-async function fetchCheapShark(title: string) {
-  const q = encodeURIComponent(title);
-  const list = await fetchJsonWithTimeout<CheapSharkSearchRow[]>(
-    `https://www.cheapshark.com/api/1.0/games?title=${q}&limit=5`,
-  );
-  if (!Array.isArray(list) || list.length === 0) return null;
-
-  const lowTarget = title.toLowerCase();
-  const best =
-    list.find((g) => g.external.toLowerCase() === lowTarget) ||
-    list.find((g) => g.external.toLowerCase().includes(lowTarget)) ||
-    list[0];
-
-  const lookup = await fetchJsonWithTimeout<CheapSharkLookup>(
-    `https://www.cheapshark.com/api/1.0/games?id=${encodeURIComponent(best.gameID)}`,
-  );
-  const topDeal = lookup?.deals?.[0];
-
-  return {
-    gameId: best.gameID,
-    matchedTitle: best.external,
-    cheapestPriceUsd: topDeal ? Number(topDeal.price) : Number(best.cheapest),
-    retailPriceUsd: topDeal ? Number(topDeal.retailPrice) : null,
-    savingsPct: topDeal ? Math.round(Number(topDeal.savings)) : 0,
-    storeName: topDeal ? CHEAPSHARK_STORES[topDeal.storeID] || `Loja #${topDeal.storeID}` : 'PC',
-    dealUrl: `https://www.cheapshark.com/redirect?dealID=${encodeURIComponent(topDeal?.dealID || best.cheapestDealID)}`,
-    historicalLowUsd: lookup?.cheapestPriceEver ? Number(lookup.cheapestPriceEver.price) : null,
-  };
-}
-
-/* ==================== 2. RAWG API (GRÁTIS, CHAVE NO SERVIDOR) ==================== */
+/* ==================== 1. RAWG API (GRÁTIS, CHAVE NO SERVIDOR) ==================== */
 interface RawgSearchResponse {
   results?: Array<{
     id: number;
@@ -215,8 +149,7 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
     return;
   }
 
-  const [cheapsharkRes, rawgRes, pcgwRes] = await Promise.allSettled([
-    fetchCheapShark(title),
+  const [rawgRes, pcgwRes] = await Promise.allSettled([
     fetchRawg(title),
     fetchPcGamingWiki(title),
   ]);
@@ -226,7 +159,6 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
     200,
     {
       title,
-      cheapshark: cheapsharkRes.status === 'fulfilled' ? cheapsharkRes.value : null,
       rawg: rawgRes.status === 'fulfilled' ? rawgRes.value : null,
       pcgamingwiki: pcgwRes.status === 'fulfilled' ? pcgwRes.value : null,
     },

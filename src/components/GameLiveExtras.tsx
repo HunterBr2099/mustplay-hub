@@ -1,17 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Camera, Cpu, ExternalLink, MonitorCheck, Tag } from 'lucide-react';
+import { Camera, Cpu, ExternalLink, MonitorCheck } from 'lucide-react';
 import type { Language } from '../lib/i18n';
-
-interface CheapSharkData {
-  gameId: string;
-  matchedTitle: string;
-  cheapestPriceUsd: number;
-  retailPriceUsd: number | null;
-  savingsPct: number;
-  storeName: string;
-  dealUrl: string;
-  historicalLowUsd: number | null;
-}
 
 interface RawgData {
   slug: string;
@@ -38,16 +27,11 @@ interface PcGamingWikiData {
 
 interface EnrichPayload {
   title: string;
-  cheapshark: CheapSharkData | null;
   rawg: RawgData | null;
   pcgamingwiki: PcGamingWikiData | null;
 }
 
 const memoryCache = new Map<string, EnrichPayload>();
-
-function formatUsd(val: number): string {
-  return `$${val.toFixed(2)}`;
-}
 
 function normalizePcgwFlag(raw: string | null): { text: string; tone: 'ok' | 'warn' | 'neutral' } | null {
   if (!raw) return null;
@@ -98,17 +82,17 @@ export function GameLiveExtras({ title, lang }: { title: string; lang: Language 
     return (
       <div className="live-extras-box is-loading">
         {isEn
-          ? 'Checking live PC deals (CheapShark), PCGamingWiki specs & RAWG screenshots...'
-          : 'Consultando ofertas PC (CheapShark), ficha técnica (PCGamingWiki) e screenshots (RAWG)...'}
+          ? 'Checking PCGamingWiki specs & RAWG screenshots...'
+          : 'Consultando ficha técnica (PCGamingWiki) e screenshots (RAWG)...'}
       </div>
     );
   }
 
-  if (!data || (!data.cheapshark && !data.pcgamingwiki && !data.rawg)) {
+  if (!data || (!data.pcgamingwiki && !data.rawg)) {
     return null;
   }
 
-  const { cheapshark, pcgamingwiki, rawg } = data;
+  const { pcgamingwiki, rawg } = data;
   const ctrl = normalizePcgwFlag(pcgamingwiki?.controller ?? null);
   const uw = normalizePcgwFlag(pcgamingwiki?.ultrawide ?? null);
   const fps60 = normalizePcgwFlag(pcgamingwiki?.fps60 ?? null);
@@ -117,38 +101,7 @@ export function GameLiveExtras({ title, lang }: { title: string; lang: Language 
 
   return (
     <div className="live-extras-stack">
-      {/* 1. CheapShark - Melhor Preço PC */}
-      {cheapshark && (
-        <section className="live-extras-box">
-          <h4 className="live-extras-title">
-            <Tag size={14} aria-hidden="true" />
-            {isEn ? 'Best PC Price (CheapShark)' : 'Melhor Preço no PC (CheapShark)'}
-          </h4>
-          <div className="cheapshark-row">
-            <div className="cheapshark-prices">
-              <strong className="cheapshark-current">{formatUsd(cheapshark.cheapestPriceUsd)}</strong>
-              {cheapshark.retailPriceUsd && cheapshark.retailPriceUsd > cheapshark.cheapestPriceUsd && (
-                <span className="cheapshark-retail">{formatUsd(cheapshark.retailPriceUsd)}</span>
-              )}
-              {cheapshark.savingsPct > 0 && (
-                <span className="badge badge-meta">-{cheapshark.savingsPct}%</span>
-              )}
-              <span className="badge badge-source">{cheapshark.storeName}</span>
-              {cheapshark.historicalLowUsd !== null && (
-                <span className="cheapshark-low">
-                  {isEn ? 'Historical low: ' : 'Menor histórico: '}
-                  <strong>{formatUsd(cheapshark.historicalLowUsd)}</strong>
-                </span>
-              )}
-            </div>
-            <a href={cheapshark.dealUrl} target="_blank" rel="noreferrer" className="btn btn-sm btn-primary">
-              {isEn ? 'View deal' : 'Ver oferta'} <ExternalLink size={12} aria-hidden="true" />
-            </a>
-          </div>
-        </section>
-      )}
-
-      {/* 2. PCGamingWiki - Ficha Técnica PC */}
+      {/* 1. PCGamingWiki - Ficha Técnica PC */}
       {pcgamingwiki && (ctrl || uw || fps60 || fps120 || cloud) && (
         <section className="live-extras-box">
           <div className="live-extras-header">
@@ -195,7 +148,7 @@ export function GameLiveExtras({ title, lang }: { title: string; lang: Language 
         </section>
       )}
 
-      {/* 3. RAWG - Screenshots & Requisitos de PC */}
+      {/* 2. RAWG - Screenshots & Requisitos de PC */}
       {rawg && (rawg.screenshots.length > 0 || rawg.pcRequirements) && (
         <section className="live-extras-box">
           <div className="live-extras-header">
