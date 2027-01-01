@@ -4421,6 +4421,16 @@
           "retroAchievements": "Não aplicável.",
           "trailerUrl": "https://www.youtube.com/watch?v=qIcTM8WXFjk",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coaih8.jpg"
+        },
+        {
+          "orderLabel": "2077+ (2ª Temp.)",
+          "title": "Cyberpunk: Edgerunners 2 (Anime - 2ª Temporada)",
+          "mediaKind": "series",
+          "mediaTypeLabel": "Anime",
+          "status": "Transmídia Canônica (Série antológica de 10 episódios do Studio Trigger + CD Projekt Red lançada na Netflix em outubro de 2026, com nova equipe em Night City).",
+          "platforms": "Netflix (2026)",
+          "emulators": "",
+          "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx195539-4LdfmKIHzuxr.png"
         }
       ]
     },

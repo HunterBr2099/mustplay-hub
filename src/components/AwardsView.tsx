@@ -15,17 +15,18 @@ interface AwardsViewProps {
   onSetStatus: (gameId: string, status: GameStatus) => void;
 }
 
-const EVENT_FILTERS: Array<{ id: string; label: string }> = [
-  { id: 'all', label: 'Todas as premiações' },
-  { id: 'tga', label: 'The Game Awards' },
-  { id: 'bafta', label: 'BAFTA Games' },
-  { id: 'dice', label: 'D.I.C.E. Awards' },
-  { id: 'gdc', label: 'GDC Awards' },
-  { id: 'gja', label: 'Golden Joystick' },
-  { id: 'steam', label: 'Steam Awards' },
+const ORG_TABS: Array<{ id: string; label: string; subtitle: string }> = [
+  { id: 'all', label: 'Todas as organizações', subtitle: 'Agrupado por premiação' },
+  { id: 'tga', label: 'The Game Awards', subtitle: 'Geoff Keighley · Dezembro' },
+  { id: 'bafta', label: 'BAFTA Games Awards', subtitle: 'Academia Britânica · Abril' },
+  { id: 'dice', label: 'D.I.C.E. Awards', subtitle: 'AIAS · Fevereiro' },
+  { id: 'gdc', label: 'GDC Awards', subtitle: 'Desenvolvedores · Março' },
+  { id: 'gja', label: 'Golden Joystick Awards', subtitle: 'Voto Popular · Novembro' },
+  { id: 'steam', label: 'The Steam Awards', subtitle: 'Comunidade Steam · Inverno' },
 ];
 
-const PAGE_STEP = 40;
+const ORG_ORDER = ['tga', 'bafta', 'dice', 'gdc', 'gja', 'steam'];
+const PAGE_STEP = 60;
 
 export function AwardsView({
   data,
@@ -50,6 +51,17 @@ export function AwardsView({
     for (const item of items) s.add(item.year);
     return Array.from(s).sort((a, b) => b - a);
   }, [items]);
+
+  const orgCountsForYear = useMemo(() => {
+    const counts: Record<string, number> = { all: 0 };
+    for (const item of items) {
+      if (yearFilter !== 'all' && String(item.year) !== yearFilter) continue;
+      if (onlyGoty && !item.isGoty) continue;
+      counts.all = (counts.all ?? 0) + 1;
+      counts[item.eventId] = (counts[item.eventId] ?? 0) + 1;
+    }
+    return counts;
+  }, [items, yearFilter, onlyGoty]);
 
   const categories = useMemo(() => {
     const map = new Map<string, string>();
@@ -83,9 +95,33 @@ export function AwardsView({
       }
       return true;
     });
-  }, [items, eventFilter, yearFilter, categoryFilter, onlyGoty, search]);
+  }, [items, eventFilter, yearFilter, categoryFilter, onlyGoty, search, lang]);
 
   const visibleItems = filtered.slice(0, visibleLimit);
+
+  // Agrupa os itens visíveis por organização (The Game Awards, BAFTA, D.I.C.E., GDC, Golden Joystick, Steam)
+  const groupedByOrg = useMemo(() => {
+    const groups = new Map<string, { id: string; name: string; subtitle: string; items: AwardItem[] }>();
+    for (const item of visibleItems) {
+      let g = groups.get(item.eventId);
+      if (!g) {
+        const meta = ORG_TABS.find((o) => o.id === item.eventId);
+        g = {
+          id: item.eventId,
+          name: meta?.label ?? item.eventName,
+          subtitle: meta?.subtitle ?? '',
+          items: [],
+        };
+        groups.set(item.eventId, g);
+      }
+      g.items.push(item);
+    }
+    return Array.from(groups.values()).sort((a, b) => {
+      const ia = ORG_ORDER.indexOf(a.id);
+      const ib = ORG_ORDER.indexOf(b.id);
+      return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+    });
+  }, [visibleItems]);
 
   const stats = useMemo(() => {
     const uniqueWinners = new Set<string>();
@@ -119,9 +155,109 @@ export function AwardsView({
     );
   }
 
+  const renderAwardCard = (item: AwardItem) => {
+    const done = isTitleCompleted(item.gameTitle, item.catalogId);
+    const ach = getAchievementSupport({
+      officialPlatforms: item.officialPlatforms,
+      year: item.year,
+      hasRecomp: item.hasRecomp,
+    });
+    const nominees = item.nominees ?? [];
+
+    return (
+      <article
+        key={item.id}
+        className={`award-card ${item.isGoty ? 'is-goty' : ''} ${done ? 'is-completed' : ''}`}
+      >
+        <div className="award-card-cover">
+          {item.coverUrl ? (
+            <img src={item.coverUrl} alt={item.gameTitle} loading="lazy" referrerPolicy="no-referrer" />
+          ) : (
+            <div className="cover-placeholder" style={{ fontSize: '0.7rem', textAlign: 'center', padding: '6px' }}>
+              <Trophy size={20} style={{ opacity: 0.5, marginBottom: '4px' }} />
+              <span>{item.eventName}</span>
+            </div>
+          )}
+          <span className="award-year-pill">{item.year}</span>
+        </div>
+
+        <div className="award-card-body">
+          <div className="award-badges-row">
+            <span className={`badge ${item.isGoty ? 'badge-goty' : 'badge-combined'}`}>
+              <Trophy size={11} aria-hidden="true" /> {translateAwardCategory(item.category, lang)}
+            </span>
+          </div>
+
+          <div className="award-winner-block">
+            <span className="award-winner-tag">VENCEDOR</span>
+            <h4 className="award-game-title">{item.winner?.display || item.gameTitle}</h4>
+          </div>
+
+          {(item.developer || item.publisher) && (
+            <div className="award-meta-credits">
+              {item.developer && (
+                <span>
+                  <strong>Dev:</strong> {item.developer}
+                </span>
+              )}
+              {item.publisher && (
+                <span>
+                  <strong>Pub:</strong> {item.publisher}
+                </span>
+              )}
+            </div>
+          )}
+
+          {item.officialPlatforms && (
+            <div className="award-ach-line" title={ach.detail}>
+              <ShieldCheck size={13} aria-hidden="true" />
+              <span className={`ach-pill kind-${ach.kind}`}>{ach.label}</span>
+            </div>
+          )}
+
+          {nominees.length > 0 && (
+            <div className="award-nominees-box">
+              <div className="award-nominees-label">
+                <Star size={11} aria-hidden="true" /> Indicados ({nominees.length}):
+              </div>
+              <ul className="award-nominees-list">
+                {nominees.map((nom, idx) => {
+                  const nomDone = isTitleCompleted(nom.gameTitle, nom.catalogId);
+                  return (
+                    <li key={`${item.id}-nom-${idx}`} className={nomDone ? 'is-nom-done' : ''}>
+                      <span>{nom.display || nom.gameTitle}</span>
+                      {nomDone && (
+                        <span className="badge badge-meta" style={{ fontSize: '0.66rem', padding: '1px 5px' }}>
+                          <Check size={10} aria-hidden="true" /> Zerado
+                        </span>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          )}
+
+          {item.catalogId && (
+            <div style={{ marginTop: 'auto', paddingTop: '8px' }}>
+              <button
+                type="button"
+                className={`btn btn-sm ${done ? 'btn-success-active' : ''}`}
+                onClick={() => onSetStatus(item.catalogId!, done ? 'unplayed' : 'completed')}
+              >
+                <Check size={13} aria-hidden="true" />
+                {done ? 'Zerado' : 'Marcar vencedor como zerado'}
+              </button>
+            </div>
+          )}
+        </div>
+      </article>
+    );
+  };
+
   return (
     <section className="releases-view awards-view" aria-label="Premiações Anuais de Jogos">
-      <div className="releases-hero" style={{ marginBottom: '20px' }}>
+      <div className="releases-hero" style={{ marginBottom: '16px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
           <Trophy size={24} style={{ color: 'var(--accent)' }} aria-hidden="true" />
           <h2 style={{ margin: 0 }}>Premiações Anuais de Jogos</h2>
@@ -132,8 +268,8 @@ export function AwardsView({
           </span>
         </div>
         <p style={{ margin: '8px 0 0', color: 'var(--muted)', maxWidth: '82ch' }}>
-          Registro oficial de todas as categorias, vencedores e indicados das maiores premiações anuais (The Game Awards,
-          BAFTA Games, D.I.C.E. Awards, GDC Awards, Golden Joystick e Steam Awards), atualizado até 2026.
+          Organizado por organização (The Game Awards, BAFTA Games, D.I.C.E. Awards, GDC Awards, Golden Joystick e Steam
+          Awards), com todos os vencedores, indicados e categorias traduzidas.
         </p>
 
         {stats.topGames.length > 0 && (
@@ -160,7 +296,32 @@ export function AwardsView({
         )}
       </div>
 
-      {/* Filtros */}
+      {/* Abas por Organização */}
+      <div className="awards-org-tabs" role="tablist" aria-label="Organizações de premiação">
+        {ORG_TABS.map((org) => {
+          const cnt = orgCountsForYear[org.id] ?? 0;
+          const active = eventFilter === org.id;
+          return (
+            <button
+              key={org.id}
+              type="button"
+              role="tab"
+              aria-selected={active}
+              className={`awards-org-pill ${active ? 'active' : ''}`}
+              onClick={() => {
+                setEventFilter(org.id);
+                setCategoryFilter('all');
+                setVisibleLimit(PAGE_STEP);
+              }}
+            >
+              <span>{org.label}</span>
+              <span className="awards-org-count">{cnt}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Filtros secundários */}
       <div className="releases-toolbar" style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', marginBottom: '16px', alignItems: 'center' }}>
         <div style={{ position: 'relative', flex: '1 1 220px', minWidth: '200px' }}>
           <Search
@@ -183,23 +344,6 @@ export function AwardsView({
 
         <select
           className="input"
-          aria-label="Filtrar por premiação"
-          value={eventFilter}
-          onChange={(e) => {
-            setEventFilter(e.target.value);
-            setCategoryFilter('all');
-            setVisibleLimit(PAGE_STEP);
-          }}
-        >
-          {EVENT_FILTERS.map((ev) => (
-            <option key={ev.id} value={ev.id}>
-              {ev.label}
-            </option>
-          ))}
-        </select>
-
-        <select
-          className="input"
           aria-label="Filtrar por ano"
           value={yearFilter}
           onChange={(e) => {
@@ -219,7 +363,7 @@ export function AwardsView({
         <select
           className="input"
           aria-label="Filtrar por categoria"
-          style={{ maxWidth: '240px' }}
+          style={{ maxWidth: '260px' }}
           value={categoryFilter}
           onChange={(e) => {
             setCategoryFilter(e.target.value);
@@ -267,121 +411,36 @@ export function AwardsView({
         </div>
       </div>
 
-      <div style={{ marginBottom: '12px', fontSize: '0.84rem', color: 'var(--muted)' }}>
-        Exibindo <strong>{visibleItems.length}</strong> de <strong>{filtered.length}</strong> categorias encontradas.
-      </div>
-
       {filtered.length === 0 ? (
         <div className="empty-state" style={{ padding: '40px 16px', textAlign: 'center', color: 'var(--muted)' }}>
           Nenhuma premiação encontrada com esses filtros.
         </div>
       ) : (
         <>
-          <div className={viewMode === 'grid' ? 'awards-grid' : 'awards-list'}>
-            {visibleItems.map((item: AwardItem) => {
-              const done = isTitleCompleted(item.gameTitle, item.catalogId);
-              const ach = getAchievementSupport({
-                officialPlatforms: item.officialPlatforms,
-                year: item.year,
-                hasRecomp: item.hasRecomp,
-              });
-              const nominees = item.nominees ?? [];
-
-              return (
-                <article
-                  key={item.id}
-                  className={`award-card ${item.isGoty ? 'is-goty' : ''} ${done ? 'is-completed' : ''}`}
-                >
-                  <div className="award-card-cover">
-                    {item.coverUrl ? (
-                      <img src={item.coverUrl} alt={item.gameTitle} loading="lazy" referrerPolicy="no-referrer" />
-                    ) : (
-                      <div className="cover-placeholder" style={{ fontSize: '0.72rem', textAlign: 'center', padding: '6px' }}>
-                        <Trophy size={20} style={{ opacity: 0.5, marginBottom: '4px' }} />
-                        <span>{item.eventName}</span>
-                      </div>
-                    )}
-                    <span className="award-year-pill">{item.year}</span>
-                  </div>
-
-                  <div className="award-card-body">
-                    <div className="award-badges-row">
-                      <span className={`badge ${item.isGoty ? 'badge-goty' : 'badge-combined'}`}>
-                        <Trophy size={11} aria-hidden="true" /> {item.eventName}
-                      </span>
-                      <span className="badge badge-source">{translateAwardCategory(item.category, lang)}</span>
-                    </div>
-
-                    <div className="award-winner-block">
-                      <span className="award-winner-tag">VENCEDOR</span>
-                      <h3 className="award-game-title">{item.winner?.display || item.gameTitle}</h3>
-                    </div>
-
-                    {(item.developer || item.publisher) && (
-                      <div className="award-meta-credits">
-                        {item.developer && (
-                          <span>
-                            <strong>Dev:</strong> {item.developer}
-                          </span>
-                        )}
-                        {item.publisher && (
-                          <span>
-                            <strong>Pub:</strong> {item.publisher}
-                          </span>
-                        )}
-                      </div>
-                    )}
-
-                    {item.officialPlatforms && (
-                      <div className="award-ach-line" title={ach.detail}>
-                        <ShieldCheck size={13} aria-hidden="true" />
-                        <span className={`ach-pill kind-${ach.kind}`}>{ach.label}</span>
-                      </div>
-                    )}
-
-                    {nominees.length > 0 && (
-                      <div className="award-nominees-box">
-                        <div className="award-nominees-label">
-                          <Star size={11} aria-hidden="true" /> Indicados ({nominees.length}):
-                        </div>
-                        <ul className="award-nominees-list">
-                          {nominees.map((nom, idx) => {
-                            const nomDone = isTitleCompleted(nom.gameTitle, nom.catalogId);
-                            return (
-                              <li key={`${item.id}-nom-${idx}`} className={nomDone ? 'is-nom-done' : ''}>
-                                <span>{nom.display || nom.gameTitle}</span>
-                                {nomDone && (
-                                  <span className="badge badge-meta" style={{ fontSize: '0.66rem', padding: '1px 5px' }}>
-                                    <Check size={10} aria-hidden="true" /> Zerado
-                                  </span>
-                                )}
-                              </li>
-                            );
-                          })}
-                        </ul>
-                      </div>
-                    )}
-
-                    {item.catalogId && (
-                      <div style={{ marginTop: 'auto', paddingTop: '8px' }}>
-                        <button
-                          type="button"
-                          className={`btn btn-sm ${done ? 'btn-success-active' : ''}`}
-                          onClick={() => onSetStatus(item.catalogId!, done ? 'unplayed' : 'completed')}
-                        >
-                          <Check size={13} aria-hidden="true" />
-                          {done ? 'Zerado' : 'Marcar vencedor como zerado'}
-                        </button>
-                      </div>
+          <div className="awards-org-sections">
+            {groupedByOrg.map((group) => (
+              <section key={group.id} className="awards-org-section">
+                <header className="awards-org-header">
+                  <div>
+                    <h3 style={{ margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
+                      <Trophy size={18} style={{ color: 'var(--accent)' }} aria-hidden="true" />
+                      {group.name}
+                      <span className="badge badge-combined">{group.items.length} categorias</span>
+                    </h3>
+                    {group.subtitle && (
+                      <p style={{ margin: '2px 0 0', fontSize: '0.8rem', color: 'var(--muted)' }}>{group.subtitle}</p>
                     )}
                   </div>
-                </article>
-              );
-            })}
+                </header>
+                <div className={viewMode === 'grid' ? 'awards-grid' : 'awards-list'}>
+                  {group.items.map(renderAwardCard)}
+                </div>
+              </section>
+            ))}
           </div>
 
           {visibleItems.length < filtered.length && (
-            <div style={{ textAlign: 'center', marginTop: '20px' }}>
+            <div style={{ textAlign: 'center', marginTop: '24px' }}>
               <button
                 type="button"
                 className="btn btn-primary"

@@ -1,7 +1,7 @@
 {
   "meta": {
-    "updatedAt": "2026-12-31T23:34:45.756503+00:00",
-    "total": 45
+    "updatedAt": "2027-01-01",
+    "total": 53
   },
   "items": [
     {
@@ -77,7 +77,7 @@
       ],
       "notes": "Fuga da prisão 100% co-op em tela dividida (local ou online) com Passe de Amigo gratuito.",
       "storeUrl": "https://store.steampowered.com/app/1222700/A_Way_Out/",
-      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2fc6.jpg",
+      "coverUrl": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1222700/library_600x900_2x.jpg",
       "developer": "Hazelight Studios",
       "publisher": "Electronic Arts"
     },
@@ -150,7 +150,7 @@
       ],
       "notes": "Campanhas de Halo CE/2 (2 jog.) e Halo 3/ODST/Reach/4 (até 4 jog.) online. Tela dividida nativa no Xbox; no PC via Nucleus Co-op + Parsec.",
       "storeUrl": "https://store.steampowered.com/app/976730/Halo_The_Master_Chief_Collection/",
-      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1t95.jpg",
+      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co4vkt.jpg",
       "developer": "343 Industries / Bungie",
       "publisher": "Xbox Game Studios"
     },
@@ -605,7 +605,7 @@
       ],
       "notes": "Sobrevivência no quintal para até 4 jogadores com crossplay total e mundos compartilhados na nuvem.",
       "storeUrl": "https://store.steampowered.com/app/962130/Grounded/",
-      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cobzau.jpg",
+      "coverUrl": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/962130/library_600x900_2x.jpg",
       "developer": "Obsidian Entertainment",
       "publisher": "Xbox Game Studios"
     },
@@ -1127,6 +1127,208 @@
       "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co8fu7.jpg",
       "developer": "Mojang Studios",
       "publisher": "Xbox Game Studios"
+    },
+    {
+      "id": "coop-ds1-seamless",
+      "title": "Dark Souls: Remastered (Mod Seamless Co-op)",
+      "year": 2018,
+      "genre": "RPG de Ação / Soulslike",
+      "developer": "FromSoftware / QLOC",
+      "publisher": "Bandai Namco Entertainment",
+      "maxPlayers": "2-6 jogadores",
+      "splitScreen": false,
+      "online": true,
+      "viaMod": true,
+      "remotePlay": false,
+      "parsec": false,
+      "consoleCoop": false,
+      "crossplay": false,
+      "platforms": [
+        "PC (Steam + Mod)"
+      ],
+      "modName": "Dark Souls Seamless Co-op (Nexus Mods)",
+      "modUrl": "https://www.nexusmods.com/darksoulsremastered/mods/899",
+      "notes": "Permite zerar Lordran inteira do início ao fim com amigos sem barreiras de névoa, sem ser desconectado ao morrer ou matar chefes, e com progresso sincronizado.",
+      "storeUrl": "https://store.steampowered.com/app/570940/DARK_SOULS_REMASTERED/",
+      "coverUrl": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/570940/library_600x900_2x.jpg"
+    },
+    {
+      "id": "coop-ds2-sotfs",
+      "title": "Dark Souls II: Scholar of the First Sin (Co-op / Mod)",
+      "year": 2015,
+      "genre": "RPG de Ação / Soulslike",
+      "developer": "FromSoftware",
+      "publisher": "Bandai Namco Entertainment",
+      "maxPlayers": "2-4 jogadores",
+      "splitScreen": false,
+      "online": true,
+      "viaMod": true,
+      "remotePlay": false,
+      "parsec": false,
+      "consoleCoop": true,
+      "crossplay": false,
+      "platforms": [
+        "PC (Steam + Mod)",
+        "PS4",
+        "PS5",
+        "Xbox One",
+        "Xbox Series X|S"
+      ],
+      "modName": "DS2 Co-op & Blue Acolyte / Seamless (Nexus Mods)",
+      "modUrl": "https://www.nexusmods.com/darksouls2/mods/998",
+      "notes": "Campanha jogável em co-op via Sinais de Invocação (Anel da Divindade facilita pareamento) e mods no PC que removem limites de Soul Memory e melhoram a conexão co-op.",
+      "storeUrl": "https://store.steampowered.com/app/335300/DARK_SOULS_II_Scholar_of_the_First_Sin/",
+      "coverUrl": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/335300/library_600x900_2x.jpg"
+    },
+    {
+      "id": "coop-ds3-seamless",
+      "title": "Dark Souls III (Mod Seamless Co-op)",
+      "year": 2016,
+      "genre": "RPG de Ação / Soulslike",
+      "developer": "FromSoftware",
+      "publisher": "Bandai Namco Entertainment",
+      "maxPlayers": "2-6 jogadores",
+      "splitScreen": false,
+      "online": true,
+      "viaMod": true,
+      "remotePlay": false,
+      "parsec": false,
+      "consoleCoop": false,
+      "crossplay": false,
+      "platforms": [
+        "PC (Steam + Mod)"
+      ],
+      "modName": "DS3 Seamless Co-op (Nexus Mods)",
+      "modUrl": "https://www.nexusmods.com/darksouls3/mods/1895",
+      "notes": "Mod Seamless Co-op oficial do criador Yui para Dark Souls III: campanha completa e DLCs sem paredes de névoa nem desconexões após chefes.",
+      "storeUrl": "https://store.steampowered.com/app/374320/DARK_SOULS_III/",
+      "coverUrl": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/374320/library_600x900_2x.jpg"
+    },
+    {
+      "id": "coop-sekiro-online",
+      "title": "Sekiro: Shadows Die Twice (Mod Sekiro Online)",
+      "year": 2019,
+      "genre": "Ação / Aventura",
+      "developer": "FromSoftware",
+      "publisher": "Activision",
+      "maxPlayers": "2-6 jogadores",
+      "splitScreen": false,
+      "online": true,
+      "viaMod": true,
+      "remotePlay": false,
+      "parsec": false,
+      "consoleCoop": false,
+      "crossplay": false,
+      "platforms": [
+        "PC (Steam + Mod)"
+      ],
+      "modName": "Sekiro Online (Nexus Mods)",
+      "modUrl": "https://www.nexusmods.com/sekiro/mods/577",
+      "notes": "Adiciona co-op online completo e PvP à campanha de Sekiro no PC, permitindo enfrentar chefes juntos.",
+      "storeUrl": "https://store.steampowered.com/app/814380/Sekiro_Shadows_Die_Twice__GOTY_Edition/",
+      "coverUrl": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/814380/library_600x900_2x.jpg"
+    },
+    {
+      "id": "coop-ac6-mod",
+      "title": "Armored Core VI: Fires of Rubicon (Mod Co-op)",
+      "year": 2023,
+      "genre": "Ação / Mecha",
+      "developer": "FromSoftware",
+      "publisher": "Bandai Namco Entertainment",
+      "maxPlayers": "2-6 jogadores",
+      "splitScreen": false,
+      "online": true,
+      "viaMod": true,
+      "remotePlay": false,
+      "parsec": false,
+      "consoleCoop": false,
+      "crossplay": false,
+      "platforms": [
+        "PC (Steam + Mod)"
+      ],
+      "modName": "Armored Core VI Co-op Mod (Nexus Mods)",
+      "modUrl": "https://www.nexusmods.com/armoredcore6firesofrubicon/mods/3",
+      "notes": "Mod de co-op completo para toda a campanha de Armored Core VI no PC com suporte a invasões opcionais.",
+      "storeUrl": "https://store.steampowered.com/app/1888160/ARMORED_CORE_VI_FIRES_OF_RUBICON/",
+      "coverUrl": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1888160/library_600x900_2x.jpg"
+    },
+    {
+      "id": "coop-remnant2",
+      "title": "Remnant II",
+      "year": 2023,
+      "genre": "Tiro / Soulslike",
+      "developer": "Gunfire Games",
+      "publisher": "Arc Games",
+      "maxPlayers": "1-3 jogadores",
+      "splitScreen": false,
+      "online": true,
+      "viaMod": false,
+      "remotePlay": false,
+      "parsec": false,
+      "consoleCoop": true,
+      "crossplay": true,
+      "platforms": [
+        "PC",
+        "PS5",
+        "Xbox Series X|S"
+      ],
+      "notes": "Um dos melhores soulslike de tiro para jogar em trio, com mundos procedurais, segredos compartilhados e crossplay completo.",
+      "storeUrl": "https://store.steampowered.com/app/1282100/REMNANT_II/",
+      "coverUrl": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1282100/library_600x900_2x.jpg"
+    },
+    {
+      "id": "coop-dying-light",
+      "title": "Dying Light",
+      "year": 2015,
+      "genre": "Ação / Survival Horror",
+      "developer": "Techland",
+      "publisher": "Techland",
+      "maxPlayers": "1-4 jogadores",
+      "splitScreen": false,
+      "online": true,
+      "viaMod": false,
+      "remotePlay": false,
+      "parsec": false,
+      "consoleCoop": true,
+      "crossplay": false,
+      "platforms": [
+        "PC",
+        "PS4",
+        "PS5",
+        "Xbox One",
+        "Xbox Series X|S",
+        "Switch"
+      ],
+      "notes": "Campanha completa (exceto prólogo e missão final) e expansão The Following totalmente jogáveis em co-op para até 4 jogadores.",
+      "storeUrl": "https://store.steampowered.com/app/239140/Dying_Light/",
+      "coverUrl": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/239140/library_600x900_2x.jpg"
+    },
+    {
+      "id": "coop-dont-starve-together",
+      "title": "Don't Starve Together",
+      "year": 2016,
+      "genre": "Sobrevivência / Sandbox",
+      "developer": "Klei Entertainment",
+      "publisher": "Klei Entertainment",
+      "maxPlayers": "2-6 jogadores",
+      "splitScreen": true,
+      "online": true,
+      "viaMod": false,
+      "remotePlay": true,
+      "parsec": true,
+      "consoleCoop": true,
+      "crossplay": false,
+      "platforms": [
+        "PC",
+        "PS4",
+        "PS5",
+        "Xbox One",
+        "Xbox Series X|S",
+        "Switch"
+      ],
+      "notes": "Sobrevivência cooperativa icônica; comprar na Steam dá uma cópia extra de presente para um amigo.",
+      "storeUrl": "https://store.steampowered.com/app/322330/Dont_Starve_Together/",
+      "coverUrl": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/322330/library_600x900_2x.jpg"
     }
   ]
 }

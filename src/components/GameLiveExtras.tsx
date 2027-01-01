@@ -1,12 +1,10 @@
 import { useEffect, useState } from 'react';
-import { Camera, Cpu, ExternalLink, MonitorCheck } from 'lucide-react';
+import { Camera, Cpu, ExternalLink, MonitorCheck, Sparkles } from 'lucide-react';
 import type { Language } from '../lib/i18n';
 
-interface RawgData {
-  slug: string;
-  name: string;
+interface MediaData {
+  source: string;
   url: string;
-  rating: number | null;
   esrb: string | null;
   screenshots: string[];
   pcRequirements: {
@@ -23,11 +21,14 @@ interface PcGamingWikiData {
   fps60: string | null;
   fps120: string | null;
   steamCloud: string | null;
+  rayTracing: string | null;
+  upscaling: string | null;
+  upscalingTechs: string[];
 }
 
 interface EnrichPayload {
   title: string;
-  rawg: RawgData | null;
+  media: MediaData | null;
   pcgamingwiki: PcGamingWikiData | null;
 }
 
@@ -42,13 +43,22 @@ function normalizePcgwFlag(raw: string | null): { text: string; tone: 'ok' | 'wa
   return { text: raw, tone: 'neutral' };
 }
 
-export function GameLiveExtras({ title, lang }: { title: string; lang: Language }) {
+export function GameLiveExtras({
+  title,
+  steamAppId,
+  lang,
+}: {
+  title: string;
+  steamAppId?: string | null;
+  lang: Language;
+}) {
   const isEn = lang === 'en';
-  const [data, setData] = useState<EnrichPayload | null>(() => memoryCache.get(title) ?? null);
-  const [loading, setLoading] = useState<boolean>(() => !memoryCache.has(title));
+  const cacheKey = `${title}::${steamAppId ?? ''}`;
+  const [data, setData] = useState<EnrichPayload | null>(() => memoryCache.get(cacheKey) ?? null);
+  const [loading, setLoading] = useState<boolean>(() => !memoryCache.has(cacheKey));
 
   useEffect(() => {
-    const cached = memoryCache.get(title);
+    const cached = memoryCache.get(cacheKey);
     if (cached) {
       setData(cached);
       setLoading(false);
@@ -57,12 +67,15 @@ export function GameLiveExtras({ title, lang }: { title: string; lang: Language 
 
     let active = true;
     setLoading(true);
-    fetch(`/api/game/enrich?title=${encodeURIComponent(title)}`)
+    const params = new URLSearchParams({ title });
+    if (steamAppId) params.set('steamAppId', steamAppId);
+
+    fetch(`/api/game/enrich?${params.toString()}`)
       .then((r) => (r.ok ? (r.json() as Promise<EnrichPayload>) : null))
       .then((payload) => {
         if (!active) return;
         if (payload) {
-          memoryCache.set(title, payload);
+          memoryCache.set(cacheKey, payload);
           setData(payload);
         }
       })
@@ -76,44 +89,62 @@ export function GameLiveExtras({ title, lang }: { title: string; lang: Language 
     return () => {
       active = false;
     };
-  }, [title]);
+  }, [cacheKey, title, steamAppId]);
 
   if (loading) {
     return (
       <div className="live-extras-box is-loading">
         {isEn
-          ? 'Checking PCGamingWiki specs & RAWG screenshots...'
-          : 'Consultando ficha técnica (PCGamingWiki) e screenshots (RAWG)...'}
+          ? 'Checking PC specs, upscaling (DLSS/FSR/XeSS), requirements & screenshots...'
+          : 'Consultando ficha técnica PC, upscaling (DLSS/FSR/XeSS), requisitos e screenshots...'}
       </div>
     );
   }
 
-  if (!data || (!data.pcgamingwiki && !data.rawg)) {
+  if (!data || (!data.pcgamingwiki && !data.media)) {
     return null;
   }
 
-  const { pcgamingwiki, rawg } = data;
+  const { pcgamingwiki, media } = data;
   const ctrl = normalizePcgwFlag(pcgamingwiki?.controller ?? null);
   const uw = normalizePcgwFlag(pcgamingwiki?.ultrawide ?? null);
   const fps60 = normalizePcgwFlag(pcgamingwiki?.fps60 ?? null);
   const fps120 = normalizePcgwFlag(pcgamingwiki?.fps120 ?? null);
   const cloud = normalizePcgwFlag(pcgamingwiki?.steamCloud ?? null);
+  const rt = normalizePcgwFlag(pcgamingwiki?.rayTracing ?? null);
+  const upscalingTechs = pcgamingwiki?.upscalingTechs ?? [];
+  const hasUpscalingInfo = upscalingTechs.length > 0 || Boolean(pcgamingwiki?.upscaling);
 
   return (
     <div className="live-extras-stack">
-      {/* 1. PCGamingWiki - Ficha Técnica PC */}
-      {pcgamingwiki && (ctrl || uw || fps60 || fps120 || cloud) && (
+      {/* 1. PCGamingWiki - Ficha Técnica PC + Upscaling (DLSS / FSR / XeSS) */}
+      {pcgamingwiki && (ctrl || uw || fps60 || fps120 || cloud || rt || hasUpscalingInfo) && (
         <section className="live-extras-box">
           <div className="live-extras-header">
             <h4 className="live-extras-title">
               <MonitorCheck size={14} aria-hidden="true" />
-              {isEn ? 'PC Technical Specs (PCGamingWiki)' : 'Ficha Técnica de PC (PCGamingWiki)'}
+              {isEn ? 'PC Specs & Upscaling (PCGamingWiki)' : 'Ficha Técnica PC e Upscaling (PCGamingWiki)'}
             </h4>
             <a href={pcgamingwiki.url} target="_blank" rel="noreferrer" className="live-extras-link">
               PCGamingWiki <ExternalLink size={11} aria-hidden="true" />
             </a>
           </div>
           <div className="trophy-metrics-grid">
+            <div className={`trophy-metric ${upscalingTechs.length > 0 ? 'is-ok' : 'is-warn'}`}>
+              <span>
+                <Sparkles size={10} style={{ verticalAlign: 'middle', marginRight: '3px' }} aria-hidden="true" />
+                Upscaling
+              </span>
+              <strong>
+                {upscalingTechs.length > 0 ? upscalingTechs.join(', ') : isEn ? 'None / Native' : 'Não suportado'}
+              </strong>
+            </div>
+            {rt && (
+              <div className={`trophy-metric ${rt.tone === 'ok' ? 'is-ok' : ''}`}>
+                <span>Ray Tracing</span>
+                <strong>{rt.text}</strong>
+              </div>
+            )}
             {ctrl && (
               <div className={`trophy-metric ${ctrl.tone === 'ok' ? 'is-ok' : ctrl.tone === 'warn' ? 'is-warn' : ''}`}>
                 <span>{isEn ? 'Controller' : 'Controle'}</span>
@@ -148,45 +179,51 @@ export function GameLiveExtras({ title, lang }: { title: string; lang: Language 
         </section>
       )}
 
-      {/* 2. RAWG - Screenshots & Requisitos de PC */}
-      {rawg && (rawg.screenshots.length > 0 || rawg.pcRequirements) && (
+      {/* 2. Requisitos de PC + Screenshots Oficiais (Steam / RAWG) */}
+      {media && (media.pcRequirements || media.screenshots.length > 0) && (
         <section className="live-extras-box">
           <div className="live-extras-header">
             <h4 className="live-extras-title">
               <Camera size={14} aria-hidden="true" />
-              {isEn ? 'Screenshots & PC Requirements (RAWG)' : 'Screenshots e Requisitos PC (RAWG)'}
-              {rawg.esrb && <span className="badge badge-source">ESRB: {rawg.esrb}</span>}
+              {isEn ? `Screenshots & PC Requirements (${media.source})` : `Screenshots e Requisitos PC (${media.source})`}
+              {media.esrb && <span className="badge badge-source">ESRB: {media.esrb}</span>}
             </h4>
-            <a href={rawg.url} target="_blank" rel="noreferrer" className="live-extras-link">
-              RAWG.io <ExternalLink size={11} aria-hidden="true" />
-            </a>
+            {media.url && (
+              <a href={media.url} target="_blank" rel="noreferrer" className="live-extras-link">
+                {media.source} <ExternalLink size={11} aria-hidden="true" />
+              </a>
+            )}
           </div>
 
-          {rawg.screenshots.length > 0 && (
+          {media.pcRequirements && (
+            <div className="rawg-reqs-grid" style={{ marginBottom: media.screenshots.length > 0 ? '12px' : 0 }}>
+              {media.pcRequirements.minimum && (
+                <div className="rawg-req-pre">
+                  <div style={{ fontWeight: 700, color: 'var(--text)', marginBottom: '4px', display: 'flex', alignItems: 'center', gap: '5px' }}>
+                    <Cpu size={13} aria-hidden="true" /> {isEn ? 'Minimum (PC)' : 'Requisitos Mínimos (PC)'}
+                  </div>
+                  {media.pcRequirements.minimum}
+                </div>
+              )}
+              {media.pcRequirements.recommended && (
+                <div className="rawg-req-pre">
+                  <div style={{ fontWeight: 700, color: 'var(--text)', marginBottom: '4px', display: 'flex', alignItems: 'center', gap: '5px' }}>
+                    <Cpu size={13} aria-hidden="true" /> {isEn ? 'Recommended (PC)' : 'Requisitos Recomendados (PC)'}
+                  </div>
+                  {media.pcRequirements.recommended}
+                </div>
+              )}
+            </div>
+          )}
+
+          {media.screenshots.length > 0 && (
             <div className="rawg-screenshots-grid">
-              {rawg.screenshots.map((src, idx) => (
+              {media.screenshots.map((src, idx) => (
                 <a key={src} href={src} target="_blank" rel="noreferrer" className="rawg-shot-link">
                   <img src={src} alt={`${title} screenshot ${idx + 1}`} loading="lazy" referrerPolicy="no-referrer" />
                 </a>
               ))}
             </div>
-          )}
-
-          {rawg.pcRequirements && (
-            <details className="rawg-reqs-details">
-              <summary>
-                <Cpu size={13} aria-hidden="true" />
-                {isEn ? 'View PC System Requirements' : 'Ver Requisitos Mínimos e Recomendados (PC)'}
-              </summary>
-              <div className="rawg-reqs-grid">
-                {rawg.pcRequirements.minimum && (
-                  <pre className="rawg-req-pre">{rawg.pcRequirements.minimum}</pre>
-                )}
-                {rawg.pcRequirements.recommended && (
-                  <pre className="rawg-req-pre">{rawg.pcRequirements.recommended}</pre>
-                )}
-              </div>
-            </details>
           )}
         </section>
       )}
