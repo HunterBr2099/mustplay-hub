@@ -191,6 +191,26 @@ export function TimelinesView({
   const [entrySearch, setEntrySearch] = useState('');
   const [mediaGroup, setMediaGroup] = useState<MediaGroupFilter>('all');
   const [hideDone, setHideDone] = useState(false);
+  const [playingIds, setPlayingIds] = useState<string[]>(() => {
+    try {
+      const raw = localStorage.getItem('mustplay_timeline_playing_v1');
+      return raw ? (JSON.parse(raw) as string[]) : [];
+    } catch {
+      return [];
+    }
+  });
+  const playingSet = useMemo(() => new Set(playingIds), [playingIds]);
+  const togglePlaying = (key: string) => {
+    setPlayingIds((prev) => {
+      const next = prev.includes(key) ? prev.filter((x) => x !== key) : [...prev, key];
+      try {
+        localStorage.setItem('mustplay_timeline_playing_v1', JSON.stringify(next));
+      } catch {
+        // ignore
+      }
+      return next;
+    });
+  };
   const detailSectionRef = useRef<HTMLElement | null>(null);
   const mediaTabsRef = useRef<HTMLDivElement | null>(null);
   const glow = usePointerGlow();
@@ -588,7 +608,16 @@ export function TimelinesView({
                             <h3 className="timeline-entry-title">{entry.title}</h3>
                           </div>
 
-                          <div className="timeline-card-actions">
+                          <div className="timeline-card-actions" style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+                            <button
+                              type="button"
+                              className={`btn btn-sm ${playingSet.has(compositeKey) ? 'btn-blue-active' : ''}`}
+                              aria-pressed={playingSet.has(compositeKey)}
+                              onClick={() => togglePlaying(compositeKey)}
+                            >
+                              <Gamepad2 size={14} aria-hidden="true" />
+                              {t.btnPlaying}
+                            </button>
                             <button
                               type="button"
                               className={`btn btn-sm ${done ? 'btn-success-active' : ''}`}

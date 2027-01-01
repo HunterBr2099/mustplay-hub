@@ -26,6 +26,12 @@ export interface TrophyGuideData {
 }
 
 interface CuratedRoadmap {
+  /** Se definido, só aplica se o título/ano da edição bater com este padrão. */
+  editionMatch?: RegExp;
+  /** Se definido, NÃO aplica se o título/ano da edição bater com este padrão. */
+  editionExclude?: RegExp;
+  /** Se definido, exige este game.id exato (evita colisões como God of War 2005 vs 2018). */
+  onlyGameId?: string;
   difficulty: string;
   playthroughs: string;
   hours?: string;
@@ -68,6 +74,7 @@ const CURATED_ROADMAPS: Record<string, CuratedRoadmap> = {
     steamAppId: '1086940',
   },
   'god of war': {
+    onlyGameId: 'god-of-war',
     difficulty: '4/10',
     playthroughs: '1',
     hours: '45–55 h',
@@ -161,6 +168,7 @@ const CURATED_ROADMAPS: Record<string, CuratedRoadmap> = {
     steamAppId: '367520',
   },
   'persona 5': {
+    editionMatch: /royal|2019|2020|2022/i,
     difficulty: '3/10',
     playthroughs: '1',
     hours: '100–130 h',
@@ -183,6 +191,7 @@ const CURATED_ROADMAPS: Record<string, CuratedRoadmap> = {
     steamAppId: '883710',
   },
   'resident evil 4': {
+    editionMatch: /remake|2023/i,
     difficulty: '7/10',
     playthroughs: '4–6',
     hours: '50–65 h',
@@ -207,6 +216,7 @@ const CURATED_ROADMAPS: Record<string, CuratedRoadmap> = {
     steamAppId: '1196590',
   },
   'last of us': {
+    editionMatch: /part i\b|remake|2022|2023/i,
     difficulty: '4/10',
     playthroughs: '1–2',
     hours: '20–30 h',
@@ -229,6 +239,7 @@ const CURATED_ROADMAPS: Record<string, CuratedRoadmap> = {
     powerpyxUrl: 'https://www.powerpyx.com/the-last-of-us-2-trophy-guide-roadmap/',
   },
   'uncharted 4 a thiefs end': {
+    editionExclude: /legado|legacy of thieves|2022/i,
     difficulty: '5/10',
     playthroughs: '2 (Crushing + Speedrun)',
     hours: '30–40 h',
@@ -273,6 +284,7 @@ const CURATED_ROADMAPS: Record<string, CuratedRoadmap> = {
     steamAppId: '1903340',
   },
   'silent hill 2': {
+    editionMatch: /remake|2024/i,
     difficulty: '4/10',
     playthroughs: '2',
     hours: '25–35 h',
@@ -351,6 +363,7 @@ const CURATED_ROADMAPS: Record<string, CuratedRoadmap> = {
     steamAppId: '524220',
   },
   'metal gear solid 3 snake eater': {
+    editionExclude: /delta|2025|3ds|2004/i,
     difficulty: '5/10',
     playthroughs: '1–2',
     hours: '20–30 h',
@@ -447,7 +460,7 @@ const CURATED_ROADMAPS: Record<string, CuratedRoadmap> = {
     psnpUrl: 'https://psnprofiles.com/guide/339-bioshock-infinite-trophy-guide',
     steamAppId: '8870',
   },
-  'the elder scrolls v skyrim': {
+  'elder scrolls 5 skyrim': {
     difficulty: '3/10',
     playthroughs: '1',
     hours: '100–150 h',
@@ -521,7 +534,8 @@ const CURATED_ROADMAPS: Record<string, CuratedRoadmap> = {
     psnpUrl: 'https://psnprofiles.com/guide/12298-disco-elysium-trophy-guide',
     steamAppId: '632470',
   },
-  'final fantasy vii remake': {
+  'final fantasy 7 remake': {
+    editionMatch: /remake|intergrade|2020|2021/i,
     difficulty: '6/10',
     playthroughs: '2 (Hard Mode)',
     hours: '75–90 h',
@@ -533,7 +547,7 @@ const CURATED_ROADMAPS: Record<string, CuratedRoadmap> = {
     powerpyxUrl: 'https://www.powerpyx.com/final-fantasy-7-vii-remake-trophy-guide-roadmap/',
     steamAppId: '1462040',
   },
-  'final fantasy vii rebirth': {
+  'final fantasy 7 rebirth': {
     difficulty: '8/10',
     playthroughs: '2 (Hard Mode + Simulador Chadley)',
     hours: '160–200 h',
@@ -565,7 +579,7 @@ const CURATED_ROADMAPS: Record<string, CuratedRoadmap> = {
     powerpyxUrl: 'https://www.powerpyx.com/split-fiction-trophy-guide-roadmap/',
     steamAppId: '2001120',
   },
-  'kingdom come deliverance ii': {
+  'kingdom come deliverance 2': {
     difficulty: '5/10',
     playthroughs: '1–2',
     hours: '110–140 h',
@@ -591,8 +605,16 @@ function extractSteamAppId(game: CatalogGame, edition?: GameEdition): string | n
 
 export function getTrophyGuideData(game: CatalogGame, edition?: GameEdition): TrophyGuideData {
   const norm = normalizeTitle(game.title);
-  const curated = CURATED_ROADMAPS[norm];
-  const cleanQ = game.title.replace(/\([^)]*\)/g, '').trim();
+  const rawCurated = CURATED_ROADMAPS[norm];
+  const edText = `${edition?.title || game.title} ${edition?.type || ''} ${edition?.year ?? game.year ?? ''}`;
+  const curated =
+    rawCurated &&
+    (!rawCurated.onlyGameId || rawCurated.onlyGameId === game.id) &&
+    (!rawCurated.editionMatch || rawCurated.editionMatch.test(edText)) &&
+    (!rawCurated.editionExclude || !rawCurated.editionExclude.test(edText))
+      ? rawCurated
+      : undefined;
+  const cleanQ = (edition?.title || game.title).replace(/\([^)]*\)/g, '').trim();
   const q = encodeURIComponent(cleanQ);
   const steamAppId = curated?.steamAppId || extractSteamAppId(game, edition);
   const platLower = (game.officialPlatforms || '').toLowerCase();

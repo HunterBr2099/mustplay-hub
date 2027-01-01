@@ -1169,7 +1169,14 @@ export function App() {
           </Suspense>
         ) : activeSection === 'coop' ? (
           <Suspense fallback={<div className="empty-note">Carregando guia Co-op...</div>}>
-            <CoopView data={coopData} lang={lang} completedTitleKeys={completedTitleKeys} />
+            <CoopView
+              data={coopData}
+              lang={lang}
+              catalogGames={catalog?.games}
+              entries={userState.entries}
+              onSetStatus={handleSetStatus}
+              completedTitleKeys={completedTitleKeys}
+            />
           </Suspense>
         ) : activeSection === 'awards' ? (
           <Suspense fallback={<div className="empty-note">Carregando premiações anuais...</div>}>
@@ -1177,6 +1184,7 @@ export function App() {
               data={awardsData}
               loading={awardsLoading}
               lang={lang}
+              catalogGames={catalog?.games}
               entries={userState.entries}
               completedTitles={completedTitleKeys}
               onSetStatus={handleSetStatus}
@@ -1316,6 +1324,7 @@ export function App() {
                     key={game.id}
                     game={game}
                     rank={rank}
+                    rankingMode={filters.rankingMode}
                     lang={lang}
                     art={art[game.id]}
                     tone={tones.get(game.id)}

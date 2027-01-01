@@ -639,15 +639,19 @@ export function GameDetails({
 
       {primaryEdition && <EditionBlock game={game} edition={primaryEdition} lang={lang} />}
 
-      <GameLiveExtras
-        title={game.title}
-        steamAppId={
-          game.officialLinks
-            .map((l) => l.url.match(/steampowered\.com\/app\/(\d+)/i)?.[1])
-            .find(Boolean) ?? null
-        }
-        lang={lang}
-      />
+      {/\b(pc|windows|steam)\b/i.test(
+        `${game.officialPlatforms || ''} ${(editions ?? []).map((e) => e.howToPlay).join(' ')}`,
+      ) && (
+        <GameLiveExtras
+          title={game.title}
+          steamAppId={
+            game.officialLinks
+              .map((l) => l.url.match(/steampowered\.com\/app\/(\d+)/i)?.[1])
+              .find(Boolean) ?? null
+          }
+          lang={lang}
+        />
+      )}
 
       {extraEditions.length > 0 && (
         <details className="extra-editions-toggle">

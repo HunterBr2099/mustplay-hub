@@ -6441,3 +6441,28 @@ dialog.modal-dialog[data-state='exiting'] .game-detail-modal {
   margin-bottom: 14px;
   border-bottom: 1px solid var(--border);
 }
+
+
+/* ==================== MODO LISTA: DESTAQUE DA NOTA ATIVA ==================== */
+.game-row-score[data-active='true'] {
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+.game-row-score[data-active='true'] strong {
+  color: var(--accent);
+}
+
+.game-row-score[data-active='true'] span {
+  color: var(--text);
+  font-weight: 700;
+}
+
+/* ==================== LANCAMENTOS: EVITAR CORTE DE LOGOS NAS CAPAS ==================== */
+.release-cover-wrap .edition-cover {
+  object-fit: contain !important;
+  width: 100%;
+  height: 100%;
+}

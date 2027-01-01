@@ -793,7 +793,7 @@
           "platforms": "Web, Android, iOS, PS4/PS5",
           "emulators": "Não aplicável.",
           "retroAchievements": "Não aplicável.",
-          "coverUrl": "https://upload.wikimedia.org/wikipedia/en/9/95/Silent_Hill_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co7bdh.jpg",
           "trailerUrl": "https://www.youtube.com/results?search_query=Silent+Hill%3A+Ascension+official+series+trailer"
         }
       ],
@@ -1344,7 +1344,7 @@
           "emulators": "Não aplicável.",
           "retroAchievements": "Não aplicável.",
           "timelineBranch": "Ramo E (NieR)",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co5vmg.jpg"
+          "coverUrl": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/524220/library_600x900_2x.jpg"
         },
         {
           "id": "ano-11941-yorha-pearl-harbor-descent-record",
@@ -1406,7 +1406,7 @@
           "emulators": "Não aplicável.",
           "retroAchievements": "Não aplicável.",
           "timelineBranch": "Ramo E (NieR)",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co5vmg.jpg"
+          "coverUrl": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/524220/library_600x900_2x.jpg"
         },
         {
           "id": "futuro-remoto-nier-re-in-carnation-conexao-sinoalice",
@@ -4430,7 +4430,8 @@
           "status": "Transmídia Canônica (Série antológica de 10 episódios do Studio Trigger + CD Projekt Red lançada na Netflix em outubro de 2026, com nova equipe em Night City).",
           "platforms": "Netflix (2026)",
           "emulators": "",
-          "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx195539-4LdfmKIHzuxr.png"
+          "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx195539-4LdfmKIHzuxr.png",
+          "id": "2077-cyberpunk-edgerunners-2"
         }
       ]
     },

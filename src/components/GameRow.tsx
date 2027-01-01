@@ -5,12 +5,13 @@ import type { GameArt } from '../lib/gameArt';
 import { formatHoursCompact, getTranslations, type Language } from '../lib/i18n';
 import { MOTION, useExitPresence } from '../lib/motion';
 import { isCurrentYearCatalogGame } from '../lib/releases';
-import type { CatalogGame, GameStatus, LibraryEntry, UserGameEntry } from '../types/catalog';
+import type { CatalogGame, GameStatus, LibraryEntry, RankingMode, UserGameEntry } from '../types/catalog';
 import { GameDetails, GameFacts, StatusActions } from './GameCard';
 
 interface GameRowProps {
   game: CatalogGame;
   rank: number;
+  rankingMode: RankingMode;
   lang: Language;
   entry?: UserGameEntry;
   owned?: LibraryEntry;
@@ -28,6 +29,7 @@ interface GameRowProps {
 export const GameRow = memo(function GameRow({
   game,
   rank,
+  rankingMode,
   lang,
   entry,
   owned,
@@ -108,11 +110,19 @@ export const GameRow = memo(function GameRow({
           </p>
         </div>
         <div className="game-row-metrics">
-          <p className="game-row-score">
+          <p className="game-row-score" data-active={rankingMode === 'combined'}>
+            <strong>
+              {game.scores.combinedScore !== null
+                ? game.scores.combinedScore.toLocaleString(lang, { minimumFractionDigits: 1, maximumFractionDigits: 1 })
+                : '–'}
+            </strong>
+            <span>{t.scoreAverage}</span>
+          </p>
+          <p className="game-row-score" data-active={rankingMode === 'critics'}>
             <strong>{game.scores.metascore ?? '–'}</strong>
             <span>{t.scoreCritics}</span>
           </p>
-          <p className="game-row-score">
+          <p className="game-row-score" data-active={rankingMode === 'users'}>
             <strong>{game.scores.userScore?.toLocaleString(lang, { minimumFractionDigits: 1 }) ?? '–'}</strong>
             <span>{t.scoreUsers}</span>
           </p>

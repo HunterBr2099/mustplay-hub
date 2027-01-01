@@ -1,15 +1,16 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Award, Check, LayoutGrid, List, Search, ShieldCheck, Star, Trophy } from 'lucide-react';
 import { getAchievementSupport } from '../lib/achievementsInfo';
 import { translateAwardCategory, type AwardItem, type AwardsCatalog } from '../lib/awards';
-import type { Language } from '../lib/i18n';
+import { formatScore, type Language } from '../lib/i18n';
 import { normalizeTitle } from '../lib/matching';
-import type { GameStatus, UserGameEntry } from '../types/catalog';
+import type { CatalogGame, GameStatus, UserGameEntry } from '../types/catalog';
 
 interface AwardsViewProps {
   data: AwardsCatalog | null;
   loading: boolean;
   lang: Language;
+  catalogGames?: CatalogGame[];
   entries: Record<string, UserGameEntry>;
   completedTitles?: Set<string>;
   onSetStatus: (gameId: string, status: GameStatus) => void;
@@ -26,12 +27,13 @@ const ORG_TABS: Array<{ id: string; label: string; subtitle: string }> = [
 ];
 
 const ORG_ORDER = ['tga', 'bafta', 'dice', 'gdc', 'gja', 'steam'];
-const PAGE_STEP = 60;
+const PAGE_STEP = 45;
 
 export function AwardsView({
   data,
   loading,
   lang,
+  catalogGames = [],
   entries,
   completedTitles,
   onSetStatus,
@@ -43,8 +45,15 @@ export function AwardsView({
   const [search, setSearch] = useState<string>('');
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [visibleLimit, setVisibleLimit] = useState<number>(PAGE_STEP);
+  const sentinelRef = useRef<HTMLDivElement | null>(null);
 
   const items = data?.items ?? [];
+
+  const catalogById = useMemo(() => {
+    const map = new Map<string, CatalogGame>();
+    for (const g of catalogGames) map.set(g.id, g);
+    return map;
+  }, [catalogGames]);
 
   const years = useMemo(() => {
     const s = new Set<number>();
@@ -80,9 +89,10 @@ export function AwardsView({
     return false;
   };
 
+  // Ordena por Organização primeiro (para TGA sempre vir completo junto), depois Ano desc e GOTY primeiro
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
-    return items.filter((item) => {
+    const list = items.filter((item) => {
       if (eventFilter !== 'all' && item.eventId !== eventFilter) return false;
       if (yearFilter !== 'all' && String(item.year) !== yearFilter) return false;
       if (categoryFilter !== 'all' && translateAwardCategory(item.category, lang) !== categoryFilter) return false;
@@ -95,13 +105,43 @@ export function AwardsView({
       }
       return true;
     });
+
+    list.sort((a, b) => {
+      if (yearFilter === 'all' && a.year !== b.year) return b.year - a.year;
+      const ia = ORG_ORDER.indexOf(a.eventId);
+      const ib = ORG_ORDER.indexOf(b.eventId);
+      const oa = ia === -1 ? 99 : ia;
+      const ob = ib === -1 ? 99 : ib;
+      if (oa !== ob) return oa - ob;
+      if (a.isGoty !== b.isGoty) return a.isGoty ? -1 : 1;
+      return translateAwardCategory(a.category, lang).localeCompare(translateAwardCategory(b.category, lang), lang);
+    });
+    return list;
   }, [items, eventFilter, yearFilter, categoryFilter, onlyGoty, search, lang]);
+
+  // Infinite scroll automático (sem botão "Mostrar mais")
+  useEffect(() => {
+    const node = sentinelRef.current;
+    if (!node || visibleLimit >= filtered.length) return;
+    const observer = new IntersectionObserver(
+      (entriesObs) => {
+        if (entriesObs.some((e) => e.isIntersecting)) {
+          setVisibleLimit((n) => Math.min(filtered.length, n + PAGE_STEP));
+        }
+      },
+      { rootMargin: '500px 0px' },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [filtered.length, visibleLimit]);
 
   const visibleItems = filtered.slice(0, visibleLimit);
 
-  // Agrupa os itens visíveis por organização (The Game Awards, BAFTA, D.I.C.E., GDC, Golden Joystick, Steam)
   const groupedByOrg = useMemo(() => {
-    const groups = new Map<string, { id: string; name: string; subtitle: string; items: AwardItem[] }>();
+    const groups = new Map<string, { id: string; name: string; subtitle: string; totalInOrg: number; items: AwardItem[] }>();
+    const totalByOrg = new Map<string, number>();
+    for (const it of filtered) totalByOrg.set(it.eventId, (totalByOrg.get(it.eventId) ?? 0) + 1);
+
     for (const item of visibleItems) {
       let g = groups.get(item.eventId);
       if (!g) {
@@ -110,6 +150,7 @@ export function AwardsView({
           id: item.eventId,
           name: meta?.label ?? item.eventName,
           subtitle: meta?.subtitle ?? '',
+          totalInOrg: totalByOrg.get(item.eventId) ?? 0,
           items: [],
         };
         groups.set(item.eventId, g);
@@ -121,7 +162,7 @@ export function AwardsView({
       const ib = ORG_ORDER.indexOf(b.id);
       return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
     });
-  }, [visibleItems]);
+  }, [visibleItems, filtered]);
 
   const stats = useMemo(() => {
     const uniqueWinners = new Set<string>();
@@ -157,11 +198,14 @@ export function AwardsView({
 
   const renderAwardCard = (item: AwardItem) => {
     const done = isTitleCompleted(item.gameTitle, item.catalogId);
-    const ach = getAchievementSupport({
-      officialPlatforms: item.officialPlatforms,
-      year: item.year,
-      hasRecomp: item.hasRecomp,
-    });
+    const matchedCat = item.catalogId ? catalogById.get(item.catalogId) : undefined;
+    const ach = item.officialPlatforms
+      ? getAchievementSupport({
+          officialPlatforms: item.officialPlatforms,
+          year: item.year,
+          hasRecomp: item.hasRecomp,
+        })
+      : null;
     const nominees = item.nominees ?? [];
 
     return (
@@ -186,6 +230,15 @@ export function AwardsView({
             <span className={`badge ${item.isGoty ? 'badge-goty' : 'badge-combined'}`}>
               <Trophy size={11} aria-hidden="true" /> {translateAwardCategory(item.category, lang)}
             </span>
+            {matchedCat?.scores.combinedScore !== null && matchedCat?.scores.combinedScore !== undefined && (
+              <span className="badge badge-combined">Média {formatScore(matchedCat.scores.combinedScore, lang)}</span>
+            )}
+            {matchedCat?.scores.metascore !== null && matchedCat?.scores.metascore !== undefined && (
+              <span className="badge badge-meta">Críticos {matchedCat.scores.metascore}</span>
+            )}
+            {matchedCat?.scores.userScore !== null && matchedCat?.scores.userScore !== undefined && (
+              <span className="badge badge-user">Usuários {formatScore(matchedCat.scores.userScore, lang)}</span>
+            )}
           </div>
 
           <div className="award-winner-block">
@@ -208,7 +261,7 @@ export function AwardsView({
             </div>
           )}
 
-          {item.officialPlatforms && (
+          {ach && (
             <div className="award-ach-line" title={ach.detail}>
               <ShieldCheck size={13} aria-hidden="true" />
               <span className={`ach-pill kind-${ach.kind}`}>{ach.label}</span>
@@ -269,7 +322,7 @@ export function AwardsView({
         </div>
         <p style={{ margin: '8px 0 0', color: 'var(--muted)', maxWidth: '82ch' }}>
           Organizado por organização (The Game Awards, BAFTA Games, D.I.C.E. Awards, GDC Awards, Golden Joystick e Steam
-          Awards), com todos os vencedores, indicados e categorias traduzidas.
+          Awards), com carregamento automático ao rolar a página.
         </p>
 
         {stats.topGames.length > 0 && (
@@ -296,7 +349,6 @@ export function AwardsView({
         )}
       </div>
 
-      {/* Abas por Organização */}
       <div className="awards-org-tabs" role="tablist" aria-label="Organizações de premiação">
         {ORG_TABS.map((org) => {
           const cnt = orgCountsForYear[org.id] ?? 0;
@@ -321,7 +373,6 @@ export function AwardsView({
         })}
       </div>
 
-      {/* Filtros secundários */}
       <div className="releases-toolbar" style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', marginBottom: '16px', alignItems: 'center' }}>
         <div style={{ position: 'relative', flex: '1 1 220px', minWidth: '200px' }}>
           <Search
@@ -425,7 +476,7 @@ export function AwardsView({
                     <h3 style={{ margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
                       <Trophy size={18} style={{ color: 'var(--accent)' }} aria-hidden="true" />
                       {group.name}
-                      <span className="badge badge-combined">{group.items.length} categorias</span>
+                      <span className="badge badge-combined">{group.totalInOrg} categorias</span>
                     </h3>
                     {group.subtitle && (
                       <p style={{ margin: '2px 0 0', fontSize: '0.8rem', color: 'var(--muted)' }}>{group.subtitle}</p>
@@ -440,14 +491,8 @@ export function AwardsView({
           </div>
 
           {visibleItems.length < filtered.length && (
-            <div style={{ textAlign: 'center', marginTop: '24px' }}>
-              <button
-                type="button"
-                className="btn btn-primary"
-                onClick={() => setVisibleLimit((n) => n + PAGE_STEP)}
-              >
-                Mostrar mais ({filtered.length - visibleItems.length} restantes)
-              </button>
+            <div ref={sentinelRef} style={{ height: '32px', marginTop: '12px', textAlign: 'center', color: 'var(--muted)', fontSize: '0.82rem' }}>
+              Carregando mais categorias...
             </div>
           )}
         </>

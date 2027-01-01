@@ -1,9 +1,10 @@
-import { useMemo, useState } from 'react';
-import { Check, ExternalLink, Gamepad2, Globe, Monitor, Sparkles, Trophy, Users, Wrench } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
+import { Check, ExternalLink, EyeOff, Gamepad2, Globe, Monitor, Sparkles, Trophy, Users, Wrench } from 'lucide-react';
 import { getAchievementSupport } from '../lib/achievementsInfo';
 import { getAwardsForGame, getAwardShortLabel, translateAwardCategory } from '../lib/awards';
+import { formatScore, type Language } from '../lib/i18n';
 import { normalizeTitle } from '../lib/matching';
-import type { Language } from '../lib/i18n';
+import type { CatalogGame, GameStatus, UserGameEntry } from '../types/catalog';
 
 export interface CoopGameItem {
   id: string;
@@ -39,28 +40,85 @@ export interface CoopCatalogData {
 interface CoopViewProps {
   data: CoopCatalogData | null;
   lang: Language;
+  catalogGames?: CatalogGame[];
+  entries?: Record<string, UserGameEntry>;
+  onSetStatus?: (gameId: string, status: GameStatus) => void;
   completedTitleKeys: Set<string>;
 }
 
 type CoopFilter = 'all' | 'splitScreen' | 'online' | 'viaMod' | 'remoteParsec' | 'console' | 'crossplay';
+const COOP_STATUS_KEY = 'mustplay_coop_status_v1';
 
-export function CoopView({ data, lang, completedTitleKeys }: CoopViewProps) {
+export function CoopView({
+  data,
+  lang,
+  catalogGames = [],
+  entries = {},
+  onSetStatus,
+  completedTitleKeys,
+}: CoopViewProps) {
   const isEn = lang === 'en';
   const [filter, setFilter] = useState<CoopFilter>('all');
   const [search, setSearch] = useState('');
   const [hideBeaten, setHideBeaten] = useState(false);
+  const [hideHidden, setHideHidden] = useState(true);
+  const [localStatuses, setLocalStatuses] = useState<Record<string, GameStatus>>(() => {
+    try {
+      const raw = localStorage.getItem(COOP_STATUS_KEY);
+      return raw ? (JSON.parse(raw) as Record<string, GameStatus>) : {};
+    } catch {
+      return {};
+    }
+  });
 
-  const isBeaten = (item: CoopGameItem): boolean => {
+  useEffect(() => {
+    try {
+      localStorage.setItem(COOP_STATUS_KEY, JSON.stringify(localStatuses));
+    } catch {
+      // ignore
+    }
+  }, [localStatuses]);
+
+  const catalogByNorm = useMemo(() => {
+    const map = new Map<string, CatalogGame>();
+    for (const g of catalogGames) {
+      map.set(normalizeTitle(g.title), g);
+      for (const a of g.aliases ?? []) map.set(normalizeTitle(a), g);
+    }
+    return map;
+  }, [catalogGames]);
+
+  const findCatalogGame = (item: CoopGameItem): CatalogGame | undefined => {
+    const clean = item.title.replace(/\([^)]*\)/g, '').trim();
+    return catalogByNorm.get(normalizeTitle(clean));
+  };
+
+  const getItemStatus = (item: CoopGameItem, catGame?: CatalogGame): GameStatus => {
+    if (catGame && entries[catGame.id]?.status) return entries[catGame.id].status;
+    if (localStatuses[item.id]) return localStatuses[item.id];
     const clean = item.title.replace(/\([^)]*\)/g, '').trim();
     const k = normalizeTitle(clean);
-    return Boolean(k && completedTitleKeys.has(k));
+    if (k && completedTitleKeys.has(k)) return 'completed';
+    return 'unplayed';
+  };
+
+  const toggleItemStatus = (item: CoopGameItem, target: GameStatus, catGame?: CatalogGame) => {
+    const current = getItemStatus(item, catGame);
+    const next: GameStatus = current === target ? 'unplayed' : target;
+    if (catGame && onSetStatus) {
+      onSetStatus(catGame.id, next);
+    }
+    setLocalStatuses((prev) => ({ ...prev, [item.id]: next }));
   };
 
   const filtered = useMemo(() => {
     if (!data) return [];
     const q = search.trim().toLowerCase();
     return data.items.filter((item) => {
-      if (hideBeaten && isBeaten(item)) return false;
+      const catGame = findCatalogGame(item);
+      const st = getItemStatus(item, catGame);
+      if (hideBeaten && st === 'completed') return false;
+      if (hideHidden && st === 'hidden') return false;
       if (filter === 'splitScreen' && !item.splitScreen) return false;
       if (filter === 'online' && !item.online) return false;
       if (filter === 'viaMod' && !item.viaMod) return false;
@@ -68,12 +126,12 @@ export function CoopView({ data, lang, completedTitleKeys }: CoopViewProps) {
       if (filter === 'console' && !item.consoleCoop) return false;
       if (filter === 'crossplay' && !item.crossplay) return false;
       if (q) {
-        const hay = `${item.title} ${item.genre} ${item.platforms.join(' ')} ${item.modName ?? ''} ${item.notes}`.toLowerCase();
+        const hay = `${item.title} ${item.genre} ${item.developer ?? ''} ${item.publisher ?? ''} ${item.platforms.join(' ')} ${item.modName ?? ''} ${item.notes}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
     });
-  }, [data, filter, search, hideBeaten, completedTitleKeys]);
+  }, [data, filter, search, hideBeaten, hideHidden, completedTitleKeys, localStatuses, entries, catalogByNorm]);
 
   if (!data) {
     return (
@@ -98,7 +156,7 @@ export function CoopView({ data, lang, completedTitleKeys }: CoopViewProps) {
             <p style={{ margin: '4px 0 0', fontSize: '0.86rem', color: 'var(--muted)' }}>
               {isEn
                 ? 'Campaigns and multiplayer co-op with split-screen, native online, PC co-op mods (Seamless Co-op, Skyrim Together, Sven Co-op), Remote Play, Parsec, and consoles.'
-                : 'Jogos para zerar em dupla ou grupo: tela dividida, online nativo, mods co-op no PC (Seamless Co-op, Skyrim Together, Sven Co-op, sm64coopdx), Steam Remote Play, Parsec e consoles.'}
+                : 'Jogos para zerar em dupla ou grupo: tela dividida, online nativo, mods co-op no PC (Seamless Co-op, Dark Souls 1/2/3, Skyrim Together, Sven Co-op), Steam Remote Play, Parsec e consoles.'}
             </p>
           </div>
         </div>
@@ -115,7 +173,7 @@ export function CoopView({ data, lang, completedTitleKeys }: CoopViewProps) {
               Online
             </button>
             <button type="button" className={`sync-tab ${filter === 'viaMod' ? 'active' : ''}`} onClick={() => setFilter('viaMod')}>
-              {isEn ? 'Via Mod (PC)' : 'Via Mod (PC)'}
+              Via Mod (PC)
             </button>
             <button type="button" className={`sync-tab ${filter === 'remoteParsec' ? 'active' : ''}`} onClick={() => setFilter('remoteParsec')}>
               Remote Play / Parsec
@@ -130,7 +188,11 @@ export function CoopView({ data, lang, completedTitleKeys }: CoopViewProps) {
 
           <label className="toggle-chip">
             <input type="checkbox" checked={hideBeaten} onChange={(e) => setHideBeaten(e.target.checked)} />
-            {isEn ? 'Hide beaten' : 'Ocultar já zerados'}
+            {isEn ? 'Hide beaten' : 'Ocultar zerados'}
+          </label>
+          <label className="toggle-chip">
+            <input type="checkbox" checked={hideHidden} onChange={(e) => setHideHidden(e.target.checked)} />
+            {isEn ? 'Hide ignored' : 'Ocultar ignorados'}
           </label>
         </div>
 
@@ -140,7 +202,7 @@ export function CoopView({ data, lang, completedTitleKeys }: CoopViewProps) {
           placeholder={
             isEn
               ? 'Search co-op game, mod (e.g. Seamless, Parsec, Remote Play), platform...'
-              : 'Buscar jogo co-op, mod (ex.: Seamless, Parsec, Remote Play), plataforma...'
+              : 'Buscar jogo co-op, mod (ex.: Seamless, Dark Souls, Parsec, Remote Play), plataforma...'
           }
           value={search}
           onChange={(e) => setSearch(e.target.value)}
@@ -154,9 +216,10 @@ export function CoopView({ data, lang, completedTitleKeys }: CoopViewProps) {
       ) : (
         <div className="releases-grid">
           {filtered.map((item) => {
-            const beaten = isBeaten(item);
+            const catGame = findCatalogGame(item);
+            const status = getItemStatus(item, catGame);
             return (
-              <article key={item.id} className={`release-card ${beaten ? 'is-watched' : ''}`}>
+              <article key={item.id} className={`release-card ${status === 'completed' ? 'is-watched' : ''}`}>
                 <div className="release-cover-wrap">
                   {item.coverUrl ? (
                     <>
@@ -189,14 +252,18 @@ export function CoopView({ data, lang, completedTitleKeys }: CoopViewProps) {
                         <span>· {item.platforms.join(', ')}</span>
                       </div>
                     </div>
-                    {beaten && (
-                      <span className="badge badge-meta" style={{ flexShrink: 0 }}>
-                        <Check size={12} /> {isEn ? 'Beaten' : 'Zerado'}
-                      </span>
-                    )}
                   </div>
 
                   <div className="score-badges" style={{ marginTop: '8px' }}>
+                    {catGame?.scores.combinedScore !== null && catGame?.scores.combinedScore !== undefined && (
+                      <span className="badge badge-combined">Média {formatScore(catGame.scores.combinedScore, lang)}</span>
+                    )}
+                    {catGame?.scores.metascore !== null && catGame?.scores.metascore !== undefined && (
+                      <span className="badge badge-meta">Críticos {catGame.scores.metascore}</span>
+                    )}
+                    {catGame?.scores.userScore !== null && catGame?.scores.userScore !== undefined && (
+                      <span className="badge badge-user">Usuários {formatScore(catGame.scores.userScore, lang)}</span>
+                    )}
                     <span className="badge badge-combined">
                       <Users size={11} /> {item.maxPlayers}
                     </span>
@@ -212,15 +279,11 @@ export function CoopView({ data, lang, completedTitleKeys }: CoopViewProps) {
                     )}
                     {item.viaMod && (
                       <span className="badge badge-recomp">
-                        <Wrench size={11} /> {isEn ? 'Via Mod' : 'Via Mod'}
+                        <Wrench size={11} /> Via Mod
                       </span>
                     )}
-                    {item.remotePlay && (
-                      <span className="badge badge-source">Remote Play</span>
-                    )}
-                    {item.parsec && (
-                      <span className="badge badge-source">Parsec</span>
-                    )}
+                    {item.remotePlay && <span className="badge badge-source">Remote Play</span>}
+                    {item.parsec && <span className="badge badge-source">Parsec</span>}
                     {item.crossplay && (
                       <span className="badge badge-ptbr">
                         <Sparkles size={11} /> Crossplay
@@ -233,7 +296,7 @@ export function CoopView({ data, lang, completedTitleKeys }: CoopViewProps) {
                     )}
                     {(() => {
                       const clean = item.title.replace(/\([^)]*\)/g, '').trim();
-                      const awards = getAwardsForGame(clean);
+                      const awards = getAwardsForGame(clean, catGame?.id);
                       if (awards.length === 0) return null;
                       const top = awards.find((a) => a.isGoty) || awards[0];
                       return (
@@ -259,6 +322,36 @@ export function CoopView({ data, lang, completedTitleKeys }: CoopViewProps) {
                   </div>
 
                   <p className="release-synopsis" style={{ WebkitLineClamp: 5 }}>{item.notes}</p>
+
+                  <div className="status-actions" style={{ marginTop: '8px' }}>
+                    <button
+                      type="button"
+                      className={`btn btn-sm ${status === 'completed' ? 'btn-success-active' : ''}`}
+                      aria-pressed={status === 'completed'}
+                      onClick={() => toggleItemStatus(item, 'completed', catGame)}
+                    >
+                      <Check size={13} aria-hidden="true" />
+                      {status === 'completed' ? (isEn ? 'Beaten' : 'Zerado') : isEn ? 'Mark beaten' : 'Zerei'}
+                    </button>
+                    <button
+                      type="button"
+                      className={`btn btn-sm ${status === 'playing' ? 'btn-blue-active' : ''}`}
+                      aria-pressed={status === 'playing'}
+                      onClick={() => toggleItemStatus(item, 'playing', catGame)}
+                    >
+                      <Gamepad2 size={13} aria-hidden="true" />
+                      {isEn ? 'Playing' : 'Jogando'}
+                    </button>
+                    <button
+                      type="button"
+                      className={`btn btn-sm ${status === 'hidden' ? 'btn-danger-active' : ''}`}
+                      aria-pressed={status === 'hidden'}
+                      onClick={() => toggleItemStatus(item, 'hidden', catGame)}
+                    >
+                      <EyeOff size={13} aria-hidden="true" />
+                      {status === 'hidden' ? (isEn ? 'Hidden' : 'Oculto') : isEn ? 'Hide' : 'Ocultar'}
+                    </button>
+                  </div>
 
                   <div className="quick-links-list" style={{ marginTop: 'auto', paddingTop: '8px' }}>
                     {item.modUrl && item.modName && (
