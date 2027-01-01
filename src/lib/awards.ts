@@ -1,5 +1,16 @@
 import { normalizeTitle } from './matching';
 
+export interface AwardNominee {
+  gameTitle: string;
+  display: string;
+  catalogId?: string | null;
+  coverUrl?: string | null;
+  developer?: string | null;
+  publisher?: string | null;
+  officialPlatforms?: string | null;
+  hasRecomp?: boolean;
+}
+
 export interface AwardItem {
   id: string;
   year: number;
@@ -14,12 +25,15 @@ export interface AwardItem {
   publisher: string;
   officialPlatforms: string | null;
   hasRecomp: boolean;
+  winner?: AwardNominee | null;
+  nominees?: AwardNominee[];
 }
 
 export interface AwardsCatalog {
   meta: {
     updatedAt: string;
     totalAwards: number;
+    totalNominees?: number;
     events: string[];
   };
   items: AwardItem[];
@@ -42,35 +56,61 @@ export function getAwardShortLabel(item: AwardItem): string {
   return item.isGoty ? `GOTY ${shortEv} ${item.year}` : `${shortEv} ${item.year} (${item.category})`;
 }
 
-let cachedIndex: AwardsIndex = new Map();
+let cachedWinsIndex: AwardsIndex = new Map();
+let cachedNomsIndex: AwardsIndex = new Map();
+
+function addToIndex(map: AwardsIndex, title: string, catalogId: string | null | undefined, item: AwardItem) {
+  const keys = new Set<string>([normalizeTitle(title)]);
+  if (catalogId) keys.add(`id:${catalogId}`);
+  const stripped = normalizeTitle(title.replace(/\s*\(\d{4}\)/g, ''));
+  if (stripped) keys.add(stripped);
+
+  for (const key of keys) {
+    if (!key) continue;
+    const list = map.get(key) ?? [];
+    list.push(item);
+    map.set(key, list);
+  }
+}
 
 export function setGlobalAwardsIndex(items: AwardItem[]): AwardsIndex {
-  const map: AwardsIndex = new Map();
+  const wins: AwardsIndex = new Map();
+  const noms: AwardsIndex = new Map();
   for (const item of items) {
-    const keys = new Set<string>([normalizeTitle(item.gameTitle)]);
-    if (item.catalogId) keys.add(`id:${item.catalogId}`);
-    // Handle "God of War (2018)" -> "god of war"
-    const stripped = normalizeTitle(item.gameTitle.replace(/\s*\(\d{4}\)/g, ''));
-    if (stripped) keys.add(stripped);
-
-    for (const key of keys) {
-      const list = map.get(key) ?? [];
-      list.push(item);
-      map.set(key, list);
+    if (item.winner?.gameTitle || item.gameTitle) {
+      addToIndex(wins, item.winner?.gameTitle || item.gameTitle, item.winner?.catalogId ?? item.catalogId, item);
+    }
+    for (const nom of item.nominees ?? []) {
+      if (nom?.gameTitle) {
+        addToIndex(noms, nom.gameTitle, nom.catalogId, item);
+      }
     }
   }
-  cachedIndex = map;
-  return map;
+  cachedWinsIndex = wins;
+  cachedNomsIndex = noms;
+  return wins;
 }
 
 export function getAwardsForGame(title: string, catalogId?: string | null): AwardItem[] {
-  if (cachedIndex.size === 0) return [];
+  if (cachedWinsIndex.size === 0) return [];
   if (catalogId) {
-    const byId = cachedIndex.get(`id:${catalogId}`);
+    const byId = cachedWinsIndex.get(`id:${catalogId}`);
     if (byId && byId.length > 0) return byId;
   }
-  const byTitle = cachedIndex.get(normalizeTitle(title));
+  const byTitle = cachedWinsIndex.get(normalizeTitle(title));
   if (byTitle && byTitle.length > 0) return byTitle;
   const stripped = normalizeTitle(title.replace(/\s*\(\d{4}\)/g, ''));
-  return cachedIndex.get(stripped) ?? [];
+  return cachedWinsIndex.get(stripped) ?? [];
+}
+
+export function getNominationsForGame(title: string, catalogId?: string | null): AwardItem[] {
+  if (cachedNomsIndex.size === 0) return [];
+  if (catalogId) {
+    const byId = cachedNomsIndex.get(`id:${catalogId}`);
+    if (byId && byId.length > 0) return byId;
+  }
+  const byTitle = cachedNomsIndex.get(normalizeTitle(title));
+  if (byTitle && byTitle.length > 0) return byTitle;
+  const stripped = normalizeTitle(title.replace(/\s*\(\d{4}\)/g, ''));
+  return cachedNomsIndex.get(stripped) ?? [];
 }
