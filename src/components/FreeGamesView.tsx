@@ -1,45 +1,81 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ExternalLink, Gamepad2, Globe, Monitor, Search, Sparkles } from 'lucide-react';
+import { Check, Clock, ExternalLink, Gift, Package, Search, Sparkles } from 'lucide-react';
 import type { Language } from '../lib/i18n';
 
-interface FreeToGameItem {
-  id: number;
+interface GiveawayItem {
+  id: string;
   title: string;
-  thumbnail: string;
-  short_description: string;
-  game_url: string;
-  genre: string;
-  platform: string;
-  publisher: string;
-  developer: string;
-  release_date: string;
-  freetogame_profile_url: string;
+  kind: 'game' | 'dlc' | 'loot';
+  status: 'active' | 'upcoming';
+  store: string;
+  platforms: string;
+  worth: string | null;
+  thumbnail: string | null;
+  description: string;
+  instructions: string | null;
+  claimUrl: string;
+  startDate: string | null;
+  endDate: string | null;
+  source: 'epic' | 'gamerpower';
 }
 
-const PAGE_STEP = 36;
+const CLAIMED_STORAGE_KEY = 'mustplay_claimed_giveaways_v1';
+
+function formatEndLabel(endDate: string | null): string | null {
+  if (!endDate) return null;
+  const parsed = Date.parse(endDate.replace(' ', 'T'));
+  if (Number.isNaN(parsed)) return null;
+  const diffMs = parsed - Date.now();
+  if (diffMs <= 0) return 'Encerrando';
+  const days = Math.floor(diffMs / 86_400_000);
+  const hours = Math.floor((diffMs % 86_400_000) / 3_600_000);
+  if (days >= 1) return `Termina em ${days}d ${hours}h`;
+  return `Termina em ${Math.max(1, hours)}h`;
+}
 
 export function FreeGamesView({ lang }: { lang: Language }) {
   const isEn = lang === 'en';
-  const [items, setItems] = useState<FreeToGameItem[]>([]);
+  const [items, setItems] = useState<GiveawayItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [platform, setPlatform] = useState<'all' | 'pc' | 'browser'>('all');
-  const [sortBy, setSortBy] = useState<'popularity' | 'release-date' | 'alphabetical'>('popularity');
-  const [genre, setGenre] = useState<string>('all');
+  const [kindFilter, setKindFilter] = useState<'all' | 'game' | 'dlc' | 'loot'>('game');
+  const [storeFilter, setStoreFilter] = useState<string>('all');
   const [search, setSearch] = useState('');
-  const [visibleLimit, setVisibleLimit] = useState(PAGE_STEP);
+  const [hideClaimed, setHideClaimed] = useState(false);
+  const [claimedIds, setClaimedIds] = useState<string[]>(() => {
+    try {
+      const raw = localStorage.getItem(CLAIMED_STORAGE_KEY);
+      return raw ? (JSON.parse(raw) as string[]) : [];
+    } catch {
+      return [];
+    }
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(CLAIMED_STORAGE_KEY, JSON.stringify(claimedIds));
+    } catch {
+      // ignore storage quota errors
+    }
+  }, [claimedIds]);
 
   useEffect(() => {
     let active = true;
     setLoading(true);
     setError(null);
-    fetch(`/api/freetogame?platform=${platform}&sort-by=${sortBy}`)
+    fetch('/api/giveaways')
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
-      .then((data: { items?: FreeToGameItem[] }) => {
+      .then((data: { items?: GiveawayItem[] }) => {
         if (active) setItems(Array.isArray(data.items) ? data.items : []);
       })
       .catch(() => {
-        if (active) setError(isEn ? 'Failed to load FreeToGame catalog.' : 'Não foi possível carregar o catálogo FreeToGame.');
+        if (active) {
+          setError(
+            isEn
+              ? 'Could not load temporary free games right now.'
+              : 'Não foi possível carregar os jogos grátis temporários agora.',
+          );
+        }
       })
       .finally(() => {
         if (active) setLoading(false);
@@ -47,51 +83,128 @@ export function FreeGamesView({ lang }: { lang: Language }) {
     return () => {
       active = false;
     };
-  }, [platform, sortBy, isEn]);
+  }, [isEn]);
 
-  const genres = useMemo(() => {
+  const toggleClaimed = (id: string) => {
+    setClaimedIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
+  };
+
+  const stores = useMemo(() => {
     const s = new Set<string>();
-    for (const item of items) {
-      if (item.genre) s.add(item.genre.trim());
-    }
+    for (const item of items) s.add(item.store);
     return Array.from(s).sort((a, b) => a.localeCompare(b));
+  }, [items]);
+
+  const counts = useMemo(() => {
+    let games = 0;
+    let dlcs = 0;
+    let loot = 0;
+    for (const it of items) {
+      if (it.kind === 'game') games++;
+      else if (it.kind === 'dlc') dlcs++;
+      else loot++;
+    }
+    return { games, dlcs, loot };
   }, [items]);
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
     return items.filter((item) => {
-      if (genre !== 'all' && item.genre.trim() !== genre) return false;
+      if (hideClaimed && claimedIds.includes(item.id)) return false;
+      if (kindFilter !== 'all' && item.kind !== kindFilter) return false;
+      if (storeFilter !== 'all' && item.store !== storeFilter) return false;
       if (q) {
-        const hay = `${item.title} ${item.genre} ${item.developer} ${item.publisher} ${item.short_description}`.toLowerCase();
+        const hay = `${item.title} ${item.store} ${item.platforms} ${item.description}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
     });
-  }, [items, genre, search]);
+  }, [items, kindFilter, storeFilter, search, hideClaimed, claimedIds]);
 
-  const visible = filtered.slice(0, visibleLimit);
+  const activeItems = filtered.filter((i) => i.status === 'active');
+  const upcomingItems = filtered.filter((i) => i.status === 'upcoming');
+
+  const renderCard = (item: GiveawayItem) => {
+    const isClaimed = claimedIds.includes(item.id);
+    const endLabel = formatEndLabel(item.endDate);
+    const kindLabel = item.kind === 'game' ? 'Jogo Completo' : item.kind === 'dlc' ? 'DLC / Expansão' : 'Item / Beta';
+
+    return (
+      <article key={item.id} className={`freetogame-card ${isClaimed ? 'is-claimed' : ''}`}>
+        <div className="freetogame-thumb">
+          {item.thumbnail ? (
+            <img src={item.thumbnail} alt={item.title} loading="lazy" referrerPolicy="no-referrer" />
+          ) : (
+            <div className="cover-placeholder">Sem imagem</div>
+          )}
+          <span className={`badge freetogame-free-pill ${item.status === 'upcoming' ? 'badge-combined' : 'badge-meta'}`}>
+            {item.status === 'upcoming' ? 'EM BREVE' : '100% GRÁTIS'}
+          </span>
+        </div>
+
+        <div className="freetogame-body">
+          <div className="award-badges-row">
+            <span className="badge badge-combined">{item.store}</span>
+            <span className="badge badge-source">
+              {item.kind === 'dlc' ? <Package size={11} aria-hidden="true" /> : <Gift size={11} aria-hidden="true" />}{' '}
+              {kindLabel}
+            </span>
+            {endLabel && (
+              <span className="badge badge-source">
+                <Clock size={11} aria-hidden="true" /> {endLabel}
+              </span>
+            )}
+          </div>
+
+          <h3 className="award-game-title">{item.title}</h3>
+
+          <div className="giveaway-price-row">
+            {item.worth && <span className="cheapshark-retail">{item.worth}</span>}
+            <strong className="cheapshark-current">GRÁTIS</strong>
+            <span style={{ fontSize: '0.74rem', color: 'var(--muted)' }}>· {item.platforms}</span>
+          </div>
+
+          <p className="freetogame-desc">{item.description}</p>
+
+          {item.instructions && (
+            <details className="giveaway-instructions">
+              <summary>Como resgatar</summary>
+              <p>{item.instructions}</p>
+            </details>
+          )}
+
+          <div className="quick-links-list" style={{ marginTop: 'auto', paddingTop: '8px' }}>
+            <a href={item.claimUrl} target="_blank" rel="noreferrer" className="btn btn-sm btn-primary">
+              <Gift size={13} aria-hidden="true" /> {item.status === 'upcoming' ? 'Ver na loja' : 'Resgatar grátis'}{' '}
+              <ExternalLink size={11} aria-hidden="true" />
+            </a>
+            <button
+              type="button"
+              className={`btn btn-sm ${isClaimed ? 'btn-success-active' : ''}`}
+              onClick={() => toggleClaimed(item.id)}
+            >
+              <Check size={13} aria-hidden="true" /> {isClaimed ? 'Resgatado' : 'Já resgatei'}
+            </button>
+          </div>
+        </div>
+      </article>
+    );
+  };
 
   return (
-    <section className="releases-view" aria-label={isEn ? 'Free-to-Play Games' : 'Jogos Grátis (FreeToGame)'}>
+    <section className="releases-view" aria-label="Jogos e DLCs Grátis Temporários">
       <div className="releases-hero" style={{ marginBottom: '20px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
-          <Sparkles size={22} style={{ color: 'var(--accent)' }} aria-hidden="true" />
-          <h2 style={{ margin: 0 }}>{isEn ? 'Free-to-Play Games' : 'Jogos Grátis (Free-to-Play)'}</h2>
-          <span className="badge badge-combined">{items.length} jogos</span>
-          <a
-            href="https://www.freetogame.com/"
-            target="_blank"
-            rel="noreferrer"
-            className="badge badge-source"
-            style={{ textDecoration: 'none' }}
-          >
-            Dados via FreeToGame.com <ExternalLink size={11} aria-hidden="true" />
-          </a>
+          <Gift size={22} style={{ color: 'var(--accent)' }} aria-hidden="true" />
+          <h2 style={{ margin: 0 }}>Jogos e DLCs Grátis para Resgatar</h2>
+          <span className="badge badge-meta">{counts.games} jogos</span>
+          <span className="badge badge-combined">{counts.dlcs} DLCs</span>
+          <span className="badge badge-source">Epic Games + Steam + GOG + Consoles</span>
         </div>
-        <p style={{ margin: '8px 0 0', color: 'var(--muted)', maxWidth: '78ch' }}>
-          {isEn
-            ? 'Live directory of free-to-play PC and browser games powered by the FreeToGame API.'
-            : 'Catálogo ao vivo de jogos 100% gratuitos para PC e navegador, alimentado pela FreeToGame API com desenvolvedora, publicadora e link direto.'}
+        <p style={{ margin: '8px 0 0', color: 'var(--muted)', maxWidth: '82ch' }}>
+          Monitoramento ao vivo de jogos completos e DLCs pagos que estão <strong>100% grátis por tempo limitado</strong>{' '}
+          para resgatar e manter na sua conta (estilo FreeStuffBot), atualizado automaticamente via Epic Games Store e
+          GamerPower.
         </p>
       </div>
 
@@ -106,118 +219,74 @@ export function FreeGamesView({ lang }: { lang: Language }) {
             type="search"
             className="input"
             style={{ paddingLeft: '32px', width: '100%' }}
-            placeholder={isEn ? 'Search free game, genre, studio...' : 'Buscar jogo grátis, gênero, estúdio...'}
+            placeholder="Buscar jogo, DLC ou loja (Epic, Steam, GOG)..."
             value={search}
-            onChange={(e) => {
-              setSearch(e.target.value);
-              setVisibleLimit(PAGE_STEP);
-            }}
+            onChange={(e) => setSearch(e.target.value)}
           />
         </div>
 
         <select
           className="input"
-          aria-label="Plataforma"
-          value={platform}
-          onChange={(e) => {
-            setPlatform(e.target.value as 'all' | 'pc' | 'browser');
-            setVisibleLimit(PAGE_STEP);
-          }}
+          aria-label="Filtrar por tipo"
+          value={kindFilter}
+          onChange={(e) => setKindFilter(e.target.value as 'all' | 'game' | 'dlc' | 'loot')}
         >
-          <option value="all">Todas plataformas</option>
-          <option value="pc">PC (Windows)</option>
-          <option value="browser">Navegador (Web)</option>
+          <option value="game">Só Jogos Completos ({counts.games})</option>
+          <option value="dlc">Só DLCs / Expansões ({counts.dlcs})</option>
+          <option value="loot">Itens / Betas ({counts.loot})</option>
+          <option value="all">Tudo ({items.length})</option>
         </select>
 
         <select
           className="input"
-          aria-label="Gênero"
-          value={genre}
-          onChange={(e) => {
-            setGenre(e.target.value);
-            setVisibleLimit(PAGE_STEP);
-          }}
+          aria-label="Filtrar por loja"
+          value={storeFilter}
+          onChange={(e) => setStoreFilter(e.target.value)}
         >
-          <option value="all">Todos os gêneros ({genres.length})</option>
-          {genres.map((g) => (
-            <option key={g} value={g}>
-              {g}
+          <option value="all">Todas as lojas ({stores.length})</option>
+          {stores.map((st) => (
+            <option key={st} value={st}>
+              {st}
             </option>
           ))}
         </select>
 
-        <select
-          className="input"
-          aria-label="Ordenação"
-          value={sortBy}
-          onChange={(e) => setSortBy(e.target.value as 'popularity' | 'release-date' | 'alphabetical')}
-        >
-          <option value="popularity">Mais populares</option>
-          <option value="release-date">Lançamentos recentes</option>
-          <option value="alphabetical">Ordem alfabética</option>
-        </select>
+        <label style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '0.86rem', cursor: 'pointer' }}>
+          <input type="checkbox" checked={hideClaimed} onChange={(e) => setHideClaimed(e.target.checked)} />
+          Ocultar já resgatados
+        </label>
       </div>
 
       {loading ? (
         <div className="empty-state" style={{ padding: '40px 16px', textAlign: 'center', color: 'var(--muted)' }}>
-          Carregando jogos gratuitos da FreeToGame API...
+          Buscando jogos e DLCs grátis disponíveis agora...
         </div>
       ) : error ? (
         <div className="alert-box alert-error">{error}</div>
       ) : filtered.length === 0 ? (
         <div className="empty-state" style={{ padding: '40px 16px', textAlign: 'center', color: 'var(--muted)' }}>
-          Nenhum jogo grátis encontrado com esses filtros.
+          Nenhuma oferta gratuita encontrada com esses filtros no momento.
         </div>
       ) : (
         <>
-          <div className="freetogame-grid">
-            {visible.map((item) => (
-              <article key={item.id} className="freetogame-card">
-                <div className="freetogame-thumb">
-                  <img src={item.thumbnail} alt={item.title} loading="lazy" referrerPolicy="no-referrer" />
-                  <span className="badge badge-meta freetogame-free-pill">GRÁTIS</span>
-                </div>
-                <div className="freetogame-body">
-                  <div className="award-badges-row">
-                    <span className="badge badge-combined">{item.genre}</span>
-                    <span className="badge badge-source">
-                      {item.platform.toLowerCase().includes('browser') ? (
-                        <Globe size={11} aria-hidden="true" />
-                      ) : (
-                        <Monitor size={11} aria-hidden="true" />
-                      )}{' '}
-                      {item.platform}
-                    </span>
-                  </div>
-                  <h3 className="award-game-title">{item.title}</h3>
-                  <div className="award-meta-credits">
-                    <span>
-                      <strong>Dev:</strong> {item.developer}
-                    </span>
-                    <span>
-                      <strong>Pub:</strong> {item.publisher}
-                    </span>
-                  </div>
-                  <p className="freetogame-desc">{item.short_description}</p>
-                  <div className="quick-links-list" style={{ marginTop: 'auto', paddingTop: '8px' }}>
-                    <a href={item.game_url} target="_blank" rel="noreferrer" className="btn btn-sm btn-primary">
-                      <Gamepad2 size={13} aria-hidden="true" /> Jogar grátis <ExternalLink size={11} aria-hidden="true" />
-                    </a>
-                    <a href={item.freetogame_profile_url} target="_blank" rel="noreferrer" className="btn btn-sm">
-                      Ficha <ExternalLink size={11} aria-hidden="true" />
-                    </a>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
+          {activeItems.length > 0 && (
+            <>
+              <h3 style={{ margin: '0 0 12px', display: 'flex', alignItems: 'center', gap: '8px', fontSize: '1.05rem' }}>
+                <Sparkles size={16} style={{ color: '#4ade80' }} aria-hidden="true" />
+                Disponíveis para resgatar agora ({activeItems.length})
+              </h3>
+              <div className="freetogame-grid">{activeItems.map(renderCard)}</div>
+            </>
+          )}
 
-          {visible.length < filtered.length && (
-            <div style={{ textAlign: 'center', marginTop: '20px' }}>
-              <button type="button" className="btn btn-primary" onClick={() => setVisibleLimit((n) => n + PAGE_STEP)}>
-                Mostrar mais ({filtered.length - visible.length} restantes)
-              </button>
-            </div>
+          {upcomingItems.length > 0 && (
+            <>
+              <h3 style={{ margin: '28px 0 12px', display: 'flex', alignItems: 'center', gap: '8px', fontSize: '1.05rem' }}>
+                <Clock size={16} style={{ color: 'var(--accent)' }} aria-hidden="true" />
+                Em breve na Epic Games Store ({upcomingItems.length})
+              </h3>
+              <div className="freetogame-grid">{upcomingItems.map(renderCard)}</div>
+            </>
           )}
         </>
       )}

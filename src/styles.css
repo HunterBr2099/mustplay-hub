@@ -6349,3 +6349,33 @@ dialog.modal-dialog[data-state='exiting'] .game-detail-modal {
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
+
+.freetogame-card.is-claimed {
+  opacity: 0.65;
+  border-color: rgba(34, 197, 94, 0.45);
+}
+
+.giveaway-price-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.giveaway-instructions {
+  font-size: 0.76rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.giveaway-instructions summary {
+  cursor: pointer;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.giveaway-instructions p {
+  margin: 4px 0 0;
+  white-space: pre-line;
+  line-height: 1.4;
+}
