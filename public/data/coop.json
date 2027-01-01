@@ -27,7 +27,9 @@
       ],
       "notes": "Co-op obrigatório com Friend's Pass grátis (só 1 pessoa precisa comprar). Tela dividida nativa no PC e consoles + Steam Remote Play / Parsec.",
       "storeUrl": "https://store.steampowered.com/app/1426210/It_Takes_Two/",
-      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cob22v.jpg"
+      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cob22v.jpg",
+      "developer": "Hazelight Studios",
+      "publisher": "Electronic Arts"
     },
     {
       "id": "split-fiction",
@@ -49,7 +51,9 @@
       ],
       "notes": "Dos criadores de It Takes Two. Co-op obrigatório com Friend's Pass grátis e crossplay completo entre PC, PS5 e Xbox Series.",
       "storeUrl": "https://store.steampowered.com/app/2001120/Split_Fiction/",
-      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co95gf.jpg"
+      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co95gf.jpg",
+      "developer": "Hazelight Studios",
+      "publisher": "Electronic Arts"
     },
     {
       "id": "a-way-out",
@@ -73,7 +77,9 @@
       ],
       "notes": "Fuga da prisão 100% co-op em tela dividida (local ou online) com Passe de Amigo gratuito.",
       "storeUrl": "https://store.steampowered.com/app/1222700/A_Way_Out/",
-      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2fc6.jpg"
+      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2fc6.jpg",
+      "developer": "Hazelight Studios",
+      "publisher": "Electronic Arts"
     },
     {
       "id": "baldurs-gate-3",
@@ -95,7 +101,9 @@
       ],
       "notes": "Campanha inteira para até 4 jogadores online ou 2 em tela dividida (PC, PS5 e Xbox Series X). Crossplay adicionado no Patch 8.",
       "storeUrl": "https://store.steampowered.com/app/1086940/Baldurs_Gate_3/",
-      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co670h.jpg"
+      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co670h.jpg",
+      "developer": "Larian Studios",
+      "publisher": "Larian Studios"
     },
     {
       "id": "portal-2",
@@ -118,7 +126,9 @@
       ],
       "notes": "Campanha co-op dedicada com Atlas e P-Body, tela dividida nativa no PC/consoles e suporte a Steam Remote Play Together.",
       "storeUrl": "https://store.steampowered.com/app/620/Portal_2/",
-      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1rs4.jpg"
+      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1rs4.jpg",
+      "developer": "Valve",
+      "publisher": "Valve"
     },
     {
       "id": "halo-mcc",
@@ -140,7 +150,9 @@
       ],
       "notes": "Campanhas de Halo CE/2 (2 jog.) e Halo 3/ODST/Reach/4 (até 4 jog.) online. Tela dividida nativa no Xbox; no PC via Nucleus Co-op + Parsec.",
       "storeUrl": "https://store.steampowered.com/app/976730/Halo_The_Master_Chief_Collection/",
-      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1t95.jpg"
+      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1t95.jpg",
+      "developer": "343 Industries / Bungie",
+      "publisher": "Xbox Game Studios"
     },
     {
       "id": "resident-evil-5",
@@ -165,7 +177,9 @@
       ],
       "notes": "Campanha inteira co-op (Chris & Sheva) com tela dividida nativa no PC e consoles + online.",
       "storeUrl": "https://store.steampowered.com/app/21690/Resident_Evil_5/",
-      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cobtgs.jpg"
+      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cobtgs.jpg",
+      "developer": "Capcom",
+      "publisher": "Capcom"
     },
     {
       "id": "resident-evil-6",
@@ -190,7 +204,9 @@
       ],
       "notes": "4 campanhas jogáveis em tela dividida local ou online do início ao fim.",
       "storeUrl": "https://store.steampowered.com/app/221040/Resident_Evil_6/",
-      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cobgod.jpg"
+      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cobgod.jpg",
+      "developer": "Capcom",
+      "publisher": "Capcom"
     },
     {
       "id": "borderlands-2",
@@ -215,7 +231,9 @@
       ],
       "notes": "Até 4 jogadores online; tela dividida nativa nos consoles (e via Nucleus Co-op no PC).",
       "storeUrl": "https://store.steampowered.com/app/49520/Borderlands_2/",
-      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co9ba3.jpg"
+      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co9ba3.jpg",
+      "developer": "Gearbox Software",
+      "publisher": "2K"
     },
     {
       "id": "left-4-dead-2",
@@ -237,7 +255,9 @@
       ],
       "notes": "Clássico absoluto de co-op para 4 jogadores online com Steam Workshop; suporta tela dividida no Xbox e via comando/mod no PC.",
       "storeUrl": "https://store.steampowered.com/app/550/Left_4_Dead_2/",
-      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1y2f.jpg"
+      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1y2f.jpg",
+      "developer": "Valve",
+      "publisher": "Valve"
     },
     {
       "id": "divinity-original-sin-2",
@@ -261,7 +281,9 @@
       ],
       "notes": "Tela dividida dinâmica para 2 jogadores (junta e separa a câmera automaticamente) ou até 4 online.",
       "storeUrl": "https://store.steampowered.com/app/435150/Divinity_Original_Sin_2__Definitive_Edition/",
-      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1y5v.jpg"
+      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1y5v.jpg",
+      "developer": "Larian Studios Games",
+      "publisher": "Larian Studios Games"
     },
     {
       "id": "stardew-valley",
@@ -284,7 +306,9 @@
       ],
       "notes": "Até 8 jogadores online no PC (4 nos consoles) + tela dividida nativa para até 4 jogadores.",
       "storeUrl": "https://store.steampowered.com/app/413150/Stardew_Valley/",
-      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coa93h.jpg"
+      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coa93h.jpg",
+      "developer": "ConcernedApe",
+      "publisher": "ConcernedApe"
     },
     {
       "id": "terraria",
@@ -308,7 +332,9 @@
       ],
       "notes": "Co-op online via Steam ou servidor dedicado; tela dividida nativa nos consoles.",
       "storeUrl": "https://store.steampowered.com/app/105600/Terraria/",
-      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coaamg.jpg"
+      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coaamg.jpg",
+      "developer": "Re-Logic",
+      "publisher": "Re-Logic"
     },
     {
       "id": "cuphead",
@@ -331,7 +357,9 @@
       ],
       "notes": "Co-op local na mesma tela (sem online nativo) - funciona perfeitamente online via Steam Remote Play Together ou Parsec.",
       "storeUrl": "https://store.steampowered.com/app/268910/Cuphead/",
-      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co62ao.jpg"
+      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co62ao.jpg",
+      "developer": "Studio MDHR",
+      "publisher": "Studio MDHR"
     },
     {
       "id": "overcooked-all-you-can-eat",
@@ -356,7 +384,9 @@
       ],
       "notes": "Reúne Overcooked 1 + 2 + DLCs com co-op local na mesma tela, online e crossplay completo.",
       "storeUrl": "https://store.steampowered.com/app/1243830/Overcooked_All_You_Can_Eat/",
-      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2t83.jpg"
+      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2t83.jpg",
+      "developer": "Ghost Town Games",
+      "publisher": "Team17"
     },
     {
       "id": "deep-rock-galactic",
@@ -380,7 +410,9 @@
       ],
       "notes": "Um dos melhores co-ops PvE para 4 jogadores online (crossplay entre Xbox e versão Microsoft Store do PC).",
       "storeUrl": "https://store.steampowered.com/app/548430/Deep_Rock_Galactic/",
-      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coaat4.jpg"
+      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coaat4.jpg",
+      "developer": "Ghost Ship Games",
+      "publisher": "Coffee Stain Publishing"
     },
     {
       "id": "helldivers-2",
@@ -401,7 +433,9 @@
       ],
       "notes": "Esquadrão de até 4 jogadores online com crossplay nativo entre PC e PS5.",
       "storeUrl": "https://store.steampowered.com/app/553850/HELLDIVERS_2/",
-      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coabbf.jpg"
+      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coabbf.jpg",
+      "developer": "Arrowhead Game Studios",
+      "publisher": "Sony Interactive Entertainment"
     },
     {
       "id": "monster-hunter-world",
@@ -425,7 +459,9 @@
       ],
       "notes": "Caçadas co-op para até 4 jogadores online (incluindo expansão Iceborne).",
       "storeUrl": "https://store.steampowered.com/app/582010/Monster_Hunter_World/",
-      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1rst.jpg"
+      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1rst.jpg",
+      "developer": "Capcom",
+      "publisher": "Capcom"
     },
     {
       "id": "gears-of-war",
@@ -447,7 +483,9 @@
       ],
       "notes": "Campanha co-op para até 3 jogadores em tela dividida nativa (inclusive no PC!) + online com crossplay.",
       "storeUrl": "https://store.steampowered.com/app/1097840/Gears_5/",
-      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2oz5.jpg"
+      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2oz5.jpg",
+      "developer": "The Coalition",
+      "publisher": "Xbox Game Studios"
     },
     {
       "id": "diablo-iii",
@@ -470,7 +508,9 @@
       ],
       "notes": "Até 4 jogadores na mesma tela nos consoles (couch co-op excelente) e online no PC/consoles.",
       "storeUrl": "https://us.shop.battle.net/en-us/product/diablo-iii",
-      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2l1u.jpg"
+      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2l1u.jpg",
+      "developer": "Blizzard Entertainment",
+      "publisher": "Blizzard Entertainment"
     },
     {
       "id": "super-mario-3d-world",
@@ -490,7 +530,9 @@
       ],
       "notes": "Co-op local na mesma tela e online para até 4 jogadores no Switch (ou via Parsec no PC emulado).",
       "storeUrl": "https://www.nintendo.com/us/store/products/super-mario-3d-world-plus-bowsers-fury-switch/",
-      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cob8wh.jpg"
+      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cob8wh.jpg",
+      "developer": "Nintendo EPD",
+      "publisher": "Nintendo"
     },
     {
       "id": "super-mario-bros-wonder",
@@ -510,7 +552,9 @@
       ],
       "notes": "Até 4 jogadores simultâneos na mesma tela no Switch + salas online.",
       "storeUrl": "https://www.nintendo.com/us/store/products/super-mario-bros-wonder-switch/",
-      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co6nnl.jpg"
+      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co6nnl.jpg",
+      "developer": "Nintendo EPD",
+      "publisher": "Nintendo"
     },
     {
       "id": "dying-light",
@@ -534,7 +578,9 @@
       ],
       "notes": "Campanha inteira (após o prólogo) jogável em co-op online para até 4 jogadores.",
       "storeUrl": "https://store.steampowered.com/app/239140/Dying_Light/",
-      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co65yq.jpg"
+      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co65yq.jpg",
+      "developer": "Techland",
+      "publisher": "Techland, WB Games"
     },
     {
       "id": "grounded",
@@ -559,7 +605,9 @@
       ],
       "notes": "Sobrevivência no quintal para até 4 jogadores com crossplay total e mundos compartilhados na nuvem.",
       "storeUrl": "https://store.steampowered.com/app/962130/Grounded/",
-      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cobzau.jpg"
+      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cobzau.jpg",
+      "developer": "Obsidian Entertainment",
+      "publisher": "Xbox Game Studios"
     },
     {
       "id": "sea-of-thieves",
@@ -582,7 +630,9 @@
       ],
       "notes": "Tripulações de 2 a 4 jogadores com crossplay completo entre PC, PS5 e Xbox (inclui modo Safer Seas PvE).",
       "storeUrl": "https://store.steampowered.com/app/1172620/Sea_of_Thieves_2024_Edition/",
-      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2558.jpg"
+      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2558.jpg",
+      "developer": "Rare",
+      "publisher": "Xbox Game Studios"
     },
     {
       "id": "valheim",
@@ -604,7 +654,9 @@
       ],
       "notes": "Até 10 jogadores online com crossplay entre PC e Xbox.",
       "storeUrl": "https://store.steampowered.com/app/892970/Valheim/",
-      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cocygu.jpg"
+      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cocygu.jpg",
+      "developer": "Iron Gate Studio",
+      "publisher": "Coffee Stain Publishing"
     },
     {
       "id": "remnant-2",
@@ -626,7 +678,9 @@
       ],
       "notes": "Campanha procedural inteira em co-op para até 3 jogadores com crossplay completo.",
       "storeUrl": "https://store.steampowered.com/app/1282100/REMNANT_II/",
-      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co6lnp.jpg"
+      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co6lnp.jpg",
+      "developer": "Gunfire Games",
+      "publisher": "Gearbox Publishing"
     },
     {
       "id": "unravel-two",
@@ -649,7 +703,9 @@
       ],
       "notes": "Co-op local na mesma tela; jogue online com amigos usando Steam Remote Play Together ou Parsec.",
       "storeUrl": "https://store.steampowered.com/app/1225570/Unravel_Two/",
-      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co95jr.jpg"
+      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co95jr.jpg",
+      "developer": "Coldwood Interactive",
+      "publisher": "Electronic Arts"
     },
     {
       "id": "rayman-legends",
@@ -672,7 +728,9 @@
       ],
       "notes": "Co-op local para até 4 jogadores na mesma tela; funciona online via Steam Remote Play ou Parsec.",
       "storeUrl": "https://store.steampowered.com/app/242550/Rayman_Legends/",
-      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co3ma8.jpg"
+      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co3ma8.jpg",
+      "developer": "Ubisoft Montpellier",
+      "publisher": "Ubisoft"
     },
     {
       "id": "streets-of-rage-4",
@@ -695,7 +753,9 @@
       ],
       "notes": "Até 4 jogadores local (mesma tela) ou 2 jogadores online nativo (4 via Remote Play / Parsec).",
       "storeUrl": "https://store.steampowered.com/app/985890/Streets_of_Rage_4/",
-      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2dru.jpg"
+      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2dru.jpg",
+      "developer": "Dotemu / Lizardcube / Guard Crush",
+      "publisher": "Dotemu"
     },
     {
       "id": "tmnt-shredders-revenge",
@@ -719,7 +779,9 @@
       ],
       "notes": "Até 6 jogadores simultâneos local ou online!",
       "storeUrl": "https://store.steampowered.com/app/1361510/Teenage_Mutant_Ninja_Turtles_Shredders_Revenge/",
-      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co4w87.jpg"
+      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co4w87.jpg",
+      "developer": "Tribute Games",
+      "publisher": "Dotemu"
     },
     {
       "id": "lego-star-wars-skywalker",
@@ -744,7 +806,9 @@
       ],
       "notes": "Tela dividida nativa para 2 jogadores; para jogar online no PC use Steam Remote Play Together ou Parsec.",
       "storeUrl": "https://store.steampowered.com/app/920210/LEGO_Star_Wars_The_Skywalker_Saga/",
-      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co28yb.jpg"
+      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co28yb.jpg",
+      "developer": "Traveller's Tales",
+      "publisher": "WB Games"
     },
     {
       "id": "elden-ring-seamless",
@@ -767,7 +831,9 @@
       "modUrl": "https://www.nexusmods.com/eldenring/mods/510",
       "notes": "No PC, o mod Seamless Co-op permite jogar 100% da campanha e DLC (inclusive com Torrent) sem paredes de névoa nem desconectar ao derrotar chefes.",
       "storeUrl": "https://store.steampowered.com/app/1245620/ELDEN_RING/",
-      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co4jni.jpg"
+      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co4jni.jpg",
+      "developer": "From Software",
+      "publisher": "Bandai Namco Games"
     },
     {
       "id": "dark-souls-3-seamless",
@@ -790,7 +856,9 @@
       "modUrl": "https://www.nexusmods.com/darksouls3/mods/1895",
       "notes": "O mod Seamless Co-op transforma toda a campanha de Dark Souls III em co-op contínuo sem limite de área.",
       "storeUrl": "https://store.steampowered.com/app/374320/DARK_SOULS_III/",
-      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cob9ed.jpg"
+      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cob9ed.jpg",
+      "developer": "From Software",
+      "publisher": "Bandai Namco Games"
     },
     {
       "id": "skyrim-together",
@@ -812,7 +880,9 @@
       "modUrl": "https://www.nexusmods.com/skyrimspecialedition/mods/69993",
       "notes": "Co-op online no PC via mod Skyrim Together Reborn com sincronização de missões, combates e baús.",
       "storeUrl": "https://store.steampowered.com/app/489830/The_Elder_Scrolls_V_Skyrim_Special_Edition/",
-      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cocs1l.jpg"
+      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cocs1l.jpg",
+      "developer": "Bethesda Game Studios",
+      "publisher": "Bethesda Softworks"
     },
     {
       "id": "half-life-sven",
@@ -834,7 +904,9 @@
       "modUrl": "https://store.steampowered.com/app/225840/Sven_Coop/",
       "notes": "Standalone gratuito na Steam que já inclui a campanha completa de Half-Life 1 em co-op online!",
       "storeUrl": "https://store.steampowered.com/app/225840/Sven_Coop/",
-      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coc2ea.jpg"
+      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coc2ea.jpg",
+      "developer": "Gunship_Mark_II, MMod Team",
+      "publisher": "Gunship_Mark_II"
     },
     {
       "id": "half-life-2-synergy",
@@ -856,7 +928,9 @@
       "modUrl": "https://store.steampowered.com/app/17520/Synergy/",
       "notes": "Mod oficial gratuito na Steam para zerar Half-Life 2, Episode One e Episode Two inteiros em co-op online.",
       "storeUrl": "https://store.steampowered.com/app/220/HalfLife_2/",
-      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1nmw.jpg"
+      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1nmw.jpg",
+      "developer": "Gunship_Mark_II, MMod Team",
+      "publisher": "Gunship_Mark_II"
     },
     {
       "id": "super-mario-64-coopdx",
@@ -878,7 +952,9 @@
       "modUrl": "https://github.com/coop-deluxe/sm64coopdx",
       "notes": "Port nativo de PC baseado na descompilação de Super Mario 64 com co-op online completo, mods, fases extras e 60 fps.",
       "storeUrl": "https://github.com/coop-deluxe/sm64coopdx",
-      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co5y6k.jpg"
+      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co5y6k.jpg",
+      "developer": "Nintendo EAD",
+      "publisher": "Nintendo"
     },
     {
       "id": "subnautica-nitrox",
@@ -900,7 +976,9 @@
       "modUrl": "https://nitrox.rux.gg/",
       "notes": "Mod open-source Nitrox adiciona co-op online completo à campanha de sobrevivência subaquática de Subnautica no PC.",
       "storeUrl": "https://store.steampowered.com/app/264710/Subnautica/",
-      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coa938.jpg"
+      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coa938.jpg",
+      "developer": "Unknown Worlds Entertainment",
+      "publisher": "Unknown Worlds Entertainment"
     },
     {
       "id": "hollow-knight-mp",
@@ -922,7 +1000,9 @@
       "modUrl": "https://github.com/Extremelyd1/HollowKnightMultiplayer",
       "notes": "O mod HKMP (instalável via Lumafly/Scarab) permite explorar Hallownest junto com amigos online no PC.",
       "storeUrl": "https://store.steampowered.com/app/367520/Hollow_Knight/",
-      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cobfzp.jpg"
+      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cobfzp.jpg",
+      "developer": "Team Cherry",
+      "publisher": "Team Cherry"
     },
     {
       "id": "zelda-oot-online",
@@ -944,7 +1024,9 @@
       "modUrl": "https://modloader64.com/",
       "notes": "Permite zerar Ocarina of Time em co-op online sincronizando itens, chaves e progresso entre os jogadores.",
       "storeUrl": "https://modloader64.com/",
-      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co3nnx.jpg"
+      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co3nnx.jpg",
+      "developer": "Nintendo",
+      "publisher": "Nintendo"
     },
     {
       "id": "hogwarts-legacy-hogwarp",
@@ -966,7 +1048,9 @@
       "modUrl": "https://www.tiltedphoques.com/",
       "notes": "Criado pela mesma equipe do Skyrim Together, permite explorar Hogwarts em co-op online no PC.",
       "storeUrl": "https://store.steampowered.com/app/990080/Hogwarts_Legacy/",
-      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coaav6.jpg"
+      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coaav6.jpg",
+      "developer": "Avalanche Software",
+      "publisher": "Warner Bros. Games"
     },
     {
       "id": "outer-wilds-qsb",
@@ -988,7 +1072,9 @@
       "modUrl": "https://outerwildsmods.com/mods/quantumspacebuddies/",
       "notes": "Mod gratuito que adiciona co-op online sincronizado (incluindo o loop temporal e a nave) no sistema solar de Outer Wilds.",
       "storeUrl": "https://store.steampowered.com/app/753640/Outer_Wilds/",
-      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co65ac.jpg"
+      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co65ac.jpg",
+      "developer": "Mobius Digital, LLC",
+      "publisher": "Annapurna Interactive"
     },
     {
       "id": "armored-core-6-coop",
@@ -1010,7 +1096,9 @@
       "modUrl": "https://www.nexusmods.com/armoredcore6firesofrubicon/mods/3",
       "notes": "Do mesmo criador do Seamless Co-op de Elden Ring: permite jogar toda a campanha de Armored Core VI em co-op online.",
       "storeUrl": "https://store.steampowered.com/app/1888160/ARMORED_CORE_VI_FIRES_OF_RUBICON/",
-      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coc408.jpg"
+      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coc408.jpg",
+      "developer": "From Software",
+      "publisher": "Bandai Namco Games"
     },
     {
       "id": "minecraft",
@@ -1036,7 +1124,9 @@
       ],
       "notes": "Bedrock Edition tem crossplay total entre todas as plataformas + tela dividida para até 4 jogadores nos consoles.",
       "storeUrl": "https://www.minecraft.net/",
-      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co8fu7.jpg"
+      "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co8fu7.jpg",
+      "developer": "Mojang Studios",
+      "publisher": "Xbox Game Studios"
     }
   ]
 }

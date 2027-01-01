@@ -83,7 +83,8 @@
           "emulatorsEn": "Not applicable.",
           "emulatorsRu": "Неприменимо.",
           "retroAchievementsEn": "Not applicable.",
-          "retroAchievementsRu": "Неприменимо."
+          "retroAchievementsRu": "Неприменимо.",
+          "coverUrl": "https://upload.wikimedia.org/wikipedia/en/8/86/Metal_Gear_Solid_Peace_Walker_Cover_Art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
         },
         {
           "id": "1975-metal-gear-solid-v-ground-zeroes",
@@ -458,7 +459,8 @@
           "platforms": "Netflix",
           "emulators": "Não aplicável.",
           "retroAchievements": "Não aplicável.",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Resident+Evil%3A+Infinite+Darkness+official+series+trailer"
+          "trailerUrl": "https://www.youtube.com/results?search_query=Resident+Evil%3A+Infinite+Darkness+official+series+trailer",
+          "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx124494-YZ8Cslde2tc7.jpg"
         },
         {
           "id": "2006-resident-evil-5-lost-in-nightmares",
@@ -492,7 +494,8 @@
           "status": "Transmídia Canônica (Peça de teatro oficial japonesa gravada em DVD).",
           "platforms": "DVD / Digital",
           "emulators": "Não aplicável.",
-          "retroAchievements": "Não aplicável."
+          "retroAchievements": "Não aplicável.",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co20b7.jpg"
         },
         {
           "id": "2011-resident-evil-revelations-2",
@@ -671,7 +674,8 @@
           "status": "Transmídia Canônica (Mangá oficial escrito por Hiroyuki Owaku, roteirista do Team Silent).",
           "platforms": "Digital / Japão",
           "emulators": "Não aplicável.",
-          "retroAchievements": "Não aplicável."
+          "retroAchievements": "Não aplicável.",
+          "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/b150613-6O4r845sk9W9.png"
         },
         {
           "id": "1976-silent-hill-origins",
@@ -1254,7 +1258,8 @@
           "status": "Transmídia Canônica (Mangá prequela direta de Drakengard 3).",
           "platforms": "Físico / Digital",
           "emulators": "Não aplicável.",
-          "retroAchievements": "Não aplicável."
+          "retroAchievements": "Não aplicável.",
+          "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/90240-fuAugYIBMA5E.jpg"
         },
         {
           "id": "ano-999-drag-on-dragoon-shi-ni-itaru-aka",
@@ -1264,7 +1269,8 @@
           "status": "Transmídia Canônica (Mangá que liga Drakengard 3 a Drakengard 1).",
           "platforms": "Físico / Digital",
           "emulators": "Não aplicável.",
-          "retroAchievements": "Não aplicável."
+          "retroAchievements": "Não aplicável.",
+          "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx79265-tohbmQSzKbTs.jpg"
         },
         {
           "id": "ano-1000-drakengard-3-livro-story-side",
@@ -1337,7 +1343,8 @@
           "platforms": "CD / Digital",
           "emulators": "Não aplicável.",
           "retroAchievements": "Não aplicável.",
-          "timelineBranch": "Ramo E (NieR)"
+          "timelineBranch": "Ramo E (NieR)",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co5vmg.jpg"
         },
         {
           "id": "ano-11941-yorha-pearl-harbor-descent-record",
@@ -1348,7 +1355,8 @@
           "platforms": "Mangá / Peça",
           "emulators": "Não aplicável.",
           "retroAchievements": "Não aplicável.",
-          "timelineBranch": "Ramo E (NieR)"
+          "timelineBranch": "Ramo E (NieR)",
+          "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx127809-TFYuyFyj9MgP.jpg"
         },
         {
           "id": "ano-11942-yorha-boys",
@@ -1397,7 +1405,8 @@
           "platforms": "Show / YouTube",
           "emulators": "Não aplicável.",
           "retroAchievements": "Não aplicável.",
-          "timelineBranch": "Ramo E (NieR)"
+          "timelineBranch": "Ramo E (NieR)",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co5vmg.jpg"
         },
         {
           "id": "futuro-remoto-nier-re-in-carnation-conexao-sinoalice",
@@ -1590,7 +1599,8 @@
           "status": "Transmídia Canônica (Novella oficial sobre o dia anterior à viagem).",
           "platforms": "Digital / PDF Oficial",
           "emulators": "Não aplicável.",
-          "retroAchievements": "Não aplicável."
+          "retroAchievements": "Não aplicável.",
+          "coverUrl": "https://covers.openlibrary.org/b/id/10313928-L.jpg"
         },
         {
           "id": "capitulo-1-kingsglaive-final-fantasy-xv",
@@ -2490,7 +2500,8 @@
           "status": "Transmídia Canônica (origem da frase 'Rip and Tear', referenciada em Doom Eternal).",
           "platforms": "HQ Digital",
           "emulators": "Não aplicável.",
-          "retroAchievements": "Não aplicável."
+          "retroAchievements": "Não aplicável.",
+          "coverUrl": "https://covers.openlibrary.org/b/id/797928-L.jpg"
         },
         {
           "id": "1996-final-doom-tnt-evilution-the-plutonia-experiment",
@@ -2829,7 +2840,8 @@
           "platforms": "YouTube (Canal PlayStation)",
           "emulators": "Não aplicável.",
           "retroAchievements": "Não aplicável.",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Gravity+Rush%3A+Overture+official+anime+trailer"
+          "trailerUrl": "https://www.youtube.com/results?search_query=Gravity+Rush%3A+Overture+official+anime+trailer",
+          "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b98004-r3sMTUbeKoLl.jpg"
         },
         {
           "id": "ordem-4-gravity-rush-2",
@@ -2889,7 +2901,8 @@
           "status": "Transmídia Canônica (Mangá oficial ligado aos rituais da série).",
           "platforms": "Mangá",
           "emulators": "Não aplicável.",
-          "retroAchievements": "Não aplicável."
+          "retroAchievements": "Não aplicável.",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co6065.jpg"
         },
         {
           "id": "ago-1988-fatal-frame-ii-crimson-butterfly",
@@ -3331,7 +3344,8 @@
           "platforms": "HQ Física / Digital",
           "emulators": "Não aplicável.",
           "retroAchievements": "Não aplicável.",
-          "timelineBranch": "Linha Sem Explosão"
+          "timelineBranch": "Linha Sem Explosão",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2e8b.jpg"
         },
         {
           "id": "2021-far-cry-6-dlcs-dos-viloes",
@@ -3534,7 +3548,8 @@
           "status": "Transmídia Essencial (Livreto oficial com os relatórios médicos do asilo).",
           "platforms": "PDF / Livreto do jogo",
           "emulators": "Não aplicável.",
-          "retroAchievements": "Não aplicável."
+          "retroAchievements": "Não aplicável.",
+          "coverUrl": "https://covers.openlibrary.org/b/id/1547406-L.jpg"
         },
         {
           "id": "1864-1874-alice-asylum-design-bible",
@@ -3544,7 +3559,8 @@
           "status": "Cânone do Autor (Bíblia de design oficial liberada por American McGee narrando os anos de coma).",
           "platforms": "PDF Oficial",
           "emulators": "Não aplicável.",
-          "retroAchievements": "Não aplicável."
+          "retroAchievements": "Não aplicável.",
+          "coverUrl": "https://upload.wikimedia.org/wikipedia/en/d/d8/AliceMadnessReturns.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
         },
         {
           "id": "1874-american-mcgee-s-alice",
@@ -3616,7 +3632,8 @@
           "platforms": "DVD / Streaming",
           "emulators": "Não aplicável.",
           "retroAchievements": "Não aplicável.",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Zone+of+the+Enders%3A+Dolores%2C+i+official+anime+trailer"
+          "trailerUrl": "https://www.youtube.com/results?search_query=Zone+of+the+Enders%3A+Dolores%2C+i+official+anime+trailer",
+          "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx1249-RuQ5oY6NQyFq.jpg"
         },
         {
           "id": "2172-zone-of-the-enders",
@@ -3639,7 +3656,8 @@
           "platforms": "DVD / Streaming",
           "emulators": "Não aplicável.",
           "retroAchievements": "Não aplicável.",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Zone+of+the+Enders%3A+Dolores%2C+i+official+anime+trailer"
+          "trailerUrl": "https://www.youtube.com/results?search_query=Zone+of+the+Enders%3A+Dolores%2C+i+official+anime+trailer",
+          "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx1249-RuQ5oY6NQyFq.jpg"
         },
         {
           "id": "2173-zone-of-the-enders-the-fist-of-mars",
@@ -4130,7 +4148,8 @@
           "platforms": "HQ Física / Digital",
           "emulators": "Não aplicável.",
           "retroAchievements": "Não aplicável.",
-          "timelineBranch": "Ratchet & Clank"
+          "timelineBranch": "Ratchet & Clank",
+          "coverUrl": "https://covers.openlibrary.org/b/id/8249029-L.jpg"
         },
         {
           "id": "2011-2021-all-4-one-full-frontal-assault-into-the-nexus-ratchet-clank-rift-apart",
@@ -4207,7 +4226,8 @@
           "emulators": "Não aplicável.",
           "retroAchievements": "Não aplicável.",
           "timelineBranch": "Universo Netflix",
-          "trailerUrl": "https://www.youtube.com/results?search_query=The+Witcher%3A+Lenda+do+Lobo+%28Nightmare+of+the+Wolf%29+official+trailer"
+          "trailerUrl": "https://www.youtube.com/results?search_query=The+Witcher%3A+Lenda+do+Lobo+%28Nightmare+of+the+Wolf%29+official+trailer",
+          "coverUrl": "https://static.tvmaze.com/uploads/images/original_untouched/353/883463.jpg"
         },
         {
           "id": "witcher-1",
@@ -4255,7 +4275,8 @@
           "emulators": "Não aplicável.",
           "retroAchievements": "Não aplicável.",
           "timelineBranch": "Universo Netflix",
-          "trailerUrl": "https://www.youtube.com/results?search_query=The+Witcher+%28S%C3%A9rie+Live-Action+Netflix%29+official+trailer"
+          "trailerUrl": "https://www.youtube.com/results?search_query=The+Witcher+%28S%C3%A9rie+Live-Action+Netflix%29+official+trailer",
+          "coverUrl": "https://static.tvmaze.com/uploads/images/original_untouched/594/1486674.jpg"
         },
         {
           "id": "witcher-4",
@@ -4363,7 +4384,8 @@
           "status": "Base Canônica (define a 4ª Guerra Corporativa e o ataque à Torre Arasaka por Johnny Silverhand em 2023).",
           "platforms": "Livro Físico / PDF",
           "emulators": "Não aplicável.",
-          "retroAchievements": "Não aplicável."
+          "retroAchievements": "Não aplicável.",
+          "coverUrl": "https://upload.wikimedia.org/wikipedia/en/a/a1/Cyberpunk_Edgerunners_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
         },
         {
           "id": "cp-edgerunners",
@@ -4374,7 +4396,8 @@
           "platforms": "Netflix",
           "emulators": "Não aplicável.",
           "retroAchievements": "Não aplicável.",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Cyberpunk%3A+Edgerunners+%28Anime%29+official+trailer"
+          "trailerUrl": "https://www.youtube.com/results?search_query=Cyberpunk%3A+Edgerunners+%28Anime%29+official+trailer",
+          "coverUrl": "https://static.tvmaze.com/uploads/images/original_untouched/498/1246519.jpg"
         },
         {
           "id": "cp-trauma-team",
@@ -4585,7 +4608,8 @@
           "platforms": "Streaming / Digital",
           "emulators": "Não aplicável.",
           "retroAchievements": "Não aplicável.",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Mass+Effect%3A+Paragon+Lost+%28Filme+Anime%29+official+trailer"
+          "trailerUrl": "https://www.youtube.com/results?search_query=Mass+Effect%3A+Paragon+Lost+%28Filme+Anime%29+official+trailer",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1x7q.jpg"
         },
         {
           "id": "me-3",
@@ -4608,7 +4632,8 @@
           "platforms": "PC, PS4, Xbox One",
           "emulators": "Port nativo de PC.",
           "retroAchievements": "Não aplicável.",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Mass+Effect%3A+Andromeda+official+trailer"
+          "trailerUrl": "https://www.youtube.com/results?search_query=Mass+Effect%3A+Andromeda+official+trailer",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1x7d.jpg"
         }
       ]
     },
@@ -4654,7 +4679,8 @@
           "platforms": "PC, PS4, Xbox One, Switch",
           "emulators": "Port nativo de PC.",
           "retroAchievements": "Não aplicável.",
-          "trailerUrl": "https://www.youtube.com/results?search_query=BioShock+Infinite%3A+Burial+at+Sea+%28Ep.+1+e+2%29+official+trailer"
+          "trailerUrl": "https://www.youtube.com/results?search_query=BioShock+Infinite%3A+Burial+at+Sea+%28Ep.+1+e+2%29+official+trailer",
+          "coverUrl": "https://upload.wikimedia.org/wikipedia/en/5/50/BioShock_Burial_at_Sea.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
         },
         {
           "id": "bioshock-1",
@@ -4712,7 +4738,8 @@
           "platforms": "PC (Steam / GOG)",
           "emulators": "Port nativo de PC.",
           "retroAchievements": "Não aplicável.",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Fallout%3A+A+Post+Nuclear+Role+Playing+Game+official+trailer"
+          "trailerUrl": "https://www.youtube.com/results?search_query=Fallout%3A+A+Post+Nuclear+Role+Playing+Game+official+trailer",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1y7c.jpg"
         },
         {
           "id": "fallout-2",
@@ -4806,7 +4833,8 @@
           "platforms": "PS3, PS4, PS5 (Retro)",
           "emulators": "RPCS3 (PS3).",
           "retroAchievements": "Não aplicável.",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Uncharted%3A+Drake%27s+Fortune+official+trailer"
+          "trailerUrl": "https://www.youtube.com/results?search_query=Uncharted%3A+Drake%27s+Fortune+official+trailer",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1tp7.jpg"
         },
         {
           "id": "uncharted-2",
@@ -4829,7 +4857,8 @@
           "platforms": "PS3, PS4, PS5 (Retro)",
           "emulators": "RPCS3 (PS3).",
           "retroAchievements": "Não aplicável.",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Uncharted+3%3A+Drake%27s+Deception+official+trailer"
+          "trailerUrl": "https://www.youtube.com/results?search_query=Uncharted+3%3A+Drake%27s+Deception+official+trailer",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1tp8.jpg"
         },
         {
           "id": "uncharted-4",
@@ -4840,7 +4869,8 @@
           "platforms": "PS4, PS5, PC (Steam / Epic)",
           "emulators": "Port nativo de PC.",
           "retroAchievements": "Não aplicável.",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Uncharted+4%3A+A+Thief%27s+End+official+trailer"
+          "trailerUrl": "https://www.youtube.com/results?search_query=Uncharted+4%3A+A+Thief%27s+End+official+trailer",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1r7h.jpg"
         },
         {
           "id": "uncharted-ll",
@@ -4864,7 +4894,8 @@
           "emulators": "Não aplicável.",
           "retroAchievements": "Não aplicável.",
           "timelineBranch": "Adaptação Cinema",
-          "trailerUrl": "https://www.youtube.com/results?search_query=Uncharted%3A+Fora+do+Mapa+%28Filme+2022%29+official+trailer"
+          "trailerUrl": "https://www.youtube.com/results?search_query=Uncharted%3A+Fora+do+Mapa+%28Filme+2022%29+official+trailer",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1un0.jpg"
         }
       ]
     }

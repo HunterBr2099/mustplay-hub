@@ -16,6 +16,8 @@ import {
   Trophy,
   Tv,
 } from 'lucide-react';
+import { getAchievementSupport } from '../lib/achievementsInfo';
+import { getAwardsForGame, getAwardShortLabel } from '../lib/awards';
 import { formatHoursCompact, formatScore, getTranslations, pickLocalized, type Language } from '../lib/i18n';
 import { getTimelineMatchKeys } from '../lib/matching';
 import { usePointerGlow, useScrollReveal, useSlidingIndicator } from '../lib/motion';
@@ -546,6 +548,33 @@ export function TimelinesView({
                                   HLTB: {formatHoursCompact(matchedCatalog.mainHours, lang)}
                                 </span>
                               )}
+                              {(() => {
+                                if (entry.mediaKind !== 'game' && entry.mediaKind !== 'dlc') return null;
+                                const awards = getAwardsForGame(entry.title, matchedCatalog?.id);
+                                if (awards.length === 0) return null;
+                                const top = awards.find((a) => a.isGoty) || awards[0];
+                                return (
+                                  <span
+                                    className="badge badge-goty"
+                                    title={awards.map((a) => `${a.eventName} ${a.year}: ${a.category}`).join(' · ')}
+                                  >
+                                    <Trophy size={11} aria-hidden="true" /> {getAwardShortLabel(top)}
+                                  </span>
+                                );
+                              })()}
+                              {(() => {
+                                if (entry.mediaKind !== 'game') return null;
+                                const ach = getAchievementSupport({
+                                  officialPlatforms: matchedCatalog?.officialPlatforms ?? entry.platforms,
+                                  year: matchedCatalog?.year ?? null,
+                                  hasRecomp: matchedCatalog?.hasRecomp,
+                                });
+                                return (
+                                  <span className={`badge ach-pill kind-${ach.kind}`} title={ach.detail}>
+                                    {ach.label}
+                                  </span>
+                                );
+                              })()}
                               {showCatalogLink && matchedRanked && onOpenGameDetails && (
                                 <button
                                   type="button"

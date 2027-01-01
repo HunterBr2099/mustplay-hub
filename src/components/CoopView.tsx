@@ -1,5 +1,7 @@
 import { useMemo, useState } from 'react';
-import { Check, ExternalLink, Gamepad2, Globe, Monitor, Sparkles, Users, Wrench } from 'lucide-react';
+import { Check, ExternalLink, Gamepad2, Globe, Monitor, Sparkles, Trophy, Users, Wrench } from 'lucide-react';
+import { getAchievementSupport } from '../lib/achievementsInfo';
+import { getAwardsForGame, getAwardShortLabel } from '../lib/awards';
 import { normalizeTitle } from '../lib/matching';
 import type { Language } from '../lib/i18n';
 
@@ -8,6 +10,8 @@ export interface CoopGameItem {
   title: string;
   year: number;
   genre: string;
+  developer?: string;
+  publisher?: string;
   maxPlayers: string;
   splitScreen: boolean;
   online: boolean;
@@ -172,6 +176,16 @@ export function CoopView({ data, lang, completedTitleKeys }: CoopViewProps) {
                       </h3>
                       <div className="game-meta-line">
                         <span>{item.genre}</span>
+                        {item.developer && (
+                          <span>
+                            · <strong>Dev:</strong> {item.developer}
+                          </span>
+                        )}
+                        {item.publisher && (
+                          <span>
+                            · <strong>Pub:</strong> {item.publisher}
+                          </span>
+                        )}
                         <span>· {item.platforms.join(', ')}</span>
                       </div>
                     </div>
@@ -217,6 +231,31 @@ export function CoopView({ data, lang, completedTitleKeys }: CoopViewProps) {
                         <Gamepad2 size={11} /> Console
                       </span>
                     )}
+                    {(() => {
+                      const clean = item.title.replace(/\([^)]*\)/g, '').trim();
+                      const awards = getAwardsForGame(clean);
+                      if (awards.length === 0) return null;
+                      const top = awards.find((a) => a.isGoty) || awards[0];
+                      return (
+                        <span
+                          className="badge badge-goty"
+                          title={awards.map((a) => `${a.eventName} ${a.year}: ${a.category}`).join(' · ')}
+                        >
+                          <Trophy size={11} /> {getAwardShortLabel(top)}
+                        </span>
+                      );
+                    })()}
+                    {(() => {
+                      const ach = getAchievementSupport({
+                        officialPlatforms: item.platforms.join(', '),
+                        year: item.year,
+                      });
+                      return (
+                        <span className={`badge ach-pill kind-${ach.kind}`} title={ach.detail}>
+                          {ach.label}
+                        </span>
+                      );
+                    })()}
                   </div>
 
                   <p className="release-synopsis" style={{ WebkitLineClamp: 5 }}>{item.notes}</p>

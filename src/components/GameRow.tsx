@@ -1,5 +1,6 @@
 import { memo, useEffect, useState, type CSSProperties } from 'react';
-import { ChevronDown, EyeOff, Gamepad2 } from 'lucide-react';
+import { ChevronDown, EyeOff, Gamepad2, Trophy } from 'lucide-react';
+import { getAwardsForGame, getAwardShortLabel } from '../lib/awards';
 import type { GameArt } from '../lib/gameArt';
 import { formatHoursCompact, getTranslations, type Language } from '../lib/i18n';
 import { MOTION, useExitPresence } from '../lib/motion';
@@ -85,6 +86,19 @@ export const GameRow = memo(function GameRow({
             {isCurrentYearCatalogGame(game.year) && game.year && (
               <span className="badge badge-new-release game-row-new">{t.catalogReleasedYear(game.year)}</span>
             )}
+            {(() => {
+              const awards = getAwardsForGame(game.title, game.id);
+              if (awards.length === 0) return null;
+              const top = awards.find((a) => a.isGoty) || awards[0];
+              return (
+                <span
+                  className="badge badge-goty game-row-award"
+                  title={awards.map((a) => `${a.eventName} ${a.year}: ${a.category}`).join(' · ')}
+                >
+                  <Trophy size={10} aria-hidden="true" /> {getAwardShortLabel(top)}
+                </span>
+              );
+            })()}
             {owned && (
               <span className="game-row-owned" title={t.ownedOnSteam(owned.hours)}>
                 {t.owned}

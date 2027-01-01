@@ -3,7 +3,7 @@ import { BarChart3, ChevronDown, Copy, ImageDown, Menu, MessageSquarePlus, Moon,
 import { getTranslations, type Language } from '../lib/i18n';
 import { useSlidingIndicator } from '../lib/motion';
 
-export type SiteSection = 'ranking' | 'releases' | 'timelines' | 'coop';
+export type SiteSection = 'ranking' | 'releases' | 'timelines' | 'coop' | 'awards';
 
 interface SiteHeaderProps {
   section: SiteSection;
@@ -56,6 +56,7 @@ export function SiteHeader({
     { id: 'releases', label: t.navReleases, count: watchlistCount },
     { id: 'timelines', label: t.navTimelines },
     { id: 'coop', label: 'Co-op' },
+    { id: 'awards', label: 'Premiações' },
   ];
 
   const menuItems = [

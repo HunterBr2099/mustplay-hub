@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Check, CheckCircle2, ExternalLink, EyeOff, Gamepad2, Play, ShoppingCart, Sparkles, Star, Trophy } from 'lucide-react';
+import { getAchievementSupport } from '../lib/achievementsInfo';
+import { getAwardsForGame, getAwardShortLabel } from '../lib/awards';
 import { useEditions } from '../lib/editions';
 import { formatGenres } from '../lib/genres';
 import { formatScore, getTranslations, pickLocalized, type Language, type Translations } from '../lib/i18n';
@@ -217,7 +219,11 @@ function EditionBlock({ game, edition, lang }: { game: CatalogGame; edition: Gam
               <h4 className="trophy-guide-title">
                 <Trophy size={13} aria-hidden="true" />
                 {isEn ? 'Platinum / 100% Achievement Guide' : 'Platina / 100% Conquistas (Roadmap)'}
+                <span className={`ach-pill kind-${guide.achievementSupport.kind}`} title={guide.achievementSupport.detail}>
+                  {guide.achievementSupport.label}
+                </span>
               </h4>
+              <p className="trophy-ach-detail">{guide.achievementSupport.detail}</p>
 
               {guide.hasCuratedMetrics ? (
                 <div className="trophy-metrics-grid">
@@ -505,6 +511,34 @@ export function GameFacts({ game, lang, entry, owned, rankingMode }: GameSheetPr
           </span>
         )}
         {owned && <span className="badge">{t.ownedOnSteam(owned.hours)}</span>}
+        {(() => {
+          const awards = getAwardsForGame(game.title, game.id);
+          if (awards.length === 0) return null;
+          const gotys = awards.filter((a) => a.isGoty);
+          const primary = gotys[0] || awards[0];
+          return (
+            <span
+              className="badge badge-goty"
+              title={awards.map((a) => `${a.eventName} ${a.year}: ${a.category}`).join(' · ')}
+            >
+              <Trophy size={11} aria-hidden="true" />
+              {getAwardShortLabel(primary)}
+              {awards.length > 1 ? ` (+${awards.length - 1})` : ''}
+            </span>
+          );
+        })()}
+        {(() => {
+          const ach = getAchievementSupport({
+            officialPlatforms: game.officialPlatforms,
+            year: game.year,
+            hasRecomp: game.hasRecomp,
+          });
+          return (
+            <span className={`badge ach-pill kind-${ach.kind}`} title={ach.detail}>
+              {ach.label}
+            </span>
+          );
+        })()}
         {entry && (
           <span className="badge badge-source">
             {t.markedVia(t.sourceLabels[entry.source] ?? entry.source)}
@@ -514,12 +548,14 @@ export function GameFacts({ game, lang, entry, owned, rankingMode }: GameSheetPr
 
       <div className="game-meta-line">
         <span>{formatGenres(game.genre, lang)}</span>
-        {(game.developer || game.publisher) && (
+        {game.developer && (
           <span>
-            ·{' '}
-            {game.developer && game.publisher && game.developer !== game.publisher
-              ? `${game.developer} / ${game.publisher}`
-              : game.developer || game.publisher}
+            · <strong>Dev:</strong> {game.developer}
+          </span>
+        )}
+        {game.publisher && (
+          <span>
+            · <strong>Pub:</strong> {game.publisher}
           </span>
         )}
         {game.scores.criticPlatform && <span>· {game.scores.criticPlatform}</span>}

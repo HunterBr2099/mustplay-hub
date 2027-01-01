@@ -11,6 +11,7 @@ import { NotFoundView } from './components/NotFoundView';
 import { Podium } from './components/Podium';
 import { RankingHeading } from './components/RankingHeading';
 import type { CoopCatalogData } from './components/CoopView';
+import { setGlobalAwardsIndex, type AwardsCatalog } from './lib/awards';
 import type { ReleasesData } from './components/ReleasesView';
 import { SiteHeader, type SiteSection } from './components/SiteHeader';
 import { Spotlight } from './components/Spotlight';
@@ -45,6 +46,8 @@ const loadTimelinesView = () =>
   import('./components/TimelinesView').then((m) => ({ default: m.TimelinesView }));
 const loadCoopView = () =>
   import('./components/CoopView').then((m) => ({ default: m.CoopView }));
+const loadAwardsView = () =>
+  import('./components/AwardsView').then((m) => ({ default: m.AwardsView }));
 const loadSyncModal = () => import('./components/SyncModal').then((m) => ({ default: m.SyncModal }));
 const loadRandomRouletteModal = () =>
   import('./components/RandomRouletteModal').then((m) => ({ default: m.RandomRouletteModal }));
@@ -60,6 +63,7 @@ const loadMatchReviewDrawer = () =>
 const ReleasesView = lazy(loadReleasesView);
 const TimelinesView = lazy(loadTimelinesView);
 const CoopView = lazy(loadCoopView);
+const AwardsView = lazy(loadAwardsView);
 const SyncModal = lazy(loadSyncModal);
 const RandomRouletteModal = lazy(loadRandomRouletteModal);
 const FeedbackModal = lazy(loadFeedbackModal);
@@ -72,6 +76,7 @@ const SECTION_ORDER: Record<SiteSection, number> = {
   releases: 1,
   timelines: 2,
   coop: 3,
+  awards: 4,
 };
 import { filterRankedGames, isLimitedToTop100, mergeGameVersions, sortGamesByMode, type RankedGame } from './lib/ranking';
 import { buildRouteUrl, parseRoute, type AppRoute } from './lib/router';
@@ -234,6 +239,7 @@ export function App() {
     if (initialRoute.kind === 'releases') return 'releases';
     if (initialRoute.kind === 'timelines') return 'timelines';
     if (initialRoute.kind === 'coop') return 'coop';
+    if (initialRoute.kind === 'awards') return 'awards';
     return 'ranking';
   });
   const [selectedFranchiseId, setSelectedFranchiseId] = useState<string | null>(() =>
@@ -252,6 +258,8 @@ export function App() {
   const [timelinesError, setTimelinesError] = useState(false);
   const [timelinesAttempt, setTimelinesAttempt] = useState(0);
   const [coopData, setCoopData] = useState<CoopCatalogData | null>(null);
+  const [awardsData, setAwardsData] = useState<AwardsCatalog | null>(null);
+  const [awardsLoading, setAwardsLoading] = useState(true);
   const [timelineDoneIds, setTimelineDoneIds] = useState<string[]>(() => {
     try {
       const raw = localStorage.getItem('mustplay_timeline_done_v1');
@@ -318,6 +326,27 @@ export function App() {
     link.href = CYRILLIC_FONT_URL;
     document.head.appendChild(link);
   }, [lang]);
+
+  useEffect(() => {
+    let active = true;
+    fetch(`/data/awards.json?v=${__BUILD_ID__}`)
+      .then((r) => (r.ok ? (r.json() as Promise<AwardsCatalog>) : null))
+      .then((data) => {
+        if (active && data) {
+          setGlobalAwardsIndex(data.items);
+          setAwardsData(data);
+        }
+      })
+      .catch(() => {
+        // Optional awards data
+      })
+      .finally(() => {
+        if (active) setAwardsLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     if (activeSection !== 'coop' || coopData) return;
@@ -954,6 +983,8 @@ export function App() {
         }
       } else if (target === 'coop') {
         void loadCoopView();
+      } else if (target === 'awards') {
+        void loadAwardsView();
       }
     },
     [releasesData, timelinesData],
@@ -978,7 +1009,9 @@ export function App() {
           ? { kind: 'releases' }
           : next === 'coop'
             ? { kind: 'coop' }
-            : { kind: 'timelines' },
+            : next === 'awards'
+              ? { kind: 'awards' }
+              : { kind: 'timelines' },
     );
     window.scrollTo({ top: 0 });
   }
@@ -994,7 +1027,9 @@ export function App() {
             ? { kind: 'releases' }
             : activeSection === 'coop'
               ? { kind: 'coop' }
-              : activeSection === 'timelines'
+              : activeSection === 'awards'
+                ? { kind: 'awards' }
+                : activeSection === 'timelines'
               ? { kind: 'timelines', franchiseId: selectedFranchiseId ?? undefined }
               : { kind: 'ranking' };
       const targetUrl = buildRouteUrl(currentRoute, nextLang, window.location.hash);
@@ -1124,6 +1159,17 @@ export function App() {
         ) : activeSection === 'coop' ? (
           <Suspense fallback={<div className="empty-note">Carregando guia Co-op...</div>}>
             <CoopView data={coopData} lang={lang} completedTitleKeys={completedTitleKeys} />
+          </Suspense>
+        ) : activeSection === 'awards' ? (
+          <Suspense fallback={<div className="empty-note">Carregando premiações anuais...</div>}>
+            <AwardsView
+              data={awardsData}
+              loading={awardsLoading}
+              lang={lang}
+              entries={userState.entries}
+              completedTitles={completedTitleKeys}
+              onSetStatus={handleSetStatus}
+            />
           </Suspense>
         ) : activeSection === 'releases' ? (
           <Suspense fallback={<div className="empty-note">{t.loadingReleases}</div>}>
