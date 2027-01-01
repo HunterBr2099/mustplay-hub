@@ -1,0 +1,65 @@
+{
+  "updatedAt": "2027-01-01",
+  "items": [
+    {
+      "id": "luna-wh40k-sm-mc",
+      "title": "Warhammer 40,000: Space Marine - Master Crafted Edition",
+      "redeemOn": "Epic Games Store",
+      "worth": "R$ 149,90",
+      "endDate": "2027-01-14",
+      "description": "Ação brutal no universo Warhammer 40K remasterizada. Resgate via Amazon Luna (Prime) para sua conta Epic Games.",
+      "thumbnail": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1tx9.jpg",
+      "claimUrl": "https://luna.amazon.com/claims"
+    },
+    {
+      "id": "luna-unrailed",
+      "title": "Unrailed!",
+      "redeemOn": "Epic Games Store",
+      "worth": "R$ 59,99",
+      "endDate": "2027-01-21",
+      "description": "Jogo co-op caótico de construir trilhos de trem sem parar. Resgate via Amazon Luna (Prime) para Epic Games.",
+      "thumbnail": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2jx0.jpg",
+      "claimUrl": "https://luna.amazon.com/claims"
+    },
+    {
+      "id": "luna-cs3",
+      "title": "Construction Simulator 3",
+      "redeemOn": "GOG",
+      "worth": "R$ 49,90",
+      "endDate": "2027-02-04",
+      "description": "Simulador de obras com mais de 50 veículos licenciados. Código GOG resgatável pelo Amazon Luna (Prime).",
+      "thumbnail": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1ye9.jpg",
+      "claimUrl": "https://luna.amazon.com/claims"
+    },
+    {
+      "id": "luna-coma-2b",
+      "title": "The Coma 2B: Catacomb",
+      "redeemOn": "Epic Games Store",
+      "worth": "R$ 46,99",
+      "endDate": "2027-01-28",
+      "description": "Survival horror coreano 2D atmosférico. Resgate via Amazon Luna (Prime) para Epic Games.",
+      "thumbnail": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co7zb4.jpg",
+      "claimUrl": "https://luna.amazon.com/claims"
+    },
+    {
+      "id": "luna-abriss",
+      "title": "ABRISS - Build to Destroy",
+      "redeemOn": "Epic Games Store",
+      "worth": "R$ 59,99",
+      "endDate": "2027-01-14",
+      "description": "Quebra-cabeça de física e destruição atmosférica. Resgate via Amazon Luna (Prime) para Epic Games.",
+      "thumbnail": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co3kyc.jpg",
+      "claimUrl": "https://luna.amazon.com/claims"
+    },
+    {
+      "id": "luna-bloodshed",
+      "title": "Bloodshed",
+      "redeemOn": "Epic Games Store",
+      "worth": "R$ 39,99",
+      "endDate": "2027-01-07",
+      "description": "Boomer shooter roguelite retrô frenético. Resgate via Amazon Luna (Prime) para Epic Games.",
+      "thumbnail": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co9ubo.jpg",
+      "claimUrl": "https://luna.amazon.com/claims"
+    }
+  ]
+}
