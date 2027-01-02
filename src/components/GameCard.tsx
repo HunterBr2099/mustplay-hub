@@ -9,7 +9,7 @@ import { isCurrentYearCatalogGame } from '../lib/releases';
 import { getTrophyGuideData } from '../lib/trophyGuide';
 import { buildEditionLinks, inferStoreLabel } from '../lib/whereToPlay';
 import type { CatalogGame, GameEdition, GameStatus, LibraryEntry, RankingMode, UserGameEntry } from '../types/catalog';
-import { GameLiveExtras } from './GameLiveExtras';
+import { GameLiveExtras, GameVersionsMixer, type MixerEditionTarget } from './GameLiveExtras';
 
 interface GameCardProps {
   game: CatalogGame;
@@ -286,6 +286,12 @@ function EditionBlock({ game, edition, lang }: { game: CatalogGame; edition: Gam
                 </p>
               ) : null}
 
+              {guide.note && (
+                <p className="trophy-ach-detail" style={{ marginTop: '8px', marginBottom: 0 }}>
+                  {guide.note}
+                </p>
+              )}
+
               <div className="quick-links-list" style={{ marginTop: '8px' }}>
                 {guide.links.map((lk) => (
                   <a
@@ -303,7 +309,36 @@ function EditionBlock({ game, edition, lang }: { game: CatalogGame; edition: Gam
           );
         })()}
 
-        {edition.trailer && (
+        {(() => {
+          const guide = getTrophyGuideData(game, edition);
+          const cleanEdTitle = edition.title
+            .replace(/\s*\((PlayStation \d|PS\d|Xbox[^)]*|PC[^)]*|Nintendo[^)]*|GameCube|Wii|Switch|Remake)\)/gi, '')
+            .replace(/\s*\(\d{4}\)\s*$/g, '')
+            .trim();
+          const edHow = `${edition.title} ${edition.howToPlay || ''}`;
+          const isFanRecomp = /recompila[çc][aã]o|ship of harkinian|decomp/i.test(edition.howToPlay || '');
+          const isPcEd = !isFanRecomp && /\b(pc|windows|steam)\b/i.test(edHow);
+          const edSteamAppId =
+            guide.steamAppId ||
+            edition.sourceUrl?.match(/steampowered\.com\/app\/(\d+)/i)?.[1] ||
+            (isPcEd
+              ? game.officialLinks
+                  .map((l) => l.url.match(/steampowered\.com\/app\/(\d+)/i)?.[1])
+                  .find(Boolean) ?? null
+              : null);
+
+          return (
+            <GameLiveExtras
+              title={cleanEdTitle || game.title}
+              year={edition.year ?? game.year}
+              isPc={isPcEd}
+              steamAppId={edSteamAppId}
+              lang={lang}
+            />
+          );
+        })()}
+
+        {edition.trailer ? (
           edition.trailer.mode === 'iframe' ||
           edition.trailer.mode === 'video' ||
           edition.trailer.mode === 'file' ? (
@@ -350,6 +385,19 @@ function EditionBlock({ game, edition, lang }: { game: CatalogGame; edition: Gam
               </a>
             </div>
           )
+        ) : (
+          <div className="trailer-direct-wrap">
+            <a
+              href={`https://www.youtube.com/results?search_query=${encodeURIComponent(`${edition.title} ${edition.year ?? ''} official trailer`)}`}
+              target="_blank"
+              rel="noreferrer"
+              className="quick-link-pill kind-emulator"
+            >
+              <Play size={12} aria-hidden="true" />
+              {t.searchTrailerYt}
+              <ExternalLink size={11} aria-hidden="true" />
+            </a>
+          </div>
         )}
       </div>
     </section>
@@ -639,15 +687,27 @@ export function GameDetails({
 
       {primaryEdition && <EditionBlock game={game} edition={primaryEdition} lang={lang} />}
 
-      {/\b(pc|windows|steam)\b/i.test(game.officialPlatforms || '') && (
-        <GameLiveExtras
-          title={game.title}
-          year={game.year}
-          steamAppId={
-            game.officialLinks
-              .map((l) => l.url.match(/steampowered\.com\/app\/(\d+)/i)?.[1])
-              .find(Boolean) ?? null
-          }
+      {editions && editions.length >= 2 && (
+        <GameVersionsMixer
+          targets={editions.slice(0, 4).map((ed): MixerEditionTarget => {
+            const gData = getTrophyGuideData(game, ed);
+            const cleanTitle = ed.title
+              .replace(/\s*\((PlayStation \d|PS\d|Xbox[^)]*|PC[^)]*|Nintendo[^)]*|GameCube|Wii|Switch|Remake)\)/gi, '')
+              .replace(/\s*\(\d{4}\)\s*$/g, '')
+              .trim();
+            const isFanRecomp = /recompila[çc][aã]o|ship of harkinian|decomp/i.test(ed.howToPlay || '');
+            const isPcEd = !isFanRecomp && /\b(pc|windows|steam)\b/i.test(`${ed.title} ${ed.howToPlay || ''}`);
+            return {
+              label: `${classifyEditionKind(ed, t)}${ed.year ? ` (${ed.year})` : ''}`,
+              title: cleanTitle || game.title,
+              year: ed.year ?? game.year,
+              isPc: isPcEd,
+              steamAppId:
+                gData.steamAppId ||
+                ed.sourceUrl?.match(/steampowered\.com\/app\/(\d+)/i)?.[1] ||
+                null,
+            };
+          })}
           lang={lang}
         />
       )}

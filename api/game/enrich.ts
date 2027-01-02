@@ -131,6 +131,7 @@ interface SteamAppDetailsResponse {
     data?: {
       name?: string;
       type?: string;
+      release_date?: { date?: string };
       controller_support?: string;
       about_the_game?: string;
       categories?: Array<{ id: number; description: string }>;
@@ -140,7 +141,7 @@ interface SteamAppDetailsResponse {
   };
 }
 
-async function fetchSteamOfficial(title: string, knownAppId?: string | null) {
+async function fetchSteamOfficial(title: string, knownAppId?: string | null, expectedYear?: number | null) {
   let appId = knownAppId && /^\d+$/.test(knownAppId) ? knownAppId : null;
 
   if (!appId) {
@@ -166,6 +167,14 @@ async function fetchSteamOfficial(title: string, knownAppId?: string | null) {
   );
   const entry = details?.[appId];
   if (!entry?.success || !entry.data || entry.data.type !== 'game') return null;
+
+  // Se o appId não veio explícito e temos o ano esperado da edição, evita confundir clássico (ex.: RE4 2005) com remake (2023)
+  if (!knownAppId && expectedYear && entry.data.release_date?.date) {
+    const ym = entry.data.release_date.date.match(/\b(19\d{2}|20\d{2})\b/);
+    if (ym && Math.abs(Number(ym[1]) - expectedYear) > 4) {
+      return null;
+    }
+  }
 
   const d = entry.data;
   const screenshots = (d.screenshots ?? [])
@@ -279,6 +288,7 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
   const rawTitle = url.searchParams.get('title') || '';
   const rawYear = url.searchParams.get('year');
   const expectedYear = rawYear && /^\d{4}$/.test(rawYear) ? Number(rawYear) : null;
+  const isPc = url.searchParams.get('isPc') !== '0';
   const steamAppId = url.searchParams.get('steamAppId') || null;
   const title = cleanGameTitle(rawTitle);
 
@@ -288,23 +298,32 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
   }
 
   const [steamRes, rawgRes] = await Promise.allSettled([
-    fetchSteamOfficial(title, steamAppId),
+    isPc ? fetchSteamOfficial(title, steamAppId, expectedYear) : Promise.resolve(null),
     fetchRawg(title, expectedYear),
   ]);
 
   const steam = steamRes.status === 'fulfilled' ? steamRes.value : null;
   const rawg = rawgRes.status === 'fulfilled' ? rawgRes.value : null;
 
-  const curatedTech = CURATED_PC_TECH[normTitle(title)] ?? null;
+  // Para jogos clássicos (ex.: RE4 2005), não aplica upscaling de remake moderno (2023)
+  const rawCuratedTech = isPc ? (CURATED_PC_TECH[normTitle(title)] ?? null) : null;
+  const curatedTech =
+    rawCuratedTech && expectedYear && expectedYear < 2016 && rawCuratedTech.upscalingTechs.length > 0 && !/witcher 3|grand theft auto/i.test(title)
+      ? null
+      : rawCuratedTech;
   const upscalingTechs =
     curatedTech && curatedTech.upscalingTechs.length > 0
       ? curatedTech.upscalingTechs
-      : (steam?.textUpscaling ?? []);
-  const rayTracing = curatedTech?.rayTracing ?? steam?.textRt ?? null;
+      : isPc
+        ? (steam?.textUpscaling ?? [])
+        : [];
+  const rayTracing = curatedTech?.rayTracing ?? (isPc ? steam?.textRt : null) ?? null;
 
-  const hasPcSpecs = Boolean(
-    curatedTech || steam?.controller || steam?.steamCloud || steam?.hdr || upscalingTechs.length > 0 || rayTracing,
-  );
+  const hasPcSpecs =
+    isPc &&
+    Boolean(
+      curatedTech || steam?.controller || steam?.steamCloud || steam?.hdr || upscalingTechs.length > 0 || rayTracing,
+    );
 
   const pcgamingwiki = hasPcSpecs
     ? {
@@ -329,7 +348,7 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
           esrb: rawg?.esrb || null,
           screenshots:
             steam && steam.screenshots.length > 0 ? steam.screenshots : (rawg?.screenshots ?? []),
-          pcRequirements: steam?.pcRequirements || rawg?.pcRequirements || null,
+          pcRequirements: isPc ? (steam?.pcRequirements || rawg?.pcRequirements || null) : null,
         }
       : null;
 

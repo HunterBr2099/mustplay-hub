@@ -10,6 +10,7 @@ export interface TrophyGuideLink {
 export interface TrophyGuideData {
   hasCuratedMetrics: boolean;
   achievementSupport: AchievementSupportInfo;
+  steamAppId?: string | null;
   difficulty: string | null;
   playthroughs: string | null;
   hours: string | null;
@@ -603,17 +604,213 @@ function extractSteamAppId(game: CatalogGame, edition?: GameEdition): string | n
   return null;
 }
 
+const VERSION_ROADMAPS: Record<string, CuratedRoadmap[]> = {
+  'last of us': [
+    {
+      editionMatch: /part i\b|remake|2022|2023/i,
+      difficulty: '4/10',
+      playthroughs: '1–2',
+      hours: '20–30 h',
+      missables: false,
+      online: false,
+      difficultySpecific: false,
+      psnpUrl: 'https://psnprofiles.com/guide/15177-the-last-of-us-part-i-trophy-guide',
+      powerpyxUrl: 'https://www.powerpyx.com/the-last-of-us-part-1-ps5-trophy-guide-roadmap/',
+      steamAppId: '1888930',
+    },
+    {
+      editionMatch: /remastered|ps4|playstation 4|2014/i,
+      difficulty: '5/10',
+      playthroughs: '2–3 (Survivor + Online Factions)',
+      hours: '40–55 h',
+      missables: false,
+      online: true,
+      paidDlcRequired: false,
+      postLaunchAchvs: true,
+      difficultySpecific: true,
+      psnpUrl: 'https://psnprofiles.com/guide/6004-the-last-of-us-remastered-trophy-guide',
+      powerpyxUrl: 'https://www.powerpyx.com/guide/the-last-of-us-remastered.html',
+    },
+    {
+      editionMatch: /ps3|playstation 3|2013/i,
+      difficulty: '6/10',
+      playthroughs: '2–3 (Survivor + Online)',
+      hours: '45–60 h',
+      missables: false,
+      online: true,
+      paidDlcRequired: true,
+      difficultySpecific: true,
+      unobtainables: true,
+      psnpUrl: 'https://psnprofiles.com/guide/348-the-last-of-us-trophy-guide',
+      note: 'Servidores multiplayer do PS3 encerrados em 2019 (platina indisponível no PS3).',
+    },
+  ],
+  'resident evil 4': [
+    {
+      editionMatch: /remake|2023/i,
+      difficulty: '7/10',
+      playthroughs: '4–6',
+      hours: '50–65 h',
+      missables: true,
+      online: false,
+      paidDlcRequired: true,
+      difficultySpecific: true,
+      psnpUrl: 'https://psnprofiles.com/guide/16426-resident-evil-4-trophy-guide',
+      powerpyxUrl: 'https://www.powerpyx.com/resident-evil-4-remake-trophy-guide-roadmap/',
+      steamAppId: '2050650',
+    },
+    {
+      editionExclude: /remake|2023/i,
+      difficulty: '5/10',
+      playthroughs: '2 (Normal + Profissional)',
+      hours: '20–25 h',
+      missables: false,
+      online: false,
+      paidDlcRequired: false,
+      difficultySpecific: true,
+      psnpUrl: 'https://psnprofiles.com/guide/534-resident-evil-4-trophy-guide',
+      steamAppId: '254700',
+      note: 'A versão clássica (PS3/PS4/PC 2014) tem 12 troféus/conquistas (sem troféu de Platina).',
+    },
+  ],
+  'demons souls': [
+    {
+      editionMatch: /ps5|playstation 5|remake|2020/i,
+      difficulty: '6/10',
+      playthroughs: '2–3 (NG+)',
+      hours: '30–45 h',
+      missables: true,
+      online: true,
+      difficultySpecific: false,
+      psnpUrl: 'https://psnprofiles.com/guide/11225-demons-souls-trophy-guide',
+      powerpyxUrl: 'https://www.powerpyx.com/demons-souls-ps5-remake-trophy-guide-roadmap/',
+    },
+    {
+      editionMatch: /ps3|playstation 3|2009/i,
+      difficulty: '7/10',
+      playthroughs: '3–4',
+      hours: '50–70 h',
+      missables: true,
+      online: false,
+      difficultySpecific: false,
+      psnpUrl: 'https://psnprofiles.com/guide/989-demons-souls-trophy-guide',
+    },
+  ],
+  'persona 5': [
+    {
+      editionMatch: /royal|2019|2020|2022/i,
+      difficulty: '3/10',
+      playthroughs: '1',
+      hours: '100–120 h',
+      missables: true,
+      online: false,
+      difficultySpecific: false,
+      psnpUrl: 'https://psnprofiles.com/guide/9920-persona-5-royal-trophy-guide',
+      powerpyxUrl: 'https://www.powerpyx.com/persona-5-royal-trophy-guide-roadmap/',
+      steamAppId: '1687950',
+    },
+    {
+      editionExclude: /royal/i,
+      difficulty: '4/10',
+      playthroughs: '2 (NG+)',
+      hours: '130–160 h',
+      missables: true,
+      online: false,
+      difficultySpecific: false,
+      psnpUrl: 'https://psnprofiles.com/guide/5919-persona-5-trophy-guide',
+    },
+  ],
+  'uncharted 4 a thiefs end': [
+    {
+      editionMatch: /legado|legacy of thieves|2022/i,
+      difficulty: '5/10',
+      playthroughs: '2 (Crushing + Speedrun)',
+      hours: '30–40 h',
+      missables: false,
+      online: false,
+      difficultySpecific: true,
+      psnpUrl: 'https://psnprofiles.com/guide/13663-uncharted-legacy-of-thieves-collection-trophy-guide',
+      steamAppId: '1659420',
+      note: 'Troféus multiplayer foram removidos na Coleção Legado dos Ladrões.',
+    },
+    {
+      editionExclude: /legado|legacy of thieves|2022/i,
+      difficulty: '5/10',
+      playthroughs: '2 (Crushing + Speedrun + Online)',
+      hours: '35–45 h',
+      missables: false,
+      online: true,
+      difficultySpecific: true,
+      psnpUrl: 'https://psnprofiles.com/guide/4401-uncharted-4-a-thiefs-end-trophy-guide',
+      powerpyxUrl: 'https://www.powerpyx.com/guide/uncharted-4-a-thiefs-end/',
+    },
+  ],
+  'last of us part 2': [
+    {
+      editionMatch: /remastered|ps5|2024|2025/i,
+      difficulty: '4/10',
+      playthroughs: '1.5 + Modo No Return',
+      hours: '40–55 h',
+      missables: false,
+      online: false,
+      postLaunchAchvs: true,
+      difficultySpecific: false,
+      psnpUrl: 'https://psnprofiles.com/guide/18480-the-last-of-us-part-ii-remastered-trophy-guide',
+      powerpyxUrl: 'https://www.powerpyx.com/the-last-of-us-2-remastered-trophy-guide-roadmap/',
+      steamAppId: '2531310',
+    },
+    {
+      editionExclude: /remastered|ps5|2024|2025/i,
+      difficulty: '3/10',
+      playthroughs: '1.5',
+      hours: '35–45 h',
+      missables: false,
+      online: false,
+      postLaunchAchvs: true,
+      difficultySpecific: false,
+      psnpUrl: 'https://psnprofiles.com/guide/10411-the-last-of-us-part-ii-trophy-guide',
+      powerpyxUrl: 'https://www.powerpyx.com/the-last-of-us-2-trophy-guide-roadmap/',
+    },
+  ],
+  'god of war': [
+    {
+      onlyGameId: 'god-of-war',
+      difficulty: '4/10',
+      playthroughs: '1',
+      hours: '45–55 h',
+      missables: false,
+      online: false,
+      difficultySpecific: false,
+      psnpUrl: 'https://psnprofiles.com/guide/7347-god-of-war-trophy-guide',
+      powerpyxUrl: 'https://www.powerpyx.com/god-of-war-2018-trophy-guide-roadmap/',
+      steamAppId: '1593500',
+    },
+    {
+      onlyGameId: 'god-of-war-2005',
+      editionMatch: /collection|ps3|vita|2009/i,
+      difficulty: '5/10',
+      playthroughs: '2 (Speedrun < 5h)',
+      hours: '15–20 h',
+      missables: true,
+      online: false,
+      difficultySpecific: false,
+      psnpUrl: 'https://psnprofiles.com/guide/208-god-of-war-trophy-guide',
+    },
+  ],
+};
+
 export function getTrophyGuideData(game: CatalogGame, edition?: GameEdition): TrophyGuideData {
   const norm = normalizeTitle(game.title);
-  const rawCurated = CURATED_ROADMAPS[norm];
   const edText = `${edition?.title || game.title} ${edition?.type || ''} ${edition?.year ?? game.year ?? ''}`;
-  const curated =
-    rawCurated &&
-    (!rawCurated.onlyGameId || rawCurated.onlyGameId === game.id) &&
-    (!rawCurated.editionMatch || rawCurated.editionMatch.test(edText)) &&
-    (!rawCurated.editionExclude || !rawCurated.editionExclude.test(edText))
-      ? rawCurated
-      : undefined;
+  const matchesRule = (r: CuratedRoadmap) =>
+    (!r.onlyGameId || r.onlyGameId === game.id) &&
+    (!r.editionMatch || r.editionMatch.test(edText)) &&
+    (!r.editionExclude || !r.editionExclude.test(edText));
+
+  const versionList = VERSION_ROADMAPS[norm];
+  const curatedFromVersions = versionList ? versionList.find(matchesRule) : undefined;
+  const rawCurated = CURATED_ROADMAPS[norm];
+  const curated = curatedFromVersions ?? (rawCurated && matchesRule(rawCurated) ? rawCurated : undefined);
   const cleanQ = (edition?.title || game.title).replace(/\([^)]*\)/g, '').trim();
   const q = encodeURIComponent(cleanQ);
   const steamAppId = curated?.steamAppId || extractSteamAppId(game, edition);
@@ -654,8 +851,8 @@ export function getTrophyGuideData(game: CatalogGame, edition?: GameEdition): Tr
       : null;
 
   const achievementSupport = getAchievementSupport({
-    officialPlatforms: game.officialPlatforms,
-    year: game.year,
+    officialPlatforms: edition ? `${edition.title} ${edition.howToPlay}` : game.officialPlatforms,
+    year: edition?.year ?? game.year,
     hasRecomp: game.hasRecomp,
   });
 
@@ -670,6 +867,7 @@ export function getTrophyGuideData(game: CatalogGame, edition?: GameEdition): Tr
     return {
       hasCuratedMetrics: false,
       achievementSupport,
+      steamAppId,
       difficulty: null,
       playthroughs: null,
       hours: fallbackHours,
@@ -688,6 +886,7 @@ export function getTrophyGuideData(game: CatalogGame, edition?: GameEdition): Tr
   return {
     hasCuratedMetrics: true,
     achievementSupport,
+    steamAppId,
     difficulty: curated.difficulty,
     playthroughs: curated.playthroughs,
     hours: curated.hours || fallbackHours,

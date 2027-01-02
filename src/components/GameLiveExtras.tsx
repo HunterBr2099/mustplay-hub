@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Camera, Cpu, ExternalLink, MonitorCheck, Sparkles } from 'lucide-react';
+import { Camera, Cpu, ExternalLink, Images, MonitorCheck, Sparkles } from 'lucide-react';
 import type { Language } from '../lib/i18n';
 
 interface MediaData {
@@ -34,28 +34,53 @@ interface EnrichPayload {
 
 const memoryCache = new Map<string, EnrichPayload>();
 
+function fetchEnrich(params: {
+  title: string;
+  year?: number | null;
+  isPc: boolean;
+  steamAppId?: string | null;
+}): Promise<EnrichPayload | null> {
+  const key = `${params.title}::${params.year ?? ''}::${params.isPc ? '1' : '0'}::${params.steamAppId ?? ''}`;
+  const cached = memoryCache.get(key);
+  if (cached) return Promise.resolve(cached);
+
+  const qs = new URLSearchParams({ title: params.title, isPc: params.isPc ? '1' : '0' });
+  if (params.year) qs.set('year', String(params.year));
+  if (params.steamAppId) qs.set('steamAppId', params.steamAppId);
+
+  return fetch(`/api/game/enrich?${qs.toString()}`)
+    .then((r) => (r.ok ? (r.json() as Promise<EnrichPayload>) : null))
+    .then((payload) => {
+      if (payload) memoryCache.set(key, payload);
+      return payload;
+    })
+    .catch(() => null);
+}
+
 function normalizePcgwFlag(raw: string | null): { text: string; tone: 'ok' | 'warn' | 'neutral' } | null {
   if (!raw) return null;
   const low = raw.toLowerCase();
-  if (low === 'true' || low === 'full' || low === 'native') return { text: 'Suportado', tone: 'ok' };
-  if (low === 'partial' || low === 'limited' || low === 'hackable') return { text: 'Parcial / Patch', tone: 'warn' };
-  if (low === 'false' || low === 'none') return { text: 'Não', tone: 'warn' };
+  if (low === 'true' || low === 'full' || low === 'native' || low === 'sim') return { text: 'Suportado', tone: 'ok' };
+  if (low === 'partial' || low === 'limited' || low === 'hackable' || low === 'parcial') return { text: 'Parcial / Patch', tone: 'warn' };
+  if (low === 'false' || low === 'none' || low === 'não') return { text: 'Não', tone: 'warn' };
   return { text: raw, tone: 'neutral' };
 }
 
 export function GameLiveExtras({
   title,
   year,
+  isPc,
   steamAppId,
   lang,
 }: {
   title: string;
   year?: number | null;
+  isPc: boolean;
   steamAppId?: string | null;
   lang: Language;
 }) {
   const isEn = lang === 'en';
-  const cacheKey = `${title}::${year ?? ''}::${steamAppId ?? ''}`;
+  const cacheKey = `${title}::${year ?? ''}::${isPc ? '1' : '0'}::${steamAppId ?? ''}`;
   const [data, setData] = useState<EnrichPayload | null>(() => memoryCache.get(cacheKey) ?? null);
   const [loading, setLoading] = useState<boolean>(() => !memoryCache.has(cacheKey));
 
@@ -69,21 +94,9 @@ export function GameLiveExtras({
 
     let active = true;
     setLoading(true);
-    const params = new URLSearchParams({ title });
-    if (year) params.set('year', String(year));
-    if (steamAppId) params.set('steamAppId', steamAppId);
-
-    fetch(`/api/game/enrich?${params.toString()}`)
-      .then((r) => (r.ok ? (r.json() as Promise<EnrichPayload>) : null))
+    fetchEnrich({ title, year, isPc, steamAppId })
       .then((payload) => {
-        if (!active) return;
-        if (payload) {
-          memoryCache.set(cacheKey, payload);
-          setData(payload);
-        }
-      })
-      .catch(() => {
-        // Silencioso em caso de indisponibilidade de rede
+        if (active && payload) setData(payload);
       })
       .finally(() => {
         if (active) setLoading(false);
@@ -92,14 +105,18 @@ export function GameLiveExtras({
     return () => {
       active = false;
     };
-  }, [cacheKey, title, steamAppId]);
+  }, [cacheKey, title, year, isPc, steamAppId]);
 
   if (loading) {
     return (
       <div className="live-extras-box is-loading">
-        {isEn
-          ? 'Checking PC specs, upscaling (DLSS/FSR/XeSS), requirements & screenshots...'
-          : 'Consultando ficha técnica PC, upscaling (DLSS/FSR/XeSS), requisitos e screenshots...'}
+        {isPc
+          ? isEn
+            ? 'Checking PC specs, upscaling (DLSS/FSR/XeSS), requirements & screenshots...'
+            : 'Consultando ficha técnica PC, upscaling (DLSS/FSR/XeSS), requisitos e screenshots desta versão...'
+          : isEn
+            ? 'Loading screenshots for this edition...'
+            : 'Carregando screenshots desta versão...'}
       </div>
     );
   }
@@ -120,8 +137,8 @@ export function GameLiveExtras({
 
   return (
     <div className="live-extras-stack">
-      {/* 1. PCGamingWiki - Ficha Técnica PC + Upscaling (DLSS / FSR / XeSS) */}
-      {pcgamingwiki && (ctrl || uw || fps60 || fps120 || cloud || rt || hasUpscalingInfo) && (
+      {/* 1. Ficha Técnica PC + Upscaling (apenas para edições com PC) */}
+      {isPc && pcgamingwiki && (ctrl || uw || fps60 || fps120 || cloud || rt || hasUpscalingInfo) && (
         <section className="live-extras-box">
           <div className="live-extras-header">
             <h4 className="live-extras-title">
@@ -182,13 +199,19 @@ export function GameLiveExtras({
         </section>
       )}
 
-      {/* 2. Requisitos de PC + Screenshots Oficiais (Steam / RAWG) */}
-      {media && (media.pcRequirements || media.screenshots.length > 0) && (
+      {/* 2. Requisitos PC (apenas PC) + Screenshots desta versão */}
+      {media && ((isPc && media.pcRequirements) || media.screenshots.length > 0) && (
         <section className="live-extras-box">
           <div className="live-extras-header">
             <h4 className="live-extras-title">
               <Camera size={14} aria-hidden="true" />
-              {isEn ? `Screenshots & PC Requirements (${media.source})` : `Screenshots e Requisitos PC (${media.source})`}
+              {isPc && media.pcRequirements
+                ? isEn
+                  ? `Screenshots & PC Requirements (${media.source})`
+                  : `Screenshots e Requisitos PC (${media.source})`
+                : isEn
+                  ? `Screenshots (${media.source})`
+                  : `Screenshots desta versão (${media.source})`}
               {media.esrb && <span className="badge badge-source">ESRB: {media.esrb}</span>}
             </h4>
             {media.url && (
@@ -198,7 +221,7 @@ export function GameLiveExtras({
             )}
           </div>
 
-          {media.pcRequirements && (
+          {isPc && media.pcRequirements && (
             <div className="rawg-reqs-grid" style={{ marginBottom: media.screenshots.length > 0 ? '12px' : 0 }}>
               {media.pcRequirements.minimum && (
                 <div className="rawg-req-pre">
@@ -231,5 +254,77 @@ export function GameLiveExtras({
         </section>
       )}
     </div>
+  );
+}
+
+export interface MixerEditionTarget {
+  label: string;
+  title: string;
+  year: number | null;
+  isPc: boolean;
+  steamAppId?: string | null;
+}
+
+/** Mixer visual que reúne screenshots de todas as versões do jogo (Original, Remaster, Remake) lado a lado. */
+export function GameVersionsMixer({
+  targets,
+  lang,
+}: {
+  targets: MixerEditionTarget[];
+  lang: Language;
+}) {
+  const isEn = lang === 'en';
+  const [shots, setShots] = useState<Array<{ src: string; label: string }>>([]);
+
+  const sig = targets.map((t) => `${t.title}:${t.year ?? ''}:${t.steamAppId ?? ''}`).join('|');
+
+  useEffect(() => {
+    if (targets.length < 2) return;
+    let active = true;
+    Promise.all(
+      targets.slice(0, 4).map(async (t) => {
+        const payload = await fetchEnrich({
+          title: t.title,
+          year: t.year,
+          isPc: t.isPc,
+          steamAppId: t.steamAppId,
+        });
+        return (payload?.media?.screenshots ?? []).slice(0, 2).map((src) => ({ src, label: t.label }));
+      }),
+    ).then((groups) => {
+      if (!active) return;
+      const seen = new Set<string>();
+      const mixed: Array<{ src: string; label: string }> = [];
+      for (const grp of groups) {
+        for (const item of grp) {
+          if (seen.has(item.src)) continue;
+          seen.add(item.src);
+          mixed.push(item);
+        }
+      }
+      setShots(mixed);
+    });
+    return () => {
+      active = false;
+    };
+  }, [sig]);
+
+  if (targets.length < 2 || shots.length < 2) return null;
+
+  return (
+    <section className="live-extras-box" style={{ marginTop: '12px' }}>
+      <h4 className="live-extras-title">
+        <Images size={14} aria-hidden="true" />
+        {isEn ? 'All Versions Screenshot Mixer' : 'Mixer de Imagens (Todas as versões)'}
+      </h4>
+      <div className="rawg-screenshots-grid">
+        {shots.map((item, idx) => (
+          <a key={`${item.src}-${idx}`} href={item.src} target="_blank" rel="noreferrer" className="rawg-shot-link mixer-shot">
+            <img src={item.src} alt={`${item.label} screenshot`} loading="lazy" referrerPolicy="no-referrer" />
+            <span className="mixer-shot-label">{item.label}</span>
+          </a>
+        ))}
+      </div>
+    </section>
   );
 }
