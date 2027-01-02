@@ -47,7 +47,13 @@ export function AwardsView({
   const [visibleLimit, setVisibleLimit] = useState<number>(PAGE_STEP);
   const sentinelRef = useRef<HTMLDivElement | null>(null);
 
+  const isEn = lang === 'en';
   const items = data?.items ?? [];
+
+  const availableOrgs = useMemo(() => {
+    const present = new Set(items.map((i) => i.eventId));
+    return ORG_TABS.filter((o) => o.id === 'all' || present.has(o.id));
+  }, [items]);
 
   const catalogById = useMemo(() => {
     const map = new Map<string, CatalogGame>();
@@ -62,15 +68,23 @@ export function AwardsView({
   }, [items]);
 
   const orgCountsForYear = useMemo(() => {
+    const q = search.trim().toLowerCase();
     const counts: Record<string, number> = { all: 0 };
     for (const item of items) {
       if (yearFilter !== 'all' && String(item.year) !== yearFilter) continue;
       if (onlyGoty && !item.isGoty) continue;
+      if (categoryFilter !== 'all' && translateAwardCategory(item.category, lang) !== categoryFilter) continue;
+      if (q) {
+        const nomText = (item.nominees ?? []).map((n) => `${n.gameTitle} ${n.display}`).join(' ');
+        const catLocalized = translateAwardCategory(item.category, lang);
+        const hay = `${item.gameTitle} ${item.winner?.display ?? ''} ${nomText} ${item.eventName} ${item.category} ${catLocalized} ${item.developer} ${item.publisher} ${item.year}`.toLowerCase();
+        if (!hay.includes(q)) continue;
+      }
       counts.all = (counts.all ?? 0) + 1;
       counts[item.eventId] = (counts[item.eventId] ?? 0) + 1;
     }
     return counts;
-  }, [items, yearFilter, onlyGoty]);
+  }, [items, yearFilter, onlyGoty, categoryFilter, search, lang]);
 
   const categories = useMemo(() => {
     const map = new Map<string, string>();
@@ -84,7 +98,9 @@ export function AwardsView({
   }, [items, eventFilter, yearFilter, lang]);
 
   const isTitleCompleted = (title: string, catalogId?: string | null): boolean => {
-    if (catalogId && entries[catalogId]?.status === 'completed') return true;
+    if (catalogId) {
+      if (entries[catalogId]) return entries[catalogId].status === 'completed';
+    }
     if (completedTitles && completedTitles.has(normalizeTitle(title))) return true;
     return false;
   };
@@ -231,18 +247,24 @@ export function AwardsView({
               <Trophy size={11} aria-hidden="true" /> {translateAwardCategory(item.category, lang)}
             </span>
             {matchedCat?.scores.combinedScore !== null && matchedCat?.scores.combinedScore !== undefined && (
-              <span className="badge badge-combined">Média {formatScore(matchedCat.scores.combinedScore, lang)}</span>
+              <span className="badge badge-combined">
+                {isEn ? 'Avg' : 'Média'} {formatScore(matchedCat.scores.combinedScore, lang)}
+              </span>
             )}
             {matchedCat?.scores.metascore !== null && matchedCat?.scores.metascore !== undefined && (
-              <span className="badge badge-meta">Críticos {matchedCat.scores.metascore}</span>
+              <span className="badge badge-meta">
+                {isEn ? 'Critics' : 'Críticos'} {matchedCat.scores.metascore}
+              </span>
             )}
             {matchedCat?.scores.userScore !== null && matchedCat?.scores.userScore !== undefined && (
-              <span className="badge badge-user">Usuários {formatScore(matchedCat.scores.userScore, lang)}</span>
+              <span className="badge badge-user">
+                {isEn ? 'Users' : 'Usuários'} {formatScore(matchedCat.scores.userScore, lang)}
+              </span>
             )}
           </div>
 
           <div className="award-winner-block">
-            <span className="award-winner-tag">VENCEDOR</span>
+            <span className="award-winner-tag">{isEn ? 'WINNER' : 'VENCEDOR'}</span>
             <h4 className="award-game-title">{item.winner?.display || item.gameTitle}</h4>
           </div>
 
@@ -271,7 +293,7 @@ export function AwardsView({
           {nominees.length > 0 && (
             <div className="award-nominees-box">
               <div className="award-nominees-label">
-                <Star size={11} aria-hidden="true" /> Indicados ({nominees.length}):
+                <Star size={11} aria-hidden="true" /> {isEn ? 'Nominees' : 'Indicados'} ({nominees.length}):
               </div>
               <ul className="award-nominees-list">
                 {nominees.map((nom, idx) => {
@@ -281,7 +303,7 @@ export function AwardsView({
                       <span>{nom.display || nom.gameTitle}</span>
                       {nomDone && (
                         <span className="badge badge-meta" style={{ fontSize: '0.66rem', padding: '1px 5px' }}>
-                          <Check size={10} aria-hidden="true" /> Zerado
+                          <Check size={10} aria-hidden="true" /> {isEn ? 'Beaten' : 'Zerado'}
                         </span>
                       )}
                     </li>
@@ -299,7 +321,7 @@ export function AwardsView({
                 onClick={() => onSetStatus(item.catalogId!, done ? 'unplayed' : 'completed')}
               >
                 <Check size={13} aria-hidden="true" />
-                {done ? 'Zerado' : 'Marcar vencedor como zerado'}
+                {done ? (isEn ? 'Beaten' : 'Zerado') : isEn ? 'Mark winner as beaten' : 'Marcar vencedor como zerado'}
               </button>
             </div>
           )}
@@ -309,25 +331,32 @@ export function AwardsView({
   };
 
   return (
-    <section className="releases-view awards-view" aria-label="Premiações Anuais de Jogos">
+    <section className="releases-view awards-view" aria-label={isEn ? 'Annual Game Awards' : 'Premiações Anuais de Jogos'}>
       <div className="releases-hero" style={{ marginBottom: '16px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
           <Trophy size={24} style={{ color: 'var(--accent)' }} aria-hidden="true" />
-          <h2 style={{ margin: 0 }}>Premiações Anuais de Jogos</h2>
-          <span className="badge badge-combined">{stats.totalAwards} categorias</span>
-          <span className="badge badge-source">{stats.totalNominees} indicados</span>
+          <h2 style={{ margin: 0 }}>{isEn ? 'Annual Game Awards' : 'Premiações Anuais de Jogos'}</h2>
+          <span className="badge badge-combined">
+            {stats.totalAwards} {isEn ? 'categories' : 'categorias'}
+          </span>
+          <span className="badge badge-source">
+            {stats.totalNominees} {isEn ? 'nominees' : 'indicados'}
+          </span>
           <span className="badge badge-meta">
-            {stats.beatenCount} / {stats.uniqueCount} vencedores zerados
+            {stats.beatenCount} / {stats.uniqueCount} {isEn ? 'winners beaten' : 'vencedores zerados'}
           </span>
         </div>
         <p style={{ margin: '8px 0 0', color: 'var(--muted)', maxWidth: '82ch' }}>
-          Organizado por organização (The Game Awards, BAFTA Games, D.I.C.E. Awards, GDC Awards, Golden Joystick e Steam
-          Awards), com carregamento automático ao rolar a página.
+          {isEn
+            ? 'Organized by ceremony (The Game Awards, BAFTA Games, D.I.C.E. Awards, GDC Awards, and Golden Joystick), with automatic infinite scroll.'
+            : 'Organizado por organização (The Game Awards, BAFTA Games, D.I.C.E. Awards, GDC Awards e Golden Joystick), com carregamento automático ao rolar a página.'}
         </p>
 
         {stats.topGames.length > 0 && (
           <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginTop: '12px', alignItems: 'center' }}>
-            <span style={{ fontSize: '0.8rem', color: 'var(--muted)', fontWeight: 600 }}>Mais premiados:</span>
+            <span style={{ fontSize: '0.8rem', color: 'var(--muted)', fontWeight: 600 }}>
+              {isEn ? 'Most awarded:' : 'Mais premiados:'}
+            </span>
             {stats.topGames.map(([title, count]) => (
               <button
                 key={title}
@@ -349,8 +378,8 @@ export function AwardsView({
         )}
       </div>
 
-      <div className="awards-org-tabs" role="tablist" aria-label="Organizações de premiação">
-        {ORG_TABS.map((org) => {
+      <div className="awards-org-tabs" role="tablist" aria-label={isEn ? 'Award ceremonies' : 'Organizações de premiação'}>
+        {availableOrgs.map((org) => {
           const cnt = orgCountsForYear[org.id] ?? 0;
           const active = eventFilter === org.id;
           return (
@@ -366,7 +395,7 @@ export function AwardsView({
                 setVisibleLimit(PAGE_STEP);
               }}
             >
-              <span>{org.label}</span>
+              <span>{org.id === 'all' && isEn ? 'All ceremonies' : org.label}</span>
               <span className="awards-org-count">{cnt}</span>
             </button>
           );
@@ -384,7 +413,11 @@ export function AwardsView({
             type="search"
             className="input"
             style={{ paddingLeft: '32px', width: '100%' }}
-            placeholder="Buscar vencedor, indicado, categoria, estúdio..."
+            placeholder={
+              isEn
+                ? 'Search winner, nominee, category, studio...'
+                : 'Buscar vencedor, indicado, categoria, estúdio...'
+            }
             value={search}
             onChange={(e) => {
               setSearch(e.target.value);
@@ -395,7 +428,7 @@ export function AwardsView({
 
         <select
           className="input"
-          aria-label="Filtrar por ano"
+          aria-label={isEn ? 'Filter by year' : 'Filtrar por ano'}
           value={yearFilter}
           onChange={(e) => {
             setYearFilter(e.target.value);
@@ -403,7 +436,7 @@ export function AwardsView({
             setVisibleLimit(PAGE_STEP);
           }}
         >
-          <option value="all">Todos os anos</option>
+          <option value="all">{isEn ? 'All years' : 'Todos os anos'}</option>
           {years.map((y) => (
             <option key={y} value={String(y)}>
               {y}
@@ -413,7 +446,7 @@ export function AwardsView({
 
         <select
           className="input"
-          aria-label="Filtrar por categoria"
+          aria-label={isEn ? 'Filter by category' : 'Filtrar por categoria'}
           style={{ maxWidth: '260px' }}
           value={categoryFilter}
           onChange={(e) => {
@@ -421,7 +454,9 @@ export function AwardsView({
             setVisibleLimit(PAGE_STEP);
           }}
         >
-          <option value="all">Todas as categorias ({categories.length})</option>
+          <option value="all">
+            {isEn ? `All categories (${categories.length})` : `Todas as categorias (${categories.length})`}
+          </option>
           {categories.map((cat) => (
             <option key={cat} value={cat}>
               {cat}
@@ -439,7 +474,7 @@ export function AwardsView({
               setVisibleLimit(PAGE_STEP);
             }}
           />
-          Só GOTY
+          {isEn ? 'GOTY only' : 'Só GOTY'}
         </label>
 
         <div style={{ display: 'inline-flex', gap: '4px', marginLeft: 'auto' }}>

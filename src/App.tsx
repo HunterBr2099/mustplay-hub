@@ -612,7 +612,7 @@ export function App() {
 
     if (hasReview) {
       setSyncOpen(false);
-    } else if (filteredReport.ownedCount !== undefined) {
+    } else if (source === 'steam' && filteredReport.ownedCount !== undefined) {
       showToast(t.sync.review.toastSteamOwned(filteredReport.ownedCount));
     } else {
       showToast(t.sync.review.toastMatched(source.toUpperCase(), filteredReport.autoMatched.length));
@@ -1233,7 +1233,7 @@ export function App() {
               viewMode={viewMode}
               onChangeViewMode={setViewMode}
               onChange={setFilters}
-              onReset={() => setFilters(DEFAULT_FILTERS)}
+              onReset={() => setFilters({ ...DEFAULT_FILTERS, hideCompleted: false, hideHidden: false })}
               onPickRandom={() => {
                 setLoadedModals((prev) => (prev.roulette ? prev : { ...prev, roulette: true }));
                 setRouletteOpen(true);
@@ -1280,7 +1280,11 @@ export function App() {
               <div className="empty-note">
                 <p style={{ margin: 0 }}>{t.noGamesFound}</p>
                 <div className="empty-note-actions" style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-                  <button type="button" className="btn btn-sm" onClick={() => setFilters(DEFAULT_FILTERS)}>
+                  <button
+                    type="button"
+                    className="btn btn-sm"
+                    onClick={() => setFilters({ ...DEFAULT_FILTERS, hideCompleted: false, hideHidden: false })}
+                  >
                     {t.clearFilters}
                   </button>
                   {isLimitedToTop100(filters) && rankedAll.length > 100 && (

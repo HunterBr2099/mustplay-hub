@@ -7,6 +7,22 @@ interface GameAwardsDetailsProps {
   catalogId?: string | null;
   lang: Language;
   compact?: boolean;
+  mediaKind?: 'game' | 'dlc' | 'movie' | 'series' | 'anime' | 'book' | 'comic' | 'manga' | 'other';
+}
+
+function isAdaptationCategory(category: string): boolean {
+  const low = category.toLowerCase();
+  return low.includes('adaptation') || low.includes('adapta');
+}
+
+function matchesMediaKind(item: AwardItem, mediaKind?: GameAwardsDetailsProps['mediaKind']): boolean {
+  if (!mediaKind || mediaKind === 'game' || mediaKind === 'dlc') {
+    return !isAdaptationCategory(item.category);
+  }
+  if (mediaKind === 'series' || mediaKind === 'movie' || mediaKind === 'anime') {
+    return isAdaptationCategory(item.category);
+  }
+  return false;
 }
 
 function dedupeAwards(items: AwardItem[]): AwardItem[] {
@@ -25,11 +41,11 @@ function dedupeAwards(items: AwardItem[]): AwardItem[] {
   });
 }
 
-export function GameAwardsDetails({ title, catalogId, lang, compact = false }: GameAwardsDetailsProps) {
+export function GameAwardsDetails({ title, catalogId, lang, compact = false, mediaKind }: GameAwardsDetailsProps) {
   const isEn = lang === 'en';
-  const wins = dedupeAwards(getAwardsForGame(title, catalogId));
+  const wins = dedupeAwards(getAwardsForGame(title, catalogId).filter((a) => matchesMediaKind(a, mediaKind)));
   const winKeys = new Set(wins.map((w) => `${w.eventId}:${w.year}:${w.category.toLowerCase()}`));
-  const noms = dedupeAwards(getNominationsForGame(title, catalogId)).filter(
+  const noms = dedupeAwards(getNominationsForGame(title, catalogId).filter((a) => matchesMediaKind(a, mediaKind))).filter(
     (n) => !winKeys.has(`${n.eventId}:${n.year}:${n.category.toLowerCase()}`),
   );
 

@@ -196,7 +196,14 @@ export function FilterBar({
                 <select
                   className="select"
                   value={filters.statusFilter}
-                  onChange={(e) => update('statusFilter', e.target.value as FilterState['statusFilter'])}
+                  onChange={(e) => {
+                    const nextStatus = e.target.value as FilterState['statusFilter'];
+                    if (nextStatus === 'all') {
+                      onChange({ ...filters, statusFilter: nextStatus, hideCompleted: false, hideHidden: false });
+                    } else {
+                      update('statusFilter', nextStatus);
+                    }
+                  }}
                   aria-label={t.anyStatus}
                 >
                   <option value="all">{t.anyStatus}</option>

@@ -216,7 +216,9 @@ export function FreeGamesView({ lang }: { lang: Language }) {
             <span style={{ fontSize: '0.74rem', color: 'var(--muted)' }}>· {item.platforms}</span>
           </div>
 
-          <p className="freetogame-desc">{item.description}</p>
+          {item.description && item.description.trim().toLowerCase() !== item.title.trim().toLowerCase() && (
+            <p className="freetogame-desc">{item.description}</p>
+          )}
 
           {item.instructions && (
             <details className="giveaway-instructions">

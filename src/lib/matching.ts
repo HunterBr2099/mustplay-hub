@@ -622,7 +622,9 @@ export function mergeSyncReports(prev: SyncMatchReport | null, next: SyncMatchRe
       (cand) => !autoIds.has(cand.gameId),
     ),
     unmatched: Array.from(new Set([...(prev?.unmatched ?? []), ...next.unmatched])),
-    ownedCount: (prev?.ownedCount ?? 0) + (next.ownedCount ?? 0),
+    ...(prev?.ownedCount !== undefined || next.ownedCount !== undefined
+      ? { ownedCount: (prev?.ownedCount ?? 0) + (next.ownedCount ?? 0) }
+      : {}),
     demotedCount: (prev?.demotedCount ?? 0) + (next.demotedCount ?? 0),
   };
 }

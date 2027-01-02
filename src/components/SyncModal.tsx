@@ -508,6 +508,51 @@ export function SyncModal({
         ))}
       </div>
 
+      {syncResults && syncResults.length > 0 && (
+        <div className="sync-results-box" role="status" aria-live="polite" style={{ marginBottom: '12px' }}>
+          <div className="sync-results-header">
+            <strong>{s.resultsHeader}</strong>
+            <span>
+              {s.resultsOk(syncResults.filter((r) => r.ok).length)}
+              {syncResults.some((r) => !r.ok) && ` · ${s.resultsError(syncResults.filter((r) => !r.ok).length)}`}
+            </span>
+          </div>
+          <ul className="sync-results-list">
+            {syncResults.map((res) => {
+              const state = !res.ok ? 'error' : res.count > 0 ? 'success' : 'empty';
+              return (
+                <li key={res.label} className={`sync-result-row state-${state}`}>
+                  <span className="sync-result-icon" aria-hidden="true">
+                    {state === 'success' ? (
+                      <CheckCircle2 size={15} />
+                    ) : state === 'error' ? (
+                      <XCircle size={15} />
+                    ) : (
+                      <AlertCircle size={15} />
+                    )}
+                  </span>
+                  <strong className="sync-result-label">{res.label}</strong>
+                  <span className={`sync-result-badge state-${state}`}>
+                    {state === 'success' ? 'OK' : state === 'empty' ? '0 JOGOS' : 'ERRO'}
+                  </span>
+                  <span className="sync-result-detail">
+                    {state === 'success'
+                      ? res.owned
+                        ? s.resultOwned(res.count)
+                        : s.resultImported(res.count)
+                      : state === 'empty'
+                        ? res.owned
+                          ? s.resultEmptyOwned
+                          : s.resultEmptyBeaten
+                        : res.error}
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      )}
+
       {tab === 'connections' && (
         <div className="connections-list">
           <div
@@ -1126,51 +1171,6 @@ export function SyncModal({
               </label>
             </div>
           </div>
-        </div>
-      )}
-
-      {syncResults && syncResults.length > 0 && (
-        <div className="sync-results-box" role="status" aria-live="polite">
-          <div className="sync-results-header">
-            <strong>{s.resultsHeader}</strong>
-            <span>
-              {s.resultsOk(syncResults.filter((r) => r.ok).length)}
-              {syncResults.some((r) => !r.ok) && ` · ${s.resultsError(syncResults.filter((r) => !r.ok).length)}`}
-            </span>
-          </div>
-          <ul className="sync-results-list">
-            {syncResults.map((res) => {
-              const state = !res.ok ? 'error' : res.count > 0 ? 'success' : 'empty';
-              return (
-                <li key={res.label} className={`sync-result-row state-${state}`}>
-                  <span className="sync-result-icon" aria-hidden="true">
-                    {state === 'success' ? (
-                      <CheckCircle2 size={15} />
-                    ) : state === 'error' ? (
-                      <XCircle size={15} />
-                    ) : (
-                      <AlertCircle size={15} />
-                    )}
-                  </span>
-                  <strong className="sync-result-label">{res.label}</strong>
-                  <span className={`sync-result-badge state-${state}`}>
-                    {state === 'success' ? 'OK' : state === 'empty' ? '0 JOGOS' : 'ERRO'}
-                  </span>
-                  <span className="sync-result-detail">
-                    {state === 'success'
-                      ? res.owned
-                        ? s.resultOwned(res.count)
-                        : s.resultImported(res.count)
-                      : state === 'empty'
-                        ? res.owned
-                          ? s.resultEmptyOwned
-                          : s.resultEmptyBeaten
-                        : res.error}
-                  </span>
-                </li>
-              );
-            })}
-          </ul>
         </div>
       )}
 

@@ -56,8 +56,8 @@ export function SiteHeader({
     { id: 'releases', label: t.navReleases, count: watchlistCount },
     { id: 'timelines', label: t.navTimelines },
     { id: 'coop', label: 'Co-op' },
-    { id: 'awards', label: 'Premiações' },
-    { id: 'free', label: 'Grátis' },
+    { id: 'awards', label: lang === 'en' ? 'Awards' : lang === 'ru' ? 'Награды' : 'Premiações' },
+    { id: 'free', label: lang === 'en' ? 'Free' : lang === 'ru' ? 'Бесплатно' : 'Grátis' },
   ];
 
   const menuItems = [

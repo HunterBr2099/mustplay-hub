@@ -267,19 +267,23 @@ const MAJOR_STORES = new Set([
 ]);
 
 function detectStore(title: string, platforms: string): string {
-  const hay = `${title} ${platforms}`.toLowerCase();
+  const p = platforms.toLowerCase();
+  const t = title.toLowerCase();
+  const hay = `${p} ${t}`;
   if (hay.includes('prime gaming') || hay.includes('amazon luna') || hay.includes('amazon games')) return 'Amazon Luna (Prime)';
-  if (hay.includes('epic games')) return 'Epic Games';
-  if (hay.includes('steam')) return 'Steam';
-  if (hay.includes('gog')) return 'GOG';
-  if (hay.includes('playstation') || hay.includes('ps4') || hay.includes('ps5')) return 'PlayStation';
-  if (hay.includes('xbox')) return 'Xbox';
-  if (hay.includes('nintendo') || hay.includes('switch')) return 'Nintendo Switch';
-  if (hay.includes('ubisoft')) return 'Ubisoft';
-  if (hay.includes('ea ') || hay.includes('origin')) return 'EA';
-  if (hay.includes('indiegala')) return 'IndieGala';
-  if (hay.includes('itch.io')) return 'itch.io';
-  if (hay.includes('android') || hay.includes('ios')) return 'Mobile';
+  if (/\bepic games\b/.test(p) || /\bepic games\b/.test(t)) return 'Epic Games';
+  if (/\bsteam\b/.test(p) || /\bsteam\b/.test(t)) return 'Steam';
+  if (/\bgog\b/.test(p) || /\bgog\b/.test(t)) return 'GOG';
+  if (/\bubisoft\b/.test(p) || /\bubisoft\b/.test(t)) return 'Ubisoft';
+  if (/\bea app\b|\borigin\b/.test(p)) return 'EA';
+  if (/\bindiegala\b/.test(p)) return 'IndieGala';
+  if (/\bitch\.io\b/.test(p)) return 'itch.io';
+  // Se estiver disponível no PC junto com consoles (ex: códigos promo multiplataforma), não rotular só como PlayStation/Xbox
+  if (/\bpc\b|\bdrm-free\b/.test(p)) return 'PC / DRM-Free';
+  if (/\bplaystation\b|\bps4\b|\bps5\b/.test(p)) return 'PlayStation';
+  if (/\bxbox\b/.test(p)) return 'Xbox';
+  if (/\bnintendo\b|\bswitch\b/.test(p)) return 'Nintendo Switch';
+  if (/\bandroid\b|\bios\b/.test(p)) return 'Mobile';
   return 'PC / DRM-Free';
 }
 

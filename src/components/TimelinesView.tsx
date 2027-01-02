@@ -612,7 +612,10 @@ export function TimelinesView({
                           <div className="timeline-card-actions" style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
                             {(() => {
                               const isGame = entry.mediaKind === 'game' || entry.mediaKind === 'dlc';
-                              const isWatch = entry.mediaKind === 'movie' || entry.mediaKind === 'series';
+                              const isWatch =
+                                entry.mediaKind === 'movie' ||
+                                entry.mediaKind === 'series' ||
+                                entry.mediaKind === 'anime';
                               const isRead = entry.mediaKind === 'book' || entry.mediaKind === 'comic' || entry.mediaKind === 'manga';
                               if (!isGame && !isWatch && !isRead) return null;
                               const label = isGame
@@ -694,6 +697,7 @@ export function TimelinesView({
                           title={entry.title}
                           catalogId={matchedCatalog?.id}
                           lang={lang}
+                          mediaKind={entry.mediaKind}
                           compact
                         />
 

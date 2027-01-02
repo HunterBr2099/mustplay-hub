@@ -308,8 +308,8 @@ export function buildTimelineLinks(
 
   const cleanTitle = entry.title
     .replace(/^(?:HQ|DLC|Livro|Filme|S[eé]rie|Anime|Mang[aá]|Pe[cç]a|Audio Drama|Novela)\s*:\s*/i, '')
-    .split(/\s*(?:->|\+|&|\s+\/\s+)\s*/)[0]
     .replace(/\([^)]*\)/g, ' ')
+    .split(/\s*(?:->|\+|&|\s+\/\s+)\s*/)[0]
     .replace(/\s+/g, ' ')
     .trim();
 

@@ -215,7 +215,7 @@ export function CoopView({
           {isEn ? 'No co-op games match the current filters.' : 'Nenhum jogo co-op encontrado com os filtros atuais.'}
         </div>
       ) : (
-        <div className="releases-grid">
+        <div className="releases-grid" style={{ alignItems: 'start' }}>
           {filtered.map((item) => {
             const catGame = findCatalogGame(item);
             const status = getItemStatus(item, catGame);
