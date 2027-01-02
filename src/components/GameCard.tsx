@@ -734,7 +734,13 @@ export function GameDetails({
         <details className="extra-editions-toggle">
           <summary>{t.otherVersions(extraEditions.length, extraKinds.join(' · '))}</summary>
           {richEditions.map((ed, idx) => (
-            <EditionBlock key={`${game.id}-rich-${idx}`} game={game} edition={ed} lang={lang} />
+            <EditionBlock
+              key={`${game.id}-rich-${idx}`}
+              game={game}
+              edition={ed}
+              lang={lang}
+              hideScreenshots={Boolean(editions && editions.length >= 2)}
+            />
           ))}
           {simplePorts.length > 0 && <CompactPortsBox game={game} ports={simplePorts} lang={lang} />}
         </details>
