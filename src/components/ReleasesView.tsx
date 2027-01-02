@@ -390,7 +390,11 @@ export function ReleasesView({
                       <span className="badge badge-user">{formatScore(item.userScore, lang)}</span>
                     )}
                     {item.ptBr && <span className="badge badge-ptbr">PT-BR</span>}
-                    <span className="badge badge-source">{item.platforms[0]}</span>
+                    {item.platforms.map((plat) => (
+                      <span key={plat} className="badge badge-source">
+                        {plat}
+                      </span>
+                    ))}
                   </div>
 
                   <div className="grid-actions">

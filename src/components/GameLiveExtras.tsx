@@ -45,15 +45,17 @@ function normalizePcgwFlag(raw: string | null): { text: string; tone: 'ok' | 'wa
 
 export function GameLiveExtras({
   title,
+  year,
   steamAppId,
   lang,
 }: {
   title: string;
+  year?: number | null;
   steamAppId?: string | null;
   lang: Language;
 }) {
   const isEn = lang === 'en';
-  const cacheKey = `${title}::${steamAppId ?? ''}`;
+  const cacheKey = `${title}::${year ?? ''}::${steamAppId ?? ''}`;
   const [data, setData] = useState<EnrichPayload | null>(() => memoryCache.get(cacheKey) ?? null);
   const [loading, setLoading] = useState<boolean>(() => !memoryCache.has(cacheKey));
 
@@ -68,6 +70,7 @@ export function GameLiveExtras({
     let active = true;
     setLoading(true);
     const params = new URLSearchParams({ title });
+    if (year) params.set('year', String(year));
     if (steamAppId) params.set('steamAppId', steamAppId);
 
     fetch(`/api/game/enrich?${params.toString()}`)

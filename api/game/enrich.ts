@@ -212,6 +212,7 @@ interface RawgSearchResponse {
     id: number;
     slug: string;
     name: string;
+    released?: string | null;
     rating?: number;
     esrb_rating?: { name: string } | null;
     short_screenshots?: Array<{ id: number; image: string }>;
@@ -224,15 +225,22 @@ interface RawgSearchResponse {
 
 const BAD_RAWG_RE = /\b(toolkit|editor|sdk|modding|mod\b|benchmark|soundtrack|ost|artbook|demo|prototype|test)\b/i;
 
-async function fetchRawg(title: string) {
+async function fetchRawg(title: string, expectedYear?: number | null) {
   const apiKey = process.env.RAWG_API_KEY;
   if (!apiKey) return null;
 
   const q = encodeURIComponent(title);
   const data = await fetchJsonWithTimeout<RawgSearchResponse>(
-    `https://api.rawg.io/api/games?key=${encodeURIComponent(apiKey)}&search=${q}&search_exact=true&ordering=-added&page_size=5`,
+    `https://api.rawg.io/api/games?key=${encodeURIComponent(apiKey)}&search=${q}&search_exact=true&ordering=-added&page_size=6`,
   );
-  const results = (data?.results ?? []).filter((r) => !BAD_RAWG_RE.test(r.name));
+  const results = (data?.results ?? []).filter((r) => {
+    if (BAD_RAWG_RE.test(r.name)) return false;
+    if (expectedYear && r.released) {
+      const ry = Number(r.released.slice(0, 4));
+      if (!Number.isNaN(ry) && Math.abs(ry - expectedYear) > 2) return false;
+    }
+    return true;
+  });
   if (results.length === 0) return null;
 
   const target = normTitle(title);
@@ -269,6 +277,8 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
 
   const url = new URL(req.url || '/', 'http://localhost');
   const rawTitle = url.searchParams.get('title') || '';
+  const rawYear = url.searchParams.get('year');
+  const expectedYear = rawYear && /^\d{4}$/.test(rawYear) ? Number(rawYear) : null;
   const steamAppId = url.searchParams.get('steamAppId') || null;
   const title = cleanGameTitle(rawTitle);
 
@@ -279,7 +289,7 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
 
   const [steamRes, rawgRes] = await Promise.allSettled([
     fetchSteamOfficial(title, steamAppId),
-    fetchRawg(title),
+    fetchRawg(title, expectedYear),
   ]);
 
   const steam = steamRes.status === 'fulfilled' ? steamRes.value : null;

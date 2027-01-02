@@ -609,15 +609,34 @@ export function TimelinesView({
                           </div>
 
                           <div className="timeline-card-actions" style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
-                            <button
-                              type="button"
-                              className={`btn btn-sm ${playingSet.has(compositeKey) ? 'btn-blue-active' : ''}`}
-                              aria-pressed={playingSet.has(compositeKey)}
-                              onClick={() => togglePlaying(compositeKey)}
-                            >
-                              <Gamepad2 size={14} aria-hidden="true" />
-                              {t.btnPlaying}
-                            </button>
+                            {(() => {
+                              const isGame = entry.mediaKind === 'game' || entry.mediaKind === 'dlc';
+                              const isWatch = entry.mediaKind === 'movie' || entry.mediaKind === 'series';
+                              const isRead = entry.mediaKind === 'book' || entry.mediaKind === 'comic' || entry.mediaKind === 'manga';
+                              if (!isGame && !isWatch && !isRead) return null;
+                              const label = isGame
+                                ? t.btnPlaying
+                                : isWatch
+                                  ? lang === 'en' ? 'Watching' : 'Assistindo'
+                                  : lang === 'en' ? 'Reading' : 'Lendo';
+                              return (
+                                <button
+                                  type="button"
+                                  className={`btn btn-sm ${playingSet.has(compositeKey) ? 'btn-blue-active' : ''}`}
+                                  aria-pressed={playingSet.has(compositeKey)}
+                                  onClick={() => togglePlaying(compositeKey)}
+                                >
+                                  {isGame ? (
+                                    <Gamepad2 size={14} aria-hidden="true" />
+                                  ) : isWatch ? (
+                                    <Tv size={14} aria-hidden="true" />
+                                  ) : (
+                                    <BookOpen size={14} aria-hidden="true" />
+                                  )}
+                                  {label}
+                                </button>
+                              );
+                            })()}
                             <button
                               type="button"
                               className={`btn btn-sm ${done ? 'btn-success-active' : ''}`}
