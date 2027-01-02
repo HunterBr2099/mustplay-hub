@@ -16,6 +16,7 @@ import {
   Trophy,
   Tv,
 } from 'lucide-react';
+import { GameAwardsDetails } from './GameAwardsDetails';
 import { getAchievementSupport } from '../lib/achievementsInfo';
 import { getAwardsForGame, getAwardShortLabel, translateAwardCategory } from '../lib/awards';
 import { formatHoursCompact, formatScore, getTranslations, pickLocalized, type Language } from '../lib/i18n';
@@ -688,6 +689,13 @@ export function TimelinesView({
                             </>
                           )}
                         </dl>
+
+                        <GameAwardsDetails
+                          title={entry.title}
+                          catalogId={matchedCatalog?.id}
+                          lang={lang}
+                          compact
+                        />
 
                         {(storeLinks.length > 0 || emuLinks.length > 0 || recompLinks.length > 0 || entry.trailerUrl) && (
                           <div className="quick-links-bar" style={{ marginTop: '4px' }}>

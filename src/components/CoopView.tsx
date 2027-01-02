@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Check, ExternalLink, EyeOff, Gamepad2, Globe, Monitor, Sparkles, Trophy, Users, Wrench } from 'lucide-react';
+import { GameAwardsDetails } from './GameAwardsDetails';
 import { getAchievementSupport } from '../lib/achievementsInfo';
 import { getAwardsForGame, getAwardShortLabel, translateAwardCategory } from '../lib/awards';
 import { formatScore, type Language } from '../lib/i18n';
@@ -322,6 +323,13 @@ export function CoopView({
                   </div>
 
                   <p className="release-synopsis" style={{ WebkitLineClamp: 5 }}>{item.notes}</p>
+
+                  <GameAwardsDetails
+                    title={item.title.replace(/\([^)]*\)/g, '').trim()}
+                    catalogId={catGame?.id}
+                    lang={lang}
+                    compact
+                  />
 
                   <div className="status-actions" style={{ marginTop: '8px' }}>
                     <button

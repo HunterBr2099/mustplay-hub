@@ -23,6 +23,7 @@ import {
   sortUpcomingItems,
   type ReleaseClassification,
 } from '../lib/releases';
+import { GameAwardsDetails } from './GameAwardsDetails';
 import { Modal } from './Modal';
 import { ViewModeToggle } from './ViewModeToggle';
 
@@ -794,6 +795,8 @@ export function ReleasesView({
                     </>
                   )}
                 </dl>
+
+                <GameAwardsDetails title={selectedItem.title} lang={lang} compact />
 
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginTop: '14px' }}>
                   {selectedIsReleased && (

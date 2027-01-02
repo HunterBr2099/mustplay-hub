@@ -6515,3 +6515,106 @@ dialog.modal-dialog[data-state='exiting'] .game-detail-modal {
   border-radius: 4px;
   pointer-events: none;
 }
+
+
+/* ==================== PREMIACOES E INDICACOES DETALHADAS ==================== */
+.game-awards-details {
+  margin: 10px 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  background: rgba(245, 158, 11, 0.06);
+}
+
+.game-awards-details.is-compact {
+  margin: 8px 0 4px;
+  padding: 8px 10px;
+}
+
+.game-awards-summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  font-size: 0.82rem;
+  color: var(--text);
+  list-style: none;
+}
+
+.game-awards-summary svg {
+  color: #fbbf24;
+  flex-shrink: 0;
+}
+
+[data-theme='light'] .game-awards-summary svg {
+  color: #b45309;
+}
+
+.game-awards-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
+}
+
+.game-awards-group-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 6px;
+}
+
+.game-awards-group-title.is-win {
+  color: #fbbf24;
+}
+
+.game-awards-group-title.is-nom {
+  color: var(--muted);
+}
+
+[data-theme='light'] .game-awards-group-title.is-win {
+  color: #b45309;
+}
+
+.game-awards-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.78rem;
+}
+
+.game-awards-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  padding: 3px 6px;
+  border-radius: 6px;
+  background: var(--surface, #0d1117);
+  border: 1px solid var(--border);
+}
+
+.game-awards-list li.is-goty-item {
+  border-color: rgba(245, 158, 11, 0.5);
+  background: rgba(245, 158, 11, 0.1);
+}
+
+.game-awards-list li strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.game-awards-list li span {
+  color: var(--muted);
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
