@@ -22,7 +22,17 @@ interface GameCardProps {
   onSetReview?: (gameId: string, rating: number | null, note: string) => void;
 }
 
-function EditionBlock({ game, edition, lang }: { game: CatalogGame; edition: GameEdition; lang: Language }) {
+function EditionBlock({
+  game,
+  edition,
+  lang,
+  hideScreenshots = false,
+}: {
+  game: CatalogGame;
+  edition: GameEdition;
+  lang: Language;
+  hideScreenshots?: boolean;
+}) {
   const t = getTranslations(lang);
   const [trailerOpen, setTrailerOpen] = useState(false);
   const resolvedCover = edition.coverUrl || game.coverUrl || null;
@@ -333,6 +343,7 @@ function EditionBlock({ game, edition, lang }: { game: CatalogGame; edition: Gam
               year={edition.year ?? game.year}
               isPc={isPcEd}
               steamAppId={edSteamAppId}
+              hideScreenshots={hideScreenshots}
               lang={lang}
             />
           );
@@ -685,7 +696,14 @@ export function GameDetails({
         </div>
       )}
 
-      {primaryEdition && <EditionBlock game={game} edition={primaryEdition} lang={lang} />}
+      {primaryEdition && (
+        <EditionBlock
+          game={game}
+          edition={primaryEdition}
+          lang={lang}
+          hideScreenshots={Boolean(editions && editions.length >= 2)}
+        />
+      )}
 
       {editions && editions.length >= 2 && (
         <GameVersionsMixer

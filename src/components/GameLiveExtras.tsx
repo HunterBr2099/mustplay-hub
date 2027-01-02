@@ -71,12 +71,14 @@ export function GameLiveExtras({
   year,
   isPc,
   steamAppId,
+  hideScreenshots = false,
   lang,
 }: {
   title: string;
   year?: number | null;
   isPc: boolean;
   steamAppId?: string | null;
+  hideScreenshots?: boolean;
   lang: Language;
 }) {
   const isEn = lang === 'en';
@@ -134,6 +136,9 @@ export function GameLiveExtras({
   const rt = normalizePcgwFlag(pcgamingwiki?.rayTracing ?? null);
   const upscalingTechs = pcgamingwiki?.upscalingTechs ?? [];
   const hasUpscalingInfo = upscalingTechs.length > 0 || Boolean(pcgamingwiki?.upscaling);
+
+  const showShots = !hideScreenshots && Boolean(media && media.screenshots.length > 0);
+  const showReqs = Boolean(isPc && media?.pcRequirements);
 
   return (
     <div className="live-extras-stack">
@@ -199,19 +204,23 @@ export function GameLiveExtras({
         </section>
       )}
 
-      {/* 2. Requisitos PC (apenas PC) + Screenshots desta versão */}
-      {media && ((isPc && media.pcRequirements) || media.screenshots.length > 0) && (
+      {/* 2. Requisitos PC (apenas PC) + Screenshots desta versão (oculto quando há Mixer de todas as versões) */}
+      {media && (showReqs || showShots) && (
         <section className="live-extras-box">
           <div className="live-extras-header">
             <h4 className="live-extras-title">
               <Camera size={14} aria-hidden="true" />
-              {isPc && media.pcRequirements
+              {showReqs && showShots
                 ? isEn
                   ? `Screenshots & PC Requirements (${media.source})`
                   : `Screenshots e Requisitos PC (${media.source})`
-                : isEn
-                  ? `Screenshots (${media.source})`
-                  : `Screenshots desta versão (${media.source})`}
+                : showReqs
+                  ? isEn
+                    ? `PC Requirements (${media.source})`
+                    : `Requisitos PC (${media.source})`
+                  : isEn
+                    ? `Screenshots (${media.source})`
+                    : `Screenshots desta versão (${media.source})`}
               {media.esrb && <span className="badge badge-source">ESRB: {media.esrb}</span>}
             </h4>
             {media.url && (
@@ -221,8 +230,8 @@ export function GameLiveExtras({
             )}
           </div>
 
-          {isPc && media.pcRequirements && (
-            <div className="rawg-reqs-grid" style={{ marginBottom: media.screenshots.length > 0 ? '12px' : 0 }}>
+          {showReqs && media.pcRequirements && (
+            <div className="rawg-reqs-grid" style={{ marginBottom: showShots ? '12px' : 0 }}>
               {media.pcRequirements.minimum && (
                 <div className="rawg-req-pre">
                   <div style={{ fontWeight: 700, color: 'var(--text)', marginBottom: '4px', display: 'flex', alignItems: 'center', gap: '5px' }}>
@@ -242,7 +251,7 @@ export function GameLiveExtras({
             </div>
           )}
 
-          {media.screenshots.length > 0 && (
+          {showShots && (
             <div className="rawg-screenshots-grid">
               {media.screenshots.map((src, idx) => (
                 <a key={src} href={src} target="_blank" rel="noreferrer" className="rawg-shot-link">
