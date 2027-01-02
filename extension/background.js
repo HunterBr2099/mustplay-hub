@@ -173,23 +173,43 @@ async function syncExophaseProfile(profileUrl) {
     await waitForTabLoad(tab.id, 20000);
   }
 
+  let keepTabOpenForUser = false;
+
   try {
     let resp = await sendTabMessage(tab.id, { type: 'MUSTPLAY_READ_EXOPHASE_DOM' });
 
     // Se a aba já estava aberta antes de atualizar a extensão, recarrega uma vez para injetar exophase.js
-    if (!resp?.ok && !createdTempTab) {
+    if (!resp?.ok && !resp?.cloudflare && !createdTempTab) {
       await chrome.tabs.reload(tab.id);
       await waitForTabLoad(tab.id, 20000);
       resp = await sendTabMessage(tab.id, { type: 'MUSTPLAY_READ_EXOPHASE_DOM' });
     }
 
+    if (resp?.cloudflare) {
+      keepTabOpenForUser = true;
+      await chrome.tabs.update(tab.id, { active: true }).catch(() => {});
+      throw new Error(
+        resp.error ||
+          `O Exophase exibiu verificação da Cloudflare. Conclua a verificação na aba aberta (${targetUrl}) e clique em Sincronizar novamente.`,
+      );
+    }
+
     if (!resp?.ok) {
       throw new Error(
-        `Não foi possível ler a aba do Exophase. Abra ${targetUrl} no navegador, aguarde carregar e clique em Sincronizar novamente.`,
+        resp?.error ||
+          `Não foi possível ler a aba do Exophase. Abra ${targetUrl} no navegador, aguarde carregar e clique em Sincronizar novamente.`,
       );
     }
 
     const titles = Array.isArray(resp.titles) ? resp.titles : [];
+    if (titles.length === 0 && createdTempTab) {
+      keepTabOpenForUser = true;
+      await chrome.tabs.update(tab.id, { active: true }).catch(() => {});
+      throw new Error(
+        `A aba do Exophase abriu sem jogos carregados (provável verificação da Cloudflare). Aguarde o perfil carregar na aba aberta e clique em Sincronizar novamente.`,
+      );
+    }
+
     return {
       ok: true,
       source: 'exophase',
@@ -198,7 +218,7 @@ async function syncExophaseProfile(profileUrl) {
       titles,
     };
   } finally {
-    if (createdTempTab && tab?.id) {
+    if (createdTempTab && !keepTabOpenForUser && tab?.id) {
       chrome.tabs.remove(tab.id).catch(() => {});
     }
   }

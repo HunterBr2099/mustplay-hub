@@ -1,5 +1,36 @@
 // Content script executado dentro da aba real do Exophase (exophase.com/user/*)
-// Lê os jogos concluídos (20%+, 5+ conquistas ou platinados) usando o contexto real da página, sem bloqueio 403.
+// Detecta desafio Cloudflare, aguarda o carregamento dinâmico dos jogos e lê via API + DOM.
+
+function isCloudflareChallenge() {
+  const title = (document.title || '').toLowerCase();
+  const body = (document.body?.innerText || '').toLowerCase();
+  return (
+    title.includes('just a moment') ||
+    title.includes('um momento') ||
+    title.includes('attention required') ||
+    Boolean(document.querySelector('#challenge-running, #challenge-form, .cf-turnstile, iframe[src*="challenges.cloudflare.com"]')) ||
+    (body.includes('cloudflare') && (body.includes('security') || body.includes('segurança') || body.includes('human')))
+  );
+}
+
+function waitForGamesDom(maxWaitMs = 6000) {
+  return new Promise((resolve) => {
+    const start = Date.now();
+    const check = () => {
+      if (isCloudflareChallenge()) {
+        resolve('cloudflare');
+        return;
+      }
+      const hasLinks = document.querySelectorAll('a[href*="/game/"], li[data-gameid], li.game').length > 0;
+      if (hasLinks || Date.now() - start >= maxWaitMs) {
+        resolve('ready');
+        return;
+      }
+      setTimeout(check, 350);
+    };
+    check();
+  });
+}
 
 function extractGamesFromDom() {
   const titles = new Set();
@@ -37,7 +68,7 @@ function extractGamesFromDom() {
     }
   }
 
-  // Fallback amplo: qualquer link /game/ cujo contêiner pai tenha progresso >= 20%
+  // Fallback amplo: qualquer link /game/ cujo contêiner pai tenha progresso >= 20% ou conquistas >= 5
   if (titles.size === 0) {
     const links = document.querySelectorAll('a[href*="/game/"]');
     for (const a of links) {
@@ -47,7 +78,9 @@ function extractGamesFromDom() {
       const boxText = box?.textContent || '';
       const pctMatch = boxText.match(/(\d{1,3})\s*%/);
       const pct = pctMatch ? Number(pctMatch[1]) : 0;
-      if (pct >= 20) titles.add(title);
+      const awardsMatch = boxText.match(/(\d+)\s*\/\s*(\d+)/);
+      const earned = awardsMatch ? Number(awardsMatch[1]) : 0;
+      if (pct >= 20 || earned >= 5) titles.add(title);
     }
   }
 
@@ -55,6 +88,16 @@ function extractGamesFromDom() {
 }
 
 async function readExophaseGamesInPage() {
+  const state = await waitForGamesDom(6000);
+  if (state === 'cloudflare' || isCloudflareChallenge()) {
+    return {
+      ok: false,
+      cloudflare: true,
+      error:
+        'O Exophase exibiu verificação de segurança da Cloudflare. Deixe a aba do seu perfil no Exophase carregada no navegador e clique em Sincronizar novamente.',
+    };
+  }
+
   const titlesSet = new Set();
   const html = document.documentElement?.innerHTML || '';
 
@@ -99,13 +142,13 @@ async function readExophaseGamesInPage() {
     titlesSet.add(t);
   }
 
-  return Array.from(titlesSet);
+  return { ok: true, titles: Array.from(titlesSet) };
 }
 
 chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
   if (msg?.type === 'MUSTPLAY_READ_EXOPHASE_DOM') {
     readExophaseGamesInPage()
-      .then((titles) => sendResponse({ ok: true, titles }))
+      .then((res) => sendResponse(res))
       .catch((err) => sendResponse({ ok: false, error: err?.message || 'Erro ao ler DOM do Exophase.' }));
     return true;
   }

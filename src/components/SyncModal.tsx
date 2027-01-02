@@ -21,7 +21,7 @@ import type { SteamLibraryPayload } from '../lib/steamLibrary';
 import type { BackupExtras, ImportedBackup, SyncSource, UserState } from '../types/catalog';
 import { Modal } from './Modal';
 
-const MIN_EXTENSION_VERSION = '0.1.5';
+const MIN_EXTENSION_VERSION = '0.1.6';
 
 interface SyncModalProps {
   open: boolean;
