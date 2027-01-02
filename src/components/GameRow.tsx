@@ -181,7 +181,7 @@ export const GameRow = memo(function GameRow({
               <div className="game-row-status">
                 <StatusActions game={game} lang={lang} entry={entry} onSetStatus={onSetStatus} />
               </div>
-              <GameFacts game={game} lang={lang} entry={entry} owned={owned} />
+              <GameFacts game={game} lang={lang} entry={entry} owned={owned} rankingMode={rankingMode} />
               <GameDetails game={game} lang={lang} entry={entry} onSetReview={onSetReview} />
             </div>
           </div>
