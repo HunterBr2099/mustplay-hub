@@ -180,7 +180,10 @@ export function FreeGamesView({ lang }: { lang: Language }) {
       <article key={item.id} className={`freetogame-card ${isClaimed ? 'is-claimed' : ''}`}>
         <div className="freetogame-thumb">
           {item.thumbnail ? (
-            <img src={item.thumbnail} alt={item.title} loading="lazy" referrerPolicy="no-referrer" />
+            <>
+              <img className="cover-backdrop" aria-hidden="true" src={item.thumbnail} alt="" loading="lazy" referrerPolicy="no-referrer" />
+              <img className="freetogame-thumb-img" src={item.thumbnail} alt={item.title} loading="lazy" referrerPolicy="no-referrer" />
+            </>
           ) : (
             <div className="cover-placeholder">Sem imagem</div>
           )}

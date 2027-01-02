@@ -6487,3 +6487,12 @@ dialog.modal-dialog[data-state='exiting'] .game-detail-modal {
   width: 100%;
   height: 100%;
 }
+
+.freetogame-thumb .freetogame-thumb-img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}

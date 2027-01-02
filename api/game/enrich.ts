@@ -37,7 +37,7 @@ function cleanGameTitle(raw: string): string {
 }
 
 function normTitle(s: string): string {
-  return s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  return s.toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
 }
 
 function htmlToPlainLines(html: string | undefined): string | null {
